@@ -1,0 +1,7 @@
+# The last matching pattern wins: tpl owns the paths below.
+* @microconsortium/templates
+/copier/ @microconsortium/templates
+/CODEOWNERS @microconsortium/templates
+/.rumdl.toml @microconsortium/templates
+/.yamllint.yml @microconsortium/templates
+/.yamlfmt.yml @microconsortium/templates

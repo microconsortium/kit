@@ -1,0 +1,25 @@
+---
+# Managed by templates/tpl.
+# YAML layout: `yamlfmt` fixes, `yamlfmt -lint` checks; the rules are in .yamllint.yml. Both without paths: with
+# doublestar, `.` is a pattern, not a directory. Unknown keys are ignored silently: check with `yamlfmt -print_conf`.
+match_type: doublestar
+include: ["**/*.{yml,yaml}"]
+# Matched at any depth. Copier writes the answers files; lock files are generated.
+exclude:
+  - "**/.git/**"
+  - "**/node_modules/**"
+  - "**/.venv/**"
+  - "**/.mise/**"
+  - "**/.copier-answers*.yml"
+  - "**/pnpm-lock.yaml"
+line_ending: lf
+# output_format stays unset: it would override -output_format on the command line.
+formatter:
+  type: basic
+  indent: 2
+  include_document_start: true
+  pad_line_comments: 2  # yamllint comments.min-spaces-from-content
+  retain_line_breaks_single: true  # keeps blank lines; with the next option, a second run changes nothing
+  scan_folded_as_literal: true  # required: without it yamlfmt changes the text of folded scalars
+  drop_merge_tag: true  # otherwise `<<:` becomes `!!merge <<:`
+  # Off on purpose: trim_trailing_whitespace and strip_directives change data.

@@ -1,0 +1,24 @@
+---
+# Managed by templates/tpl. Do not edit.
+# Every question has a default: Renovate updates projects with --defaults.
+project_slug:
+  type: str
+  help: Name of the project repository
+  default: my-project
+  validator: "{% if not (project_slug | regex_search('^[a-z][a-z0-9-]+$')) %}Only a-z, 0-9 and hyphens{% endif %}"
+project_title:
+  type: str
+  help: Human-readable project name
+  default: "{{ project_slug }}"
+project_description:
+  type: str
+  help: One sentence about the project
+  default: ""
+owner_team:
+  type: str
+  # Goes to CODEOWNERS: the owner approves changes to the project.
+  help: >-
+    Who owns the project and approves changes to it: @ and the path of the team's group on the git host,
+    or @login of one person; by default the team of this template
+  default: "@microconsortium/templates"
+  validator: "{% if not owner_team.startswith('@') %}Start with @, for example @microconsortium/templates{% endif %}"

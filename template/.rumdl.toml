@@ -1,0 +1,75 @@
+#:schema https://json.schemastore.org/rumdl.json
+# Managed by templates/tpl.
+# Markdown rules: `uvx rumdl@0.3.4 check .` lints, `uvx rumdl@0.3.4 fmt .` fixes.
+# A single exception goes inline: <!-- rumdl-disable-next-line MD013 -->.
+
+[global]
+# Every rule, the opt-in ones too. A rumdl update can add rules.
+enable = ["ALL"]
+line-length = 120
+
+[per-file-ignores]
+# The template links to an ADR it supersedes by a placeholder name.
+"**/docs/adr/0000-template.md" = ["MD057"]
+
+[MD003]
+style = "atx"
+
+[MD004]
+style = "dash"
+
+[MD013]
+# `fmt` rewraps a paragraph that runs past line-length. Code blocks count too.
+reflow = true
+
+[MD029]
+style = "ordered"
+
+[MD033]
+allowed-elements = ["details", "summary"]
+
+[MD035]
+style = "---"
+
+[MD040]
+unknown-language-action = "warn"
+
+[MD044]
+# Names that never appear in slugs: a heading may be a project name.
+names = ["Copier", "JavaScript", "TypeScript", "Markdown"]
+
+[MD046]
+style = "fenced"
+
+[MD048]
+style = "backtick"
+
+[MD049]
+style = "asterisk"
+
+[MD050]
+style = "asterisk"
+
+[MD051]
+ignore-case = false
+
+[MD055]
+style = "leading_and_trailing"
+
+[MD057]
+absolute-links = "warn"
+
+[MD060]
+style = "compact"
+
+[MD061]
+terms = ["TODO", "FIXME", "XXX"]
+
+[MD063]
+# The level 1 heading is a name: a slug or the project title.
+style = "sentence-case"
+min-level = 2
+
+[MD082]
+# A level 1 heading may go straight to its first section.
+allow-parent-headings = true

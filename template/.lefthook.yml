@@ -1,0 +1,18 @@
+---
+# Managed by templates/tpl. `mise install` installs the hooks; local overrides
+# go to .lefthook-local.yml.
+min_version: 2.1.6
+assert_lefthook_installed: true
+
+# Checks only: `mise run fmt` fixes. A job with a glob is skipped when none of
+# the commit's files match it. The whole tracked Markdown, not only the staged
+# files: a renamed heading breaks anchors in other files.
+pre-commit:
+  parallel: true
+  jobs:
+    - name: markdown
+      glob: ["*.md", "*.rumdl.toml"]
+      run: mise run lint:markdown
+    - name: yaml
+      glob: ["*.yml", "*.yaml"]
+      run: mise run lint:yaml

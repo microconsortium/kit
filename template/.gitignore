@@ -1,0 +1,16 @@
+# Managed by templates/tpl.
+
+# environment variables
+.env
+.env.*
+!.env.example
+
+# mise: local overrides (machine environment, developer secrets)
+mise.local.toml
+
+# lefthook: local hook overrides
+.lefthook-local.yml
+
+# editors and OS
+.idea/
+.DS_Store

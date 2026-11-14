@@ -1,0 +1,10 @@
+---
+# Managed by templates/tpl. Do not edit.
+_min_copier_version: 9.19.1
+_subdirectory: template
+_templates_suffix: .jinja
+_answers_file: .copier-answers.yml
+_envops:
+  keep_trailing_newline: true
+  undefined: jinja2.StrictUndefined
+_exclude: [.git, ~*, "*.py[co]", __pycache__, .DS_Store]

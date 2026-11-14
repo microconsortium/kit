@@ -1,0 +1,11 @@
+# Template tpl-generic, created from microconsortium/templates/tpl.
+# The first two documents are managed by tpl: change them only through a change
+# request to microconsortium/templates/tpl.
+---
+!include copier/tpl-settings.yml
+---
+!include copier/tpl-questions.yml
+---
+# Questions and settings of the branch. Every question needs a default.
+# _tasks and _migrations are set here only.
+_exclude: []

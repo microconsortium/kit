@@ -1,0 +1,34 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/yamllint.json
+# Managed by templates/tpl.
+# YAML rules: `yamllint --strict .` checks. yamlfmt (.yamlfmt.yml) fixes the layout; the rules below match it.
+# A single exception goes inline, rules separated by spaces: # yamllint disable-line rule:line-length
+extends: default
+# Gitignore syntax, matched at any depth. Copier writes the answers files; lock files are generated.
+ignore: |
+  .git/
+  node_modules/
+  .venv/
+  .mise/
+  .copier-answers*.yml
+  pnpm-lock.yaml
+rules:
+  anchors: {forbid-duplicated-anchors: true, forbid-unused-anchors: true}
+  braces: {min-spaces-inside-empty: 0, max-spaces-inside-empty: 0}
+  brackets: {min-spaces-inside-empty: 0, max-spaces-inside-empty: 0}
+  document-end: disable  # yamlfmt removes `...`
+  document-start: {present: true}
+  empty-lines: {max: 1}  # yamlfmt keeps one blank line of a run
+  empty-values: enable
+  float-values:
+    require-numeral-before-decimal: true
+    forbid-scientific-notation: true
+    forbid-nan: true
+    forbid-inf: true
+  indentation: {spaces: 2, indent-sequences: true}
+  key-duplicates: {forbid-duplicated-merge-keys: true}
+  key-ordering: disable  # the order means something: Copier asks the questions in file order
+  line-length: {max: 120, allow-non-breakable-inline-mappings: true}
+  octal-values: enable  # file modes like 0755
+  quoted-strings: {quote-type: double, required: only-when-needed, allow-quoted-quotes: true}
+  truthy: {allowed-values: ["true", "false"], check-keys: true}
