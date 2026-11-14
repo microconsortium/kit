@@ -34,37 +34,33 @@ uvx copier@9.19.1 check-update -a .copier-answers.tpl.yml --quiet; echo $?
 uvx copier@9.19.1 update -a .copier-answers.tpl.yml --defaults
 ```
 
-## Markdown
+## Lint
 
-rumdl checks the Markdown of the branch and of its projects by the rules in
-`template/.rumdl.toml`; `.rumdl.toml` extends it. Both files come from tpl.
-
-```bash
-uvx rumdl@0.3.4 check .
-uvx rumdl@0.3.4 fmt .
-```
-
-## YAML
-
-yamlfmt formats and yamllint checks the YAML of the branch and of its projects by the rules in `.yamlfmt.yml` and
-`.yamllint.yml`; `template/` has the same two files for the projects. All four come from tpl. The first two lines
-check, the third fixes the layout; what yamllint finds after it is fixed by hand. yamlfmt takes no paths: its config
-lists them.
+`mise` pins the tools in `mise.toml`, which comes from tpl. `mise install` sets
+them up; the first run writes `mise.lock`, which is committed.
 
 ```bash
-mise x aqua:google/yamlfmt@0.21.0 -- yamlfmt -lint
-uvx yamllint@1.38.0 --strict .
-mise x aqua:google/yamlfmt@0.21.0 -- yamlfmt
+mise run lint
+mise run fmt
 ```
 
-YAML that only becomes YAML in a project, `*.yml.jinja`, is checked in a generated project.
+- `lint` checks the Markdown and the YAML of the branch: rumdl by the rules in
+  `template/.rumdl.toml`, which `.rumdl.toml` extends, then yamlfmt and
+  yamllint by `.yamlfmt.yml` and `.yamllint.yml`. `template/` has the same
+  files for the projects; all of them come from tpl.
+- `fmt` fixes what the tools can fix by themselves; what yamllint finds after
+  it is fixed by hand.
+
+Markdown and YAML that only become files in a project, `*.md.jinja` and
+`*.yml.jinja`, are checked in a trial project: [AGENTS.md](AGENTS.md) has the
+commands.
 
 ## File ownership
 
 | Path | Owner |
 | --- | --- |
 | `.copier-answers.tpl.yml` | `copier update` only |
-| `copier/`, `CODEOWNERS`, `.rumdl.toml`, `.yamllint.yml`, `.yamlfmt.yml` | tpl: change them through a change request to `microconsortium/templates/tpl` |
+| `copier/`, `CODEOWNERS`, `AGENTS.md`, `mise.toml`, `.rumdl.toml`, `.yamllint.yml`, `.yamlfmt.yml` | tpl: change them through a change request to `microconsortium/templates/tpl` |
 | `template/.editorconfig`, `.gitattributes`, `.gitignore`, `.rumdl.toml`, `.yamllint.yml`, `.yamlfmt.yml`, `mise.toml`, `.lefthook.yml`, `AGENTS.md`, `CODEOWNERS.jinja`, `SECURITY.md`, `CONTRIBUTING.md.jinja`, `docs/adr/0000-template.md`, `LICENSE.jinja` | tpl |
 | `copier.yml`, `README.md`, `template/README.md.jinja` | this branch (seed files) |
 | everything else in `template/` | this branch |

@@ -2,6 +2,8 @@
 * @microconsortium/templates
 /copier/ @microconsortium/templates
 /CODEOWNERS @microconsortium/templates
+/AGENTS.md @microconsortium/templates
+/mise.toml @microconsortium/templates
 /.rumdl.toml @microconsortium/templates
 /.yamllint.yml @microconsortium/templates
 /.yamlfmt.yml @microconsortium/templates

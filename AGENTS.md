@@ -1,0 +1,58 @@
+# Agent instructions
+
+This repository is a Copier template created from
+[`microconsortium/templates/tpl`](https://gitlab.com/microconsortium/templates/tpl): it
+generates projects. [README.md](README.md) has the commands and the notes of
+this template.
+
+## Layout
+
+| Path | Becomes |
+| --- | --- |
+| `/` | the template itself: `copier.yml` with the questions, the docs, the lint configs |
+| `template/` | a generated project |
+
+`copier.yml` has three YAML documents: the first two include the settings and
+the questions from tpl, the third belongs to this template. Every question
+needs a default: projects update with `--defaults`.
+
+Files in `template/` ending in `.jinja` are rendered with `{{ }}` and `{% %}`
+and lose the suffix; other files are copied as they are. Foreign `{{` in a
+`.jinja` file, such as a Helm template, goes in `{% raw %}…{% endraw %}`.
+
+## Tools
+
+`mise` pins the tools in `mise.toml`; first-time setup is `mise install`.
+Before you hand over a change, run `mise run lint`: it checks the Markdown and
+the YAML of this repository. `mise run fmt` fixes what the tools can fix by
+themselves.
+
+`lint` does not see what only a project gets: files ending in `.jinja`. After a
+change in `template/`, generate a trial project from the working tree, with
+the uncommitted changes and the default answers, and lint it:
+
+```bash
+dst="$(mktemp -d)/project"
+uvx copier@9.19.1 copy --vcs-ref HEAD --defaults . "$dst"
+cd "$dst" && git init -q && git add -A && mise trust && mise run lint
+```
+
+## Files from tpl
+
+These files come from tpl and change only through a change request to
+`microconsortium/templates/tpl`; `copier update -a .copier-answers.tpl.yml --defaults`
+brings their new versions:
+
+- here: `copier/`, `CODEOWNERS`, `AGENTS.md`, `mise.toml`, `.rumdl.toml`,
+  `.yamllint.yml`, `.yamlfmt.yml`;
+- in `template/`: `.editorconfig`, `.gitattributes`, `.gitignore`,
+  `.rumdl.toml`, `.yamllint.yml`, `.yamlfmt.yml`, `mise.toml`, `.lefthook.yml`,
+  `AGENTS.md`, `CODEOWNERS.jinja`, `SECURITY.md`, `CONTRIBUTING.md.jinja`,
+  `docs/adr/0000-template.md`, `LICENSE.jinja`.
+
+Never edit `.copier-answers.tpl.yml` by hand. Everything else, `copier.yml` and
+`README.md` included, belongs to this template.
+
+## Commits
+
+Conventional Commits, by the rules in `template/CONTRIBUTING.md.jinja`.

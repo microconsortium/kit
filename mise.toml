@@ -1,0 +1,50 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# Managed by templates/tpl.
+# Setup is `mise install`. The first install writes mise.lock with the
+# versions, URLs and checksums of the tools: commit it; later installs take
+# them from there.
+min_version = "2026.8.3"
+
+[tools]
+"aqua:astral-sh/uv"   = "0.13.7"  # runs yamllint, and Copier for a trial project
+"aqua:rvben/rumdl"    = "0.3.4"   # Markdown linter, rules in .rumdl.toml
+"aqua:google/yamlfmt" = "0.21.0"  # YAML formatter, rules in .yamlfmt.yml
+
+[settings]
+lockfile = true
+# macOS and Linux only: the tasks are POSIX shell. This list is the platforms
+# mise.lock holds checksums for.
+lockfile_platforms = ["linux-arm64", "linux-x64", "macos-arm64", "macos-x64"]
+disable_backends = ["asdf"]
+
+# Every linter checks the tracked files only: untracked notes never fail a run.
+# YAML and Markdown that only become files of a project, *.jinja, are checked
+# in a trial project: see AGENTS.md.
+[tasks.lint]
+description = "Lint the Markdown and the YAML of the template"
+depends = ["lint:markdown", "lint:yaml"]
+
+[tasks.fmt]
+description = "Fix the Markdown and the YAML: everything the tools can fix by themselves"
+depends = ["fmt:markdown", "fmt:yaml"]
+
+[tasks."lint:markdown"]
+description = "Lint the Markdown with rumdl"
+run = "git ls-files -z -- '*.md' | xargs -0 rumdl check --deny-config-warnings"
+
+[tasks."fmt:markdown"]
+description = "Fix the Markdown with rumdl: everything rumdl can fix by itself"
+run = "git ls-files -z -- '*.md' | xargs -0 rumdl fmt"
+
+# yamlfmt first: yamllint then reports only what a formatter cannot fix.
+# yamllint is a Python package: uvx runs the exact version.
+[tasks."lint:yaml"]
+description = "Check the YAML with yamlfmt and yamllint"
+run = [
+  "git ls-files -z -- '*.yml' '*.yaml' | xargs -0 yamlfmt -lint",
+  "git ls-files -z -- '*.yml' '*.yaml' | xargs -0 uvx yamllint@1.38.0 --strict",
+]
+
+[tasks."fmt:yaml"]
+description = "Format the YAML with yamlfmt; yamllint findings stay for a human"
+run = "git ls-files -z -- '*.yml' '*.yaml' | xargs -0 yamlfmt"
