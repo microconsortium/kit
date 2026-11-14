@@ -4,6 +4,10 @@
 /CODEOWNERS @microconsortium/templates
 /AGENTS.md @microconsortium/templates
 /mise.toml @microconsortium/templates
+/.gitignore @microconsortium/templates
+/.lefthook.yml @microconsortium/templates
+/package.json @microconsortium/templates
+/commitlint.config.mjs @microconsortium/templates
 /.rumdl.toml @microconsortium/templates
 /.yamllint.yml @microconsortium/templates
 /.yamlfmt.yml @microconsortium/templates

@@ -22,10 +22,11 @@ and lose the suffix; other files are copied as they are. Foreign `{{` in a
 
 ## Tools
 
-`mise` pins the tools in `mise.toml`; first-time setup is `mise install`.
-Before you hand over a change, run `mise run lint`: it checks the Markdown and
-the YAML of this repository. `mise run fmt` fixes what the tools can fix by
-themselves.
+`mise` pins the tools in `mise.toml`; first-time setup is `mise install`: the
+tools, the packages of `package.json` and the git hooks. The `pre-commit` hook
+lints the Markdown and the YAML of a commit, the `commit-msg` hook checks the
+message with commitlint. Before you hand over a change, run `mise run lint`;
+`mise run fmt` fixes what the tools can fix by themselves.
 
 `lint` does not see what only a project gets: files ending in `.jinja`. After a
 change in `template/`, generate a trial project from the working tree, with
@@ -43,12 +44,14 @@ These files come from tpl and change only through a change request to
 `microconsortium/templates/tpl`; `copier update -a .copier-answers.tpl.yml --defaults`
 brings their new versions:
 
-- here: `copier/`, `CODEOWNERS`, `AGENTS.md`, `mise.toml`, `.rumdl.toml`,
+- here: `copier/`, `CODEOWNERS`, `AGENTS.md`, `mise.toml`, `.gitignore`,
+  `.lefthook.yml`, `package.json`, `commitlint.config.mjs`, `.rumdl.toml`,
   `.yamllint.yml`, `.yamlfmt.yml`;
 - in `template/`: `.editorconfig`, `.gitattributes`, `.gitignore`,
   `.rumdl.toml`, `.yamllint.yml`, `.yamlfmt.yml`, `mise.toml`, `.lefthook.yml`,
-  `AGENTS.md`, `CODEOWNERS.jinja`, `SECURITY.md`, `CONTRIBUTING.md.jinja`,
-  `docs/adr/0000-template.md`, `LICENSE.jinja`.
+  `package.json`, `commitlint.config.mjs`, `AGENTS.md`, `CODEOWNERS.jinja`,
+  `SECURITY.md`, `CONTRIBUTING.md.jinja`, `docs/adr/0000-template.md`,
+  `LICENSE.jinja`.
 
 Never edit `.copier-answers.tpl.yml` by hand. Everything else, `copier.yml` and
 `README.md` included, belongs to this template.

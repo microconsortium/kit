@@ -3,8 +3,10 @@
 ## Tools
 
 `mise` pins the tools in `mise.toml`. First-time setup is `mise install`: it
-installs the tools and the git hooks. Run `mise run lint` before you hand over
-a change; `mise run fmt` fixes what the tools can fix by themselves.
+installs the tools, the packages of `package.json` and the git hooks. The
+`commit-msg` hook checks every commit message with commitlint. Run
+`mise run lint` before you hand over a change; `mise run fmt` fixes what the
+tools can fix by themselves.
 
 ## Rules
 

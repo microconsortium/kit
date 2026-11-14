@@ -22,6 +22,10 @@ type(optional scope): description
   starting with a lowercase letter, no trailing dot
 - **Scope**: optional context in parentheses, lowercase latin letters and digits
 - **Breaking changes**: `!` before the colon, `BREAKING CHANGE:` in the footer
+- **Attribution**: no `Co-Authored-By` trailers and no Claude attribution
+
+The `commit-msg` hook checks these rules with commitlint, by
+`commitlint.config.mjs`, which comes from the template.
 
 ## Architecture decisions
 
@@ -32,8 +36,9 @@ change request as the change.
 ## Setup
 
 [mise](https://mise.jdx.dev) pins the tools in `mise.toml`, which comes from
-the template. One command installs them and the git hooks; the first run writes
-`mise.lock`, which is committed:
+the template. One command installs them, the packages of `package.json` and the
+git hooks; the first run writes `mise.lock` and `bun.lock`, which are
+committed:
 
 ```bash
 mise install

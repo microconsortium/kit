@@ -1,0 +1,14 @@
+# Managed by templates/tpl.
+
+# Bun: packages of package.json
+node_modules/
+
+# mise: local overrides (machine environment, developer secrets)
+mise.local.toml
+
+# lefthook: local hook overrides
+.lefthook-local.yml
+
+# editors and OS
+.idea/
+.DS_Store

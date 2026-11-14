@@ -5,6 +5,9 @@
 .env.*
 !.env.example
 
+# Bun: packages of package.json
+node_modules/
+
 # mise: local overrides (machine environment, developer secrets)
 mise.local.toml
 

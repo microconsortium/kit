@@ -16,3 +16,12 @@ pre-commit:
     - name: yaml
       glob: ["*.yml", "*.yaml"]
       run: mise run lint:yaml
+
+# The commit message rules of CONTRIBUTING.md, in commitlint.config.mjs.
+commit-msg:
+  skip:
+    - merge
+    - rebase
+  jobs:
+    - name: commitlint
+      run: mise x -- bun --bun node_modules/.bin/commitlint --edit {1}

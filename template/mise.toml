@@ -1,8 +1,9 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 # Managed by templates/tpl.
-# Setup is `mise install`: the tools below, then the git hooks (postinstall).
-# The first install writes mise.lock with the versions, URLs and checksums of
-# the tools: commit it; later installs take them from there.
+# Setup is `mise install`: the tools below, then the packages of package.json
+# and the git hooks (postinstall). The first install writes mise.lock with the
+# versions, URLs and checksums of the tools, and bun.lock with the packages:
+# commit both; later installs take them from there.
 min_version = "2026.8.3"
 
 [tools]
@@ -10,6 +11,7 @@ min_version = "2026.8.3"
 "aqua:evilmartians/lefthook" = "2.1.6"   # git hooks runner, hooks in .lefthook.yml
 "aqua:rvben/rumdl"           = "0.3.4"   # Markdown linter, rules in .rumdl.toml
 "aqua:google/yamlfmt"        = "0.21.0"  # YAML formatter, rules in .yamlfmt.yml
+"core:bun"                   = "1.4.4"   # runs commitlint, packages in package.json
 
 [settings]
 lockfile = true
@@ -21,7 +23,10 @@ disable_backends = ["asdf"]
 [hooks]
 # Runs after every `mise install`. CI has no use for git hooks, and a
 # directory without git has none to install.
-postinstall = '[ -n "$CI" ] || ! git rev-parse --git-dir >/dev/null 2>&1 || lefthook install'
+postinstall = [
+  "bun install --silent",
+  '[ -n "$CI" ] || ! git rev-parse --git-dir >/dev/null 2>&1 || lefthook install',
+]
 
 # Every linter checks the tracked files only: untracked notes never fail a run.
 [tasks.lint]

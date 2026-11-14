@@ -37,7 +37,10 @@ uvx copier@9.19.1 update -a .copier-answers.tpl.yml --defaults
 ## Lint
 
 `mise` pins the tools in `mise.toml`, which comes from tpl. `mise install` sets
-them up; the first run writes `mise.lock`, which is committed.
+them up with the packages of `package.json` and the git hooks; the first run
+writes `mise.lock` and `bun.lock`, which are committed. The `pre-commit` hook
+runs `lint` on a commit, the `commit-msg` hook checks the message with
+commitlint by the rules of `commitlint.config.mjs`.
 
 ```bash
 mise run lint
@@ -60,7 +63,7 @@ commands.
 | Path | Owner |
 | --- | --- |
 | `.copier-answers.tpl.yml` | `copier update` only |
-| `copier/`, `CODEOWNERS`, `AGENTS.md`, `mise.toml`, `.rumdl.toml`, `.yamllint.yml`, `.yamlfmt.yml` | tpl: change them through a change request to `microconsortium/templates/tpl` |
-| `template/.editorconfig`, `.gitattributes`, `.gitignore`, `.rumdl.toml`, `.yamllint.yml`, `.yamlfmt.yml`, `mise.toml`, `.lefthook.yml`, `AGENTS.md`, `CODEOWNERS.jinja`, `SECURITY.md`, `CONTRIBUTING.md.jinja`, `docs/adr/0000-template.md`, `LICENSE.jinja` | tpl |
+| `copier/`, `CODEOWNERS`, `AGENTS.md`, `mise.toml`, `.gitignore`, `.lefthook.yml`, `package.json`, `commitlint.config.mjs`, `.rumdl.toml`, `.yamllint.yml`, `.yamlfmt.yml` | tpl: change them through a change request to `microconsortium/templates/tpl` |
+| `template/.editorconfig`, `.gitattributes`, `.gitignore`, `.rumdl.toml`, `.yamllint.yml`, `.yamlfmt.yml`, `mise.toml`, `.lefthook.yml`, `package.json`, `commitlint.config.mjs`, `AGENTS.md`, `CODEOWNERS.jinja`, `SECURITY.md`, `CONTRIBUTING.md.jinja`, `docs/adr/0000-template.md`, `LICENSE.jinja` | tpl |
 | `copier.yml`, `README.md`, `template/README.md.jinja` | this branch (seed files) |
 | everything else in `template/` | this branch |
