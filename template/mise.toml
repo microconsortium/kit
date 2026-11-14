@@ -1,59 +1,73 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 # Managed by templates/tpl.
-# Setup is `mise install`: the tools below, then the packages of package.json
-# and the git hooks (postinstall). The first install writes mise.lock with the
-# versions, URLs and checksums of the tools, and bun.lock with the packages:
-# commit both; later installs take them from there.
+# `mise install` sets up the tools, the packages and the git hooks. Its first
+# run writes mise.lock and bun.lock: commit both.
 min_version = "2026.8.3"
 
 [tools]
-"aqua:astral-sh/uv"          = "0.13.7"  # runs yamllint, see lint:yaml
-"aqua:evilmartians/lefthook" = "2.1.6"   # git hooks runner, hooks in .lefthook.yml
-"aqua:rvben/rumdl"           = "0.3.4"   # Markdown linter, rules in .rumdl.toml
-"aqua:google/yamlfmt"        = "0.21.0"  # YAML formatter, rules in .yamlfmt.yml
-"core:bun"                   = "1.4.4"   # runs commitlint, packages in package.json
+"aqua:astral-sh/uv"          = "0.13.7"  # runs yamllint
+"aqua:evilmartians/lefthook" = "2.1.6"
+"aqua:rvben/rumdl"           = "0.3.4"
+"aqua:google/yamlfmt"        = "0.21.0"
+"aqua:crate-ci/typos"        = "1.52.2"
+"aqua:vale-cli/vale"         = "3.27.0"
+"core:bun"                   = "1.4.4"   # runs commitlint
 
 [settings]
 lockfile = true
-# macOS and Linux only: the hooks and tasks are POSIX shell. This list is the
-# platforms mise.lock holds checksums for.
+# Hooks and tasks are POSIX shell: macOS and Linux only.
 lockfile_platforms = ["linux-arm64", "linux-x64", "macos-arm64", "macos-x64"]
 disable_backends = ["asdf"]
 
 [hooks]
-# Runs after every `mise install`. CI has no use for git hooks, and a
-# directory without git has none to install.
+# CI needs no git hooks, and a folder outside git has nowhere to put them.
 postinstall = [
   "bun install --silent",
+  # Downloads the Vale packages; offline, run `vale sync` again later.
+  "vale --no-global sync > /dev/null || echo 'vale sync failed: no Vale packages' >&2",
   '[ -n "$CI" ] || ! git rev-parse --git-dir >/dev/null 2>&1 || lefthook install',
 ]
 
-# Every linter checks the tracked files only: untracked notes never fail a run.
+# Linters see tracked files only, so untracked notes never fail a run.
 [tasks.lint]
-description = "Lint the Markdown and the YAML"
-depends = ["lint:markdown", "lint:yaml"]
+description = "Lint Markdown, YAML, spelling and prose"
+depends = ["lint:markdown", "lint:yaml", "lint:typos", "lint:prose"]
 
 [tasks.fmt]
-description = "Fix the Markdown and the YAML: everything the tools can fix by themselves"
-depends = ["fmt:markdown", "fmt:yaml"]
+description = "Fix what the tools can fix in Markdown, YAML and spelling"
+depends = ["fmt:markdown", "fmt:yaml", "fmt:typos"]
 
 [tasks."lint:markdown"]
-description = "Lint the Markdown with rumdl"
+description = "Lint Markdown with rumdl"
 run = "git ls-files -z -- '*.md' | xargs -0 rumdl check --deny-config-warnings"
 
 [tasks."fmt:markdown"]
-description = "Fix the Markdown with rumdl: everything rumdl can fix by itself"
+description = "Fix Markdown with rumdl"
 run = "git ls-files -z -- '*.md' | xargs -0 rumdl fmt"
 
 # yamlfmt first: yamllint then reports only what a formatter cannot fix.
-# yamllint is a Python package: uvx runs the exact version.
+# yamllint is not a mise tool: uvx pins it.
 [tasks."lint:yaml"]
-description = "Check the YAML with yamlfmt and yamllint"
+description = "Lint YAML with yamlfmt and yamllint"
 run = [
   "git ls-files -z -- '*.yml' '*.yaml' | xargs -0 yamlfmt -lint",
   "git ls-files -z -- '*.yml' '*.yaml' | xargs -0 uvx yamllint@1.38.0 --strict",
 ]
 
 [tasks."fmt:yaml"]
-description = "Format the YAML with yamlfmt; yamllint findings stay for a human"
+description = "Format YAML with yamlfmt"
 run = "git ls-files -z -- '*.yml' '*.yaml' | xargs -0 yamlfmt"
+
+[tasks."lint:typos"]
+description = "Check spelling with typos"
+run = "git ls-files | typos --force-exclude --file-list -"
+
+# A file name with a typo stays for a human: a rename would bypass git.
+[tasks."fmt:typos"]
+description = "Fix spelling with typos where the fix is certain"
+run = "git ls-files | typos --force-exclude --write-changes --no-check-filenames --file-list -"
+
+# The packages come from `vale sync`, which `mise install` runs.
+[tasks."lint:prose"]
+description = "Lint prose with Vale"
+run = "git ls-files -z -- '*.md' '*.mdx' | xargs -0 vale --no-global"

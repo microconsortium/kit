@@ -1,10 +1,9 @@
 ---
 # yaml-language-server: $schema=https://json.schemastore.org/yamllint.json
 # Managed by templates/tpl.
-# YAML rules: `yamllint --strict .` checks. yamlfmt (.yamlfmt.yml) fixes the layout; the rules below match it.
-# A single exception goes inline, rules separated by spaces: # yamllint disable-line rule:line-length
+# Layout rules match yamlfmt.
 extends: default
-# Gitignore syntax, matched at any depth. Copier writes the answers files; lock files are generated.
+# Gitignore syntax. Answers and lock files are generated.
 ignore: |
   .git/
   node_modules/
@@ -27,8 +26,8 @@ rules:
     forbid-inf: true
   indentation: {spaces: 2, indent-sequences: true}
   key-duplicates: {forbid-duplicated-merge-keys: true}
-  key-ordering: disable  # the order means something: Copier asks the questions in file order
+  key-ordering: disable  # order matters: Copier asks questions in file order
   line-length: {max: 120, allow-non-breakable-inline-mappings: true}
-  octal-values: enable  # file modes like 0755
+  octal-values: enable  # catches file modes like 0755
   quoted-strings: {quote-type: double, required: only-when-needed, allow-quoted-quotes: true}
   truthy: {allowed-values: ["true", "false"], check-keys: true}

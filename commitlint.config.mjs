@@ -1,5 +1,4 @@
-// Managed by templates/tpl. The commit message rules of CONTRIBUTING.md,
-// checked by the commit-msg hook in .lefthook.yml.
+// Managed by templates/tpl. The commit rules of CONTRIBUTING.md.
 const attribution = /claude\.ai\/code|claude\.com\/claude-code|generated with \[?claude code/i;
 
 export default {

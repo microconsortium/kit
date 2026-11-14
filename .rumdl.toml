@@ -1,4 +1,4 @@
 #:schema https://json.schemastore.org/rumdl.json
 # Managed by templates/tpl.
-# The rules of the projects, template/.rumdl.toml, apply to the branch too.
+# The template follows the project rules.
 extends = "template/.rumdl.toml"

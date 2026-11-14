@@ -1,12 +1,10 @@
 ---
-# Managed by templates/tpl. `mise install` installs the hooks; local overrides
-# go to .lefthook-local.yml.
+# Managed by templates/tpl. Local overrides go to .lefthook-local.yml.
 min_version: 2.1.6
 assert_lefthook_installed: true
 
-# Checks only: `mise run fmt` fixes. A job with a glob is skipped when none of
-# the commit's files match it. The whole tracked Markdown, not only the staged
-# files: a renamed heading breaks anchors in other files.
+# Checks only; `mise run fmt` fixes. All tracked files, not only staged ones: a
+# renamed heading breaks anchors elsewhere.
 pre-commit:
   parallel: true
   jobs:
@@ -16,12 +14,46 @@ pre-commit:
     - name: yaml
       glob: ["*.yml", "*.yaml"]
       run: mise run lint:yaml
+    # Fix first, then check what is left: lefthook stages the fixes only after
+    # a job that succeeds, and a typo in a file name needs a rename by hand.
+    - name: typos
+      group:
+        piped: true
+        jobs:
+          - name: typos-fix
+            run: >-
+              mise x -- typos --force-exclude
+              --write-changes --no-check-filenames {staged_files} > /dev/null || true
+            stage_fixed: true
+          - name: typos
+            run: mise x -- typos --force-exclude {staged_files}
 
-# The commit message rules of CONTRIBUTING.md, in commitlint.config.mjs.
 commit-msg:
   skip:
     - merge
     - rebase
   jobs:
+    # Without the comments and, after `commit -v`, the diff below the scissors.
+    - name: typos
+      run: >-
+        sed '/^# -\{24\} >8 -\{24\}$/,$d' {1} | git stripspace --strip-comments
+        | mise x -- typos -
     - name: commitlint
       run: mise x -- bun --bun node_modules/.bin/commitlint --edit {1}
+    # Messages that Git writes itself pass: merges, reverts, autosquash. Before
+    # the first `vale sync` the job is skipped.
+    - name: vale
+      run: >-
+        head -n 1 {1} | grep -qE '^(Merge|Revert|Reapply|fixup!|squash!|amend!) '
+        || mise x -- vale --no-global --path=COMMIT_EDITMSG < {1}
+      skip:
+        - run: test ! -d .vale/styles/.vale-config
+
+# Vale errors in the Markdown of the pushed commits; `lint:prose` shows the rest.
+pre-push:
+  jobs:
+    - name: vale
+      glob: ["*.md", "*.mdx"]
+      run: mise x -- vale --no-global --minAlertLevel=error {push_files}
+      skip:
+        - run: test ! -d .vale/styles/.vale-config

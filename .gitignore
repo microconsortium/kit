@@ -1,14 +1,13 @@
 # Managed by templates/tpl.
-
-# Bun: packages of package.json
 node_modules/
-
-# mise: local overrides (machine environment, developer secrets)
 mise.local.toml
-
-# lefthook: local hook overrides
 .lefthook-local.yml
-
-# editors and OS
 .idea/
 .DS_Store
+# vale sync output; only the vocabulary of tpl is tracked
+/.vale/styles/*
+!/.vale/styles/config/
+/.vale/styles/config/*
+!/.vale/styles/config/vocabularies/
+/.vale/styles/config/vocabularies/*
+!/.vale/styles/config/vocabularies/Template/
