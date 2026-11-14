@@ -1,19 +1,16 @@
 # Managed by templates/tpl.
-
-# environment variables
 .env
 .env.*
 !.env.example
-
-# Bun: packages of package.json
 node_modules/
-
-# mise: local overrides (machine environment, developer secrets)
 mise.local.toml
-
-# lefthook: local hook overrides
 .lefthook-local.yml
-
-# editors and OS
 .idea/
 .DS_Store
+# vale sync output; only the vocabulary of the repository is tracked
+/.vale/styles/*
+!/.vale/styles/config/
+/.vale/styles/config/*
+!/.vale/styles/config/vocabularies/
+/.vale/styles/config/vocabularies/*
+!/.vale/styles/config/vocabularies/Repo/

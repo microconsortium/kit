@@ -1,5 +1,5 @@
 ---
-# Managed by templates/tpl. Do not edit.
+# Managed by templates/tpl.
 _min_copier_version: 9.19.1
 _subdirectory: template
 _templates_suffix: .jinja

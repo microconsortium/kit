@@ -1,0 +1,16 @@
+Argo CD
+Bun
+commitlint
+Copier
+Helm
+Kubernetes
+lefthook
+mise
+OpenTofu
+Renovate
+rumdl
+tpl
+uv
+Vale
+yamlfmt
+yamllint

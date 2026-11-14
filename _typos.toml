@@ -1,0 +1,44 @@
+# Spelling rules for typos 1.52, from templates/tpl: the shared rules, then
+# the words and paths of this repository; copier update merges both. typos
+# reads the nearest _typos.toml of a file and no nested one when it walks the
+# tree: keep one, at the root.
+
+[files]
+# The hooks pass hidden files such as CI configs by name; the full run must
+# see them too.
+ignore-hidden = false
+extend-exclude = [
+  ".git/",
+  # generated and vendored content
+  "vendor/", "node_modules/", "third_party/", ".venv/", "dist/", "build/",
+  "*.lock", "*.sum", "*.svg", "*.min.js", "*.min.css", "*.map",
+  # deliberately misspelled test inputs
+  "testdata/", "**/__snapshots__/",
+  # paths of this repository
+]
+
+[default]
+# Both US and British spelling: dialect is a question of style, not a typo.
+locale = "en"
+extend-ignore-re = [
+  # spellchecker:disable-line, ignore-next-line and off/on in #, //, -- and
+  # <!-- --> comments
+  "(?Rm)^.*(#|//|--|<!--)\\s*spellchecker:disable-line(\\s*-->)?$",
+  "(#|//|--|<!--)\\s*spellchecker:ignore-next-line(\\s*-->)?\\n.*",
+  "(?s)(#|//|--|<!--)\\s*spellchecker:off.*?\\n\\s*(#|//|--|<!--)\\s*spellchecker:on",
+  # hex with at least one digit: short SHAs, container and image IDs
+  "\\b[0-9a-f]*[0-9][0-9a-f]*\\b",
+  # the random suffix of Kubernetes pod names
+  "-[bcdfghjklmnpqrstvwxz2456789]{5}\\b",
+  # base64 of JSON: JWTs, docker configs
+  "\\bey[JK][A-Za-z0-9+/_=-]{8,}",
+  # @mentions in CODEOWNERS and docs
+  "(?:^|[\\s(\\[,])@[A-Za-z0-9][A-Za-z0-9_.-]*",
+]
+
+# Valid words that typos flags, with the reason: word = "word"  # why.
+# An empty value flags the word everywhere: word = "".
+[default.extend-words]
+
+# Whole identifiers from outside systems: Name = "Name"  # where from.
+[default.extend-identifiers]

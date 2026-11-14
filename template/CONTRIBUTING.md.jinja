@@ -20,12 +20,13 @@ type(optional scope): description
 - **Subject line**: at most 70 characters
 - **Description**: in English, in the imperative mood ("add", not "added"),
   starting with a lowercase letter, no trailing dot
-- **Scope**: optional context in parentheses, lowercase latin letters and digits
+- **Scope**: optional context in parentheses, lowercase Latin letters and digits
 - **Breaking changes**: `!` before the colon, `BREAKING CHANGE:` in the footer
 - **Attribution**: no `Co-Authored-By` trailers and no Claude attribution
 
 The `commit-msg` hook checks these rules with commitlint, by
-`commitlint.config.mjs`, which comes from the template.
+`commitlint.config.mjs`, which comes from the template, the spelling with
+typos and the style with Vale.
 
 ## Architecture decisions
 
@@ -45,7 +46,7 @@ mise install
 ```
 
 The `pre-commit` hook runs the checks below on the Markdown and YAML of a
-commit and never fixes. Local hook overrides go to `.lefthook-local.yml`.
+commit and fixes only typos with one correction. Local hook overrides go to `.lefthook-local.yml`.
 
 ## Lint
 
@@ -63,8 +64,19 @@ mise run fmt
   `.yamlfmt.yml` and `.yamllint.yml`. What yamllint finds after `fmt` is fixed
   by hand. A single exception goes in a comment at the end of the line, rules
   separated by spaces: `# yamllint disable-line rule:line-length`.
+- **Spelling**: typos, on every tracked file and file name, by the rules and
+  the words of this project in `_typos.toml`. A single exception goes in a
+  comment at the end of the line:
+  `# spellchecker:disable-line`, or `<!-- spellchecker:disable-line -->` in
+  Markdown.
+- **Prose**: Vale, on the tracked Markdown, by `.vale.ini` and the packages
+  `vale sync` downloads. Wrong terms and repeated words are errors and block
+  the `pre-push` hook; the rest only shows.
+  Words go to `.vale/styles/config/vocabularies/Repo/accept.txt`, an exception
+  to `.vale.ini` with its reason.
 
-The rules come from the template: a lasting exception goes there, not here.
+The rules come from the template: a lasting exception goes there, not here;
+`_typos.toml`, `.vale.ini` and the vocabulary Repo belong to this project.
 
 ## Template updates
 

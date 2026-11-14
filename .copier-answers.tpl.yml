@@ -1,5 +1,5 @@
-# Managed by Copier (templates/tpl). Do not edit by hand: only copier update -a .copier-answers.tpl.yml.
-_commit: v0.0.6
+# Changed only by copier update -a .copier-answers.tpl.yml.
+_commit: v0.0.9
 _src_path: git@gitlab.com:microconsortium/templates/tpl.git
 copyright_holder: microconsortium
 git_base_url: https://gitlab.com

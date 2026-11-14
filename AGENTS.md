@@ -24,9 +24,12 @@ and lose the suffix; other files are copied as they are. Foreign `{{` in a
 
 `mise` pins the tools in `mise.toml`; first-time setup is `mise install`: the
 tools, the packages of `package.json` and the git hooks. The `pre-commit` hook
-lints the Markdown and the YAML of a commit, the `commit-msg` hook checks the
-message with commitlint. Before you hand over a change, run `mise run lint`;
-`mise run fmt` fixes what the tools can fix by themselves.
+lints the Markdown and the YAML of a commit and fixes its typos, the
+`commit-msg` hook checks the message with typos, commitlint and Vale, the
+`pre-push` hook the pushed Markdown with Vale. Words typos takes for typos go
+to `_typos.toml` through a change request to tpl. Before you hand over
+a change, run `mise run lint`; `mise run fmt` fixes what the tools can fix by
+themselves.
 
 `lint` does not see what only a project gets: files ending in `.jinja`. After a
 change in `template/`, generate a trial project from the working tree, with
@@ -46,12 +49,12 @@ brings their new versions:
 
 - here: `copier/`, `CODEOWNERS`, `AGENTS.md`, `mise.toml`, `.gitignore`,
   `.lefthook.yml`, `package.json`, `commitlint.config.mjs`, `.rumdl.toml`,
-  `.yamllint.yml`, `.yamlfmt.yml`;
+  `.yamllint.yml`, `.yamlfmt.yml`, `_typos.toml`, `.vale.ini`, `.vale/`;
 - in `template/`: `.editorconfig`, `.gitattributes`, `.gitignore`,
   `.rumdl.toml`, `.yamllint.yml`, `.yamlfmt.yml`, `mise.toml`, `.lefthook.yml`,
   `package.json`, `commitlint.config.mjs`, `AGENTS.md`, `CODEOWNERS.jinja`,
   `SECURITY.md`, `CONTRIBUTING.md.jinja`, `docs/adr/0000-template.md`,
-  `LICENSE.jinja`.
+  `LICENSE.jinja`, `_typos.toml.jinja`, `.vale.ini`, `.vale/`.
 
 Never edit `.copier-answers.tpl.yml` by hand. Everything else, `copier.yml` and
 `README.md` included, belongs to this template.
