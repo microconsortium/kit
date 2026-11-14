@@ -5,7 +5,7 @@
 
 ## Context
 
-What forces the decision: the problem, the constraints, the options that were
+What forces the decision: the problem, the constraints, the options you
 considered.
 
 ## Decision
