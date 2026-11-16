@@ -6,10 +6,6 @@
 enable = ["ALL"]
 line-length = 120
 
-[per-file-ignores]
-# Links a superseded ADR by a placeholder name.
-"**/docs/adr/0000-template.md" = ["MD057"]
-
 [MD003]
 style = "atx"
 
