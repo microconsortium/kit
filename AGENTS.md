@@ -52,12 +52,19 @@ brings their new versions:
   `.yamllint.yml`, `.yamlfmt.yml`, `_typos.toml`, `.vale.ini`, `.vale/`;
 - in `template/`: `.editorconfig`, `.gitattributes`, `.gitignore`,
   `.rumdl.toml`, `.yamllint.yml`, `.yamlfmt.yml`, `mise.toml`, `.lefthook.yml`,
-  `package.json`, `commitlint.config.mjs`, `AGENTS.md`, `CODEOWNERS.jinja`,
+  `package.json`, `commitlint.config.mjs`, `AGENTS.md.jinja`, `CODEOWNERS.jinja`,
   `SECURITY.md`, `CONTRIBUTING.md.jinja`, `LICENSE.jinja`, `_typos.toml.jinja`,
   `.vale.ini`, `.vale/`.
 
 Never edit `.copier-answers.tpl.yml` by hand. Everything else, `copier.yml` and
 `README.md` included, belongs to this template.
+
+## Agent rules of the projects
+
+Rules of this template for the agents of its projects go to
+`AGENTS.project.md.jinja`, next to `copier.yml`: the project `AGENTS.md` ends
+with its text, rendered with the answers of the project. The file belongs to
+this template; leave it out when there is nothing to add.
 
 ## Commits
 
