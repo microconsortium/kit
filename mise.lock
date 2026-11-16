@@ -216,3 +216,24 @@ url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.4/bun-darwin-x6
 [tools.bun."platforms.macos-x64-baseline"]
 checksum = "sha256:d4a155adfbfd09155eb3ba05c9e3a544f39297d7a68616d3c7759f67ab5c47dc"
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.4/bun-darwin-x64-baseline.zip"
+
+[[tools."vfox:jdx/vfox-lua"]]
+version = "5.5.1"
+backend = "vfox:jdx/vfox-lua"
+specifiers = ["5.5.1"]
+
+[tools."vfox:jdx/vfox-lua"."platforms.linux-arm64"]
+checksum = "sha256:1c4b4068d67061f2a2231ad2b5422e77acea1487ea9890f6320af614f4373dce"
+url = "https://www.lua.org/ftp/lua-5.5.1.tar.gz"
+
+[tools."vfox:jdx/vfox-lua"."platforms.linux-x64"]
+checksum = "sha256:1c4b4068d67061f2a2231ad2b5422e77acea1487ea9890f6320af614f4373dce"
+url = "https://www.lua.org/ftp/lua-5.5.1.tar.gz"
+
+[tools."vfox:jdx/vfox-lua"."platforms.macos-arm64"]
+checksum = "sha256:1c4b4068d67061f2a2231ad2b5422e77acea1487ea9890f6320af614f4373dce"
+url = "https://www.lua.org/ftp/lua-5.5.1.tar.gz"
+
+[tools."vfox:jdx/vfox-lua"."platforms.macos-x64"]
+checksum = "sha256:1c4b4068d67061f2a2231ad2b5422e77acea1487ea9890f6320af614f4373dce"
+url = "https://www.lua.org/ftp/lua-5.5.1.tar.gz"

@@ -12,6 +12,7 @@ min_version = "2026.8.3"
 "aqua:crate-ci/typos"        = "1.52.2"
 "aqua:vale-cli/vale"         = "3.27.0"
 "core:bun"                   = "1.4.4"   # runs commitlint
+"vfox:jdx/vfox-lua"          = "5.5.1"   # built from source: needs a C compiler and make
 
 [settings]
 lockfile = true

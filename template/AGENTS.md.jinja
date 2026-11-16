@@ -21,3 +21,8 @@ Copier generates the project from the template in `_src_path` of
 `.copier-answers.yml`. The README of the template lists the files that come
 from it: change them in the template repository, not here. Never edit
 `.copier-answers.yml` by hand.
+{%- set extra %}{% include "AGENTS.project.md.jinja" ignore missing %}{% endset %}
+{%- if extra %}
+
+{{ extra | trim }}
+{%- endif %}
