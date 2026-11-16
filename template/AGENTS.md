@@ -14,6 +14,8 @@ tools can fix by themselves.
 ## Rules
 
 Change requests, commit messages and the lint rules: `CONTRIBUTING.md`.
+Decisions that are hard to reverse: `docs/adr/AGENTS.md`, when the project
+has one.
 
 ## Template files
 
