@@ -53,8 +53,8 @@ brings their new versions:
 - in `template/`: `.editorconfig`, `.gitattributes`, `.gitignore`,
   `.rumdl.toml`, `.yamllint.yml`, `.yamlfmt.yml`, `mise.toml`, `.lefthook.yml`,
   `package.json`, `commitlint.config.mjs`, `AGENTS.md`, `CODEOWNERS.jinja`,
-  `SECURITY.md`, `CONTRIBUTING.md.jinja`, `docs/adr/0000-template.md`,
-  `LICENSE.jinja`, `_typos.toml.jinja`, `.vale.ini`, `.vale/`.
+  `SECURITY.md`, `CONTRIBUTING.md.jinja`, `LICENSE.jinja`, `_typos.toml.jinja`,
+  `.vale.ini`, `.vale/`.
 
 Never edit `.copier-answers.tpl.yml` by hand. Everything else, `copier.yml` and
 `README.md` included, belongs to this template.

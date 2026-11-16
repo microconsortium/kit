@@ -13,7 +13,7 @@ tools can fix by themselves.
 
 ## Rules
 
-Change requests, commit messages, ADRs and the lint rules: `CONTRIBUTING.md`.
+Change requests, commit messages and the lint rules: `CONTRIBUTING.md`.
 
 ## Template files
 

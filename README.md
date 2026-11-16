@@ -68,6 +68,6 @@ commands.
 | --- | --- |
 | `.copier-answers.tpl.yml` | `copier update` only |
 | `copier/`, `CODEOWNERS`, `AGENTS.md`, `mise.toml`, `.gitignore`, `.lefthook.yml`, `package.json`, `commitlint.config.mjs`, `.rumdl.toml`, `.yamllint.yml`, `.yamlfmt.yml`, `_typos.toml`, `.vale.ini`, `.vale/` | tpl: change them through a change request to `microconsortium/templates/tpl` |
-| `template/.editorconfig`, `.gitattributes`, `.gitignore`, `.rumdl.toml`, `.yamllint.yml`, `.yamlfmt.yml`, `mise.toml`, `.lefthook.yml`, `package.json`, `commitlint.config.mjs`, `AGENTS.md`, `CODEOWNERS.jinja`, `SECURITY.md`, `CONTRIBUTING.md.jinja`, `docs/adr/0000-template.md`, `LICENSE.jinja`, `_typos.toml.jinja`, `.vale.ini`, `.vale/` | tpl |
+| `template/.editorconfig`, `.gitattributes`, `.gitignore`, `.rumdl.toml`, `.yamllint.yml`, `.yamlfmt.yml`, `mise.toml`, `.lefthook.yml`, `package.json`, `commitlint.config.mjs`, `AGENTS.md`, `CODEOWNERS.jinja`, `SECURITY.md`, `CONTRIBUTING.md.jinja`, `LICENSE.jinja`, `_typos.toml.jinja`, `.vale.ini`, `.vale/` | tpl |
 | `copier.yml`, `README.md`, `template/README.md.jinja` | this template (seed files) |
 | everything else in `template/` | this template |
