@@ -31,18 +31,21 @@ typos and the style with Vale.
 ## Setup
 
 [mise](https://mise.jdx.dev) pins the tools in `mise.toml`, which comes from
-the template. One command installs them, the packages of `package.json` and the
-git hooks; the first run writes `mise.lock` and `bun.lock`; commit
-both:
+the template, and installs them only from `mise.lock`. In a new project, and
+after a change to `mise.toml`, `mise lock` writes it. `mise install` installs
+the tools, the packages of `package.json` and the git hooks; its first run
+writes `bun.lock`. Commit both lock files:
 
 ```bash
+mise lock  # in a new project or after a change to mise.toml
 mise install
 ```
 
 mise builds Lua from source, so it needs a C compiler and make.
 
-The `pre-commit` hook runs the checks below on the Markdown and YAML of a
-commit and fixes only typos with one correction. Local hook overrides go to `.lefthook-local.yml`.
+The `pre-commit` hook checks that `mise.lock` covers `mise.toml`, runs the
+checks below on the Markdown and YAML of a commit and fixes only typos with one
+correction. Local hook overrides go to `.lefthook-local.yml`.
 
 ## Lint
 

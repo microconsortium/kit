@@ -1,17 +1,18 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 # Managed by templates/tpl.
-# `mise install` sets up the tools, the packages and the git hooks. Its first
-# run writes mise.lock and bun.lock: commit both.
-min_version = "2026.8.3"
+# `mise install` sets up the tools, the packages and the git hooks, and writes
+# bun.lock on its first run. In a new repository, or after a change here, run
+# `mise lock` first: it writes mise.lock. Commit both lock files.
+min_version = "2026.11.11"
 
 [tools]
-"aqua:astral-sh/uv"          = "0.13.7"  # runs yamllint and Copier
-"aqua:evilmartians/lefthook" = "2.1.6"
-"aqua:rvben/rumdl"           = "0.3.4"
+"aqua:astral-sh/uv"          = "0.13.9"  # runs yamllint and Copier
+"aqua:evilmartians/lefthook" = "2.2.2"
+"aqua:rvben/rumdl"           = "0.3.5"
 "aqua:google/yamlfmt"        = "0.21.0"
 "aqua:crate-ci/typos"        = "1.52.2"
-"aqua:vale-cli/vale"         = "3.27.0"
-"core:bun"                   = "1.4.4"   # runs commitlint
+"aqua:vale-cli/vale"         = "3.28.1"
+"core:bun"                   = "1.4.5"   # runs commitlint
 "vfox:jdx/vfox-lua"          = "5.5.1"   # built from source: needs a C compiler and make
 
 [settings]
@@ -19,6 +20,11 @@ lockfile = true
 # Hooks and tasks are POSIX shell: macOS and Linux only.
 lockfile_platforms = ["linux-arm64", "linux-x64", "macos-arm64", "macos-x64"]
 disable_backends = ["asdf"]
+
+# Only the tools of this repository come from mise.lock; global tools keep
+# their own policy. Installs leave mise.lock alone: `mise lock` changes it.
+[tool_config]
+locked = true
 
 [hooks]
 # CI needs no git hooks, and a folder outside git has nowhere to put them.

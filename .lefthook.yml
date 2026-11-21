@@ -1,6 +1,6 @@
 ---
 # Managed by templates/tpl. Local overrides go to .lefthook-local.yml.
-min_version: 2.1.6
+min_version: 2.2.2
 assert_lefthook_installed: true
 
 # Checks only; `mise run fmt` fixes. All tracked files, not only staged ones: a
@@ -8,6 +8,10 @@ assert_lefthook_installed: true
 pre-commit:
   parallel: true
   jobs:
+    # Offline: every tool and platform that `mise install --locked` needs.
+    - name: mise-lock
+      glob: [mise.toml, mise.lock]
+      run: mise lock --check
     - name: markdown
       glob: ["*.md", "*.rumdl.toml"]
       run: mise run lint:markdown
