@@ -3,7 +3,7 @@
 # `mise install` sets up the tools, the packages and the git hooks, and writes
 # bun.lock on its first run. In a new repository, or after a change here, run
 # `mise lock` first: it writes mise.lock. Commit both lock files.
-min_version = "2026.11.11"
+min_version = "2026.11.12"
 
 [tools]
 "aqua:astral-sh/uv"          = "0.13.9"  # runs yamllint
