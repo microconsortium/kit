@@ -4,6 +4,8 @@ mise.local.toml
 .lefthook-local.yml
 .idea/
 .DS_Store
+# CI cache
+.mise/
 # vale sync output; only the vocabulary of tpl is tracked
 /.vale/styles/*
 !/.vale/styles/config/

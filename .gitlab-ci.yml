@@ -1,0 +1,115 @@
+---
+# Releases only: the checks run in the git hooks and by hand. Shared: tpl and
+# every template run this file, which tpl manages.
+stages: [preview, release]
+
+variables:
+  GIT_DEPTH: "0"  # git-cliff reads the whole history and the tags
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# The -debian image has git and no entrypoint. Keep its version equal to the
+# mise that wrote mise.lock.
+.mise:
+  image: ghcr.io/jdx/mise:2026.11.11-debian
+  variables:
+    MISE_DATA_DIR: $CI_PROJECT_DIR/.mise
+    MISE_CACHE_DIR: $CI_PROJECT_DIR/.mise/cache
+    # The image has no C compiler to build Lua, and no job needs it.
+    MISE_DISABLE_TOOLS: vfox:jdx/vfox-lua
+  cache:
+    # Installed tools work only under the path they were installed at.
+    key:
+      files: [mise.toml, mise.lock]
+      prefix: mise-amd64-$CI_PROJECT_PATH_SLUG
+    paths: [.mise/installs/, .mise/cache/]
+  before_script:
+    # In CI, mise trusts the config without a prompt.
+    - mise install --locked
+
+# The next version and its notes. A merge request is previewed as the commit it
+# will land as, built locally on the target branch. Release-As: in the message
+# sets the version. Pre-release tags count when deciding whether anything is
+# new, so a docs-only merge after a pre-release releases nothing. On 0.0.z a
+# breaking change releases 0.1.0, as the 0.x rule says; git-cliff alone would
+# bump the patch.
+release-preview:
+  extends: .mise
+  stage: preview
+  interruptible: true
+  script:
+    - |
+      # Replaced only on success: a failed run never publishes.
+      echo "CLIFF_NEXT=error" > "$CI_PROJECT_DIR/cliff.env"
+      cliff=$(mise which git-cliff)
+      config="$CI_PROJECT_DIR/cliff.toml"
+      notes="$CI_PROJECT_DIR/release-notes.md"
+      : > "$notes"  # the artifact exists even when nothing is released
+      if [ -n "${CI_MERGE_REQUEST_IID:-}" ]; then
+        # Assigned, not inlined in the test: set -e then stops on a git error.
+        commits=$(git rev-list --count "${CI_MERGE_REQUEST_DIFF_BASE_SHA:?}..$CI_COMMIT_SHA")
+        if [ "$commits" -eq 1 ]; then
+          msg=$(git log -1 --format=%B "$CI_COMMIT_SHA")
+        else
+          msg=$(printf '%s\n\n%s\n' "${CI_MERGE_REQUEST_TITLE#Draft: }" "${CI_MERGE_REQUEST_DESCRIPTION:-}")
+        fi
+        git fetch --quiet origin "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+        dir=$(mktemp -d)
+        git worktree add --quiet --detach "$dir" FETCH_HEAD
+        cd "$dir"
+        printf '%s\n' "$msg" \
+          | git -c user.name=release-preview -c user.email=release-preview@localhost \
+              commit --quiet --allow-empty --no-verify --file -
+      fi
+      as=$(git log -1 --format=%B | sed -n 's/^Release-As: *//p' | tail -n 1)
+      last=$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || true)
+      any=$("$cliff" --config "$config" --offline --bumped-version \
+        --tag-pattern '^v[0-9]+\.[0-9]+\.[0-9]+(-(alpha|beta|rc)\.[0-9]+)?$')
+      if [ -z "$as" ] && [ "$any" = "$last" ]; then
+        next=none
+      elif [ -n "$as" ]; then
+        next=v$as
+      else
+        next=$("$cliff" --config "$config" --offline --bumped-version)
+        case "$next" in
+          v0.0.*)
+            # Captured, not piped: under pipefail an early-exiting reader fails.
+            context=$("$cliff" --config "$config" --offline --unreleased --context)
+            case "$context" in *'"breaking":true'*) next=v0.1.0 ;; esac
+            ;;
+        esac
+      fi
+      if [ "$next" != none ]; then
+        "$cliff" --config "$config" --offline --unreleased --tag "$next" --strip all > "$notes"
+        cat "$notes"
+      fi
+      echo "git-cliff: next release $next (last tag ${last:-none})"
+      echo "CLIFF_NEXT=$next" > "$CI_PROJECT_DIR/cliff.env"
+  artifacts:
+    when: always
+    paths: [release-notes.md]
+    reports:
+      dotenv: cliff.env
+
+# Tags the commit and publishes the GitLab Release through the API with the job
+# token, as the Maintainer who merged. A rerun never rewrites a release.
+release:
+  extends: .mise
+  stage: release
+  interruptible: false  # never cancel halfway
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  needs: [release-preview]
+  variables:
+    GLAB_ENABLE_CI_AUTOLOGIN: "true"
+  script:
+    - |
+      case "${CLIFF_NEXT:-error}" in
+        none) echo "nothing to release"; exit 0 ;;
+        error) echo "release-preview found no version" >&2; exit 1 ;;
+      esac
+      mise x -- glab release create "$CLIFF_NEXT" --repo "$CI_PROJECT_PATH" \
+        --ref "$CI_COMMIT_SHA" --name "$CLIFF_NEXT" --notes-file release-notes.md --no-update

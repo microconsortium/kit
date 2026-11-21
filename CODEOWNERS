@@ -11,3 +11,5 @@
 /.rumdl.toml @microconsortium/templates
 /.yamllint.yml @microconsortium/templates
 /.yamlfmt.yml @microconsortium/templates
+/cliff.toml @microconsortium/templates
+/.gitlab-ci.yml @microconsortium/templates

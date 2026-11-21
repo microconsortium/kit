@@ -68,12 +68,24 @@ Markdown and YAML that only become files in a project, `*.md.jinja` and
 `*.yml.jinja`, are checked in a trial project: [AGENTS.md](AGENTS.md) has the
 commands.
 
+## Releases
+
+The CI jobs of `.gitlab-ci.yml` release the template: `release-preview` shows
+the next version and its notes in every pipeline, `release` on `main` tags
+`vX.Y.Z` and publishes the release. git-cliff computes both from the squash
+commits by `cliff.toml`; the rules are in [AGENTS.md](AGENTS.md#releases).
+
+```bash
+mise x -- git-cliff --offline --bumped-version
+mise x -- git-cliff --offline --unreleased
+```
+
 ## File ownership
 
 | Path | Owner |
 | --- | --- |
 | `.copier-answers.tpl.yml` | `copier update` only |
-| `copier/`, `CODEOWNERS`, `AGENTS.md`, `mise.toml`, `.gitignore`, `.lefthook.yml`, `package.json`, `commitlint.config.mjs`, `.rumdl.toml`, `.yamllint.yml`, `.yamlfmt.yml`, `_typos.toml`, `.vale.ini`, `.vale/` | tpl: change them through a change request to `microconsortium/templates/tpl` |
+| `copier/`, `CODEOWNERS`, `AGENTS.md`, `mise.toml`, `.gitignore`, `.lefthook.yml`, `package.json`, `commitlint.config.mjs`, `.rumdl.toml`, `.yamllint.yml`, `.yamlfmt.yml`, `_typos.toml`, `.vale.ini`, `.vale/`, `cliff.toml`, `.gitlab-ci.yml` | tpl: change them through a change request to `microconsortium/templates/tpl` |
 | `template/.editorconfig`, `.gitattributes`, `.gitignore`, `.rumdl.toml`, `.yamllint.yml`, `.yamlfmt.yml`, `mise.toml`, `.lefthook.yml`, `package.json`, `commitlint.config.mjs`, `AGENTS.md`, `CODEOWNERS.jinja`, `SECURITY.md`, `CONTRIBUTING.md.jinja`, `LICENSE.jinja`, `_typos.toml.jinja`, `.vale.ini`, `.vale/` | tpl |
 | `copier.yml`, `README.md`, `template/README.md.jinja` | this template (seed files) |
 | everything else in `template/` | this template |

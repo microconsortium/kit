@@ -53,7 +53,8 @@ brings their new versions:
 
 - here: `copier/`, `CODEOWNERS`, `AGENTS.md`, `mise.toml`, `.gitignore`,
   `.lefthook.yml`, `package.json`, `commitlint.config.mjs`, `.rumdl.toml`,
-  `.yamllint.yml`, `.yamlfmt.yml`, `_typos.toml`, `.vale.ini`, `.vale/`;
+  `.yamllint.yml`, `.yamlfmt.yml`, `_typos.toml`, `.vale.ini`, `.vale/`,
+  `cliff.toml`, `.gitlab-ci.yml`;
 - in `template/`: `.editorconfig`, `.gitattributes`, `.gitignore`,
   `.rumdl.toml`, `.yamllint.yml`, `.yamlfmt.yml`, `mise.toml`, `.lefthook.yml`,
   `package.json`, `commitlint.config.mjs`, `AGENTS.md.jinja`, `CODEOWNERS.jinja`,
@@ -73,3 +74,28 @@ this template; leave it out when there is nothing to add.
 ## Commits
 
 Conventional Commits, by the rules in `template/CONTRIBUTING.md.jinja`.
+
+## Releases
+
+Versions are `vX.Y.Z` tags. git-cliff computes them from the squash commits by
+`cliff.toml`: the `release-preview` CI job shows the next version and its notes
+in every pipeline, the `release` job on `main` creates the tag and the release.
+Never create, move or delete a tag by hand. The
+[Versioning](https://gitlab.com/microconsortium/templates/tpl/-/blob/main/CONTRIBUTING.md#versioning)
+rules of tpl apply, with the projects in place of the templates:
+
+- **Public API**: what the projects rely on — question names, types, choices
+  and defaults, the answers file, `_subdirectory`, `_templates_suffix`, the
+  paths of project files, `_min_copier_version`.
+- **Breaking**: a project needs manual work after `copier update`. Mark it with
+  `!` in the title and a `BREAKING CHANGE:` footer that says what the projects
+  do. An update from tpl takes `!` only when the projects need manual work.
+
+A merge request becomes one squash commit: its title is the commit header, its
+description the body, and nothing lints them. The next version and its notes,
+locally:
+
+```bash
+mise x -- git-cliff --offline --bumped-version
+mise x -- git-cliff --offline --unreleased
+```
