@@ -2,16 +2,16 @@
 # Managed by templates/tpl.
 # `mise install` sets up the tools, the packages and the git hooks. Its first
 # run writes mise.lock and bun.lock: commit both.
-min_version = "2026.8.3"
+min_version = "2026.11.11"
 
 [tools]
-"aqua:astral-sh/uv"          = "0.13.7"  # runs yamllint and Copier
-"aqua:evilmartians/lefthook" = "2.1.6"
-"aqua:rvben/rumdl"           = "0.3.4"
+"aqua:astral-sh/uv"          = "0.13.9"  # runs yamllint and Copier
+"aqua:evilmartians/lefthook" = "2.2.2"
+"aqua:rvben/rumdl"           = "0.3.5"
 "aqua:google/yamlfmt"        = "0.21.0"
 "aqua:crate-ci/typos"        = "1.52.2"
-"aqua:vale-cli/vale"         = "3.27.0"
-"core:bun"                   = "1.4.4"   # runs commitlint
+"aqua:vale-cli/vale"         = "3.28.1"
+"core:bun"                   = "1.4.5"   # runs commitlint
 "vfox:jdx/vfox-lua"          = "5.5.1"   # built from source: needs a C compiler and make
 
 [settings]

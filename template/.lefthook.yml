@@ -1,6 +1,6 @@
 ---
 # Managed by templates/tpl. Local overrides go to .lefthook-local.yml.
-min_version: 2.1.6
+min_version: 2.2.2
 assert_lefthook_installed: true
 
 # Checks only; `mise run fmt` fixes. All tracked files, not only staged ones: a
