@@ -5,6 +5,8 @@
 node_modules/
 mise.local.toml
 .lefthook-local.yml
+# lychee: the links that passed
+.lycheecache
 .idea/
 .DS_Store
 # vale sync output; only the vocabulary of the repository is tracked

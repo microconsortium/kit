@@ -14,6 +14,7 @@ min_version = "2026.11.12"
 "aqua:google/yamlfmt"        = "0.21.0"
 "aqua:crate-ci/typos"        = "1.52.2"
 "aqua:vale-cli/vale"         = "3.28.1"
+"aqua:lycheeverse/lychee"    = "0.24.2"
 "core:bun"                   = "1.4.5"   # runs commitlint
 "vfox:jdx/vfox-lua"          = "5.5.1"   # built from source: needs a C compiler and make
 
@@ -40,8 +41,8 @@ postinstall = [
 # Linters see tracked files only, so untracked notes never fail a run.
 # *.jinja files become Markdown or YAML only in a project: lint a trial one.
 [tasks.lint]
-description = "Lint Markdown, YAML, spelling and prose of the template"
-depends = ["lint:markdown", "lint:yaml", "lint:typos", "lint:prose"]
+description = "Lint Markdown, YAML, spelling, prose and links of the template"
+depends = ["lint:markdown", "lint:yaml", "lint:typos", "lint:prose", "lint:links"]
 
 [tasks.fmt]
 description = "Fix what the tools can fix in Markdown, YAML and spelling"
@@ -81,3 +82,9 @@ run = "git ls-files | typos --force-exclude --write-changes --no-check-filenames
 [tasks."lint:prose"]
 description = "Lint prose with Vale"
 run = "git ls-files -z -- '*.md' '*.mdx' | xargs -0 vale --no-global"
+
+# Web links of the tracked Markdown; needs the network. Local links and
+# anchors are rumdl's.
+[tasks."lint:links"]
+description = "Check the web links of the Markdown with lychee"
+run = "git ls-files -z -- '*.md' '*.mdx' | xargs -0 lychee"

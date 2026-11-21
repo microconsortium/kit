@@ -2,6 +2,8 @@
 node_modules/
 mise.local.toml
 .lefthook-local.yml
+# lychee: the links that passed
+.lycheecache
 .idea/
 .DS_Store
 # CI cache

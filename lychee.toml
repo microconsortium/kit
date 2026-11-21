@@ -1,0 +1,17 @@
+# Managed by templates/tpl.
+# lychee 0.24 checks the web links of the tracked Markdown: `lint:links` all of
+# them, the pre-push hook those of the pushed files. Local files and anchors
+# are rumdl's (MD051, MD057). Links of this repository that lychee cannot
+# check go to .lycheeignore, one regular expression per line.
+scheme = ["https", "http"]
+# localhost and private networks are reachable from some machines only.
+exclude_all_private = true
+# 403 and 429 pass: bot protection, a sign-in page in front of a private
+# repository, a rate limit. Neither says that the page is gone.
+accept = ["100..=103", "200..=299", "403", "429"]
+# .lycheecache keeps the 2xx passes for a day; lychee never caches errors.
+cache = true
+cache_exclude_status = ["403", "429"]
+# 128 by default; macOS allows a process 256 open files.
+max_concurrency = 32
+no_progress = true

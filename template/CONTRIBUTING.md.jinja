@@ -73,9 +73,16 @@ mise run fmt
   the `pre-push` hook; the rest only shows.
   Words go to `.vale/styles/config/vocabularies/Repo/accept.txt`, an exception
   to `.vale.ini` with its reason.
+- **Links**: lychee, on the web links of the tracked Markdown, by
+  `lychee.toml`; it needs the network. The `pre-push` hook checks the pushed
+  Markdown; offline, push with `LEFTHOOK_EXCLUDE=links`. Local links and
+  anchors are checked by rumdl. A 403 or a 429 passes, `.lycheecache` keeps
+  the passes for a day. A link that lychee cannot check goes to
+  `.lycheeignore`, one regular expression per line.
 
 The rules come from the template: a lasting exception goes there, not here;
-`_typos.toml`, `.vale.ini` and the vocabulary Repo belong to this project.
+`_typos.toml`, `.vale.ini`, the vocabulary Repo and `.lycheeignore` belong to
+this project.
 
 ## Template updates
 

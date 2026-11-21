@@ -61,3 +61,8 @@ pre-push:
       run: mise x -- vale --no-global --minAlertLevel=error {push_files}
       skip:
         - run: test ! -d .vale/styles/.vale-config
+    # The web links of the pushed Markdown: a push has the network. Offline,
+    # set LEFTHOOK_EXCLUDE=links.
+    - name: links
+      glob: ["*.md", "*.mdx"]
+      run: mise x -- lychee {push_files}

@@ -5,8 +5,8 @@ Copier template for projects, created from
 This README is a seed: the template owns it after the first render.
 
 Every project gets the shared files of tpl: editor and git settings, the
-contribution and security rules, the Markdown, YAML, spelling and prose lint,
-the `mise` tasks and the git hooks. The stack of the template goes into its own
+contribution and security rules, the Markdown, YAML, spelling, prose and link
+lint, the `mise` tasks and the git hooks. The stack of the template goes into its own
 files in `template/`.
 
 ## Create a project
@@ -47,7 +47,7 @@ run writes `bun.lock`. Both lock files are committed. The `pre-commit` hook
 checks that `mise.lock` covers `mise.toml`, runs `lint` on a commit and fixes
 its typos, the `commit-msg` hook checks the message with typos, Vale and
 commitlint by the rules of `commitlint.config.mjs`, the `pre-push` hook the
-pushed Markdown with Vale.
+pushed Markdown with Vale and its web links with lychee.
 
 ```bash
 mise run lint
@@ -60,7 +60,8 @@ mise run fmt
   files for the projects; all of them come from tpl. typos checks the spelling
   of every tracked file by `_typos.toml`, which comes from tpl. Vale checks the
   prose of the Markdown by `.vale.ini`, with the packages `vale sync`
-  downloads; it fails on errors only.
+  downloads; it fails on errors only. lychee checks the web links of the
+  Markdown by `lychee.toml`, which comes from tpl, and needs the network.
 - `fmt` fixes what the tools can fix by themselves; what yamllint finds after
   it is fixed by hand.
 
@@ -85,7 +86,7 @@ mise x -- git-cliff --offline --unreleased
 | Path | Owner |
 | --- | --- |
 | `.copier-answers.tpl.yml` | `copier update` only |
-| `copier/`, `CODEOWNERS`, `AGENTS.md`, `mise.toml`, `.gitignore`, `.lefthook.yml`, `package.json`, `commitlint.config.mjs`, `.rumdl.toml`, `.yamllint.yml`, `.yamlfmt.yml`, `_typos.toml`, `.vale.ini`, `.vale/`, `cliff.toml`, `.gitlab-ci.yml` | tpl: change them through a change request to `microconsortium/templates/tpl` |
-| `template/.editorconfig`, `.gitattributes`, `.gitignore`, `.rumdl.toml`, `.yamllint.yml`, `.yamlfmt.yml`, `mise.toml`, `.lefthook.yml`, `package.json`, `commitlint.config.mjs`, `AGENTS.md`, `CODEOWNERS.jinja`, `SECURITY.md`, `CONTRIBUTING.md.jinja`, `LICENSE.jinja`, `_typos.toml.jinja`, `.vale.ini`, `.vale/` | tpl |
+| `copier/`, `CODEOWNERS`, `AGENTS.md`, `mise.toml`, `.gitignore`, `.lefthook.yml`, `package.json`, `commitlint.config.mjs`, `.rumdl.toml`, `.yamllint.yml`, `.yamlfmt.yml`, `_typos.toml`, `.vale.ini`, `.vale/`, `lychee.toml`, `cliff.toml`, `.gitlab-ci.yml` | tpl: change them through a change request to `microconsortium/templates/tpl` |
+| `template/.editorconfig`, `.gitattributes`, `.gitignore`, `.rumdl.toml`, `.yamllint.yml`, `.yamlfmt.yml`, `mise.toml`, `.lefthook.yml`, `package.json`, `commitlint.config.mjs`, `AGENTS.md`, `CODEOWNERS.jinja`, `SECURITY.md`, `CONTRIBUTING.md.jinja`, `LICENSE.jinja`, `_typos.toml.jinja`, `.vale.ini`, `.vale/`, `lychee.toml` | tpl |
 | `copier.yml`, `README.md`, `template/README.md.jinja` | this template (seed files) |
 | everything else in `template/` | this template |
