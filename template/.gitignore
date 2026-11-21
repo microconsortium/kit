@@ -1,15 +1,19 @@
-# Managed by templates/tpl.
+# Managed by templates/tpl: change it there.
+# Local secrets; .env.example is the committed sample.
 .env
 .env.*
 !.env.example
+# Packages of `bun install`.
 node_modules/
+# Local overrides of mise and lefthook.
 mise.local.toml
 .lefthook-local.yml
-# lychee: the links that passed
+# The links that lychee saw pass.
 .lycheecache
+# Editor and macOS files.
 .idea/
 .DS_Store
-# vale sync output; only the vocabulary of the repository is tracked
+# Vale packages of `vale sync`; only the Repo vocabulary is tracked.
 /.vale/styles/*
 !/.vale/styles/config/
 /.vale/styles/config/*

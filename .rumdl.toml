@@ -1,4 +1,3 @@
 #:schema https://json.schemastore.org/rumdl.json
-# Managed by templates/tpl.
-# The template follows the project rules.
+# Managed by templates/tpl: change it there. The Markdown rules of the projects.
 extends = "template/.rumdl.toml"

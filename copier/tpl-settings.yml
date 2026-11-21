@@ -1,10 +1,11 @@
 ---
-# Managed by templates/tpl.
-_min_copier_version: 9.19.1
-_subdirectory: template
-_templates_suffix: .jinja
+# Managed by templates/tpl: change it there. Copier settings of the template.
+_min_copier_version: 9.19.1  # older Copier refuses to render
+_subdirectory: template  # the files to render are in template/
+_templates_suffix: .jinja  # only files with this suffix are rendered
 _answers_file: .copier-answers.yml
 _envops:
-  keep_trailing_newline: true
-  undefined: jinja2.StrictUndefined
+  keep_trailing_newline: true  # Jinja would drop the last newline of a file
+  undefined: jinja2.StrictUndefined  # an unknown variable fails the render
+# Never copied: git, temporary files, Python caches, macOS files.
 _exclude: [.git, ~*, "*.py[co]", __pycache__, .DS_Store]

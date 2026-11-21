@@ -1,27 +1,27 @@
-# Spelling rules for typos 1.52, from templates/tpl: the shared rules, then
-# the words and paths of this repository; copier update merges both. typos
-# reads the nearest _typos.toml of a file and no nested one when it walks the
-# tree: keep one, at the root.
+# Spelling rules of typos, from templates/tpl: the shared rules, then the words
+# and paths of this repository; copier update merges both. typos reads only the
+# nearest _typos.toml of a file: keep one, at the root.
 
 [files]
-# The hooks pass hidden files such as CI configs by name; the full run must
-# see them too.
+# Hidden files too: the hooks pass CI configs and the like by name.
 ignore-hidden = false
+# Never checked.
 extend-exclude = [
   ".git/",
   # generated and vendored content
   "vendor/", "node_modules/", "third_party/", ".venv/", "dist/", "build/",
   "*.lock", "*.sum", "*.svg", "*.min.js", "*.min.css", "*.map",
-  # deliberately misspelled test inputs
+  # test data: deliberate typos and snapshots
   "testdata/", "**/__snapshots__/",
   # paths of this repository
 ]
 
 [default]
-# Both US and British spelling: dialect is a question of style, not a typo.
+# US and British spelling both pass: a dialect is style, not a typo.
 locale = "en"
+# Text that is not checked.
 extend-ignore-re = [
-  # spellchecker:disable-line, ignore-next-line and off/on in #, //, -- and
+  # spellchecker:disable-line, ignore-next-line and off…on in #, //, -- and
   # <!-- --> comments
   "(?Rm)^.*(#|//|--|<!--)\\s*spellchecker:disable-line(\\s*-->)?$",
   "(#|//|--|<!--)\\s*spellchecker:ignore-next-line(\\s*-->)?\\n.*",

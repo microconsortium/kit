@@ -1,10 +1,11 @@
 ---
-# Managed by templates/tpl.
-# Run without paths or with file paths: under doublestar `.` is a pattern.
-# Unknown keys are ignored silently: check with `yamlfmt -print_conf`.
+# Managed by templates/tpl: change it there. YAML layout of yamlfmt.
+# Unknown keys are ignored silently: check a change with `yamlfmt -print_conf`.
+# Paths are doublestar globs, where `.` is a pattern: run without paths or with
+# file paths.
 match_type: doublestar
 include: ["**/*.{yml,yaml}"]
-# Answers and lock files are generated.
+# Tool folders; answers and lock files are generated.
 exclude:
   - "**/.git/**"
   - "**/node_modules/**"
@@ -17,9 +18,9 @@ line_ending: lf
 formatter:
   type: basic
   indent: 2
-  include_document_start: true
-  pad_line_comments: 2  # as yamllint expects
-  retain_line_breaks_single: true  # keeps blank lines
+  include_document_start: true  # `---` on top, as yamllint wants
+  pad_line_comments: 2  # two spaces before `#`, as yamllint wants
+  retain_line_breaks_single: true  # keeps blank lines, one of a run
   scan_folded_as_literal: true  # otherwise the text of folded scalars changes
   drop_merge_tag: true  # otherwise `<<:` becomes `!!merge <<:`
   # trim_trailing_whitespace and strip_directives stay off: they change data.

@@ -1,6 +1,6 @@
 ---
-# Managed by templates/tpl. Every question has a default: projects update with
-# --defaults.
+# Managed by templates/tpl: change it there. The questions of every project; each
+# has a default, so projects update with --defaults.
 project_slug:
   type: str
   help: Name of the project repository

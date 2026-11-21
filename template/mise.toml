@@ -1,38 +1,41 @@
 #:schema https://mise.jdx.dev/schema/mise.json
-# Managed by templates/tpl.
+# Managed by templates/tpl: change it there. Tools, settings and tasks of mise.
 # `mise install` sets up the tools, the packages and the git hooks, and writes
 # bun.lock on its first run. In a new repository, or after a change here, run
 # `mise lock` first: it writes mise.lock. Commit both lock files.
-min_version = "2026.11.12"
+min_version = "2026.11.12"  # older mise refuses this file
 
+# Exact versions; the prefix names the mise backend that installs the tool.
 [tools]
-"aqua:astral-sh/uv"          = "0.13.9"  # runs yamllint
-"aqua:evilmartians/lefthook" = "2.2.2"
-"aqua:rvben/rumdl"           = "0.3.5"
-"aqua:google/yamlfmt"        = "0.21.0"
-"aqua:crate-ci/typos"        = "1.52.2"
-"aqua:vale-cli/vale"         = "3.28.1"
-"aqua:lycheeverse/lychee"    = "0.24.2"
-"core:bun"                   = "1.4.5"   # runs commitlint
-"vfox:jdx/vfox-lua"          = "5.5.1"   # built from source: needs a C compiler and make
+"aqua:astral-sh/uv"          = "0.13.9"   # runs Python tools such as Copier and yamllint
+"aqua:evilmartians/lefthook" = "2.2.2"    # git hooks of .lefthook.yml
+"aqua:rvben/rumdl"           = "0.3.5"    # Markdown lint
+"aqua:google/yamlfmt"        = "0.21.0"   # YAML formatter
+"aqua:crate-ci/typos"        = "1.52.2"   # spelling check
+"aqua:vale-cli/vale"         = "3.28.1"   # prose lint
+"aqua:lycheeverse/lychee"    = "0.24.2"   # web link check
+"core:bun"                   = "1.4.5"    # JavaScript runtime: runs commitlint
+"vfox:jdx/vfox-lua"          = "5.5.1"    # Lua; built from source: needs a C compiler and make
 
 [settings]
-lockfile = true
-# Hooks and tasks are POSIX shell: macOS and Linux only.
+lockfile = true  # versions and checksums go to mise.lock
+# Platforms of mise.lock. Hooks and tasks are POSIX shell: macOS and Linux only.
 lockfile_platforms = ["linux-arm64", "linux-x64", "macos-arm64", "macos-x64"]
-disable_backends = ["asdf"]
+disable_backends = ["asdf"]  # no asdf plugins: unverified shell scripts
 
 # Only the tools of this repository come from mise.lock; global tools keep
 # their own policy. Installs leave mise.lock alone: `mise lock` changes it.
 [tool_config]
 locked = true
 
+# After `mise install`.
 [hooks]
-# CI needs no git hooks, and a folder outside git has nowhere to put them.
 postinstall = [
+  # commitlint, pinned in package.json
   "bun install --silent",
-  # Downloads the Vale packages; offline, run `vale sync` again later.
+  # Vale packages; offline, run `vale sync` again later
   "vale --no-global sync > /dev/null || echo 'vale sync failed: no Vale packages' >&2",
+  # Git hooks; not in CI, and not outside a git repository
   '[ -n "$CI" ] || ! git rev-parse --git-dir >/dev/null 2>&1 || lefthook install',
 ]
 
@@ -80,8 +83,7 @@ run = "git ls-files | typos --force-exclude --write-changes --no-check-filenames
 description = "Lint prose with Vale"
 run = "git ls-files -z -- '*.md' '*.mdx' | xargs -0 vale --no-global"
 
-# Web links of the tracked Markdown; needs the network. Local links and
-# anchors are rumdl's.
+# Needs the network. Local links and anchors are rumdl's.
 [tasks."lint:links"]
 description = "Check the web links of the Markdown with lychee"
 run = "git ls-files -z -- '*.md' '*.mdx' | xargs -0 lychee"

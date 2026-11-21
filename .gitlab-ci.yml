@@ -1,27 +1,30 @@
 ---
-# Releases only: the checks run in the git hooks and by hand. Shared: tpl and
-# every template run this file, which tpl manages.
+# Releases only: the checks run in the git hooks and by hand. Managed by tpl:
+# tpl and every template run this file.
 stages: [preview, release]
 
 variables:
-  GIT_DEPTH: "0"  # git-cliff reads the whole history and the tags
+  GIT_DEPTH: "0"  # a full clone: git-cliff reads the whole history and the tags
 
+# Pipelines for merge requests and the default branch only.
 workflow:
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 
-# The -debian image has git and no entrypoint. Keep its version equal to the
-# mise that wrote mise.lock.
+# Base of the jobs: mise with the tools of mise.lock. The -debian image has git
+# and no entrypoint; keep its version equal to the mise that wrote mise.lock.
 .mise:
   image: ghcr.io/jdx/mise:2026.11.12-debian
   variables:
+    # Tools in the project folder, where the cache can keep them.
     MISE_DATA_DIR: $CI_PROJECT_DIR/.mise
     MISE_CACHE_DIR: $CI_PROJECT_DIR/.mise/cache
     # The image has no C compiler to build Lua, and no job needs it.
     MISE_DISABLE_TOOLS: vfox:jdx/vfox-lua
   cache:
-    # Installed tools work only under the path they were installed at.
+    # New when the tools change. Per project and CPU: installed tools work only
+    # under the path they were installed at.
     key:
       files: [mise.toml, mise.lock]
       prefix: mise-amd64-$CI_PROJECT_PATH_SLUG
@@ -39,7 +42,7 @@ workflow:
 release-preview:
   extends: .mise
   stage: preview
-  interruptible: true
+  interruptible: true  # a newer pipeline may cancel it
   script:
     - |
       # Replaced only on success: a failed run never publishes.
@@ -88,11 +91,12 @@ release-preview:
       fi
       echo "git-cliff: next release $next (last tag ${last:-none})"
       echo "CLIFF_NEXT=$next" > "$CI_PROJECT_DIR/cliff.env"
+  # For the release job, and for a manual release when it fails.
   artifacts:
     when: always
     paths: [release-notes.md]
     reports:
-      dotenv: cliff.env
+      dotenv: cliff.env  # CLIFF_NEXT, the version to release
 
 # Tags the commit and publishes the GitLab Release through the API with the job
 # token, as the Maintainer who merged. A rerun never rewrites a release.
@@ -101,10 +105,10 @@ release:
   stage: release
   interruptible: false  # never cancel halfway
   rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-  needs: [release-preview]
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH  # default branch only
+  needs: [release-preview]  # its version and notes
   variables:
-    GLAB_ENABLE_CI_AUTOLOGIN: "true"
+    GLAB_ENABLE_CI_AUTOLOGIN: "true"  # glab signs in with the job token
   script:
     - |
       case "${CLIFF_NEXT:-error}" in
