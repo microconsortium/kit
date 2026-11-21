@@ -32,16 +32,22 @@ release exists.
 ```bash
 uvx copier@9.19.1 check-update -a .copier-answers.tpl.yml --quiet; echo $?
 uvx copier@9.19.1 update -a .copier-answers.tpl.yml --defaults
+mise lock
 ```
+
+An update can change the tools in `mise.toml`; `mise lock` records them in
+`mise.lock`, which installs read and never change.
 
 ## Lint
 
-`mise` pins the tools in `mise.toml`, which comes from tpl. `mise install` sets
-them up with the packages of `package.json` and the git hooks; the first run
-writes `mise.lock` and `bun.lock`, which are committed. The `pre-commit` hook
-runs `lint` on a commit and fixes its typos, the `commit-msg` hook checks the
-message with typos, Vale and commitlint by the rules of
-`commitlint.config.mjs`, the `pre-push` hook the pushed Markdown with Vale.
+`mise` pins the tools in `mise.toml`, which comes from tpl, and installs them
+only from `mise.lock`: in a new template `mise lock` writes it. `mise install`
+sets them up with the packages of `package.json` and the git hooks; its first
+run writes `bun.lock`. Both lock files are committed. The `pre-commit` hook
+checks that `mise.lock` covers `mise.toml`, runs `lint` on a commit and fixes
+its typos, the `commit-msg` hook checks the message with typos, Vale and
+commitlint by the rules of `commitlint.config.mjs`, the `pre-push` hook the
+pushed Markdown with Vale.
 
 ```bash
 mise run lint

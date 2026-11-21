@@ -3,8 +3,10 @@
 ## Tools
 
 `mise` pins the tools in `mise.toml`. First-time setup is `mise install`: it
-installs the tools, the packages of `package.json` and the git hooks. The
-`pre-commit` hook fixes the typos of a commit, the `commit-msg` hook checks
+installs the tools, the packages of `package.json` and the git hooks. Tools
+come only from `mise.lock`: in a new repository and after a change to
+`mise.toml`, run `mise lock` and commit it. The `pre-commit` hook checks
+`mise.lock` and fixes the typos of a commit, the `commit-msg` hook checks
 every commit message with typos, commitlint and Vale, the `pre-push` hook the
 pushed Markdown with Vale. Valid words that typos flags go to `_typos.toml`,
 those of Vale to `.vale/styles/config/vocabularies/Repo/accept.txt`. Run

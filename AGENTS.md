@@ -23,21 +23,25 @@ and lose the suffix; other files are copied as they are. Foreign `{{` in a
 ## Tools
 
 `mise` pins the tools in `mise.toml`; first-time setup is `mise install`: the
-tools, the packages of `package.json` and the git hooks. The `pre-commit` hook
-lints the Markdown and the YAML of a commit and fixes its typos, the
-`commit-msg` hook checks the message with typos, commitlint and Vale, the
-`pre-push` hook the pushed Markdown with Vale. Words typos takes for typos go
-to `_typos.toml` through a change request to tpl. Before you hand over
+tools, the packages of `package.json` and the git hooks. Tools come only from
+`mise.lock`: in a new repository and after a change to `mise.toml`, run
+`mise lock` and commit it. The `pre-commit` hook checks `mise.lock`, lints the
+Markdown and the YAML of a commit and fixes its typos, the `commit-msg` hook
+checks the message with typos, commitlint and Vale, the `pre-push` hook the
+pushed Markdown with Vale. Words typos takes for typos go to `_typos.toml`
+through a change request to tpl. Before you hand over
 a change, run `mise run lint`; `mise run fmt` fixes what the tools can fix by
 themselves.
 
 `lint` does not see what only a project gets: files ending in `.jinja`. After a
 change in `template/`, generate a trial project from the working tree, with
-the uncommitted changes and the default answers, and lint it:
+the uncommitted changes and the default answers, and lint it. It has the tools
+of this template, so it takes `mise.lock` from here:
 
 ```bash
 dst="$(mktemp -d)/project"
 uvx copier@9.19.1 copy --vcs-ref HEAD --defaults . "$dst"
+cp mise.lock "$dst"/
 cd "$dst" && git init -q && git add -A && mise trust && mise run lint
 ```
 

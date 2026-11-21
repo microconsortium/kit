@@ -1,7 +1,8 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 # Managed by templates/tpl.
-# `mise install` sets up the tools, the packages and the git hooks. Its first
-# run writes mise.lock and bun.lock: commit both.
+# `mise install` sets up the tools, the packages and the git hooks, and writes
+# bun.lock on its first run. In a new repository, or after a change here, run
+# `mise lock` first: it writes mise.lock. Commit both lock files.
 min_version = "2026.11.11"
 
 [tools]
@@ -19,6 +20,11 @@ lockfile = true
 # Hooks and tasks are POSIX shell: macOS and Linux only.
 lockfile_platforms = ["linux-arm64", "linux-x64", "macos-arm64", "macos-x64"]
 disable_backends = ["asdf"]
+
+# Only the tools of this repository come from mise.lock; global tools keep
+# their own policy. Installs leave mise.lock alone: `mise lock` changes it.
+[tool_config]
+locked = true
 
 [hooks]
 # CI needs no git hooks, and a folder outside git has nowhere to put them.
