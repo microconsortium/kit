@@ -7,5 +7,13 @@ _answers_file: .copier-answers.yml
 _envops:
   keep_trailing_newline: true  # Jinja would drop the last newline of a file
   undefined: jinja2.StrictUndefined  # an unknown variable fails the render
-# Never copied: git, temporary files, Python caches, macOS files.
-_exclude: [.git, ~*, "*.py[co]", __pycache__, .DS_Store]
+_exclude:
+  # Never copied: git, temporary files, Python caches, macOS files.
+  - .git
+  - ~*
+  - "*.py[co]"
+  - __pycache__
+  - .DS_Store
+  # A project without a license gets no LICENSE. An update applies this list to
+  # the old version too, where a project from before the question has no answer.
+  - "{% if license is defined and license == 'none' %}/LICENSE{% endif %}"

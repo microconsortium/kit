@@ -16,6 +16,8 @@ min_version = "2026.11.12"  # equal to the mise of the CI image; older mise refu
 "aqua:crate-ci/typos"        = "1.52.2"   # spelling check
 "aqua:vale-cli/vale"         = "3.28.1"   # prose lint
 "aqua:lycheeverse/lychee"    = "0.24.2"   # web link check
+# No build for Intel macOS: there lint:agents only says that it skips.
+"github:agent-sh/agnix"      = { version = "0.61.0", os = ["linux", "macos/arm64"] }  # agent file lint
 "core:bun"                   = "1.4.5"    # JavaScript runtime: runs commitlint
 "vfox:jdx/vfox-lua"          = "5.5.1"    # Lua; built from source: needs a C compiler and make
 
@@ -44,8 +46,8 @@ postinstall = [
 # Linters see tracked files only, so untracked notes never fail a run.
 # *.jinja files become Markdown or YAML only in a project: lint a trial one.
 [tasks.lint]
-description = "Lint Markdown, YAML, spelling, prose and links of the template"
-depends = ["lint:markdown", "lint:yaml", "lint:typos", "lint:prose", "lint:links"]
+description = "Lint Markdown, YAML, spelling, prose, agent files and links of the template"
+depends = ["lint:markdown", "lint:yaml", "lint:typos", "lint:prose", "lint:agents", "lint:links"]
 
 [tasks.fmt]
 description = "Fix what the tools can fix in Markdown, YAML and spelling"
@@ -85,6 +87,24 @@ run = "git ls-files | typos --force-exclude --write-changes --no-check-filenames
 [tasks."lint:prose"]
 description = "Lint prose with Vale"
 run = "git ls-files -z -- '*.md' '*.mdx' | xargs -0 vale --no-global"
+
+# agnix walks the whole tree, git-ignored files included, so it checks a copy
+# of the tracked files; its rules span files, such as a nested AGENTS.md
+# without a root one. The sed shows the paths of the repository.
+[tasks."lint:agents"]
+description = "Lint the agent files with agnix"
+run = '''
+if [ "$(uname -sm)" = "Darwin x86_64" ]; then
+  echo "lint:agents: agnix has no build for Intel macOS, skipped" >&2
+  exit 0
+fi
+dir="$(cd "$(mktemp -d)" && pwd -P)"
+trap 'rm -rf "${dir:?}"' EXIT
+git ls-files -z | tar --null -T - -cf - | tar -xf - -C "$dir"
+out="$(agnix --strict "$dir" 2>&1)" && status=0 || status=$?
+printf '%s\n' "$out" | sed "s|$dir/||g; s|$dir|.|g"
+exit "$status"
+'''
 
 # Needs the network. Local links and anchors are rumdl's.
 [tasks."lint:links"]

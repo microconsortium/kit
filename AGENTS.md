@@ -26,12 +26,13 @@ and lose the suffix; other files are copied as they are. Foreign `{{` in a
 tools, the packages of `package.json` and the git hooks. Tools come only from
 `mise.lock`: in a new repository and after a change to `mise.toml`, run
 `mise lock` and commit it. The `pre-commit` hook checks `mise.lock`, lints the
-Markdown and the YAML of a commit and fixes its typos, the `commit-msg` hook
-checks the message with typos, commitlint and Vale, the `pre-push` hook the
-pushed Markdown with Vale and its web links with lychee. Words typos takes for
-typos go to `_typos.toml` through a change request to tpl. Before you hand over
-a change, run `mise run lint`, which needs the network for the links;
-`mise run fmt` fixes what the tools can fix by themselves.
+Markdown, the YAML and the agent files of a commit and fixes its typos, the
+`commit-msg` hook checks the message with typos, commitlint and Vale, the
+`pre-push` hook the pushed Markdown with Vale and its web links with lychee.
+Words typos takes for typos go to `_typos.toml` through a change request to
+tpl. Before you hand over a change, run `mise run lint`, which needs the
+network for the links; `mise run fmt` fixes what the tools can fix by
+themselves.
 
 `lint` does not see what only a project gets: files ending in `.jinja`. After a
 change in `template/`, generate a trial project from the working tree, with
@@ -54,12 +55,12 @@ brings their new versions:
 - here: `copier/`, `CODEOWNERS`, `AGENTS.md`, `mise.toml`, `.gitignore`,
   `.lefthook.yml`, `package.json`, `commitlint.config.mjs`, `.rumdl.toml`,
   `.yamllint.yml`, `.yamlfmt.yml`, `_typos.toml`, `.vale.ini`, `.vale/`,
-  `lychee.toml`, `cliff.toml`, `.gitlab-ci.yml`;
+  `lychee.toml`, `.agnix.toml`, `cliff.toml`, `.gitlab-ci.yml`;
 - in `template/`: `.editorconfig`, `.gitattributes`, `.gitignore`,
   `.rumdl.toml`, `.yamllint.yml`, `.yamlfmt.yml`, `mise.toml`, `.lefthook.yml`,
   `package.json`, `commitlint.config.mjs`, `AGENTS.md.jinja`, `CODEOWNERS.jinja`,
   `SECURITY.md`, `CONTRIBUTING.md.jinja`, `LICENSE.jinja`, `_typos.toml.jinja`,
-  `.vale.ini`, `.vale/`, `lychee.toml`.
+  `.vale.ini`, `.vale/`, `lychee.toml`, `.agnix.toml`.
 
 Never edit `.copier-answers.tpl.yml` by hand. Everything else, `copier.yml` and
 `README.md` included, belongs to this template.
@@ -80,7 +81,7 @@ Conventional Commits, by the rules in `template/CONTRIBUTING.md.jinja`.
 Versions are `vX.Y.Z` tags. git-cliff computes them from the squash commits by
 `cliff.toml`: the `release-preview` CI job shows the next version and its notes
 in every pipeline, the `release` job on `main` creates the tag and the release.
-Never create, move or delete a tag by hand. The
+Leave the tags to that job: never create, move or delete one by hand. The
 [Versioning](https://gitlab.com/microconsortium/templates/tpl/-/blob/main/CONTRIBUTING.md#versioning)
 rules of tpl apply, with the projects in place of the templates:
 

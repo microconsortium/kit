@@ -37,7 +37,7 @@ tag_pattern = "^v[0-9]+\\.[0-9]+\\.[0-9]+$"
 # Groups of the notes by type; the HTML comment sets their order. `skip`: no
 # entry and no version bump.
 commit_parsers = [
-  # merge commits of templates from before squash merges
+  # merge commits: the commits they merge carry the entries
   { message = "^Merge branch ", skip = true },
   { message = "^feat", group = "<!-- 0 -->Features" },
   { message = "^fix", group = "<!-- 1 -->Bug fixes" },

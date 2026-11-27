@@ -23,6 +23,10 @@ pre-commit:
     - name: yaml
       glob: ["*.yml", "*.yaml"]
       run: mise run lint:yaml
+    # The rules of .agnix.toml on every commit: they span files, and agnix
+    # takes a fraction of a second.
+    - name: agents
+      run: mise run lint:agents
     # Spelling of the staged files: fix and stage, then fail on what is left.
     # Two jobs: lefthook stages fixes only after a job that succeeds, and a typo
     # in a file name needs a rename by hand.

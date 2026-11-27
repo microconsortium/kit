@@ -4,8 +4,7 @@
 
 Every change goes to the default branch through a change request: a merge
 request or a pull request, whichever the git host calls it. CI must pass and
-reviewers must resolve every thread before the merge. The title of the change request
-becomes the squash commit, so it follows the commit message rules below.
+reviewers must resolve every thread before the merge.
 
 ## Commit messages
 
@@ -44,8 +43,9 @@ mise install
 mise builds Lua from source, so it needs a C compiler and make.
 
 The `pre-commit` hook checks that `mise.lock` covers `mise.toml`, runs the
-checks below on the Markdown and YAML of a commit and fixes only typos with one
-correction. Local hook overrides go to `.lefthook-local.yml`.
+checks below on the Markdown, the YAML and the agent files of a commit and
+fixes only typos with one correction. Local hook overrides go to
+`.lefthook-local.yml`.
 
 ## Lint
 
@@ -79,6 +79,11 @@ mise run fmt
   anchors are checked by rumdl. A 403 or a 429 passes, `.lycheecache` keeps
   the passes for a day. A link that lychee cannot check goes to
   `.lycheeignore`, one regular expression per line.
+- **Agent files**: agnix, on `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, skills,
+  hooks and MCP configs, by `.agnix.toml`, with `--strict`: warnings fail
+  like errors. It checks a copy of the tracked files, all of them on every
+  commit; `agnix explain AS-012` shows a rule. agnix has no build for Intel
+  macOS, where `lint:agents` skips.
 
 The rules come from the template: a lasting exception goes there, not here;
 `_typos.toml`, `.vale.ini`, the vocabulary Repo and `.lycheeignore` belong to
