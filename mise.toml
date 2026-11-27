@@ -16,7 +16,7 @@ min_version = "2026.11.12"  # equal to the mise of the CI image; older mise refu
 "aqua:crate-ci/typos"        = "1.52.2"   # spelling check
 "aqua:vale-cli/vale"         = "3.28.1"   # prose lint
 "aqua:lycheeverse/lychee"    = "0.24.2"   # web link check
-# No build for Intel macOS: there lint:agents only says that it skips.
+# No build for Intel macOS: there lint:agnix only says that it skips.
 "github:agent-sh/agnix"      = { version = "0.61.0", os = ["linux", "macos/arm64"] }  # agent file lint
 "core:bun"                   = "1.4.5"    # JavaScript runtime: runs commitlint
 "vfox:jdx/vfox-lua"          = "5.5.1"    # Lua; built from source: needs a C compiler and make
@@ -47,35 +47,37 @@ postinstall = [
 # *.jinja files become Markdown or YAML only in a project: lint a trial one.
 [tasks.lint]
 description = "Lint Markdown, YAML, spelling, prose, agent files and links of the template"
-depends = ["lint:markdown", "lint:yaml", "lint:typos", "lint:prose", "lint:agents", "lint:links"]
+depends = ["lint:*"]  # every lint:<tool> task, a new one included
 
 [tasks.fmt]
 description = "Fix what the tools can fix in Markdown, YAML and spelling"
-depends = ["fmt:markdown", "fmt:yaml", "fmt:typos"]
+depends = ["fmt:*"]  # every fmt:<tool> task, a new one included
 
-[tasks."lint:markdown"]
+[tasks."lint:rumdl"]
 description = "Lint Markdown with rumdl"
 run = "git ls-files -z -- '*.md' | xargs -0 rumdl check --deny-config-warnings"
 
-[tasks."fmt:markdown"]
+[tasks."fmt:rumdl"]
 description = "Fix Markdown with rumdl"
 run = "git ls-files -z -- '*.md' | xargs -0 rumdl fmt"
 
-# yamlfmt first: yamllint then reports only what a formatter cannot fix.
-# yamllint is not a mise tool: uvx pins it.
-[tasks."lint:yaml"]
-description = "Lint YAML with yamlfmt and yamllint"
-run = [
-  "git ls-files -z -- '*.yml' '*.yaml' | xargs -0 yamlfmt -lint",
-  "git ls-files -z -- '*.yml' '*.yaml' | xargs -0 uvx yamllint@1.38.0 --strict",
-]
+[tasks."lint:yamlfmt"]
+description = "Lint the YAML layout with yamlfmt"
+run = "git ls-files -z -- '*.yml' '*.yaml' | xargs -0 yamlfmt -lint"
 
-[tasks."fmt:yaml"]
-description = "Format YAML with yamlfmt"
+# After yamlfmt: yamllint then reports only what a formatter cannot fix.
+# yamllint is not a mise tool: uvx pins it.
+[tasks."lint:yamllint"]
+description = "Lint YAML with yamllint"
+depends = ["lint:yamlfmt"]
+run = "git ls-files -z -- '*.yml' '*.yaml' | xargs -0 uvx yamllint@1.38.0 --strict"
+
+[tasks."fmt:yamlfmt"]
+description = "Fix the YAML layout with yamlfmt"
 run = "git ls-files -z -- '*.yml' '*.yaml' | xargs -0 yamlfmt"
 
 [tasks."lint:typos"]
-description = "Check spelling with typos"
+description = "Lint spelling with typos"
 run = "git ls-files | typos --force-exclude --file-list -"
 
 # A file name with a typo stays for a human: a rename would bypass git.
@@ -84,18 +86,18 @@ description = "Fix spelling with typos where the fix is certain"
 run = "git ls-files | typos --force-exclude --write-changes --no-check-filenames --file-list -"
 
 # The packages come from `vale sync`, which `mise install` runs.
-[tasks."lint:prose"]
+[tasks."lint:vale"]
 description = "Lint prose with Vale"
 run = "git ls-files -z -- '*.md' '*.mdx' | xargs -0 vale --no-global"
 
 # agnix walks the whole tree, git-ignored files included, so it checks a copy
 # of the tracked files; its rules span files, such as a nested AGENTS.md
 # without a root one. The sed shows the paths of the repository.
-[tasks."lint:agents"]
+[tasks."lint:agnix"]
 description = "Lint the agent files with agnix"
 run = '''
 if [ "$(uname -sm)" = "Darwin x86_64" ]; then
-  echo "lint:agents: agnix has no build for Intel macOS, skipped" >&2
+  echo "lint:agnix: agnix has no build for Intel macOS, skipped" >&2
   exit 0
 fi
 dir="$(cd "$(mktemp -d)" && pwd -P)"
@@ -107,6 +109,6 @@ exit "$status"
 '''
 
 # Needs the network. Local links and anchors are rumdl's.
-[tasks."lint:links"]
-description = "Check the web links of the Markdown with lychee"
+[tasks."lint:lychee"]
+description = "Lint the web links of the Markdown with lychee"
 run = "git ls-files -z -- '*.md' '*.mdx' | xargs -0 lychee"

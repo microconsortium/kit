@@ -1,6 +1,6 @@
 # Managed by templates/tpl: change it there. Rules of agnix for the agent files:
 # AGENTS.md, CLAUDE.md, GEMINI.md, skills, hooks, MCP and the configs of the
-# agents below. `mise run lint:agents` and the pre-commit hook run it with
+# agents below. `mise run lint:agnix` and the pre-commit hook run it with
 # --strict, so warnings fail as well as errors.
 tools = ["claude-code", "codex", "gemini-cli"]  # the rules of other agents are off
 severity = "Info"  # show every finding; notes (Info) do not fail
