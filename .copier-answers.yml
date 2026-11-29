@@ -1,0 +1,9 @@
+# Changed only by copier update.
+_commit: v0.7.0
+_src_path: git@gitlab.com:microconsortium/templates/tpl-generic.git
+adr: true
+license: Apache-2.0
+owner_team: '@microconsortium/templates'
+project_description: ''
+project_slug: tpl-generic
+project_title: tpl-generic

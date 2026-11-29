@@ -1,1 +1,44 @@
-template/.typos.toml.jinja
+# Spelling rules of typos, initially from tpl-generic. The project owns this
+# file; later template changes arrive through migrations. typos reads only the
+# nearest .typos.toml of a file: keep one, at the root.
+
+[files]
+# Hidden files too: the hooks pass CI configs and the like by name.
+ignore-hidden = false
+# Never checked.
+extend-exclude = [
+  ".git/",
+  # generated and vendored content
+  "vendor/", "node_modules/", "third_party/", ".venv/", "dist/", "build/",
+  "*.lock", "*.sum", "*.svg", "*.min.js", "*.min.css", "*.map",
+  # test data: deliberate typos and snapshots
+  "testdata/", "**/__snapshots__/",
+  # paths of this repository
+]
+
+[default]
+# US and British spelling both pass: a dialect is style, not a typo.
+locale = "en"
+# Text that is not checked.
+extend-ignore-re = [
+  # spellchecker:disable-line, ignore-next-line and off…on in #, //, -- and
+  # <!-- --> comments
+  "(?Rm)^.*(#|//|--|<!--)\\s*spellchecker:disable-line(\\s*-->)?$",
+  "(#|//|--|<!--)\\s*spellchecker:ignore-next-line(\\s*-->)?\\n.*",
+  "(?s)(#|//|--|<!--)\\s*spellchecker:off.*?\\n\\s*(#|//|--|<!--)\\s*spellchecker:on",
+  # hex with at least one digit: short SHAs, container and image IDs
+  "\\b[0-9a-f]*[0-9][0-9a-f]*\\b",
+  # the random suffix of Kubernetes pod names
+  "-[bcdfghjklmnpqrstvwxz2456789]{5}\\b",
+  # base64 of JSON: JWTs, docker configs
+  "\\bey[JK][A-Za-z0-9+/_=-]{8,}",
+  # @mentions in CODEOWNERS and docs
+  "(?:^|[\\s(\\[,])@[A-Za-z0-9][A-Za-z0-9_.-]*",
+]
+
+# Valid words that typos flags, with the reason: word = "word"  # why.
+# An empty value flags the word everywhere: word = "".
+[default.extend-words]
+
+# Whole identifiers from outside systems: Name = "Name"  # where from.
+[default.extend-identifiers]

@@ -1,3 +1,85 @@
 #:schema https://json.schemastore.org/rumdl.json
-# Managed by tpl-generic: change it there. The Markdown rules of the projects.
-extends = "template/.rumdl.toml"
+# Managed by tpl-generic: change it there. Markdown rules of rumdl, see rumdl.dev.
+
+[global]
+# Every rule, opt-in ones too: a rumdl update can add findings.
+enable = ["ALL"]
+line-length = 120
+
+# Headings: `# Title`, not underlined.
+[MD003]
+style = "atx"
+
+# Bullets: `-`.
+[MD004]
+style = "dash"
+
+# Line length: `rumdl fmt` rewraps long paragraphs; code blocks count too.
+[MD013]
+reflow = true
+
+# Ordered lists count up: 1. 2. 3.
+[MD029]
+style = "ordered"
+
+# Inline HTML: only collapsible sections.
+[MD033]
+allowed-elements = ["details", "summary"]
+
+# Horizontal rules: `---`.
+[MD035]
+style = "---"
+
+# Code blocks name their language; an unknown name warns.
+[MD040]
+unknown-language-action = "warn"
+
+# Proper names with the right case. Only names that never appear in slugs:
+# a heading may be a slug.
+[MD044]
+names = ["Copier", "JavaScript", "TypeScript", "Markdown"]
+
+# Code blocks: fenced, not indented.
+[MD046]
+style = "fenced"
+
+# Code fences: backticks, not tildes.
+[MD048]
+style = "backtick"
+
+# Emphasis: `*text*`.
+[MD049]
+style = "asterisk"
+
+# Strong emphasis: `**text**`.
+[MD050]
+style = "asterisk"
+
+# Links to headings: the anchor matches the case too.
+[MD051]
+ignore-case = false
+
+# Table rows start and end with `|`.
+[MD055]
+style = "leading_and_trailing"
+
+# Relative links lead to existing files; a link from the root, `/path`, warns.
+[MD057]
+absolute-links = "warn"
+
+# Tables: one space around a cell, no padding to align columns.
+[MD060]
+style = "compact"
+
+# Forbidden words: no leftover markers.
+[MD061]
+terms = ["TODO", "FIXME", "XXX"]
+
+# Headings in sentence case from level 2: a level 1 heading is a name.
+[MD063]
+style = "sentence-case"
+min-level = 2
+
+# A heading may have only subsections, without text of its own.
+[MD082]
+allow-parent-headings = true

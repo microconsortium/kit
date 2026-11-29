@@ -1,6 +1,133 @@
-# Contributing
+# Contributing to tpl-generic
 
-## Layout
+## Change requests
+
+Every change goes to the default branch through a change request: a merge
+request or a pull request, whichever the git host calls it. CI must pass and
+reviewers must resolve every thread before the merge.
+
+## Commit messages
+
+[Conventional Commits](https://www.conventionalcommits.org/), lowercase types:
+
+```text
+type(optional scope): description
+```
+
+- **Types**: `feat` · `fix` · `refactor` · `perf` · `style` · `test` · `docs` ·
+  `build` · `ops` · `chore`
+- **Subject line**: at most 70 characters
+- **Description**: in English, in the imperative mood ("add", not "added"),
+  starting with a lowercase letter, no trailing dot
+- **Scope**: optional context in parentheses, lowercase Latin letters and digits
+- **Breaking changes**: `!` before the colon, `BREAKING CHANGE:` in the footer
+- **Attribution**: no `Co-Authored-By` trailers and no Claude attribution
+
+The `commit-msg` hook checks these rules with commitlint, by
+`.commitlintrc.mjs`, which comes from the template, the spelling with
+typos and the style with Vale.
+
+## Setup
+
+[mise](https://mise.jdx.dev) pins the base tools in `.mise.toml`, which comes
+from the template, and installs them only from `mise.lock`. Project tools and
+tasks go to `.config/mise/conf.d/project.toml`. In a new project, and after a
+change to either config, `mise lock` writes the locks. `mise install` installs
+the tools, the packages of `package.json` and the git hooks; its first run
+writes `bun.lock`. `mise lock` also locks Copier and its Python dependencies in
+`.mise/locks/`. Commit `mise.lock`, `.mise/locks/`, `bun.lock` and, when the
+project config adds tools, `.config/mise/mise.lock`:
+
+```bash
+mise lock  # in a new project or after a change to a mise config
+mise install
+```
+
+The `pre-commit` hook checks the mise locks, rejected update hunks and conflict
+markers, runs the checks below on the Markdown, the YAML and the agent files of
+a commit and fixes only typos with one correction. Project jobs go to
+`.lefthook/project.yml`; local hook overrides go to `.lefthook-local.yml`.
+
+## Lint
+
+`lint` checks the tracked files, `fmt` fixes what the tools can fix by
+themselves:
+
+```bash
+mise run lint
+mise run fmt
+```
+
+Each tool has its own task, `lint:<tool>`, and `fmt:<tool>` where it can fix
+by itself, such as `mise run lint:rumdl`; `lint` and `fmt` run all of them.
+
+- **Markdown**: rumdl, by the rules in `.rumdl.toml`. A single exception goes
+  in a comment on the line before it: `<!-- rumdl-disable-next-line MD013 -->`.
+- **YAML**: yamlfmt formats and yamllint checks, by the rules in
+  `.yamlfmt.yml` and `.yamllint.yml`. What yamllint finds after `fmt` you fix
+  by hand. A single exception goes in a comment at the end of the line, rules
+  separated by spaces: `# yamllint disable-line rule:line-length`.
+- **Spelling**: typos, on every tracked file and file name, by the rules and
+  the words of this project in `.typos.toml`. A single exception goes in a
+  comment at the end of the line:
+  `# spellchecker:disable-line`, or `<!-- spellchecker:disable-line -->` in
+  Markdown.
+- **Prose**: Vale, on the tracked Markdown, by `.vale.ini` and the packages
+  `vale sync` downloads. Wrong terms and repeated words are errors and block
+  the `pre-push` hook; the rest only shows. Project words go to
+  `.vale/styles/config/vocabularies/Project/accept.txt`; the Base vocabulary
+  and the rules belong to the template.
+- **Links**: lychee, on the web links of the tracked Markdown, by
+  `lychee.toml`; it needs the network. The `pre-push` hook checks the pushed
+  Markdown; offline, push with `LEFTHOOK_EXCLUDE=lychee`. Local links and
+  anchors are checked by rumdl. A 403 or a 429 passes, `.lycheecache` keeps
+  the passes for a day. A link that lychee cannot check goes to
+  `.lycheeignore`, one regular expression per line.
+- **Agent files**: agnix, on `AGENTS.md`, `CLAUDE.md`, skills, hooks and MCP
+  configs, by `.agnix.toml`, with `--strict`: warnings fail
+  like errors. It checks a copy of the tracked files, all of them on every
+  commit; `agnix explain AS-012` shows a rule. agnix has no build for Intel
+  macOS, where `lint:agnix` skips.
+- **Managed files**: `lint:template` renders the template pinned in
+  `.copier-answers.yml` with Copier and diffs the managed paths of
+  `.template-manifest.toml`. It needs access to the template repository and
+  does not run in the `pre-commit` hook.
+
+The lasting rule changes come from the template. `.typos.toml`, `.gitignore`,
+`package.json`, the Project vocabulary and `.lycheeignore` belong to this
+project.
+
+## Template updates
+
+Copier generates this project. Only `copier update` changes
+`.copier-answers.yml`. `.template-manifest.toml` assigns every other rendered
+path to `managed`, `reference`, `composite`, `migrated` or `seed`. Change
+managed files in the template repository, not here; `lint:template` catches
+local edits.
+
+```bash
+mise x -- copier update --defaults --trust --conflict rej
+```
+
+`--trust` runs migrations. An unaccepted hunk leaves the file valid and writes
+`<file>.rej`; resolve it before committing. The `pre-commit` hook rejects
+tracked or staged `.rej` files and conflict markers.
+
+`AGENTS.md` and this file end with a part of the project, under the comment of
+the `Project` heading. `CODEOWNERS` has the same rule below `# Project`.
+Project mise settings go to `.config/mise/conf.d/project.toml`, lefthook jobs
+to `.lefthook/project.yml`, and Vale words to the Project vocabulary.
+`README.md`, `DEVELOPMENT.md`, `docs/adr/**`, the mise project config and the
+Project vocabulary are seeds: updates leave them unchanged and do not restore
+them after deletion. Use `copier recopy --overwrite` to create a seed again.
+`package.json`, `.typos.toml` and `.gitignore` are migrated: the project owns
+them, and template changes arrive only through migrations.
+
+## Project
+
+<!-- Below is the project's own part: template updates never change it. -->
+
+### Layout
 
 tpl-generic is a Copier template: it generates projects, and `copier update`
 brings its new releases to them. Every project starts generic, whatever the
@@ -18,7 +145,7 @@ with the defaults, `adr.yml` with `adr: true`. Copier is 9.19.1
 everywhere: `_min_copier_version`, `uv.lock`, the commands here and in the
 [README](README.md). Why Copier: [ADR 0001](docs/adr/0001-copier.md).
 
-## Options
+### Options
 
 An option of a project is a question in `copier.yml` with a default, and the
 files it adds stay in `template/`: an `_exclude` entry leaves them out without
@@ -30,7 +157,7 @@ brings goes under `{% if %}` in the file of the template, with no blank lines
 left without it. Why questions: [ADR 0002](docs/adr/0002-options.md); a
 larger addition is a stack, a template of its own: [ADR 0003](docs/adr/0003-stacks.md).
 
-## File ownership
+### File ownership
 
 A project is updated from the template with `copier update`.
 `template/.template-manifest.toml` assigns every rendered path exactly one of
@@ -74,13 +201,14 @@ classes: only Copier changes it. Why the manifest:
   `.config/mise/mise.lock`, which the project commits too. Installs read the
   locks and never change them (`[tool_config] locked = true`); the `pre-commit`
   hook runs `mise lock --check`.
-- The shared configs of the root, `.agnix.toml`, `.yamlfmt.yml`,
-  `.yamllint.yml`, `.typos.toml`, `lychee.toml`, `.commitlintrc.mjs` and
-  `package.json`, are symlinks to `template/`: the template lints itself with
-  the rules of its projects. `.mise.toml`, `.lefthook.yml`, `.gitignore`,
-  `.rumdl.toml` and `.vale.ini` of the root have parts of their own: the
-  tests, Python, glab, git-cliff. `test_generated_tools_match_root` and
-  `test_generated_packages_match_root` keep the pins equal.
+- The root is a project of tpl-generic itself, pinned in `.copier-answers.yml`.
+  Its managed files are regular files, not symlinks, and `lint:template` checks
+  them against that release. Project additions live in the composite and seed
+  files like those of any other project.
+- `copier.yml`, `copier/`, `template/`, `tests/`, `pyproject.toml`, `uv.lock`,
+  `.cliff.toml` and `.gitlab-ci.yml` belong to the template alone and stay
+  outside the project manifest. `test_template_files_outside_manifest` keeps
+  their paths separate.
 - Projects get no CI config and name no git host. The template names GitLab
   only in its release files: `.gitlab-ci.yml` and glab in `.mise.toml`
   ([Releases](#releases)), and in the link to itself in the project
@@ -88,7 +216,7 @@ classes: only Copier changes it. Why the manifest:
   `.mise.toml`, `github:agent-sh/agnix`: it names where the tool comes from,
   not the host of the repository.
 
-### Composite files
+#### Composite files
 
 The template owns the base and the project owns the separate part. An include
 mechanism of the tool is preferred; a marker heading is used where the format
@@ -107,7 +235,7 @@ survives without a conflict or `.rej`. Template text goes above a marker: a
 change next to it can still conflict with the part of the project. Why composite
 files: [ADR 0007](docs/adr/0007-composite.md).
 
-### Migrations
+#### Migrations
 
 `_migrations` in `copier.yml` runs scripts from `copier/migrations/` with
 `{{ _copier_python }}` and the new template checkout. Every entry has the
@@ -134,7 +262,7 @@ mise x -- copier update --defaults --trust --conflict rej
 `lint:rej` and its `pre-commit` job reject tracked or staged `.rej` files and
 lines starting with `<<<<<<<` or `>>>>>>>` in both the worktree and index.
 
-## Setup
+### Template setup
 
 [mise](https://mise.jdx.dev) pins Python, uv, Bun, Lua, lefthook, glab,
 git-cliff, rumdl, yamlfmt, typos, Vale, lychee, agnix and Copier. Copier,
@@ -155,7 +283,7 @@ mise install
 `uv run` installs Copier and pytest on first use, and lefthook updates the
 hooks itself when `.lefthook.yml` changes.
 
-## Tests
+### Tests
 
 ```bash
 mise run test
@@ -185,11 +313,10 @@ temporary git repository.
 | `test_markdown_lint` | rendered project Markdown that breaks the rules of `template/.rumdl.toml`, also from `.md.jinja` files |
 | `test_yaml_lint` | rendered project YAML that `yamlfmt -lint` or `yamllint --strict` rejects; configs that are not regular files after a render |
 | `test_tool_versions_pinned` | a `rumdl@`, `yamlfmt@`, `yamllint@` or `copier@X.Y.Z` in the repository that differs from the pin in `.mise.toml` or `pyproject.toml` |
-| `test_generated_tools_match_root` | a tool line, its comment included, or a `min_version` in `template/.mise.toml` that differs from `.mise.toml` |
+| `test_template_files_outside_manifest` | a template-only file that matches a path of the project manifest |
 | `test_task_names` | a `lint:` or `fmt:` task named after no tool, without `Lint` or `Fix … with <tool>` in its description, an `fmt:<tool>` without its `lint:<tool>`, a `lint` or `fmt` that does not depend on all of them |
 | `test_hook_job_names` | two hook jobs with one name, a job that runs `lint:<tool>` or `fmt:<tool>` under another name |
 | `test_generated_tooling` | project mise tasks or git hooks that `mise tasks validate` or `lefthook validate` rejects |
-| `test_generated_packages_match_root` | a package in `template/package.json` at a version other than in `package.json` |
 | `test_typos_baseline` | rules that miss a typo next to a hash or a mention in `tests/testdata/typos/must-flag.md`, or flags a line of `must-pass.*` |
 | `test_generated_typos` | a project whose own `lint:typos` fails, or whose `.typos.toml` is not a regular file |
 | `test_generated_prose` | a project whose own `lint:vale` fails, or a Vale key that Vale ignores (`W101`); needs the network |
@@ -211,7 +338,7 @@ dirty local template automatically and warns with `DirtyLocalWarning`.
 uv run --locked copier copy --vcs-ref HEAD --data-file tests/data/generic.yml . /tmp/my-project
 ```
 
-## Lint tasks
+### Lint tasks
 
 `mise run lint` checks and `mise run fmt` fixes, with one task per tool, here
 and in the projects:
@@ -231,7 +358,7 @@ and in the projects:
 - A git hook job that runs a task has the name of its tool, so
   `LEFTHOOK_EXCLUDE=<tool>` skips it.
 
-## Markdown
+### Markdown
 
 [rumdl](https://rumdl.dev) 0.3.5 lints the Markdown here and in the projects,
 with one set of rules:
@@ -250,9 +377,9 @@ mise run fmt:rumdl   # fixes what rumdl can fix by itself
 ```
 
 Both take the tracked files only. A single exception goes in a comment on the
-line before it: `<!-- rumdl-disable-next-line MD013 -->`. rumdl is 0.3.5 in
-both `.mise.toml` files, which `test_generated_tools_match_root` checks. Its
-findings change even in patch releases, so a bump is a merge request of its own
+line before it: `<!-- rumdl-disable-next-line MD013 -->`. The pin is in the
+base `.mise.toml`. Its findings change even in patch releases, so a bump is a
+merge request of its own
 with `mise run fmt` in it.
 
 Every rule is on, opt-in ones included, with the house style pinned: ATX
@@ -261,13 +388,13 @@ compact tables. A project does not relax a rule; a lasting exception goes
 here. rumdl comes from `mise.lock` through the aqua backend, which checks the
 checksums and the attestations of the release, and runs no code-block tools.
 
-## YAML
+### YAML
 
 [yamlfmt](https://github.com/google/yamlfmt) 0.21.0 formats and
 [yamllint](https://yamllint.readthedocs.io) 1.38.0 checks the YAML here and in
 the projects, with one set of rules: `template/.yamlfmt.yml` and
 `template/.yamllint.yml`. Neither tool takes the config of a parent directory,
-so `.yamlfmt.yml` and `.yamllint.yml` here are symlinks to them.
+so the root has its own managed copies, like every other project.
 
 ```bash
 mise run lint:yamllint  # what the pre-commit hook runs, after lint:yamlfmt
@@ -295,13 +422,13 @@ versions are also in the project docs, which `test_tool_versions_pinned`
 checks. A bump of either is a merge request of its own, with `mise run fmt` in
 it.
 
-## Spelling
+### Spelling
 
 [typos](https://github.com/crate-ci/typos) 1.52.2 checks the spelling of every
 tracked file here and in the projects, file names included. The initial rules
 are in `template/.typos.toml.jinja`; the rendered file is migrated, so the
-project owns it and template changes arrive through migrations. `.typos.toml`
-here is a symlink to the template source.
+project owns it and template changes arrive through migrations. The root owns
+its rendered `.typos.toml` too.
 
 ```bash
 mise run lint:typos  # all tracked files
@@ -318,7 +445,7 @@ spellchecker:disable-line`, or `<!-- spellchecker:disable-line -->` in Markdown;
 Deliberate typos of tests go to `tests/testdata/`. Every minor release of typos
 brings a new dictionary, so a bump is a merge request of its own.
 
-## Prose
+### Prose
 
 [Vale](https://vale.sh) 3.28.1 checks the prose of the tracked Markdown here and
 in the projects and the commit messages, with the same rules:
@@ -327,7 +454,7 @@ in the projects and the commit messages, with the same rules:
 | --- | --- |
 | `template/.vale.ini`, `template/.vale/styles/config/vocabularies/Base/` | the rules and the base words owned by the template |
 | `template/.vale/styles/config/vocabularies/Project/` | the seed vocabulary owned by the project |
-| `.vale.ini`, `.vale/styles/config/vocabularies/Template/` | the same rules and the words of this repository |
+| `.vale.ini`, `.vale/styles/config/vocabularies/Base/`, `.vale/styles/config/vocabularies/Project/` | the managed rules and base words, plus the words of this repository |
 
 ```bash
 mise run lint:vale  # fails on errors only
@@ -341,11 +468,11 @@ words of `reject.txt` and repeated words; the rest only shows. A change of the
 rules goes to both `.vale.ini`. Every Vale release and every package version is
 a merge request of its own.
 
-## Links
+### Links
 
 [lychee](https://lychee.cli.rs) 0.24.2 checks the web links of the tracked
 Markdown here and in the projects, with one config: `template/lychee.toml`.
-`lychee.toml` here is a symlink to it.
+The root has a managed copy of it.
 
 ```bash
 mise run lint:lychee  # all tracked Markdown; needs the network
@@ -366,12 +493,12 @@ failure again on every run. A project excludes its own links in
 project, and the template ships none. lychee rejects unknown keys in
 `lychee.toml`. Every lychee release is a merge request of its own.
 
-## Agent files
+### Agent files
 
 [agnix](https://github.com/agent-sh/agnix) 0.61.0 checks the agent files here
 and in the projects: `AGENTS.md`, `CLAUDE.md`, skills, hooks, MCP configs and
 the configs of Claude Code, Codex, OpenCode and Antigravity, with one config:
-`template/.agnix.toml`. `.agnix.toml` here is a symlink to it.
+`template/.agnix.toml`. The root has a managed copy of it.
 
 ```bash
 mise run lint:agnix  # what the pre-commit hook runs
@@ -397,7 +524,7 @@ which checks the checksums and the attestations of the release. Its rules
 change from release to release, so a bump is a merge request of its own, with
 the findings fixed in it.
 
-## Merge requests
+### Merge requests
 
 `main` is protected: changes land through merge requests, squashed and
 fast-forwarded, with a green pipeline and resolved threads; the pipeline only
@@ -420,7 +547,7 @@ reads it ([Versioning](#versioning)).
   notes the merge request would produce by the rules of `.cliff.toml` (see
   [Releases](#releases)).
 
-## Versioning
+### Versioning
 
 [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html), tags `vX.Y.Z`, set only by
 the `release` job from the squash commit.
@@ -451,7 +578,7 @@ the `release` job from the squash commit.
 - 1.0.0: the breaking change that declares the API stable carries
   `Release-As: 1.0.0`; `.cliff.toml` needs no change.
 
-## Releases
+### Releases
 
 git-cliff picks the version of each release from the squash commit by the
 rules in [Versioning](#versioning) and `.cliff.toml`, and writes its notes:
@@ -466,6 +593,17 @@ rules in [Versioning](#versioning) and `.cliff.toml`, and writes its notes:
 `Release-As: X.Y.Z` in the message sets the version. When `release-preview`
 fails, the merge request cannot be merged. CI runs only these two jobs: the
 tests and the lint run in the git hooks and by hand.
+
+After every release, update the root in a separate merge request titled
+`chore: update the root from tpl-generic vX.Y.Z`:
+
+```bash
+mise x -- copier update --trust --defaults --conflict rej
+```
+
+Resolve any rejected hunks and run `mise lock`, the tests and the lint.
+`.cliff.toml` skips `chore`, and `release-preview` shows that this merge request
+releases no version.
 
 The job authenticates with `CI_JOB_TOKEN` (`GLAB_ENABLE_CI_AUTOLOGIN`), so
 there is no secret to store or rotate: project access tokens are not available
@@ -490,7 +628,7 @@ mise x -- git-cliff --offline --unreleased
 Without `CI_PROJECT_URL` the notes have no links. `.cliff.toml` skips merge
 commits.
 
-## Commit messages
+### Commit message details
 
 [Conventional Commits](https://www.conventionalcommits.org/), lowercase types:
 
@@ -498,12 +636,12 @@ commits.
 type(optional scope): description
 ```
 
-### Types
+#### Types
 
 `feat` · `fix` · `refactor` · `perf` · `style` · `test` · `docs` · `build` ·
 `ops` · `chore`
 
-### Rules
+#### Rules
 
 - **Subject line**: at most 70 characters
 - **Description**: in English, in the imperative mood ("add", not "added"),
@@ -515,7 +653,7 @@ type(optional scope): description
 - **Attribution**: no `Co-Authored-By` trailers and no Claude attribution —
   agent session links, `Generated with Claude Code` lines
 
-### Examples
+#### Examples
 
 ```text
 feat: add a pre-push hook to the projects

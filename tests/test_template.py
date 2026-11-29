@@ -233,7 +233,7 @@ def test_project_update(tmp_path: Path, sample: str):
         pytest.skip("no previous tag")
     project = render_project(tmp_path / "project", prev, sample=sample)
     git_commit_all(project, f"from tpl-generic {prev}")
-    run("copier", "update", "--quiet", "--defaults", "--vcs-ref", "HEAD", cwd=project)
+    run("copier", "update", "--quiet", "--defaults", "--trust", "--vcs-ref", "HEAD", cwd=project)
     _no_leftovers(project)
     assert (project / "AGENTS.md").read_text(encoding="utf-8").endswith(PROJECT_PART)
 
@@ -290,22 +290,6 @@ def test_tool_versions_pinned(tool: str):
     assert not stale, f"{tool} is {pinned}: {stale}"
 
 
-def _tool_lines(path: Path) -> dict[str, str]:
-    """The lines of the [tools] table of a .mise.toml by tool, comments included."""
-    table = path.read_text(encoding="utf-8").split("\n[tools]\n", 1)[1].split("\n\n", 1)[0]
-    return {line.split("=", 1)[0].strip().strip('"'): line for line in table.splitlines()}
-
-
-def test_generated_tools_match_root():
-    """template/.mise.toml pins the tools of the root with the same lines, comments included."""
-    path = "template/.mise.toml"
-    root = _tool_lines(ROOT / ".mise.toml")
-    stale = sorted(line for tool, line in _tool_lines(ROOT / path).items() if line != root.get(tool))
-    assert not stale, f"{path} differs from .mise.toml: {stale}"
-    generated = tomllib.loads((ROOT / path).read_text(encoding="utf-8"))
-    assert generated["min_version"] == tomllib.loads((ROOT / ".mise.toml").read_text(encoding="utf-8"))["min_version"]
-
-
 def test_generated_tooling(tmp_path: Path, sample: str):
     """Generated mise tasks and git hooks are valid."""
     project = render_project(tmp_path / "project", sample=sample)
@@ -346,14 +330,6 @@ def test_rejected_update_files(tmp_path: Path):
         )
         assert result.returncode != 0 and "<<<<<<< before updating" in result.stdout
         run("git", "restore", "--staged", "--worktree", "README.md", cwd=project)
-
-
-def test_generated_packages_match_root():
-    """template/package.json pins the versions of the root."""
-    root = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["devDependencies"]
-    generated = json.loads((ROOT / "template" / "package.json").read_text(encoding="utf-8"))["devDependencies"]
-    stale = sorted(f"{p}: {v}, here {root.get(p)}" for p, v in generated.items() if v != root.get(p))
-    assert not stale, f"template/package.json differs from package.json: {stale}"
 
 
 # Messages and whether commitlint accepts them.

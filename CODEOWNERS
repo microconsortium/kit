@@ -1,2 +1,8 @@
-# Who approves changes; the last matching pattern wins.
+# Who approves changes.
+
+# Base patterns of tpl-generic stay above the Project marker.
+# Add patterns of this project below it.
+
+# The last matching pattern wins.
 * @microconsortium/templates
+# Project

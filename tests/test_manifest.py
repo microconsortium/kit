@@ -38,6 +38,21 @@ def test_manifest_complete(tmp_path: Path):
     assert set(owners) == rendered - SERVICE_FILES
 
 
+def test_template_files_outside_manifest():
+    """Files that belong only to the template do not match a project manifest path."""
+    own = {
+        Path(path)
+        for path in (
+            "copier.yml", "pyproject.toml", "uv.lock", ".cliff.toml", ".gitlab-ci.yml",
+        )
+    }
+    for directory in ("copier", "template", "tests"):
+        own.update(path.relative_to(ROOT) for path in (ROOT / directory).rglob("*") if path.is_file())
+    project_paths = {path for pattern in _paths() for path in _matches(ROOT, pattern)}
+    collisions = own & project_paths
+    assert not collisions, f"template-only files in the project manifest: {sorted(collisions)}"
+
+
 def test_update_exclusions_match_manifest():
     """The update exclusions are exactly the seed and migrated paths of the manifest."""
     config = yaml.safe_load((ROOT / "copier.yml").read_text(encoding="utf-8"))
@@ -67,7 +82,7 @@ def test_seed_untouched(tmp_path: Path):
         edited[path] = file.read_bytes()
 
     git_commit_all(project, f"from tpl-generic {previous}")
-    run("copier", "update", "--quiet", "--defaults", "--vcs-ref", "HEAD", cwd=project)
+    run("copier", "update", "--quiet", "--defaults", "--trust", "--vcs-ref", "HEAD", cwd=project)
     for path, content in edited.items():
         assert (project / path).read_bytes() == content, f"seed file changed: {path}"
 

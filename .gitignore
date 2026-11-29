@@ -1,4 +1,8 @@
 # Managed by tpl-generic: change it there.
+# Local secrets; .env.example is the committed sample.
+.env
+.env.*
+!.env.example
 # Packages of `bun install`.
 node_modules/
 # Local overrides of mise and lefthook.
@@ -16,10 +20,12 @@ __pycache__/
 # Tools and cache of the CI jobs; native dependency locks are committed.
 .mise/*
 !.mise/locks/
-# Vale packages of `vale sync`; only the Template vocabulary is tracked.
+# Vale packages of `vale sync`; only the vocabulary files are tracked.
 /.vale/styles/*
 !/.vale/styles/config/
 /.vale/styles/config/*
 !/.vale/styles/config/vocabularies/
 /.vale/styles/config/vocabularies/*
-!/.vale/styles/config/vocabularies/Template/
+!/.vale/styles/config/vocabularies/Repo/
+!/.vale/styles/config/vocabularies/Base/
+!/.vale/styles/config/vocabularies/Project/

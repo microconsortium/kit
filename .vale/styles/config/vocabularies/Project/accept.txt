@@ -1,0 +1,10 @@
+Cookiecutter
+Cruft
+doublestar
+git-cliff
+GitLab
+glab
+microconsortium
+pipx
+Projen
+pyproject
