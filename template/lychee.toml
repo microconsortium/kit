@@ -1,4 +1,4 @@
-# Managed by templates/tpl: change it there. Web link check of lychee for the
+# Managed by tpl-generic: change it there. Web link check of lychee for the
 # tracked Markdown: `mise run lint:lychee` checks all of it, the pre-push hook the
 # pushed files. Local files and anchors are rumdl's (MD051, MD057). Links that
 # lychee cannot check go to .lycheeignore, one regular expression per line.

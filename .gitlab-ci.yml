@@ -1,6 +1,5 @@
 ---
-# Releases only: the checks run in the git hooks and by hand. Managed by tpl:
-# tpl and every template run this file.
+# Releases only: the checks run in the git hooks and by hand.
 stages: [preview, release]
 
 variables:

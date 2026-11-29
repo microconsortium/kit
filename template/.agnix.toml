@@ -1,4 +1,4 @@
-# Managed by templates/tpl: change it there. Rules of agnix for the agent files:
+# Managed by tpl-generic: change it there. Rules of agnix for the agent files:
 # AGENTS.md, CLAUDE.md, skills, hooks, MCP and the configs of the agents
 # below. `mise run lint:agnix` and the pre-commit hook run it with
 # --strict, so warnings fail as well as errors.

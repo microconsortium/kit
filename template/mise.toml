@@ -1,5 +1,5 @@
 #:schema https://mise.jdx.dev/schema/mise.json
-# Managed by templates/tpl: change it there. Tools, settings and tasks of mise.
+# Managed by tpl-generic: change it there. Tools, settings and tasks of mise.
 # `mise install` sets up the tools, the packages and the git hooks, and writes
 # bun.lock on its first run. In a new repository, or after a change here, run
 # `mise lock` first: it writes mise.lock. Commit both lock files.

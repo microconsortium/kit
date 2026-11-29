@@ -1,5 +1,5 @@
 #:schema https://json.schemastore.org/rumdl.json
-# Managed by templates/tpl: change it there. Markdown rules of rumdl, see rumdl.dev.
+# Managed by tpl-generic: change it there. Markdown rules of rumdl, see rumdl.dev.
 
 [global]
 # Every rule, opt-in ones too: a rumdl update can add findings.

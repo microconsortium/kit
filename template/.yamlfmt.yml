@@ -1,5 +1,5 @@
 ---
-# Managed by templates/tpl: change it there. YAML layout of yamlfmt.
+# Managed by tpl-generic: change it there. YAML layout of yamlfmt.
 # Unknown keys are ignored silently: check a change with `yamlfmt -print_conf`.
 # Paths are doublestar globs, where `.` is a pattern: run without paths or with
 # file paths.

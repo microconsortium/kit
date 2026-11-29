@@ -1,5 +1,5 @@
 ---
-# Managed by templates/tpl: change it there. Git hooks of lefthook, installed by
+# Managed by tpl-generic: change it there. Git hooks of lefthook, installed by
 # `mise install`; local overrides go to .lefthook-local.yml.
 min_version: 2.2.2
 # A hook fails instead of passing silently when lefthook is missing.
@@ -68,16 +68,19 @@ commit-msg:
         - run: test ! -d .vale/styles/.vale-config
 
 # The Markdown of the pushed commits.
+# tests/testdata/ has deliberate errors.
 pre-push:
   jobs:
     # Vale errors only; `mise run lint:vale` shows the rest. Skipped until
     # `vale sync` has run.
     - name: vale
       glob: ["*.md", "*.mdx"]
+      exclude: [tests/testdata/**]
       run: mise x -- vale --no-global --minAlertLevel=error {push_files}
       skip:
         - run: test ! -d .vale/styles/.vale-config
     # Web links: a push has the network. Offline, set LEFTHOOK_EXCLUDE=lychee.
     - name: lychee
       glob: ["*.md", "*.mdx"]
+      exclude: [tests/testdata/**]
       run: mise x -- lychee {push_files}

@@ -1,4 +1,4 @@
-# Managed by templates/tpl: change it there.
+# Managed by tpl-generic: change it there.
 # Packages of `bun install`.
 node_modules/
 # Local overrides of mise and lefthook.
@@ -9,6 +9,10 @@ mise.local.toml
 # Editor and macOS files.
 .idea/
 .DS_Store
+# Python environment and caches of the tests.
+.venv/
+__pycache__/
+.pytest_cache/
 # Tools and cache of the CI jobs.
 .mise/
 # Vale packages of `vale sync`; only the Template vocabulary is tracked.

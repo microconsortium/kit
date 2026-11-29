@@ -1,10 +1,51 @@
-# tpl-generic, created from microconsortium/templates/tpl, which manages the
-# first two documents.
 ---
-!include copier/tpl-settings.yml
----
-!include copier/tpl-questions.yml
----
-# The questions and settings of this template. Every question needs a default.
-# _tasks and _migrations go here only.
-_exclude: []
+# tpl-generic: the questions and settings of every project. Every question
+# needs a default, so projects update with --defaults.
+
+# Copier settings.
+_min_copier_version: 9.19.1  # older Copier refuses to render
+_subdirectory: template  # the files to render are in template/
+_templates_suffix: .jinja  # only files with this suffix are rendered
+_answers_file: .copier-answers.yml
+_envops:
+  keep_trailing_newline: true  # Jinja would drop the last newline of a file
+  undefined: jinja2.StrictUndefined  # an unknown variable fails the render
+_exclude:
+  # Never copied: git, temporary files, Python caches, macOS files.
+  - .git
+  - ~*
+  - "*.py[co]"
+  - __pycache__
+  - .DS_Store
+  # A project without a license gets no LICENSE. An update applies this list to
+  # the old version too, where a project from before the question has no answer.
+  - "{% if license is defined and license == 'none' %}/LICENSE{% endif %}"
+  # Seed files of the project: created once, then owned by the project.
+  - "{% if _copier_operation == 'update' %}/DEVELOPMENT.md{% endif %}"
+
+# The questions.
+project_slug:
+  type: str
+  help: Name of the project repository
+  default: my-project
+  validator: "{% if not (project_slug | regex_search('^[a-z][a-z0-9-]+$')) %}Only a-z, 0-9 and hyphens{% endif %}"
+project_title:
+  type: str
+  help: Human-readable project name
+  default: "{{ project_slug }}"
+project_description:
+  type: str
+  help: One sentence about the project
+  default: ""
+owner_team:
+  type: str
+  help: >-
+    Who owns the project and approves changes to it: @ and the path of the team's group on the git host,
+    or @login of one person; by default the team of this template
+  default: "@microconsortium/templates"
+  validator: "{% if not owner_team.startswith('@') %}Start with @, for example @microconsortium/templates{% endif %}"
+license:
+  type: str
+  help: License of the project, none leaves out LICENSE; by default the license of this template
+  default: Apache-2.0
+  choices: [Apache-2.0, MIT, none]

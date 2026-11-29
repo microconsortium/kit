@@ -1,4 +1,4 @@
-# Managed by templates/tpl: change it there.
+# Managed by tpl-generic: change it there.
 # Local secrets; .env.example is the committed sample.
 .env
 .env.*

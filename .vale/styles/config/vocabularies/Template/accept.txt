@@ -2,13 +2,22 @@ agnix
 Argo CD
 Bun
 commitlint
+Cookiecutter
 Copier
+Cruft
+doublestar
+git-cliff
+GitLab
+glab
 Helm
 Kubernetes
 lefthook
 lychee
+microconsortium
 mise
 OpenTofu
+Projen
+pyproject
 Renovate
 rumdl
 tpl

@@ -1,0 +1,21 @@
+# Test dependencies only; the template is not a Python package.
+[project]
+name = "templates-tpl-generic"
+version = "0"
+requires-python = ">=3.13"
+
+# Locked in uv.lock; `uv run --locked` installs them.
+[dependency-groups]
+dev = [
+  "copier==9.19.1",  # renders the samples; the version of _min_copier_version
+  "pytest>=8",  # runs tests/
+  # YAML lint; here, since mise cannot lock a pipx tool without a uv graph
+  "yamllint==1.38.0",
+]
+
+[tool.uv]
+package = false  # installs the dependencies only, not this project
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]  # the tests import conftest

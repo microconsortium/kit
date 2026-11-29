@@ -1,5 +1,5 @@
 ---
-# Managed by templates/tpl: change it there. Git hooks of lefthook, installed by
+# Managed by tpl-generic: change it there. Git hooks of lefthook, installed by
 # `mise install`; local overrides go to .lefthook-local.yml.
 min_version: 2.2.2
 # A hook fails instead of passing silently when lefthook is missing.

@@ -1,12 +1,14 @@
 #:schema https://mise.jdx.dev/schema/mise.json
-# Managed by templates/tpl: change it there. Tools, settings and tasks of mise.
+# Managed by tpl-generic: change it there. Tools, settings and tasks of mise.
 # `mise install` sets up the tools, the packages and the git hooks, and writes
 # bun.lock on its first run. In a new repository, or after a change here, run
 # `mise lock` first: it writes mise.lock. Commit both lock files.
+# Python packages come from uv.lock through `uv run`.
 min_version = "2026.11.12"  # equal to the mise of the CI image; older mise refuses this file
 
 # Exact versions; the prefix names the mise backend that installs the tool.
 [tools]
+"core:python"                = "3.13"     # runs the tests and Copier
 "aqua:astral-sh/uv"          = "0.13.9"   # runs Python tools such as Copier and yamllint
 "aqua:evilmartians/lefthook" = "2.2.2"    # git hooks of .lefthook.yml
 "gitlab:gitlab-org/cli"      = "1.131.0"  # glab: publishes the releases
@@ -43,8 +45,20 @@ postinstall = [
   '[ -n "$CI" ] || ! git rev-parse --git-dir >/dev/null 2>&1 || lefthook install',
 ]
 
+[env]
+PYTHONDONTWRITEBYTECODE = "1"  # no .pyc files next to the tests
+UV_LINK_MODE            = "copy"  # no hard-link warning when the uv cache is on another disk
+# Python comes from mise, not from uv.
+UV_PYTHON_DOWNLOADS     = "0"
+UV_PYTHON_PREFERENCE    = "only-system"
+
+# The tests render projects from the working tree, *.jinja files included.
+[tasks.test]
+description = "Run the tests"
+run = "uv run --locked pytest -q"
+
 # Linters see tracked files only, so untracked notes never fail a run.
-# *.jinja files become Markdown or YAML only in a project: lint a trial one.
+# *.jinja files become Markdown or YAML only in a project: the tests lint them.
 [tasks.lint]
 description = "Lint Markdown, YAML, spelling, prose, agent files and links of the template"
 depends = ["lint:*"]  # every lint:<tool> task, a new one included
@@ -66,11 +80,10 @@ description = "Lint the YAML layout with yamlfmt"
 run = "git ls-files -z -- '*.yml' '*.yaml' | xargs -0 yamlfmt -lint"
 
 # After yamlfmt: yamllint then reports only what a formatter cannot fix.
-# yamllint is not a mise tool: uvx pins it.
 [tasks."lint:yamllint"]
 description = "Lint YAML with yamllint"
 depends = ["lint:yamlfmt"]
-run = "git ls-files -z -- '*.yml' '*.yaml' | xargs -0 uvx yamllint@1.38.0 --strict"
+run = "git ls-files -z -- '*.yml' '*.yaml' | xargs -0 uv run --locked yamllint --strict"
 
 [tasks."fmt:yamlfmt"]
 description = "Fix the YAML layout with yamlfmt"
@@ -86,9 +99,10 @@ description = "Fix spelling with typos where the fix is certain"
 run = "git ls-files | typos --force-exclude --write-changes --no-check-filenames --file-list -"
 
 # The packages come from `vale sync`, which `mise install` runs.
+# tests/testdata/ has deliberate errors.
 [tasks."lint:vale"]
 description = "Lint prose with Vale"
-run = "git ls-files -z -- '*.md' '*.mdx' | xargs -0 vale --no-global"
+run = "git ls-files -z -- '*.md' '*.mdx' ':!:tests/testdata/' | xargs -0 vale --no-global"
 
 # agnix walks the whole tree, git-ignored files included, so it checks a copy
 # of the tracked files; its rules span files, such as a nested AGENTS.md
@@ -109,6 +123,7 @@ exit "$status"
 '''
 
 # Needs the network. Local links and anchors are rumdl's.
+# tests/testdata/ has deliberate errors.
 [tasks."lint:lychee"]
 description = "Lint the web links of the Markdown with lychee"
-run = "git ls-files -z -- '*.md' '*.mdx' | xargs -0 lychee"
+run = "git ls-files -z -- '*.md' '*.mdx' ':!:tests/testdata/' | xargs -0 lychee"

@@ -1,4 +1,4 @@
-# Managed by templates/tpl: change it there.
+# Managed by tpl-generic: change it there.
 # Git finds the text files and keeps them with LF line ends, also on checkout.
 * text=auto eol=lf
 

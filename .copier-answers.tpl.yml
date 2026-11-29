@@ -1,9 +1,0 @@
-# Changed only by copier update -a .copier-answers.tpl.yml.
-_commit: v0.4.8
-_src_path: git@gitlab.com:microconsortium/templates/tpl.git
-copyright_holder: microconsortium
-git_base_url: https://gitlab.com
-license: Apache-2.0
-owner_team: '@microconsortium/templates'
-template_slug: tpl-generic
-templates_group: microconsortium/templates

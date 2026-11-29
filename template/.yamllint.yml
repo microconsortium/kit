@@ -1,6 +1,6 @@
 ---
 # yaml-language-server: $schema=https://json.schemastore.org/yamllint.json
-# Managed by templates/tpl: change it there. YAML rules of yamllint: the default
+# Managed by tpl-generic: change it there. YAML rules of yamllint: the default
 # ones, with the changes below; the layout rules match yamlfmt.
 extends: default
 # Gitignore syntax. Tool folders; answers and lock files are generated.

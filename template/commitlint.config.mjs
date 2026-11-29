@@ -1,4 +1,4 @@
-// Managed by templates/tpl: change it there. Commit message rules of
+// Managed by tpl-generic: change it there. Commit message rules of
 // CONTRIBUTING.md, checked by the commit-msg hook. A rule is [level, when, value]:
 // level 2 fails the commit, 0 turns the rule off.
 

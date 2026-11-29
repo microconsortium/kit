@@ -1,6 +1,5 @@
 # git-cliff: versions and release notes from Conventional Commits, by the
-# Versioning rules of CONTRIBUTING.md in tpl. Managed by tpl: tpl and every
-# template run this file.
+# Versioning rules of CONTRIBUTING.md.
 [changelog]
 header = ""  # the release has its own title
 # Links need CI_PROJECT_URL: CI sets it, a local preview has none.
