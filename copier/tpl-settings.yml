@@ -17,3 +17,5 @@ _exclude:
   # A project without a license gets no LICENSE. An update applies this list to
   # the old version too, where a project from before the question has no answer.
   - "{% if license is defined and license == 'none' %}/LICENSE{% endif %}"
+  # Seed files of the project: created once, then owned by the project.
+  - "{% if _copier_operation == 'update' %}/DEVELOPMENT.md{% endif %}"

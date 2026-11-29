@@ -80,8 +80,8 @@ by itself, such as `mise run lint:rumdl`; `lint` and `fmt` run all of them.
   anchors are checked by rumdl. A 403 or a 429 passes, `.lycheecache` keeps
   the passes for a day. A link that lychee cannot check goes to
   `.lycheeignore`, one regular expression per line.
-- **Agent files**: agnix, on `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, skills,
-  hooks and MCP configs, by `.agnix.toml`, with `--strict`: warnings fail
+- **Agent files**: agnix, on `AGENTS.md`, `CLAUDE.md`, skills, hooks and MCP
+  configs, by `.agnix.toml`, with `--strict`: warnings fail
   like errors. It checks a copy of the tracked files, all of them on every
   commit; `agnix explain AS-012` shows a rule. agnix has no build for Intel
   macOS, where `lint:agnix` skips.
@@ -94,4 +94,11 @@ this project.
 
 Copier generates this project. Only `copier update` changes
 `.copier-answers.yml`; change the files that come from the template in the
-template repository, not here.
+template repository, not here. `AGENTS.md` and this file end with a part of
+the project, under the comment of the `Project` heading: the project writes
+only there, and updates never change it. `DEVELOPMENT.md` is created once and
+belongs to the project.
+
+## Project
+
+<!-- Below is the project's own part: template updates never change it. -->
