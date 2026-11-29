@@ -45,15 +45,16 @@ cd "$dst" && git init -q && git add -A && mise trust && mise run lint
 
 Rules of this template for the agents of its projects go to
 `template/AGENTS.md.jinja`, above the `Project` heading: a project writes only
-below it. `AGENTS.project.md.jinja`, next to `copier.yml`, would be appended
-above that heading too, rendered with the answers of the project; there is no
-such file now.
+below it. A rule of an option goes under `{% if %}` of its answer, as the
+Decisions section under `adr`.
 
 ## Decisions
 
 An ADR is created, changed or deleted only with the explicit consent of the
 user; when to propose one and how to write it:
-[docs/adr/AGENTS.md](docs/adr/AGENTS.md).
+[docs/adr/AGENTS.md](docs/adr/AGENTS.md). The three files there other than the
+ADRs are symlinks to `template/docs/adr/`: the root keeps its ADRs as a project
+with `adr: true` does.
 
 ## Commits
 

@@ -13,9 +13,22 @@ language. The repository has two levels:
 
 `copier.yml` is one YAML document: the Copier settings, then the questions.
 Every question has a default, so projects update with `--defaults`. The test
-sample is `tests/data/generic.yml`, the answers of a project. Copier is 9.19.1
+samples are `tests/data/*.yml`, the answers of a project each: `generic.yml`
+with the defaults, `adr.yml` with `adr: true`. Copier is 9.19.1
 everywhere: `_min_copier_version`, `uv.lock`, the commands here and in the
 [README](README.md). Why Copier: [ADR 0001](docs/adr/0001-copier.md).
+
+## Options
+
+An option of a project is a question in `copier.yml` with a default, and the
+files it adds stay in `template/`: an `_exclude` entry leaves them out without
+the answer, guarded by `is not defined` for the old version on an update, as
+`license` and `adr` do. The default keeps what projects had before the
+question, so `--defaults` changes nothing in them. A question is renamed or
+removed only with `!` and a migration of the answers. Text that only an option
+brings goes under `{% if %}` in the file of the template, with no blank lines
+left without it. Why questions: [ADR 0002](docs/adr/0002-options.md); a
+larger addition is a stack, a template of its own: [ADR 0003](docs/adr/0003-stacks.md).
 
 ## File ownership
 
@@ -29,6 +42,7 @@ next update.
 | --- | --- | --- |
 | `.copier-answers.yml` | service | `copier update` only |
 | `DEVELOPMENT.md` | seed | the project |
+| the ADRs in `docs/adr/` other than the three of the template | project part | the project |
 | the end of `AGENTS.md` and `CONTRIBUTING.md`, under the comment of the `Project` heading | project part | the project |
 | the words and paths at the end of `.typos.toml`, `.vale/styles/config/vocabularies/Repo/`, `.lycheeignore` | project part | the project |
 | everything else in `template/` | template | a merge request here |
@@ -93,7 +107,8 @@ temporary git repository.
 | `test_template_generates_project` | a template that cannot generate a project or leaves `.jinja` files or Jinja blocks in it |
 | `test_project_license` | a project that does not get the license of its answer, Apache-2.0 by default, or gets a `LICENSE` with `none` |
 | `test_project_license_update` | a `LICENSE` lost on an update, or kept after a switch to `none` |
-| `test_project_agents_fragment` | a project `AGENTS.md` that changes without an `AGENTS.project.md.jinja` in the template, or that does not end with its rendered text and the `Project` heading |
+| `test_adr_option` | a project that gets `docs/adr/` or the Decisions section of `AGENTS.md` without `adr=true`, or misses them, a copy of the template files and the section right above the `Project` heading, with it |
+| `test_adr_toggle` | an update with `adr=true` that leaves a `.rej` file or misses `docs/adr/`; one with `adr=false` that keeps the files of the template or drops an ADR of the project |
 | `test_project_parts_update` | a conflict, a `.rej` file or a lost line when a project with its own text in `AGENTS.md`, `CONTRIBUTING.md` and `DEVELOPMENT.md` updates to a template that changed the text next to it |
 | `test_project_update` | conflicts and `.rej` files when a project of the previous tag updates to the working tree; changed seed files. Skipped before the first tag |
 | `test_markdown_lint` | rendered project Markdown that breaks the rules of `template/.rumdl.toml`, also from `.md.jinja` files |

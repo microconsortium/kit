@@ -1,0 +1,1 @@
+../../template/docs/adr/0000-template.md

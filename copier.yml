@@ -20,6 +20,8 @@ _exclude:
   # A project without a license gets no LICENSE. An update applies this list to
   # the old version too, where a project from before the question has no answer.
   - "{% if license is defined and license == 'none' %}/LICENSE{% endif %}"
+  # A project without ADRs gets no docs/adr/; the same guard for the old version.
+  - "{% if adr is not defined or not adr %}/docs/adr{% endif %}"
   # Seed files of the project: created once, then owned by the project.
   - "{% if _copier_operation == 'update' %}/DEVELOPMENT.md{% endif %}"
 
@@ -49,3 +51,7 @@ license:
   help: License of the project, none leaves out LICENSE; by default the license of this template
   default: Apache-2.0
   choices: [Apache-2.0, MIT, none]
+adr:
+  type: bool
+  help: Record architecture decisions in docs/adr/
+  default: false  # --defaults adds no ADRs to an existing project

@@ -74,27 +74,64 @@ def test_project_license_update(tmp_path: Path):
     assert not (project / "LICENSE").exists(), "LICENSE left after license=none"
 
 
-FRAGMENT = "AGENTS.project.md.jinja"
 # The end of the project AGENTS.md and CONTRIBUTING.md: below it, the project writes.
 PROJECT_PART = "\n## Project\n\n<!-- Below is the project's own part: template updates never change it. -->\n"
+# The files of the adr question and the section of AGENTS.md that points to them.
+ADR_FILES = ["docs/adr/0000-template.md", "docs/adr/AGENTS.md", "docs/adr/README.md"]
+DECISIONS = (
+    "\n\n## Decisions\n\nWhen to propose an ADR and how to write one:\n"
+    "[docs/adr/AGENTS.md](docs/adr/AGENTS.md).\n"
+)
 
 
-def test_project_agents_fragment(tmp_path: Path):
-    """The project AGENTS.md ends with the fragment of the template, if any, and then the project part."""
+def _adr_files(project: Path) -> list[str]:
+    """The files of a project under docs/adr/."""
+    adr = project / "docs" / "adr"
+    return sorted(str(p.relative_to(project)) for p in adr.rglob("*") if p.is_file()) if adr.is_dir() else []
+
+
+@pytest.mark.parametrize("adr", [None, "false", "true"])
+def test_adr_option(tmp_path: Path, adr: str | None):
+    """A project gets docs/adr/ and the Decisions section above the project part only with adr=true."""
+    data = [f"adr={adr}"] if adr else []
+    project = render_project(tmp_path / "project", "HEAD", *data)
+    agents = (project / "AGENTS.md").read_text(encoding="utf-8")
+    assert agents.endswith(".\n" + PROJECT_PART) and "{%" not in agents, agents[-300:]
+    assert f"\nadr: {adr or 'false'}\n" in (project / ".copier-answers.yml").read_text(encoding="utf-8")
+    if adr != "true":
+        assert not _adr_files(project), "docs/adr/ without adr=true"
+        assert "## Decisions" not in agents, agents[-300:]
+        return
+    assert _adr_files(project) == ADR_FILES
+    for name in ADR_FILES:
+        assert (project / name).read_bytes() == (ROOT / "template" / name).read_bytes(), name
+    assert agents.endswith(DECISIONS + PROJECT_PART), agents[-300:]
+    run("rumdl", "check", "--deny-config-warnings", "--no-cache", "AGENTS.md", cwd=project)
+
+
+def test_adr_toggle(tmp_path: Path):
+    """An update with adr=true adds docs/adr/; one with adr=false removes the files of the template,
+    edited ones too, and keeps the ADRs of the project."""
     template = copy_template(tmp_path / "template")
-    assert not (template / FRAGMENT).exists(), f"drop {FRAGMENT} from this test"
-    run("copier", "copy", "--quiet", "--defaults", str(template), str(tmp_path / "plain"))
-    plain = (tmp_path / "plain" / "AGENTS.md").read_text(encoding="utf-8")
-    assert plain.endswith(".\n" + PROJECT_PART) and "{%" not in plain, plain[-200:]
+    project = tmp_path / "project"
+    run("copier", "copy", "--quiet", "--defaults", str(template), str(project))
+    git_commit_all(project, "init")
+    release(template, "v0.0.2")
+    run("copier", "update", "--quiet", "--defaults", "--data", "adr=true", cwd=project)
+    _no_leftovers(project)
+    assert _adr_files(project) == ADR_FILES
+    assert (project / "AGENTS.md").read_text(encoding="utf-8").endswith(DECISIONS + PROJECT_PART)
 
-    (template / FRAGMENT).write_text("\n## Extra\n\nA rule for {{ project_slug }}.\n\n", encoding="utf-8")
-    release(template, "v0.0.2", "add the fragment")
-    run("copier", "copy", "--quiet", "--defaults", str(template), str(tmp_path / "extended"))
-    extended = (tmp_path / "extended" / "AGENTS.md").read_text(encoding="utf-8")
-    head = plain.removesuffix(PROJECT_PART)
-    assert extended == head + "\n## Extra\n\nA rule for my-project.\n" + PROJECT_PART
-    assert not (tmp_path / "extended" / FRAGMENT).exists()
-    run("rumdl", "check", "--deny-config-warnings", "--no-cache", "AGENTS.md", cwd=tmp_path / "extended")
+    with (project / "docs" / "adr" / "README.md").open("a", encoding="utf-8") as f:
+        f.write("\nA note of the project.\n")
+    (project / "docs" / "adr" / "0001-own.md").write_text("# 0001. A decision of the project\n", encoding="utf-8")
+    run("git", "add", "-A", cwd=project)
+    run("git", "commit", "-qm", "adr", cwd=project)
+    release(template, "v0.0.3")
+    run("copier", "update", "--quiet", "--defaults", "--data", "adr=false", cwd=project)
+    _no_leftovers(project)
+    assert _adr_files(project) == ["docs/adr/0001-own.md"]
+    assert "## Decisions" not in (project / "AGENTS.md").read_text(encoding="utf-8")
 
 
 def _replace(path: Path, old: str, new: str) -> None:
@@ -117,7 +154,7 @@ def test_project_parts_update(tmp_path: Path):
     development = (project / "DEVELOPMENT.md").read_text(encoding="utf-8")
     git_commit_all(project, "init")
 
-    _replace(template / "template" / "AGENTS.md.jinja", "by hand.\n{%- set extra", "by hand. A new rule.\n{%- set extra")
+    _replace(template / "template" / "AGENTS.md.jinja", "by hand.\n{%- if adr", "by hand. A new rule.\n{%- if adr")
     _replace(template / "template" / "CONTRIBUTING.md.jinja", "belongs to the project.\n", "belongs to the project. A new rule.\n")
     _replace(template / "template" / "DEVELOPMENT.md", "# Development\n", "# Development notes\n")
     release(template, "v0.0.2", "change the text next to the project parts")

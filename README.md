@@ -22,13 +22,38 @@ cd my-project
 uvx copier@9.19.1 update --defaults
 ```
 
+## Questions
+
+Every question has a default, so `--defaults` keeps the answers of a project
+and gives a new question its default.
+
+| Question | Default | Gives the project |
+| --- | --- | --- |
+| `project_slug` | `my-project` | the name of the repository: a-z, 0-9 and hyphens |
+| `project_title` | `project_slug` | the heading of `README.md` and `CONTRIBUTING.md` |
+| `project_description` | empty | the sentence under the heading of `README.md` |
+| `owner_team` | `@microconsortium/templates` | the owner in `CODEOWNERS` |
+| `license` | `Apache-2.0` | `LICENSE`: Apache-2.0, MIT, or none without the file |
+| `adr` | `false` | architecture decision records: `docs/adr/` and the Decisions section of `AGENTS.md` |
+
+An update changes an answer with `--data`:
+
+```bash
+uvx copier@9.19.1 update --defaults --data adr=true   # adds docs/adr/
+uvx copier@9.19.1 update --defaults --data adr=false  # removes it
+```
+
+`adr=false` removes the three files of the template from `docs/adr/`:
+`0000-template.md`, `README.md` and `AGENTS.md`, also when the project changed
+them. The ADRs of the project stay; delete them by hand if they should go too.
+
 ## Who changes what
 
 | Files in a project | Changed by |
 | --- | --- |
 | `.copier-answers.yml` | `copier update` only |
-| `DEVELOPMENT.md`, the part under the `Project` heading of `AGENTS.md` and `CONTRIBUTING.md`, the words and paths at the end of `.typos.toml`, the vocabulary Repo of Vale, `.lycheeignore`, files the template does not ship | the project |
-| everything else the template ships: the configs, the hooks, `.mise.toml`, `CODEOWNERS`, `LICENSE`, `SECURITY.md`, the rest of `AGENTS.md` and `CONTRIBUTING.md` | the template team, through a merge request here |
+| `DEVELOPMENT.md`, the ADRs in `docs/adr/`, the part under the `Project` heading of `AGENTS.md` and `CONTRIBUTING.md`, the words and paths at the end of `.typos.toml`, the vocabulary Repo of Vale, `.lycheeignore`, files the template does not ship | the project |
+| everything else the template ships: the configs, the hooks, `.mise.toml`, `CODEOWNERS`, `LICENSE`, `SECURITY.md`, `0000-template.md`, `README.md` and `AGENTS.md` of `docs/adr/`, the rest of `AGENTS.md` and `CONTRIBUTING.md` | the template team, through a merge request here |
 
 ## Lint and tests
 
