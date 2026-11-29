@@ -29,22 +29,24 @@ typos and the style with Vale.
 
 ## Setup
 
-[mise](https://mise.jdx.dev) pins the tools in `.mise.toml`, which comes from
-the template, and installs them only from `mise.lock`. In a new project, and
-after a change to `.mise.toml`, `mise lock` writes it. `mise install` installs
+[mise](https://mise.jdx.dev) pins the base tools in `.mise.toml`, which comes
+from the template, and installs them only from `mise.lock`. Project tools and
+tasks go to `.config/mise/conf.d/project.toml`. In a new project, and after a
+change to either config, `mise lock` writes the locks. `mise install` installs
 the tools, the packages of `package.json` and the git hooks; its first run
 writes `bun.lock`. `mise lock` also locks Copier and its Python dependencies in
-`.mise/locks/`. Commit `mise.lock`, `.mise/locks/` and `bun.lock`:
+`.mise/locks/`. Commit `mise.lock`, `.mise/locks/`, `bun.lock` and, when the
+project config adds tools, `.config/mise/mise.lock`:
 
 ```bash
-mise lock  # in a new project or after a change to .mise.toml
+mise lock  # in a new project or after a change to a mise config
 mise install
 ```
 
-The `pre-commit` hook checks that `mise.lock` covers `.mise.toml`, runs the
-checks below on the Markdown, the YAML and the agent files of a commit and
-fixes only typos with one correction. Local hook overrides go to
-`.lefthook-local.yml`.
+The `pre-commit` hook checks the mise locks, rejected update hunks and conflict
+markers, runs the checks below on the Markdown, the YAML and the agent files of
+a commit and fixes only typos with one correction. Project jobs go to
+`.lefthook/project.yml`; local hook overrides go to `.lefthook-local.yml`.
 
 ## Lint
 
@@ -72,9 +74,9 @@ by itself, such as `mise run lint:rumdl`; `lint` and `fmt` run all of them.
   Markdown.
 - **Prose**: Vale, on the tracked Markdown, by `.vale.ini` and the packages
   `vale sync` downloads. Wrong terms and repeated words are errors and block
-  the `pre-push` hook; the rest only shows.
-  Words go to `.vale/styles/config/vocabularies/Repo/accept.txt`, an exception
-  to `.vale.ini` with its reason.
+  the `pre-push` hook; the rest only shows. Project words go to
+  `.vale/styles/config/vocabularies/Project/accept.txt`; the Base vocabulary
+  and the rules belong to the template.
 - **Links**: lychee, on the web links of the tracked Markdown, by
   `lychee.toml`; it needs the network. The `pre-push` hook checks the pushed
   Markdown; offline, push with `LEFTHOOK_EXCLUDE=lychee`. Local links and
@@ -91,9 +93,9 @@ by itself, such as `mise run lint:rumdl`; `lint` and `fmt` run all of them.
   `.template-manifest.toml`. It needs access to the template repository and
   does not run in the `pre-commit` hook.
 
-The rules come from the template: a lasting exception goes there, not here;
-`.typos.toml`, `.vale.ini`, the vocabulary Repo and `.lycheeignore` belong to
-this project.
+The lasting rule changes come from the template. `.typos.toml`, `.gitignore`,
+`package.json`, the Project vocabulary and `.lycheeignore` belong to this
+project.
 
 ## Template updates
 
@@ -103,11 +105,23 @@ path to `managed`, `reference`, `composite`, `migrated` or `seed`. Change
 managed files in the template repository, not here; `lint:template` catches
 local edits.
 
+```bash
+mise x -- copier update --defaults --trust --conflict rej
+```
+
+`--trust` runs migrations. An unaccepted hunk leaves the file valid and writes
+`<file>.rej`; resolve it before committing. The `pre-commit` hook rejects
+tracked or staged `.rej` files and conflict markers.
+
 `AGENTS.md` and this file end with a part of the project, under the comment of
-the `Project` heading: the project writes only there, and updates never change
-it. `README.md`, `DEVELOPMENT.md` and `docs/adr/**` are seeds: updates leave
-them unchanged and do not restore them after deletion. Use
-`copier recopy --overwrite` to create a seed again.
+the `Project` heading. `CODEOWNERS` has the same rule below `# Project`.
+Project mise settings go to `.config/mise/conf.d/project.toml`, lefthook jobs
+to `.lefthook/project.yml`, and Vale words to the Project vocabulary.
+`README.md`, `DEVELOPMENT.md`, `docs/adr/**`, the mise project config and the
+Project vocabulary are seeds: updates leave them unchanged and do not restore
+them after deletion. Use `copier recopy --overwrite` to create a seed again.
+`package.json`, `.typos.toml` and `.gitignore` are migrated: the project owns
+them, and template changes arrive only through migrations.
 
 ## Project
 

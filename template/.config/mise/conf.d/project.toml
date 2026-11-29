@@ -1,0 +1,5 @@
+# Tools and tasks of this project; mise merges them with the base .mise.toml.
+# After a change, run `mise lock` and commit .config/mise/mise.lock too.
+[tools]
+
+[tasks]

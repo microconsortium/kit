@@ -14,7 +14,7 @@ def _no_leftovers(project: Path) -> None:
     """No .rej files and no conflict markers in a project."""
     files = [p for p in project.rglob("*") if p.is_file() and ".git" not in p.parts]
     assert not [p for p in files if p.suffix == ".rej"], ".rej files after the update"
-    conflicts = [p for p in files if "<<<<<<<" in p.read_text(encoding="utf-8", errors="ignore")]
+    conflicts = [p for p in files if re.search(r"(?m)^(?:<<<<<<< |>>>>>>> )", p.read_text(encoding="utf-8", errors="ignore"))]
     assert not conflicts, f"conflict markers after the update: {conflicts}"
 
 
@@ -141,8 +141,7 @@ def _replace(path: Path, old: str, new: str) -> None:
 
 
 def test_project_parts_update(tmp_path: Path):
-    """A project keeps its parts of AGENTS.md, CONTRIBUTING.md and DEVELOPMENT.md through an update
-    that changes the template text right above them."""
+    """Every composite mechanism keeps the project part when the base changes."""
     template = copy_template(tmp_path / "template")
     project = tmp_path / "project"
     run("copier", "copy", "--quiet", "--defaults", str(template), str(project))
@@ -151,19 +150,80 @@ def test_project_parts_update(tmp_path: Path):
         with (project / name).open("a", encoding="utf-8") as f:
             f.write(text)
     development = (project / "DEVELOPMENT.md").read_text(encoding="utf-8")
+    with (project / "CODEOWNERS").open("a", encoding="utf-8") as stream:
+        stream.write("docs/ @project\n")
+    with (project / ".config/mise/conf.d/project.toml").open("a", encoding="utf-8") as stream:
+        stream.write('[tasks.project-check]\ndescription = "Check the project"\nrun = "true"\n')
+    (project / ".lefthook").mkdir()
+    (project / ".lefthook/project.yml").write_text(
+        'pre-commit:\n  jobs:\n    - name: project\n      run: "true"\n', encoding="utf-8",
+    )
+    with (project / ".vale/styles/config/vocabularies/Project/accept.txt").open("a", encoding="utf-8") as stream:
+        stream.write("Projectcoin\n")
     git_commit_all(project, "init")
 
     _replace(template / "template" / "AGENTS.md.jinja", "by hand.\n{%- if adr", "by hand. A new rule.\n{%- if adr")
     _replace(template / "template" / "CONTRIBUTING.md.jinja", "to create a seed again.\n", "to create a seed again. A new rule.\n")
     _replace(template / "template" / "DEVELOPMENT.md", "# Development\n", "# Development notes\n")
-    release(template, "v0.0.2", "change the text next to the project parts")
-    run("copier", "update", "--quiet", "--defaults", cwd=project)
+    _replace(template / "template" / "CODEOWNERS.jinja", "Who approves changes", "Who must approve changes")
+    _replace(template / "template" / ".mise.toml", "Lint Markdown with rumdl", "Lint project Markdown with rumdl")
+    _replace(template / "template" / ".lefthook.yml", "# A hook fails", "# The base hook fails")
+    with (template / "template/.vale/styles/config/vocabularies/Base/accept.txt").open("a", encoding="utf-8") as stream:
+        stream.write("Basecoin\n")
+    release(template, "v0.0.2", "change the base of every composite file")
+    run("copier", "update", "--quiet", "--defaults", "--trust", "--conflict", "rej", cwd=project)
 
     _no_leftovers(project)
     for name in ("AGENTS.md", "CONTRIBUTING.md"):
         text = (project / name).read_text(encoding="utf-8")
         assert "A new rule." in text and text.endswith(PROJECT_PART + own[name]), f"{name}: {text[-300:]}"
     assert (project / "DEVELOPMENT.md").read_text(encoding="utf-8") == development
+    assert "Who must approve changes" in (project / "CODEOWNERS").read_text(encoding="utf-8")
+    assert (project / "CODEOWNERS").read_text(encoding="utf-8").endswith("# Project\ndocs/ @project\n")
+    assert "Lint project Markdown with rumdl" in (project / ".mise.toml").read_text(encoding="utf-8")
+    assert '[tasks.project-check]' in (project / ".config/mise/conf.d/project.toml").read_text(encoding="utf-8")
+    assert "The base hook fails" in (project / ".lefthook.yml").read_text(encoding="utf-8")
+    assert "name: project" in (project / ".lefthook/project.yml").read_text(encoding="utf-8")
+    assert "Basecoin" in (project / ".vale/styles/config/vocabularies/Base/accept.txt").read_text(encoding="utf-8")
+    assert "Projectcoin" in (project / ".vale/styles/config/vocabularies/Project/accept.txt").read_text(encoding="utf-8")
+    run("mise", "tasks", "validate", cwd=project, env={"MISE_TRUSTED_CONFIG_PATHS": str(project)})
+    run("lefthook", "validate", cwd=project)
+
+
+def test_migrations_from_previous_tag(tmp_path: Path):
+    """The ownership migrations preserve project edits, and a second update is clean."""
+    previous = last_tag()
+    if not previous:
+        pytest.skip("no previous tag")
+    template = copy_template(tmp_path / "template", tag="v0.7.0")
+    run("git", "fetch", "-q", str(ROOT), f"refs/tags/{previous}:refs/tags/{previous}", cwd=template)
+    project = render_project(tmp_path / "project", previous, src=template)
+    with (project / ".vale/styles/config/vocabularies/Repo/accept.txt").open("a", encoding="utf-8") as stream:
+        stream.write("Projectcoin\n")
+    with (project / "CODEOWNERS").open("a", encoding="utf-8") as stream:
+        stream.write("docs/ @project\n")
+    package = project / "package.json"
+    package.write_text(json.dumps({**json.loads(package.read_text(encoding="utf-8")), "project": True}, indent=2) + "\n", encoding="utf-8")
+    for name in (".typos.toml", ".gitignore"):
+        with (project / name).open("a", encoding="utf-8") as stream:
+            stream.write("# A project edit\n")
+    git_commit_all(project, f"from tpl-generic {previous}")
+
+    run("copier", "update", "--quiet", "--defaults", "--trust", "--conflict", "rej", "--vcs-ref", "HEAD", cwd=project)
+    _no_leftovers(project)
+    assert not (project / ".vale/styles/config/vocabularies/Repo").exists()
+    assert "Projectcoin" in (project / ".vale/styles/config/vocabularies/Project/accept.txt").read_text(encoding="utf-8")
+    assert (project / "CODEOWNERS").read_text(encoding="utf-8").endswith("# Project\ndocs/ @project\n")
+    for name in (".gitignore", ".typos.toml"):
+        assert "# A project edit" in (project / name).read_text(encoding="utf-8")
+    assert json.loads(package.read_text(encoding="utf-8"))["project"] is True
+    for rule in ("Base", "Project"):
+        assert f"!/.vale/styles/config/vocabularies/{rule}/" in (project / ".gitignore").read_text(encoding="utf-8")
+
+    run("git", "add", "-A", cwd=project)
+    run("git", "commit", "-qm", "update", cwd=project)
+    run("copier", "update", "--quiet", "--defaults", "--trust", "--conflict", "rej", "--vcs-ref", "HEAD", cwd=project)
+    assert run("git", "status", "--porcelain", cwd=project) == ""
 
 
 def test_project_update(tmp_path: Path, sample: str):
@@ -254,6 +314,38 @@ def test_generated_tooling(tmp_path: Path, sample: str):
     run("mise", "tasks", "validate", cwd=project, env=trust)
     run("mise", "lock", "--check", cwd=project, env=trust)
     run("lefthook", "validate", cwd=project)
+
+
+def test_rejected_update_files(tmp_path: Path):
+    """The rej hook rejects .rej files and markers in the worktree or index."""
+    project = render_project(tmp_path / "project")
+    git_commit_all(project, "init")
+    lock_like_root(project)
+    trust = {"MISE_TRUSTED_CONFIG_PATHS": str(project)}
+    run("mise", "run", "lint:rej", cwd=project, env=trust)
+
+    rejected = project / "update.rej"
+    rejected.write_text("rejected hunk\n", encoding="utf-8")
+    run("git", "add", "update.rej", cwd=project)
+    result = subprocess.run(
+        ["lefthook", "run", "pre-commit", "--job", "rej", "--force", "--no-auto-install"],
+        cwd=project, env={**GIT_ENV, **trust}, text=True, capture_output=True,
+    )
+    assert result.returncode != 0 and "Tracked or staged rejected hunks" in result.stdout + result.stderr
+    run("git", "rm", "-qf", "update.rej", cwd=project)
+
+    for staged in (False, True):
+        with (project / "README.md").open("a", encoding="utf-8") as stream:
+            stream.write("<<<<<<< before updating\n")
+        if staged:
+            run("git", "add", "README.md", cwd=project)
+            run("git", "restore", "--worktree", "README.md", cwd=project)
+        result = subprocess.run(
+            ["mise", "run", "lint:rej"], cwd=project, env={**GIT_ENV, **trust},
+            text=True, capture_output=True,
+        )
+        assert result.returncode != 0 and "<<<<<<< before updating" in result.stdout
+        run("git", "restore", "--staged", "--worktree", "README.md", cwd=project)
 
 
 def test_generated_packages_match_root():

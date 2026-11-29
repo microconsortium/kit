@@ -11,6 +11,10 @@ assert_lefthook_installed: true
 pre-commit:
   parallel: true
   jobs:
+    # An unfinished update cannot be committed: rejected hunks and conflict
+    # markers in tracked or staged files fail this job.
+    - name: rej
+      run: mise run lint:rej
     # mise.lock covers every tool and platform of .mise.toml; works offline.
     - name: mise-lock
       glob: [.mise.toml, mise.lock]

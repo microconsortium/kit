@@ -1,8 +1,10 @@
 #:schema https://mise.jdx.dev/schema/mise.json
-# Managed by tpl-generic: change it there. Tools, settings and tasks of mise.
+# Managed by tpl-generic: change it there. Base tools, settings and tasks of mise.
+# Project tools and tasks go to .config/mise/conf.d/project.toml.
 # `mise install` sets up the tools, the packages and the git hooks, and writes
 # bun.lock on its first run. In a new repository, or after a change here, run
-# `mise lock` first: it writes mise.lock and .mise/locks. Commit the lock files.
+# `mise lock` first: it writes mise.lock and .mise/locks. Commit the lock files,
+# including .config/mise/mise.lock when the project config adds tools.
 min_version = "2026.11.12"  # older mise refuses this file
 
 # Exact versions; the prefix names the mise backend that installs the tool.
@@ -50,6 +52,30 @@ depends = ["lint:*"]  # every lint:<tool> task, a new one included
 [tasks.fmt]
 description = "Fix what the tools can fix in Markdown, YAML and spelling"
 depends = ["fmt:*"]  # every fmt:<tool> task, a new one included
+
+[tasks."lint:rej"]
+description = "Lint rejected hunks and conflict markers with git"
+run = '''
+status=0
+rejected="$(git ls-files --cached -- '*.rej')"
+if [ -n "$rejected" ]; then
+  printf 'Tracked or staged rejected hunks:\n%s\n' "$rejected" >&2
+  status=1
+fi
+markers() {
+  git grep -n -E "$@" -e '^(<<<<<<< |>>>>>>> )' -- .
+  code=$?
+  if [ "$code" -gt 1 ]; then
+    return "$code"
+  fi
+  if [ "$code" -eq 0 ]; then
+    status=1
+  fi
+}
+markers || exit $?
+markers --cached || exit $?
+exit "$status"
+'''
 
 [tasks."lint:rumdl"]
 description = "Lint Markdown with rumdl"

@@ -19,7 +19,10 @@
 "CODEOWNERS" = "composite"
 ".mise.toml" = "composite"
 ".lefthook.yml" = "composite"
-".vale/styles/config/vocabularies/**" = "composite"
+".vale/styles/config/vocabularies/Base/accept.txt" = "managed"
+
+".config/mise/conf.d/project.toml" = "seed"
+".vale/styles/config/vocabularies/Project/accept.txt" = "seed"
 
 "package.json" = "migrated"
 ".typos.toml" = "migrated"

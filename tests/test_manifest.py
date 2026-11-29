@@ -38,13 +38,13 @@ def test_manifest_complete(tmp_path: Path):
     assert set(owners) == rendered - SERVICE_FILES
 
 
-def test_seed_exclusions_match_manifest():
-    """The update exclusions are exactly the seed paths of the manifest."""
+def test_update_exclusions_match_manifest():
+    """The update exclusions are exactly the seed and migrated paths of the manifest."""
     config = yaml.safe_load((ROOT / "copier.yml").read_text(encoding="utf-8"))
     update = re.compile(r"\{% if _copier_operation == 'update' %}/(.*)\{% endif %}")
     excluded = {match[1] for entry in config["_exclude"] if (match := update.fullmatch(entry))}
-    seeds = {pattern for pattern, kind in _paths().items() if kind == "seed"}
-    assert excluded == seeds
+    project_owned = {pattern for pattern, kind in _paths().items() if kind in {"seed", "migrated"}}
+    assert excluded == project_owned
 
 
 def test_seed_untouched(tmp_path: Path):

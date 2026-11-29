@@ -56,22 +56,24 @@ classes: only Copier changes it. Why the manifest:
   `_src_path` and `_commit` of the project and diffs every managed path. It
   needs access to that repository, belongs to `lint`, and does not run in the
   `pre-commit` hook. Why managed files: [ADR 0005](docs/adr/0005-managed.md).
-- Seed paths have `_exclude` entries guarded by
-  `_copier_operation == 'update'`; `test_seed_exclusions_match_manifest` keeps
-  that list equal to the manifest. An update neither changes nor restores a
-  seed: deleting one is an opt-out. `copier recopy --overwrite` creates it
-  again. Why seeds: [ADR 0008](docs/adr/0008-seed.md).
+- Seed and migrated paths have `_exclude` entries guarded by
+  `_copier_operation == 'update'`;
+  `test_update_exclusions_match_manifest` keeps that list equal to the manifest.
+- An update neither changes nor restores a seed: deleting one is an opt-out.
+  `copier recopy --overwrite` creates it again. Why seeds:
+  [ADR 0008](docs/adr/0008-seed.md).
+- `package.json`, `.typos.toml` and `.gitignore` are migrated. After creation,
+  only the project and the migrations of the template change them. Why migrated
+  files: [ADR 0009](docs/adr/0009-migrated.md).
 - No reference files exist yet. Move content to an external versioned
   artifact when it has a second consumer, such as a stack; update the version
   of its reference by hand. Why references: [ADR 0006](docs/adr/0006-reference.md).
-- A project owns the end of `AGENTS.md` and of `CONTRIBUTING.md`, under the
-  comment of their last heading, `Project`. Template text goes above that
-  heading: a change next to it would conflict with the part of the project.
 - `mise.lock`, its native dependency locks in `.mise/locks/`, and `bun.lock`
   are not shipped: `mise lock` and the first `mise install` write them, and the
-  project commits them. Installs read `mise.lock` and never change it
-  (`[tool_config] locked = true`); the `pre-commit` hook runs
-  `mise lock --check`.
+  project commits them. A tool in `.config/mise/conf.d/project.toml` adds
+  `.config/mise/mise.lock`, which the project commits too. Installs read the
+  locks and never change them (`[tool_config] locked = true`); the `pre-commit`
+  hook runs `mise lock --check`.
 - The shared configs of the root, `.agnix.toml`, `.yamlfmt.yml`,
   `.yamllint.yml`, `.typos.toml`, `lychee.toml`, `.commitlintrc.mjs` and
   `package.json`, are symlinks to `template/`: the template lints itself with
@@ -85,6 +87,52 @@ classes: only Copier changes it. Why the manifest:
   `README.md`. The one other exception is the mise backend of agnix in
   `.mise.toml`, `github:agent-sh/agnix`: it names where the tool comes from,
   not the host of the repository.
+
+### Composite files
+
+The template owns the base and the project owns the separate part. An include
+mechanism of the tool is preferred; a marker heading is used where the format
+has no include.
+
+| Base of the template | Part of the project |
+| --- | --- |
+| `AGENTS.md`, `CONTRIBUTING.md` above `## Project` | below the comment of `## Project` |
+| `CODEOWNERS` above `# Project` | below `# Project` |
+| `.mise.toml` | `.config/mise/conf.d/project.toml`, a seed; `mise lock` locks both configs |
+| `.lefthook.yml` with `extends:` | `.lefthook/project.yml`, optional; a missing file is valid |
+| `.vale/styles/config/vocabularies/Base/accept.txt` | `.vale/styles/config/vocabularies/Project/accept.txt`, a seed; `.vale.ini` enables both |
+
+`test_project_parts_update` changes every base and checks that the project part
+survives without a conflict or `.rej`. Template text goes above a marker: a
+change next to it can still conflict with the part of the project. Why composite
+files: [ADR 0007](docs/adr/0007-composite.md).
+
+### Migrations
+
+`_migrations` in `copier.yml` runs scripts from `copier/migrations/` with
+`{{ _copier_python }}` and the new template checkout. Every entry has the
+version of the release that introduces it. Migrations run before and after the
+merge as needed: an ownership split saves the project lines before Copier
+applies the update and restores them afterwards.
+
+- Use only the Python standard library: a project has no Python packages.
+- Make every migration idempotent and tolerant of any file state. Add what is
+  missing; if existing content differs, warn on stderr and do not fail.
+- Change `package.json` through `json`, keeping an indent of 2 and a final
+  newline. Change `.typos.toml` and `.gitignore` line by line, adding a line
+  only when absent; never rewrite the whole TOML file.
+- Exclude migrated paths under `update`, like seeds. After this transition,
+  the template changes them only through a new migration.
+
+Update commands use `--trust`, since migrations are code, and `--conflict rej`,
+which keeps the file valid and leaves an unaccepted hunk in `<file>.rej`:
+
+```bash
+mise x -- copier update --defaults --trust --conflict rej
+```
+
+`lint:rej` and its `pre-commit` job reject tracked or staged `.rej` files and
+lines starting with `<<<<<<<` or `>>>>>>>` in both the worktree and index.
 
 ## Setup
 
@@ -126,10 +174,13 @@ temporary git repository.
 | `test_project_license_update` | a `LICENSE` lost on an update, or kept after a switch to `none` |
 | `test_adr_option` | a project that gets `docs/adr/` or the Decisions section of `AGENTS.md` without `adr=true`, or misses them, a copy of the template files and the section right above the `Project` heading, with it |
 | `test_adr_toggle` | a recopy with `adr=true` that misses `docs/adr/`; an update with `adr=false` that removes a seed file or keeps the Decisions section of `AGENTS.md` |
-| `test_project_parts_update` | a conflict, a `.rej` file or a lost line when a project with its own text in `AGENTS.md`, `CONTRIBUTING.md` and `DEVELOPMENT.md` updates to a template that changed the text next to it |
+| `test_project_parts_update` | a conflict, `.rej` or lost project part when the base of any composite mechanism changes: Markdown, CODEOWNERS, mise, lefthook or Vale |
+| `test_migrations_from_previous_tag` | lost project words, CODEOWNERS or migrated-file edits on an update from the previous tag to `v0.7.0`; a dirty second update |
 | `test_project_update` | conflicts and `.rej` files when a project of the previous tag updates to the working tree. Skipped before the first tag |
-| `test_manifest_complete`, `test_seed_exclusions_match_manifest` | a rendered path without exactly one class, a manifest key without a file, an unknown class, or update exclusions different from the seed paths |
+| `test_manifest_complete`, `test_update_exclusions_match_manifest` | a rendered path without exactly one class, a manifest key without a file, an unknown class, or update exclusions different from the seed and migrated paths |
 | `test_seed_untouched` | a change to any edited seed file when a project of the previous tag updates to the working tree |
+| `test_rejected_update_files` | the `rej` hook passing a clean project or missing a staged `.rej`, a worktree conflict marker or an index-only conflict marker |
+| `test_real_project_update` | `.rej` files or invalid migrated mise and lefthook configs after updating a `main` clone from `tests/data/real-projects.txt`; needs the network and SSH access |
 | `test_managed_lint` | `lint:template` failing on a clean project, passing after a managed-file edit, or not showing its diff |
 | `test_markdown_lint` | rendered project Markdown that breaks the rules of `template/.rumdl.toml`, also from `.md.jinja` files |
 | `test_yaml_lint` | rendered project YAML that `yamlfmt -lint` or `yamllint --strict` rejects; configs that are not regular files after a render |
@@ -173,9 +224,10 @@ and in the projects:
   <tool>`, so `mise tasks` shows it to someone who does not know the tool.
 - `lint` and `fmt` depend on `lint:*` and `fmt:*`: a new task joins them
   without an edit, also one from `.config/mise/conf.d/`.
-- `lint:template` is the exception named for what it checks: it uses Copier to
-  compare managed files with the pinned template and needs access to its
-  repository. It has no `fmt` counterpart and is not in the `pre-commit` hook.
+- `lint:template` and `lint:rej` are exceptions named for what they check.
+  `lint:template` uses Copier to compare managed files with the pinned template,
+  needs access to its repository and is not in the `pre-commit` hook. `lint:rej`
+  uses git to find unfinished update hunks and runs in `pre-commit`.
 - A git hook job that runs a task has the name of its tool, so
   `LEFTHOOK_EXCLUDE=<tool>` skips it.
 
@@ -246,9 +298,10 @@ it.
 ## Spelling
 
 [typos](https://github.com/crate-ci/typos) 1.52.2 checks the spelling of every
-tracked file here and in the projects, file names included. The rules are in
-`template/.typos.toml.jinja`; a project adds its words and paths at the end.
-`.typos.toml` here is a symlink to it.
+tracked file here and in the projects, file names included. The initial rules
+are in `template/.typos.toml.jinja`; the rendered file is migrated, so the
+project owns it and template changes arrive through migrations. `.typos.toml`
+here is a symlink to the template source.
 
 ```bash
 mise run lint:typos  # all tracked files
@@ -272,7 +325,8 @@ in the projects and the commit messages, with the same rules:
 
 | Path | Content |
 | --- | --- |
-| `template/.vale.ini`, `template/.vale/styles/config/vocabularies/Repo/` | the rules and the starting words of a project, which owns the words |
+| `template/.vale.ini`, `template/.vale/styles/config/vocabularies/Base/` | the rules and the base words owned by the template |
+| `template/.vale/styles/config/vocabularies/Project/` | the seed vocabulary owned by the project |
 | `.vale.ini`, `.vale/styles/config/vocabularies/Template/` | the same rules and the words of this repository |
 
 ```bash
@@ -475,9 +529,10 @@ The rules above, the list of types included, live in
 [`.commitlintrc.mjs`](.commitlintrc.mjs). They run in the `commit-msg`
 git hook of [`.lefthook.yml`](.lefthook.yml); `mise install` installs
 commitlint and the hooks, and lefthook updates the hooks itself when the file
-changes. The `pre-commit` hook there runs `mise run lint:rumdl` when a commit
-touches Markdown or a `.rumdl.toml`, `mise run lint:yamllint` when it touches
-YAML, `mise run lint:agnix` on every commit, fixes the typos of the staged
-files and checks with `mise lock --check` that `mise.lock` covers `.mise.toml`.
+changes. The `pre-commit` hook there runs `lint:rej` and `lint:agnix` on every
+commit, `mise run lint:rumdl` when a commit touches Markdown or a
+`.rumdl.toml`, `mise run lint:yamllint` when it touches YAML, fixes the typos
+of the staged files and checks with `mise lock --check` that the mise locks
+cover the configs.
 The `pre-push` hook checks the pushed Markdown with Vale and its web links with
 lychee.

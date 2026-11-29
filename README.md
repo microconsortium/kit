@@ -19,8 +19,13 @@ uv run --locked copier copy \
 
 ```bash
 cd my-project
-mise x -- copier update --defaults
+mise x -- copier update --defaults --trust --conflict rej
 ```
+
+`--trust` runs the template migrations. With `--conflict rej`, an unaccepted
+hunk leaves the file valid and writes the hunk to `<file>.rej`. Resolve it
+before committing: the `pre-commit` hook rejects tracked or staged `.rej` files
+and conflict markers.
 
 ## Questions
 
@@ -42,7 +47,7 @@ not create or restore seeds. `adr=false` removes the Decisions section of
 
 ```bash
 mise x -- copier recopy --overwrite --defaults --data adr=true
-mise x -- copier update --defaults --data adr=false
+mise x -- copier update --defaults --trust --conflict rej --data adr=false
 ```
 
 Delete the ADRs by hand if they should go too.
@@ -55,9 +60,13 @@ file `.copier-answers.yml`. The classes and their owners are in
 [CONTRIBUTING.md](CONTRIBUTING.md#file-ownership).
 
 `README.md`, `DEVELOPMENT.md` and `docs/adr/**` are seeds: an update neither
-changes them nor restores them after deletion. Deleting a seed is an opt-out;
-`copier recopy --overwrite` creates it again. `mise run lint:template` diffs
-managed files against the template version pinned in `.copier-answers.yml`.
+changes them nor restores them after deletion. The project settings
+`.config/mise/conf.d/project.toml` and the Project Vale vocabulary are seeds
+too. Deleting a seed is an opt-out; `copier recopy --overwrite` creates it
+again. `package.json`, `.typos.toml` and `.gitignore` are migrated: the project
+owns them after creation, and later template changes arrive through
+migrations. `mise run lint:template` diffs managed files against the template
+version pinned in `.copier-answers.yml`.
 
 ## Lint and tests
 
@@ -65,8 +74,8 @@ managed files against the template version pinned in `.copier-answers.yml`.
 `mise install` sets them up with the packages of `package.json` and the git
 hooks; its first run writes `bun.lock`. Copier is pinned in both `mise.lock`
 and `uv.lock`; pytest and yamllint come from `uv.lock`. The `pre-commit` hook
-checks that `mise.lock` covers `.mise.toml`,
-runs `lint` on a commit and fixes its typos, the `commit-msg` hook checks the
+checks that the mise locks cover the configs, rejects unfinished update hunks,
+runs the lint on a commit and fixes its typos, the `commit-msg` hook checks the
 message with typos, Vale and commitlint by the rules of
 `.commitlintrc.mjs`, the `pre-push` hook the pushed Markdown with Vale and
 its web links with lychee.

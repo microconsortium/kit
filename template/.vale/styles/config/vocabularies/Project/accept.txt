@@ -1,0 +1,1 @@
+# Project words, one case-sensitive regular expression per line.

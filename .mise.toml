@@ -68,6 +68,30 @@ depends = ["lint:*"]  # every lint:<tool> task, a new one included
 description = "Fix what the tools can fix in Markdown, YAML and spelling"
 depends = ["fmt:*"]  # every fmt:<tool> task, a new one included
 
+[tasks."lint:rej"]
+description = "Lint rejected hunks and conflict markers with git"
+run = '''
+status=0
+rejected="$(git ls-files --cached -- '*.rej')"
+if [ -n "$rejected" ]; then
+  printf 'Tracked or staged rejected hunks:\n%s\n' "$rejected" >&2
+  status=1
+fi
+markers() {
+  git grep -n -E "$@" -e '^(<<<<<<< |>>>>>>> )' -- .
+  code=$?
+  if [ "$code" -gt 1 ]; then
+    return "$code"
+  fi
+  if [ "$code" -eq 0 ]; then
+    status=1
+  fi
+}
+markers || exit $?
+markers --cached || exit $?
+exit "$status"
+'''
+
 [tasks."lint:rumdl"]
 description = "Lint Markdown with rumdl"
 run = "git ls-files -z -- '*.md' | xargs -0 rumdl check --deny-config-warnings"

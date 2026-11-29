@@ -1,7 +1,10 @@
 ---
-# Managed by tpl-generic: change it there. Git hooks of lefthook, installed by
-# `mise install`; local overrides go to .lefthook-local.yml.
+# Managed by tpl-generic: change it there. Base git hooks of lefthook, installed
+# by `mise install`; project jobs go to .lefthook/project.yml, local overrides to
+# .lefthook-local.yml. Both files are optional.
 min_version: 2.2.2
+extends:
+  - .lefthook/project.yml
 # A hook fails instead of passing silently when lefthook is missing.
 assert_lefthook_installed: true
 
@@ -11,9 +14,13 @@ assert_lefthook_installed: true
 pre-commit:
   parallel: true
   jobs:
-    # mise.lock covers every tool and platform of .mise.toml; works offline.
+    # An unfinished update cannot be committed: rejected hunks and conflict
+    # markers in tracked or staged files fail this job.
+    - name: rej
+      run: mise run lint:rej
+    # The mise locks cover every tool and platform of both configs; works offline.
     - name: mise-lock
-      glob: [.mise.toml, mise.lock]
+      glob: [.mise.toml, mise.lock, .config/mise/conf.d/project.toml, .config/mise/mise.lock]
       run: mise lock --check
     # The rules of .rumdl.toml.
     - name: rumdl

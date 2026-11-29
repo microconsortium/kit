@@ -13,10 +13,12 @@ node_modules/
 # Editor and macOS files.
 .idea/
 .DS_Store
-# Vale packages of `vale sync`; only the Repo vocabulary is tracked.
+# Vale packages of `vale sync`; only the vocabulary files are tracked.
 /.vale/styles/*
 !/.vale/styles/config/
 /.vale/styles/config/*
 !/.vale/styles/config/vocabularies/
 /.vale/styles/config/vocabularies/*
 !/.vale/styles/config/vocabularies/Repo/
+!/.vale/styles/config/vocabularies/Base/
+!/.vale/styles/config/vocabularies/Project/

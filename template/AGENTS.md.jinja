@@ -2,19 +2,20 @@
 
 ## Setup and checks
 
-`mise` pins the tools in `.mise.toml`. First-time setup is `mise install`: it
-installs the tools, the packages of `package.json` and the git hooks. Tools
-come only from `mise.lock`: in a new repository and after a change to
-`.mise.toml`, run `mise lock` and commit it with `.mise/locks/`. The
-`pre-commit` hook checks
-`mise.lock`, lints the agent files with agnix and fixes the typos of a commit,
-the `commit-msg` hook checks every commit message with typos, commitlint and
-Vale, the `pre-push` hook the pushed Markdown with Vale and its web links with
-lychee. Valid words that typos flags go to `.typos.toml`, those of Vale to
-`.vale/styles/config/vocabularies/Repo/accept.txt`, links that lychee cannot
-check to `.lycheeignore`. Run `mise run lint` before you hand over a change; it
-needs the network for the links. `mise run fmt` fixes what the tools can fix
-by themselves.
+`mise` pins the base tools in `.mise.toml`; a project adds its own in
+`.config/mise/conf.d/project.toml`. First-time setup is `mise install`: it
+installs the tools, the packages of `package.json` and the git hooks. In a new
+repository and after a change to either config, run `mise lock` and commit
+`mise.lock`, `.mise/locks/` and a project-config lock if it exists. The
+`pre-commit` hook checks the locks and rejected update hunks, lints the agent
+files with agnix and fixes the typos of a commit, the `commit-msg` hook checks
+every commit message with typos, commitlint and Vale, the `pre-push` hook the
+pushed Markdown with Vale and its web links with lychee. Valid words of the
+project go to `.vale/styles/config/vocabularies/Project/accept.txt`; Base
+belongs to the template. Valid words that typos flags go to `.typos.toml`,
+links that lychee cannot check to `.lycheeignore`. Run `mise run lint` before
+you hand over a change; it needs the network for the links. `mise run fmt`
+fixes what the tools can fix by themselves.
 
 ## Rules
 
@@ -26,7 +27,8 @@ to run and operate the project: `DEVELOPMENT.md`.
 Copier generates the project from the template in `_src_path` of
 `.copier-answers.yml`. `.template-manifest.toml` lists the class of every file:
 change managed files in the template repository, not here; `mise run
-lint:template` checks them. Never edit `.copier-answers.yml` by hand.
+lint:template` checks them. Update with `mise x -- copier update --defaults
+--trust --conflict rej`. Never edit `.copier-answers.yml` by hand.
 {%- if adr %}
 
 ## Decisions

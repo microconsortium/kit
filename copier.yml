@@ -22,10 +22,27 @@ _exclude:
   - "{% if license is defined and license == 'none' %}/LICENSE{% endif %}"
   # A project without ADRs gets no docs/adr/; the same guard for the old version.
   - "{% if adr is not defined or not adr %}/docs/adr{% endif %}"
-  # Seed paths of .template-manifest.toml: created once, then owned by the project.
+  # Seed and migrated paths of .template-manifest.toml: owned by the project.
+  - "{% if _copier_operation == 'update' %}/.config/mise/conf.d/project.toml{% endif %}"
+  - "{% if _copier_operation == 'update' %}/.vale/styles/config/vocabularies/Project/accept.txt{% endif %}"
   - "{% if _copier_operation == 'update' %}/README.md{% endif %}"
   - "{% if _copier_operation == 'update' %}/DEVELOPMENT.md{% endif %}"
   - "{% if _copier_operation == 'update' %}/docs/adr/**{% endif %}"
+  - "{% if _copier_operation == 'update' %}/package.json{% endif %}"
+  - "{% if _copier_operation == 'update' %}/.typos.toml{% endif %}"
+  - "{% if _copier_operation == 'update' %}/.gitignore{% endif %}"
+
+# Ownership migrations save project lines before the merge and restore them after.
+_migrations:
+  - version: v0.7.0
+    when: "{{ _stage in ['before', 'after'] }}"
+    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/split_vale_vocab.py"
+  - version: v0.7.0
+    when: "{{ _stage in ['before', 'after'] }}"
+    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/split_codeowners.py"
+  - version: v0.7.0
+    when: "{{ _stage in ['before', 'after'] }}"
+    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/split_project_parts.py"
 
 # The questions.
 project_slug:
