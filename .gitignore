@@ -13,8 +13,9 @@ node_modules/
 .venv/
 __pycache__/
 .pytest_cache/
-# Tools and cache of the CI jobs.
-.mise/
+# Tools and cache of the CI jobs; native dependency locks are committed.
+.mise/*
+!.mise/locks/
 # Vale packages of `vale sync`; only the Template vocabulary is tracked.
 /.vale/styles/*
 !/.vale/styles/config/

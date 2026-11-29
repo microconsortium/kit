@@ -7,10 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from conftest import GIT_ENV, ROOT, copy_template, git_commit_all, lock_like_root, release, render_project, run
-
-# Seed files of a project: an update never changes them; the same list as in copier.yml.
-SEEDS = ["DEVELOPMENT.md"]
+from conftest import GIT_ENV, ROOT, copy_template, git_commit_all, last_tag, lock_like_root, release, render_project, run
 
 
 def _no_leftovers(project: Path) -> None:
@@ -52,7 +49,9 @@ def test_project_license(tmp_path: Path, license_answer: str | None, first_line:
         assert not license_file.exists(), "LICENSE in a project without a license"
         return
     text = license_file.read_text(encoding="utf-8")
-    assert text.strip().splitlines()[0].strip() == first_line, text[:200]
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    assert lines[0] == "<!-- Managed by tpl-generic: change it there. -->", text[:200]
+    assert lines[1] == first_line, text[:200]
     assert "{%" not in text, text[:200]
     if first_line == "MIT License":
         assert "\nCopyright (c) microconsortium\n" in text, text[:200]
@@ -66,7 +65,7 @@ def test_project_license_update(tmp_path: Path):
     git_commit_all(project, "init")
     release(template, "v0.0.2")
     run("copier", "update", "--quiet", "--defaults", cwd=project)
-    assert (project / "LICENSE").read_text(encoding="utf-8").startswith("MIT License\n")
+    assert "\nMIT License\n" in (project / "LICENSE").read_text(encoding="utf-8")
     assert "\nlicense: MIT\n" in (project / ".copier-answers.yml").read_text(encoding="utf-8")
     run("git", "add", "-A", cwd=project)
     run("git", "commit", "-qm", "update", cwd=project)
@@ -110,14 +109,13 @@ def test_adr_option(tmp_path: Path, adr: str | None):
 
 
 def test_adr_toggle(tmp_path: Path):
-    """An update with adr=true adds docs/adr/; one with adr=false removes the files of the template,
-    edited ones too, and keeps the ADRs of the project."""
+    """A recopy with adr=true adds docs/adr/; an update with adr=false keeps its seed files."""
     template = copy_template(tmp_path / "template")
     project = tmp_path / "project"
     run("copier", "copy", "--quiet", "--defaults", str(template), str(project))
     git_commit_all(project, "init")
     release(template, "v0.0.2")
-    run("copier", "update", "--quiet", "--defaults", "--data", "adr=true", cwd=project)
+    run("copier", "recopy", "--quiet", "--overwrite", "--defaults", "--data", "adr=true", cwd=project)
     _no_leftovers(project)
     assert _adr_files(project) == ADR_FILES
     assert (project / "AGENTS.md").read_text(encoding="utf-8").endswith(DECISIONS + PROJECT_PART)
@@ -130,7 +128,8 @@ def test_adr_toggle(tmp_path: Path):
     release(template, "v0.0.3")
     run("copier", "update", "--quiet", "--defaults", "--data", "adr=false", cwd=project)
     _no_leftovers(project)
-    assert _adr_files(project) == ["docs/adr/0001-own.md"]
+    assert _adr_files(project) == sorted([*ADR_FILES, "docs/adr/0001-own.md"])
+    assert "A note of the project." in (project / "docs" / "adr" / "README.md").read_text(encoding="utf-8")
     assert "## Decisions" not in (project / "AGENTS.md").read_text(encoding="utf-8")
 
 
@@ -155,7 +154,7 @@ def test_project_parts_update(tmp_path: Path):
     git_commit_all(project, "init")
 
     _replace(template / "template" / "AGENTS.md.jinja", "by hand.\n{%- if adr", "by hand. A new rule.\n{%- if adr")
-    _replace(template / "template" / "CONTRIBUTING.md.jinja", "belongs to the project.\n", "belongs to the project. A new rule.\n")
+    _replace(template / "template" / "CONTRIBUTING.md.jinja", "to create a seed again.\n", "to create a seed again. A new rule.\n")
     _replace(template / "template" / "DEVELOPMENT.md", "# Development\n", "# Development notes\n")
     release(template, "v0.0.2", "change the text next to the project parts")
     run("copier", "update", "--quiet", "--defaults", cwd=project)
@@ -167,31 +166,15 @@ def test_project_parts_update(tmp_path: Path):
     assert (project / "DEVELOPMENT.md").read_text(encoding="utf-8") == development
 
 
-def _last_tag() -> str | None:
-    """The last tag before HEAD, or None."""
-    res = subprocess.run(
-        ["git", "describe", "--tags", "--abbrev=0", "HEAD^"],
-        cwd=ROOT, text=True, capture_output=True,
-    )
-    return res.stdout.strip() or None
-
-
 def test_project_update(tmp_path: Path, sample: str):
-    """A project of the last tag updates to HEAD without conflicts and keeps its seed files."""
-    prev = _last_tag()
+    """A project of the last tag updates to HEAD without conflicts."""
+    prev = last_tag()
     if not prev:
         pytest.skip("no previous tag")
     project = render_project(tmp_path / "project", prev, sample=sample)
-    for name in SEEDS:
-        if (project / name).is_file():
-            with (project / name).open("a", encoding="utf-8") as f:
-                f.write("\nA note of the project.\n")
-    seeds = {p: (project / p).read_text(encoding="utf-8") for p in SEEDS if (project / p).is_file()}
     git_commit_all(project, f"from tpl-generic {prev}")
     run("copier", "update", "--quiet", "--defaults", "--vcs-ref", "HEAD", cwd=project)
     _no_leftovers(project)
-    for p, text in seeds.items():
-        assert (project / p).read_text(encoding="utf-8") == text, f"seed file changed: {p}"
     assert (project / "AGENTS.md").read_text(encoding="utf-8").endswith(PROJECT_PART)
 
 

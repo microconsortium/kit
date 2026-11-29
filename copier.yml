@@ -22,8 +22,10 @@ _exclude:
   - "{% if license is defined and license == 'none' %}/LICENSE{% endif %}"
   # A project without ADRs gets no docs/adr/; the same guard for the old version.
   - "{% if adr is not defined or not adr %}/docs/adr{% endif %}"
-  # Seed files of the project: created once, then owned by the project.
+  # Seed paths of .template-manifest.toml: created once, then owned by the project.
+  - "{% if _copier_operation == 'update' %}/README.md{% endif %}"
   - "{% if _copier_operation == 'update' %}/DEVELOPMENT.md{% endif %}"
+  - "{% if _copier_operation == 'update' %}/docs/adr/**{% endif %}"
 
 # The questions.
 project_slug:

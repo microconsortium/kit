@@ -32,31 +32,46 @@ larger addition is a stack, a template of its own: [ADR 0003](docs/adr/0003-stac
 
 ## File ownership
 
-A project is updated from the template with `copier update`. **Template**
-files follow the template on every update and change only through a merge
-request here; **seed** files and the **project parts** belong to the project.
-On Copier 9.19.1 a project edit to a template file ends in a conflict on the
-next update.
+A project is updated from the template with `copier update`.
+`template/.template-manifest.toml` assigns every rendered path exactly one of
+five classes. Its keys are project paths without `.jinja`; a key can be a glob,
+such as `docs/adr/**`. `.copier-answers.yml` is service data outside the
+classes: only Copier changes it. Why the manifest:
+[ADR 0004](docs/adr/0004-manifest.md).
 
-| Path in a project | Kind | Changed by |
-| --- | --- | --- |
-| `.copier-answers.yml` | service | `copier update` only |
-| `DEVELOPMENT.md` | seed | the project |
-| the ADRs in `docs/adr/` other than the three of the template | project part | the project |
-| the end of `AGENTS.md` and `CONTRIBUTING.md`, under the comment of the `Project` heading | project part | the project |
-| the words and paths at the end of `.typos.toml`, `.vale/styles/config/vocabularies/Repo/`, `.lycheeignore` | project part | the project |
-| everything else in `template/` | template | a merge request here |
+| Class | Owner and update behavior |
+| --- | --- |
+| `managed` | the template owns the whole file; a customization needs a question or an override file, not an edit in the project |
+| `reference` | the project keeps a thin, versioned reference to an external artifact that owns the content |
+| `composite` | the file combines a base of the template with a separate part or extension of the project |
+| `migrated` | the project owns the file after creation; later changes of the template arrive through migrations, not a full render |
+| `seed` | the template creates the file once; an update leaves it to the project |
 
-- Seed files are created once and excluded on update by an `_exclude` entry
-  guarded by `_copier_operation == 'update'`; the same list is `SEEDS` in the
+- `test_manifest_complete` renders a project with `adr=true` and fails for a
+  file without exactly one class, a class outside the five, or a manifest key
+  without a file. A new template file without a class therefore fails the
   tests.
+- Every managed file has the header `Managed by tpl-generic: change it there`
+  where its format allows comments. `lint:template` renders the template at
+  `_src_path` and `_commit` of the project and diffs every managed path. It
+  needs access to that repository, belongs to `lint`, and does not run in the
+  `pre-commit` hook. Why managed files: [ADR 0005](docs/adr/0005-managed.md).
+- Seed paths have `_exclude` entries guarded by
+  `_copier_operation == 'update'`; `test_seed_exclusions_match_manifest` keeps
+  that list equal to the manifest. An update neither changes nor restores a
+  seed: deleting one is an opt-out. `copier recopy --overwrite` creates it
+  again. Why seeds: [ADR 0008](docs/adr/0008-seed.md).
+- No reference files exist yet. Move content to an external versioned
+  artifact when it has a second consumer, such as a stack; update the version
+  of its reference by hand. Why references: [ADR 0006](docs/adr/0006-reference.md).
 - A project owns the end of `AGENTS.md` and of `CONTRIBUTING.md`, under the
   comment of their last heading, `Project`. Template text goes above that
   heading: a change next to it would conflict with the part of the project.
-- `mise.lock` and `bun.lock` are not shipped: `mise lock` and the first
-  `mise install` write them, and the project commits both. Installs read
-  `mise.lock` and never change it (`[tool_config] locked = true`); the
-  `pre-commit` hook runs `mise lock --check`.
+- `mise.lock`, its native dependency locks in `.mise/locks/`, and `bun.lock`
+  are not shipped: `mise lock` and the first `mise install` write them, and the
+  project commits them. Installs read `mise.lock` and never change it
+  (`[tool_config] locked = true`); the `pre-commit` hook runs
+  `mise lock --check`.
 - The shared configs of the root, `.agnix.toml`, `.yamlfmt.yml`,
   `.yamllint.yml`, `.typos.toml`, `lychee.toml`, `.commitlintrc.mjs` and
   `package.json`, are symlinks to `template/`: the template lints itself with
@@ -74,8 +89,10 @@ next update.
 ## Setup
 
 [mise](https://mise.jdx.dev) pins Python, uv, Bun, Lua, lefthook, glab,
-git-cliff, rumdl, yamlfmt, typos, Vale, lychee and agnix. Copier, pytest and
-yamllint come from `uv.lock`, commitlint from `bun.lock`, and it runs on Bun:
+git-cliff, rumdl, yamlfmt, typos, Vale, lychee, agnix and Copier. Copier,
+pytest and yamllint also come from `uv.lock` for the tests; the pipx backend
+of mise locks Copier and its Python dependencies through uv. commitlint comes
+from `bun.lock`, and it runs on Bun:
 `bun --bun node_modules/.bin/commitlint`, without Node. Its config is `.mjs`,
 so `package.json` needs no `"type": "module"`.
 
@@ -108,9 +125,12 @@ temporary git repository.
 | `test_project_license` | a project that does not get the license of its answer, Apache-2.0 by default, or gets a `LICENSE` with `none` |
 | `test_project_license_update` | a `LICENSE` lost on an update, or kept after a switch to `none` |
 | `test_adr_option` | a project that gets `docs/adr/` or the Decisions section of `AGENTS.md` without `adr=true`, or misses them, a copy of the template files and the section right above the `Project` heading, with it |
-| `test_adr_toggle` | an update with `adr=true` that leaves a `.rej` file or misses `docs/adr/`; one with `adr=false` that keeps the files of the template or drops an ADR of the project |
+| `test_adr_toggle` | a recopy with `adr=true` that misses `docs/adr/`; an update with `adr=false` that removes a seed file or keeps the Decisions section of `AGENTS.md` |
 | `test_project_parts_update` | a conflict, a `.rej` file or a lost line when a project with its own text in `AGENTS.md`, `CONTRIBUTING.md` and `DEVELOPMENT.md` updates to a template that changed the text next to it |
-| `test_project_update` | conflicts and `.rej` files when a project of the previous tag updates to the working tree; changed seed files. Skipped before the first tag |
+| `test_project_update` | conflicts and `.rej` files when a project of the previous tag updates to the working tree. Skipped before the first tag |
+| `test_manifest_complete`, `test_seed_exclusions_match_manifest` | a rendered path without exactly one class, a manifest key without a file, an unknown class, or update exclusions different from the seed paths |
+| `test_seed_untouched` | a change to any edited seed file when a project of the previous tag updates to the working tree |
+| `test_managed_lint` | `lint:template` failing on a clean project, passing after a managed-file edit, or not showing its diff |
 | `test_markdown_lint` | rendered project Markdown that breaks the rules of `template/.rumdl.toml`, also from `.md.jinja` files |
 | `test_yaml_lint` | rendered project YAML that `yamlfmt -lint` or `yamllint --strict` rejects; configs that are not regular files after a render |
 | `test_tool_versions_pinned` | a `rumdl@`, `yamlfmt@`, `yamllint@` or `copier@X.Y.Z` in the repository that differs from the pin in `.mise.toml` or `pyproject.toml` |
@@ -153,6 +173,9 @@ and in the projects:
   <tool>`, so `mise tasks` shows it to someone who does not know the tool.
 - `lint` and `fmt` depend on `lint:*` and `fmt:*`: a new task joins them
   without an edit, also one from `.config/mise/conf.d/`.
+- `lint:template` is the exception named for what it checks: it uses Copier to
+  compare managed files with the pinned template and needs access to its
+  repository. It has no `fmt` counterpart and is not in the `pre-commit` hook.
 - A git hook job that runs a task has the name of its tool, so
   `LEFTHOOK_EXCLUDE=<tool>` skips it.
 
@@ -350,8 +373,8 @@ the `release` job from the squash commit.
 
 - **Public API**: what the projects rely on — question names, types, choices
   and defaults; the answers file; `_subdirectory`, `_templates_suffix`; the
-  paths of project files and the split between template files, seed files and
-  project parts; `_min_copier_version`.
+  paths of project files and their classes in `.template-manifest.toml`;
+  `_min_copier_version`.
 - **Breaking**: a project needs manual work after `copier update`. Mark it with
   `!` in the title and a `BREAKING CHANGE:` footer in the description that says
   what the projects do: commitlint requires both or neither.

@@ -1,7 +1,7 @@
 # tpl-generic
 
-Copier template for microconsortium projects. This README is a seed: the
-template owns it after the first render.
+Copier template for microconsortium projects. A project README is a seed:
+template updates leave it unchanged.
 
 Every project gets the files any project needs, whatever the language: editor
 and git settings, the contribution and security rules, the Markdown, YAML,
@@ -11,7 +11,7 @@ How to change the template: [CONTRIBUTING.md](CONTRIBUTING.md).
 ## Create a project
 
 ```bash
-uvx copier@9.19.1 copy \
+uv run --locked copier copy \
   https://gitlab.com/microconsortium/templates/tpl-generic.git my-project
 ```
 
@@ -19,7 +19,7 @@ uvx copier@9.19.1 copy \
 
 ```bash
 cd my-project
-uvx copier@9.19.1 update --defaults
+mise x -- copier update --defaults
 ```
 
 ## Questions
@@ -36,31 +36,36 @@ and gives a new question its default.
 | `license` | `Apache-2.0` | `LICENSE`: Apache-2.0, MIT, or none without the file |
 | `adr` | `false` | architecture decision records: `docs/adr/` and the Decisions section of `AGENTS.md` |
 
-An update changes an answer with `--data`:
+A recopy with `adr=true` creates the seed files of `docs/adr/`; an update does
+not create or restore seeds. `adr=false` removes the Decisions section of
+`AGENTS.md` but keeps `docs/adr/`:
 
 ```bash
-uvx copier@9.19.1 update --defaults --data adr=true   # adds docs/adr/
-uvx copier@9.19.1 update --defaults --data adr=false  # removes it
+mise x -- copier recopy --overwrite --defaults --data adr=true
+mise x -- copier update --defaults --data adr=false
 ```
 
-`adr=false` removes the three files of the template from `docs/adr/`:
-`0000-template.md`, `README.md` and `AGENTS.md`, also when the project changed
-them. The ADRs of the project stay; delete them by hand if they should go too.
+Delete the ADRs by hand if they should go too.
 
 ## Who changes what
 
-| Files in a project | Changed by |
-| --- | --- |
-| `.copier-answers.yml` | `copier update` only |
-| `DEVELOPMENT.md`, the ADRs in `docs/adr/`, the part under the `Project` heading of `AGENTS.md` and `CONTRIBUTING.md`, the words and paths at the end of `.typos.toml`, the vocabulary Repo of Vale, `.lycheeignore`, files the template does not ship | the project |
-| everything else the template ships: the configs, the hooks, `.mise.toml`, `CODEOWNERS`, `LICENSE`, `SECURITY.md`, `0000-template.md`, `README.md` and `AGENTS.md` of `docs/adr/`, the rest of `AGENTS.md` and `CONTRIBUTING.md` | the template team, through a merge request here |
+`.template-manifest.toml` assigns every file of a project to `managed`,
+`reference`, `composite`, `migrated` or `seed`; only Copier changes the service
+file `.copier-answers.yml`. The classes and their owners are in
+[CONTRIBUTING.md](CONTRIBUTING.md#file-ownership).
+
+`README.md`, `DEVELOPMENT.md` and `docs/adr/**` are seeds: an update neither
+changes them nor restores them after deletion. Deleting a seed is an opt-out;
+`copier recopy --overwrite` creates it again. `mise run lint:template` diffs
+managed files against the template version pinned in `.copier-answers.yml`.
 
 ## Lint and tests
 
 `mise` pins the tools in `.mise.toml` and installs them only from `mise.lock`.
 `mise install` sets them up with the packages of `package.json` and the git
-hooks; its first run writes `bun.lock`. Copier, pytest and yamllint come from
-`uv.lock`. The `pre-commit` hook checks that `mise.lock` covers `.mise.toml`,
+hooks; its first run writes `bun.lock`. Copier is pinned in both `mise.lock`
+and `uv.lock`; pytest and yamllint come from `uv.lock`. The `pre-commit` hook
+checks that `mise.lock` covers `.mise.toml`,
 runs `lint` on a commit and fixes its typos, the `commit-msg` hook checks the
 message with typos, Vale and commitlint by the rules of
 `.commitlintrc.mjs`, the `pre-push` hook the pushed Markdown with Vale and

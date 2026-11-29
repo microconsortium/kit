@@ -16,6 +16,7 @@ lychee
 microconsortium
 mise
 OpenTofu
+pipx
 Projen
 pyproject
 Renovate

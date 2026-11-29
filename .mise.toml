@@ -2,7 +2,7 @@
 # Managed by tpl-generic: change it there. Tools, settings and tasks of mise.
 # `mise install` sets up the tools, the packages and the git hooks, and writes
 # bun.lock on its first run. In a new repository, or after a change here, run
-# `mise lock` first: it writes mise.lock. Commit both lock files.
+# `mise lock` first: it writes mise.lock and .mise/locks. Commit the lock files.
 # Python packages come from uv.lock through `uv run`.
 min_version = "2026.11.12"  # equal to the mise of the CI image; older mise refuses this file
 
@@ -10,6 +10,7 @@ min_version = "2026.11.12"  # equal to the mise of the CI image; older mise refu
 [tools]
 "core:python"                = "3.13"     # runs the tests and Copier
 "aqua:astral-sh/uv"          = "0.13.9"   # runs Python tools such as Copier and yamllint
+"pipx:copier"                = "9.19.1"   # renders the pinned template for lint:template
 "aqua:evilmartians/lefthook" = "2.2.2"    # git hooks of .lefthook.yml
 "gitlab:gitlab-org/cli"      = "1.131.0"  # glab: publishes the releases
 "aqua:orhun/git-cliff"       = "2.14.2"   # versions and release notes from the commits

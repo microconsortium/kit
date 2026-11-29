@@ -10,6 +10,8 @@ MISE = [".mise.toml", "template/.mise.toml"]
 HOOKS = [".lefthook.yml", "template/.lefthook.yml"]
 # yamllint comes from uv.lock here and from uvx in projects, not from mise.
 TOOLS_OUTSIDE_MISE = {"yamllint"}
+# A task can name what it checks rather than the command it runs.
+TASK_TOOLS = {"template": "copier"}
 
 
 def _tools(config: dict) -> set[str]:
@@ -26,9 +28,10 @@ def test_task_names(path: str):
         kind, _, tool = name.partition(":")
         if kind not in ("lint", "fmt") or not tool:
             continue
-        assert tool in _tools(config), f"{path}: {name} names no tool"
+        command = TASK_TOOLS.get(tool, tool)
+        assert command in _tools(config), f"{path}: {name} names no tool"
         verb = "Lint" if kind == "lint" else "Fix"
-        assert re.fullmatch(rf"{verb} .+ with {tool}( .+)?", task["description"], re.I), f"{path}: {name}"
+        assert re.fullmatch(rf"{verb} .+ with {command}( .+)?", task["description"], re.I), f"{path}: {name}"
         if kind == "fmt":
             assert f"lint:{tool}" in tasks, f"{path}: {name} has no lint:{tool}"
     assert tasks["lint"]["depends"] == ["lint:*"] and tasks["fmt"]["depends"] == ["fmt:*"], path

@@ -33,7 +33,8 @@ typos and the style with Vale.
 the template, and installs them only from `mise.lock`. In a new project, and
 after a change to `.mise.toml`, `mise lock` writes it. `mise install` installs
 the tools, the packages of `package.json` and the git hooks; its first run
-writes `bun.lock`. Commit both lock files:
+writes `bun.lock`. `mise lock` also locks Copier and its Python dependencies in
+`.mise/locks/`. Commit `mise.lock`, `.mise/locks/` and `bun.lock`:
 
 ```bash
 mise lock  # in a new project or after a change to .mise.toml
@@ -85,6 +86,10 @@ by itself, such as `mise run lint:rumdl`; `lint` and `fmt` run all of them.
   like errors. It checks a copy of the tracked files, all of them on every
   commit; `agnix explain AS-012` shows a rule. agnix has no build for Intel
   macOS, where `lint:agnix` skips.
+- **Managed files**: `lint:template` renders the template pinned in
+  `.copier-answers.yml` with Copier and diffs the managed paths of
+  `.template-manifest.toml`. It needs access to the template repository and
+  does not run in the `pre-commit` hook.
 
 The rules come from the template: a lasting exception goes there, not here;
 `.typos.toml`, `.vale.ini`, the vocabulary Repo and `.lycheeignore` belong to
@@ -93,11 +98,16 @@ this project.
 ## Template updates
 
 Copier generates this project. Only `copier update` changes
-`.copier-answers.yml`; change the files that come from the template in the
-template repository, not here. `AGENTS.md` and this file end with a part of
-the project, under the comment of the `Project` heading: the project writes
-only there, and updates never change it. `DEVELOPMENT.md` is created once and
-belongs to the project.
+`.copier-answers.yml`. `.template-manifest.toml` assigns every other rendered
+path to `managed`, `reference`, `composite`, `migrated` or `seed`. Change
+managed files in the template repository, not here; `lint:template` catches
+local edits.
+
+`AGENTS.md` and this file end with a part of the project, under the comment of
+the `Project` heading: the project writes only there, and updates never change
+it. `README.md`, `DEVELOPMENT.md` and `docs/adr/**` are seeds: updates leave
+them unchanged and do not restore them after deletion. Use
+`copier recopy --overwrite` to create a seed again.
 
 ## Project
 

@@ -36,9 +36,21 @@ def git_commit_all(path: Path, msg: str, tag: str | None = None) -> None:
 
 
 def lock_like_root(*roots: Path) -> None:
-    """Copy mise.lock of the root: generated .mise.toml files pin the same tools."""
+    """Copy the mise lock and its native dependency locks of the root."""
     for root in roots:
         shutil.copy(ROOT / "mise.lock", root / "mise.lock")
+        locks = ROOT / ".mise" / "locks"
+        if locks.is_dir():
+            shutil.copytree(locks, root / ".mise" / "locks", dirs_exist_ok=True)
+
+
+def last_tag() -> str | None:
+    """The last tag before HEAD, or None."""
+    res = subprocess.run(
+        ["git", "describe", "--tags", "--abbrev=0", "HEAD^"],
+        cwd=ROOT, text=True, capture_output=True,
+    )
+    return res.stdout.strip() or None
 
 
 def render_project(dst: Path, ref: str = "HEAD", *data: str, sample: str = "generic", src: Path = ROOT) -> Path:

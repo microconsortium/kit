@@ -5,3 +5,13 @@
 Generated from
 [`tpl-generic`](https://gitlab.com/microconsortium/templates/tpl-generic).
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the change request and commit rules.
+
+## Template updates
+
+`.template-manifest.toml` lists the ownership class of every file from the
+template. `mise run lint:template` checks that managed files still match the
+version in `.copier-answers.yml`.
+
+`README.md`, `DEVELOPMENT.md` and `docs/adr/**` are seeds: an update neither
+changes them nor restores them after deletion. Deleting a seed is an opt-out;
+`copier recopy --overwrite` creates it again.

@@ -1,0 +1,30 @@
+# Managed by tpl-generic: change it there. Class of every template path.
+[paths]
+".config/mise/lint-template.mjs" = "managed"
+".editorconfig" = "managed"
+".gitattributes" = "managed"
+".agnix.toml" = "managed"
+".rumdl.toml" = "managed"
+".vale.ini" = "managed"
+".yamlfmt.yml" = "managed"
+".yamllint.yml" = "managed"
+".commitlintrc.mjs" = "managed"
+"lychee.toml" = "managed"
+"SECURITY.md" = "managed"
+"LICENSE" = "managed"
+".template-manifest.toml" = "managed"
+
+"AGENTS.md" = "composite"
+"CONTRIBUTING.md" = "composite"
+"CODEOWNERS" = "composite"
+".mise.toml" = "composite"
+".lefthook.yml" = "composite"
+".vale/styles/config/vocabularies/**" = "composite"
+
+"package.json" = "migrated"
+".typos.toml" = "migrated"
+".gitignore" = "migrated"
+
+"README.md" = "seed"
+"DEVELOPMENT.md" = "seed"
+"docs/adr/**" = "seed"

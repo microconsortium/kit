@@ -1,3 +1,5 @@
+<!-- Managed by tpl-generic: change it there. -->
+
 # Security policy
 
 ## Reporting a vulnerability

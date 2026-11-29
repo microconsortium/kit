@@ -323,6 +323,12 @@ checksum = "sha256:81fa05337d7d4dd92e33c0341a568ebb7255819cfbe02da10d29b8977dfd9
 url = "https://gitlab.com/gitlab-org/cli/-/releases/v1.131.0/downloads/glab_1.131.0_darwin_amd64.tar.gz"
 url_api = "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E131%2E0/glab_1%2E131%2E0_darwin_amd64%2Etar%2Egz"
 
+[[tools."pipx:copier"]]
+version = "9.19.1"
+backend = "pipx:copier"
+specifiers = ["9.19.1"]
+uv = { path = ".mise/locks/pipx-copier/9.19.1", digest = "sha256:8bb199749b161512714c73da6a9ad5eea71852ac50818ee83e94d2adf999ec03" }
+
 [[tools.python]]
 version = "3.13.18"
 backend = "core:python"
