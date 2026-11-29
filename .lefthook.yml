@@ -11,9 +11,9 @@ assert_lefthook_installed: true
 pre-commit:
   parallel: true
   jobs:
-    # mise.lock covers every tool and platform of mise.toml; works offline.
+    # mise.lock covers every tool and platform of .mise.toml; works offline.
     - name: mise-lock
-      glob: [mise.toml, mise.lock]
+      glob: [.mise.toml, mise.lock]
       run: mise lock --check
     # The rules of .rumdl.toml.
     - name: rumdl
@@ -55,7 +55,7 @@ commit-msg:
       run: >-
         sed '/^# -\{24\} >8 -\{24\}$/,$d' {1} | git stripspace --strip-comments
         | mise x -- typos -
-    # The rules of commitlint.config.mjs.
+    # The rules of .commitlintrc.mjs.
     - name: commitlint
       run: mise x -- bun --bun node_modules/.bin/commitlint --edit {1}
     # The prose rules of .vale.ini. Messages that git writes itself pass:

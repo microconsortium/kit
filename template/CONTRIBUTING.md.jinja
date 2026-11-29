@@ -24,23 +24,23 @@ type(optional scope): description
 - **Attribution**: no `Co-Authored-By` trailers and no Claude attribution
 
 The `commit-msg` hook checks these rules with commitlint, by
-`commitlint.config.mjs`, which comes from the template, the spelling with
+`.commitlintrc.mjs`, which comes from the template, the spelling with
 typos and the style with Vale.
 
 ## Setup
 
-[mise](https://mise.jdx.dev) pins the tools in `mise.toml`, which comes from
+[mise](https://mise.jdx.dev) pins the tools in `.mise.toml`, which comes from
 the template, and installs them only from `mise.lock`. In a new project, and
-after a change to `mise.toml`, `mise lock` writes it. `mise install` installs
+after a change to `.mise.toml`, `mise lock` writes it. `mise install` installs
 the tools, the packages of `package.json` and the git hooks; its first run
 writes `bun.lock`. Commit both lock files:
 
 ```bash
-mise lock  # in a new project or after a change to mise.toml
+mise lock  # in a new project or after a change to .mise.toml
 mise install
 ```
 
-The `pre-commit` hook checks that `mise.lock` covers `mise.toml`, runs the
+The `pre-commit` hook checks that `mise.lock` covers `.mise.toml`, runs the
 checks below on the Markdown, the YAML and the agent files of a commit and
 fixes only typos with one correction. Local hook overrides go to
 `.lefthook-local.yml`.
@@ -65,7 +65,7 @@ by itself, such as `mise run lint:rumdl`; `lint` and `fmt` run all of them.
   by hand. A single exception goes in a comment at the end of the line, rules
   separated by spaces: `# yamllint disable-line rule:line-length`.
 - **Spelling**: typos, on every tracked file and file name, by the rules and
-  the words of this project in `_typos.toml`. A single exception goes in a
+  the words of this project in `.typos.toml`. A single exception goes in a
   comment at the end of the line:
   `# spellchecker:disable-line`, or `<!-- spellchecker:disable-line -->` in
   Markdown.
@@ -87,7 +87,7 @@ by itself, such as `mise run lint:rumdl`; `lint` and `fmt` run all of them.
   macOS, where `lint:agnix` skips.
 
 The rules come from the template: a lasting exception goes there, not here;
-`_typos.toml`, `.vale.ini`, the vocabulary Repo and `.lycheeignore` belong to
+`.typos.toml`, `.vale.ini`, the vocabulary Repo and `.lycheeignore` belong to
 this project.
 
 ## Template updates

@@ -178,7 +178,7 @@ def test_yaml_lint(tmp_path: Path, sample: str):
 
 
 def _mise_pin(tool: str) -> str:
-    return tomllib.loads((ROOT / "mise.toml").read_text(encoding="utf-8"))["tools"][tool]
+    return tomllib.loads((ROOT / ".mise.toml").read_text(encoding="utf-8"))["tools"][tool]
 
 
 def _uv_pin(package: str) -> str:
@@ -211,19 +211,19 @@ def test_tool_versions_pinned(tool: str):
 
 
 def _tool_lines(path: Path) -> dict[str, str]:
-    """The lines of the [tools] table of a mise.toml by tool, comments included."""
+    """The lines of the [tools] table of a .mise.toml by tool, comments included."""
     table = path.read_text(encoding="utf-8").split("\n[tools]\n", 1)[1].split("\n\n", 1)[0]
     return {line.split("=", 1)[0].strip().strip('"'): line for line in table.splitlines()}
 
 
 def test_generated_tools_match_root():
-    """template/mise.toml pins the tools of the root with the same lines, comments included."""
-    path = "template/mise.toml"
-    root = _tool_lines(ROOT / "mise.toml")
+    """template/.mise.toml pins the tools of the root with the same lines, comments included."""
+    path = "template/.mise.toml"
+    root = _tool_lines(ROOT / ".mise.toml")
     stale = sorted(line for tool, line in _tool_lines(ROOT / path).items() if line != root.get(tool))
-    assert not stale, f"{path} differs from mise.toml: {stale}"
+    assert not stale, f"{path} differs from .mise.toml: {stale}"
     generated = tomllib.loads((ROOT / path).read_text(encoding="utf-8"))
-    assert generated["min_version"] == tomllib.loads((ROOT / "mise.toml").read_text(encoding="utf-8"))["min_version"]
+    assert generated["min_version"] == tomllib.loads((ROOT / ".mise.toml").read_text(encoding="utf-8"))["min_version"]
 
 
 def test_generated_tooling(tmp_path: Path, sample: str):
@@ -277,9 +277,9 @@ def test_generated_commitlint(tmp_path: Path, sample: str):
 
 def test_cliff_commit_types(tmp_path: Path):
     """git-cliff parses every type commitlint allows and fails on any other."""
-    config = (ROOT / "commitlint.config.mjs").read_text(encoding="utf-8")
+    config = (ROOT / ".commitlintrc.mjs").read_text(encoding="utf-8")
     enum = re.search(r'"type-enum":.*?\[([^\[\]]*)\]\]', config, re.S)
-    assert enum, "no type-enum in commitlint.config.mjs"
+    assert enum, "no type-enum in .commitlintrc.mjs"
     allowed = re.findall(r'"(\w+)"', enum.group(1))
     (tmp_path / "file").write_text("init\n", encoding="utf-8")
     git_commit_all(tmp_path, "feat: init", tag="v0.1.0")
@@ -288,7 +288,7 @@ def test_cliff_commit_types(tmp_path: Path):
         run("git", "reset", "-q", "--hard", "v0.1.0", cwd=tmp_path)
         run("git", "commit", "-q", "--allow-empty", "--no-verify", "-m", f"{kind}: change it", cwd=tmp_path)
         res = subprocess.run(
-            ["git-cliff", "--config", str(ROOT / "cliff.toml"), "--offline", "--bumped-version"],
+            ["git-cliff", "--config", str(ROOT / ".cliff.toml"), "--offline", "--bumped-version"],
             cwd=tmp_path, env=GIT_ENV, text=True, capture_output=True,
         )
         if (res.returncode == 0) != (kind in allowed):
@@ -306,7 +306,7 @@ def test_cliff_skips_merge_commits(tmp_path: Path):
     run("git", "switch", "-q", "main", cwd=tmp_path)
     run("git", "merge", "-q", "--no-ff", "--no-verify", "-m", "Merge branch 'topic' into 'main'", "topic",
         cwd=tmp_path)
-    cliff = ("git-cliff", "--config", str(ROOT / "cliff.toml"), "--offline")
+    cliff = ("git-cliff", "--config", str(ROOT / ".cliff.toml"), "--offline")
     assert run(*cliff, "--bumped-version", cwd=tmp_path).strip() == "v0.1.1"
     notes = run(*cliff, "--unreleased", "--strip", "all", cwd=tmp_path)
     assert "keep the file" in notes and "Merge branch" not in notes, notes

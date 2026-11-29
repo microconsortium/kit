@@ -2,7 +2,7 @@
 # Packages of `bun install`.
 node_modules/
 # Local overrides of mise and lefthook.
-mise.local.toml
+.mise.local.toml
 .lefthook-local.yml
 # The links that lychee saw pass.
 .lycheecache

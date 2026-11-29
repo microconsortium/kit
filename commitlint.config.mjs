@@ -1,1 +1,0 @@
-template/commitlint.config.mjs

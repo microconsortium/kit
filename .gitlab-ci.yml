@@ -25,7 +25,7 @@ workflow:
     # New when the tools change. Per project and CPU: installed tools work only
     # under the path they were installed at.
     key:
-      files: [mise.toml, mise.lock]
+      files: [.mise.toml, mise.lock]
       prefix: mise-amd64-$CI_PROJECT_PATH_SLUG
     paths: [.mise/installs/, .mise/cache/]
   before_script:
@@ -47,7 +47,7 @@ release-preview:
       # Replaced only on success: a failed run never publishes.
       echo "CLIFF_NEXT=error" > "$CI_PROJECT_DIR/cliff.env"
       cliff=$(mise which git-cliff)
-      config="$CI_PROJECT_DIR/cliff.toml"
+      config="$CI_PROJECT_DIR/.cliff.toml"
       notes="$CI_PROJECT_DIR/release-notes.md"
       : > "$notes"  # the artifact exists even when nothing is released
       if [ -n "${CI_MERGE_REQUEST_IID:-}" ]; then

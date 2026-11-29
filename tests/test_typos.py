@@ -3,7 +3,7 @@ from pathlib import Path
 
 from conftest import ROOT, git_commit_all, lock_like_root, render_project, run
 
-RULES = ROOT / "template" / "_typos.toml.jinja"
+RULES = ROOT / "template" / ".typos.toml.jinja"
 FIXTURES = ROOT / "tests" / "testdata" / "typos"
 
 
@@ -22,12 +22,12 @@ def test_typos_baseline():
 
 
 def test_generated_typos(tmp_path: Path, sample: str):
-    """Projects pass their own typos task with their own _typos.toml."""
+    """Projects pass their own typos task with their own .typos.toml."""
     # Under another name, so typos does not take it for the config of template/.
-    assert not (ROOT / "template" / "_typos.toml").exists()
+    assert not (ROOT / "template" / ".typos.toml").exists()
     project = render_project(tmp_path / "project", sample=sample)
     git_commit_all(project, "init")
     lock_like_root(project)
-    rules = project / "_typos.toml"
+    rules = project / ".typos.toml"
     assert rules.is_file() and not rules.is_symlink()
     run("mise", "run", "lint:typos", cwd=project, env={"MISE_TRUSTED_CONFIG_PATHS": str(project)})

@@ -36,7 +36,7 @@ def git_commit_all(path: Path, msg: str, tag: str | None = None) -> None:
 
 
 def lock_like_root(*roots: Path) -> None:
-    """Copy mise.lock of the root: generated mise.toml files pin the same tools."""
+    """Copy mise.lock of the root: generated .mise.toml files pin the same tools."""
     for root in roots:
         shutil.copy(ROOT / "mise.lock", root / "mise.lock")
 

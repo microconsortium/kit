@@ -30,7 +30,7 @@ next update.
 | `.copier-answers.yml` | service | `copier update` only |
 | `DEVELOPMENT.md` | seed | the project |
 | the end of `AGENTS.md` and `CONTRIBUTING.md`, under the comment of the `Project` heading | project part | the project |
-| the words and paths at the end of `_typos.toml`, `.vale/styles/config/vocabularies/Repo/`, `.lycheeignore` | project part | the project |
+| the words and paths at the end of `.typos.toml`, `.vale/styles/config/vocabularies/Repo/`, `.lycheeignore` | project part | the project |
 | everything else in `template/` | template | a merge request here |
 
 - Seed files are created once and excluded on update by an `_exclude` entry
@@ -44,17 +44,17 @@ next update.
   `mise.lock` and never change it (`[tool_config] locked = true`); the
   `pre-commit` hook runs `mise lock --check`.
 - The shared configs of the root, `.agnix.toml`, `.yamlfmt.yml`,
-  `.yamllint.yml`, `_typos.toml`, `lychee.toml`, `commitlint.config.mjs` and
+  `.yamllint.yml`, `.typos.toml`, `lychee.toml`, `.commitlintrc.mjs` and
   `package.json`, are symlinks to `template/`: the template lints itself with
-  the rules of its projects. `mise.toml`, `.lefthook.yml`, `.gitignore`,
+  the rules of its projects. `.mise.toml`, `.lefthook.yml`, `.gitignore`,
   `.rumdl.toml` and `.vale.ini` of the root have parts of their own: the
   tests, Python, glab, git-cliff. `test_generated_tools_match_root` and
   `test_generated_packages_match_root` keep the pins equal.
 - Projects get no CI config and name no git host. The template names GitLab
-  only in its release files: `.gitlab-ci.yml` and glab in `mise.toml`
+  only in its release files: `.gitlab-ci.yml` and glab in `.mise.toml`
   ([Releases](#releases)), and in the link to itself in the project
   `README.md`. The one other exception is the mise backend of agnix in
-  `mise.toml`, `github:agent-sh/agnix`: it names where the tool comes from,
+  `.mise.toml`, `github:agent-sh/agnix`: it names where the tool comes from,
   not the host of the repository.
 
 ## Setup
@@ -66,13 +66,13 @@ yamllint come from `uv.lock`, commitlint from `bun.lock`, and it runs on Bun:
 so `package.json` needs no `"type": "module"`.
 
 ```bash
-mise lock  # after a change to mise.toml
+mise lock  # after a change to .mise.toml
 mise install
 ```
 
 `mise install` installs the tools from `mise.lock`, then the packages of
 `bun.lock`, the Vale packages and the git hooks. Installs never change
-`mise.lock`: after a version bump in `mise.toml`, run `mise lock`.
+`mise.lock`: after a version bump in `.mise.toml`, run `mise lock`.
 `uv run` installs Copier and pytest on first use, and lefthook updates the
 hooks itself when `.lefthook.yml` changes.
 
@@ -98,14 +98,14 @@ temporary git repository.
 | `test_project_update` | conflicts and `.rej` files when a project of the previous tag updates to the working tree; changed seed files. Skipped before the first tag |
 | `test_markdown_lint` | rendered project Markdown that breaks the rules of `template/.rumdl.toml`, also from `.md.jinja` files |
 | `test_yaml_lint` | rendered project YAML that `yamlfmt -lint` or `yamllint --strict` rejects; configs that are not regular files after a render |
-| `test_tool_versions_pinned` | a `rumdl@`, `yamlfmt@`, `yamllint@` or `copier@X.Y.Z` in the repository that differs from the pin in `mise.toml` or `pyproject.toml` |
-| `test_generated_tools_match_root` | a tool line, its comment included, or a `min_version` in `template/mise.toml` that differs from `mise.toml` |
+| `test_tool_versions_pinned` | a `rumdl@`, `yamlfmt@`, `yamllint@` or `copier@X.Y.Z` in the repository that differs from the pin in `.mise.toml` or `pyproject.toml` |
+| `test_generated_tools_match_root` | a tool line, its comment included, or a `min_version` in `template/.mise.toml` that differs from `.mise.toml` |
 | `test_task_names` | a `lint:` or `fmt:` task named after no tool, without `Lint` or `Fix … with <tool>` in its description, an `fmt:<tool>` without its `lint:<tool>`, a `lint` or `fmt` that does not depend on all of them |
 | `test_hook_job_names` | two hook jobs with one name, a job that runs `lint:<tool>` or `fmt:<tool>` under another name |
 | `test_generated_tooling` | project mise tasks or git hooks that `mise tasks validate` or `lefthook validate` rejects |
 | `test_generated_packages_match_root` | a package in `template/package.json` at a version other than in `package.json` |
 | `test_typos_baseline` | rules that miss a typo next to a hash or a mention in `tests/testdata/typos/must-flag.md`, or flags a line of `must-pass.*` |
-| `test_generated_typos` | a project whose own `lint:typos` fails, or whose `_typos.toml` is not a regular file |
+| `test_generated_typos` | a project whose own `lint:typos` fails, or whose `.typos.toml` is not a regular file |
 | `test_generated_prose` | a project whose own `lint:vale` fails, or a Vale key that Vale ignores (`W101`); needs the network |
 | `test_agnix_limits` | an `.agnix.toml` that passes a `SKILL.md` over 500 lines or about 5000 tokens, a skill description over 1024 characters, skills over the listing budget, a `CLAUDE.md` over 200 lines or an `AGENTS.md` over 32 KiB |
 | `test_agnix_clean` | an `.agnix.toml` that flags a short `AGENTS.md` and a skill within the limits |
@@ -114,7 +114,7 @@ temporary git repository.
 | `test_vale_commit_messages` | a commit message that Vale and commitlint decide differently; needs the network |
 | `test_generated_commitlint` | commitlint of a project that accepts or rejects a message against the rules; needs the npm registry |
 | `test_no_git_host_in_rendered_files` | a git host named in a rendered project, other than the mise backend of agnix and the link to this template |
-| `test_cliff_commit_types` | a commit type that commitlint allows and `cliff.toml` does not parse, or one it parses that commitlint rejects |
+| `test_cliff_commit_types` | a commit type that commitlint allows and `.cliff.toml` does not parse, or one it parses that commitlint rejects |
 | `test_cliff_skips_merge_commits` | a merge commit that fails the release or shows in its notes |
 
 A trial project from the working tree, without a release. `--vcs-ref HEAD`
@@ -161,7 +161,7 @@ mise run fmt:rumdl   # fixes what rumdl can fix by itself
 
 Both take the tracked files only. A single exception goes in a comment on the
 line before it: `<!-- rumdl-disable-next-line MD013 -->`. rumdl is 0.3.5 in
-both `mise.toml` files, which `test_generated_tools_match_root` checks. Its
+both `.mise.toml` files, which `test_generated_tools_match_root` checks. Its
 findings change even in patch releases, so a bump is a merge request of its own
 with `mise run fmt` in it.
 
@@ -209,8 +209,8 @@ it.
 
 [typos](https://github.com/crate-ci/typos) 1.52.2 checks the spelling of every
 tracked file here and in the projects, file names included. The rules are in
-`template/_typos.toml.jinja`; a project adds its words and paths at the end.
-`_typos.toml` here is a symlink to it.
+`template/.typos.toml.jinja`; a project adds its words and paths at the end.
+`.typos.toml` here is a symlink to it.
 
 ```bash
 mise run lint:typos  # all tracked files
@@ -219,7 +219,7 @@ mise run fmt:typos   # fixes what has one correction; file names stay
 
 The pre-commit hook fixes the staged files the same way, then fails on what is
 left; the commit-msg hook checks the message. typos takes the nearest
-`_typos.toml` of a file, so keep only the one at the root; the project source is
+`.typos.toml` of a file, so keep only the one at the root; the project source is
 `.jinja` so that typos does not take it for the config of `template/`. A single
 exception goes in a comment at the end of the line: `#
 spellchecker:disable-line`, or `<!-- spellchecker:disable-line -->` in Markdown;
@@ -325,7 +325,7 @@ reads it ([Versioning](#versioning)).
   included. GitLab does not rerun pipelines on edits: after editing the title
   or the description, run the pipeline again for a new preview.
 - **Preview**: the `release-preview` CI job prints the version and the release
-  notes the merge request would produce by the rules of `cliff.toml` (see
+  notes the merge request would produce by the rules of `.cliff.toml` (see
   [Releases](#releases)).
 
 ## Versioning
@@ -357,12 +357,12 @@ the `release` job from the squash commit.
   `--prereleases`. No build metadata.
 - No tags by hand.
 - 1.0.0: the breaking change that declares the API stable carries
-  `Release-As: 1.0.0`; `cliff.toml` needs no change.
+  `Release-As: 1.0.0`; `.cliff.toml` needs no change.
 
 ## Releases
 
 git-cliff picks the version of each release from the squash commit by the
-rules in [Versioning](#versioning) and `cliff.toml`, and writes its notes:
+rules in [Versioning](#versioning) and `.cliff.toml`, and writes its notes:
 
 - the `release-preview` job computes them in every pipeline: in a merge request
   for the commit it lands as, on `main` for the commit itself. On 0.0.z it
@@ -395,7 +395,7 @@ mise x -- git-cliff --offline --bumped-version
 mise x -- git-cliff --offline --unreleased
 ```
 
-Without `CI_PROJECT_URL` the notes have no links. `cliff.toml` skips merge
+Without `CI_PROJECT_URL` the notes have no links. `.cliff.toml` skips merge
 commits.
 
 ## Commit messages
@@ -434,12 +434,12 @@ ops(ci): pin the uv image
 ```
 
 The rules above, the list of types included, live in
-[`commitlint.config.mjs`](commitlint.config.mjs). They run in the `commit-msg`
+[`.commitlintrc.mjs`](.commitlintrc.mjs). They run in the `commit-msg`
 git hook of [`.lefthook.yml`](.lefthook.yml); `mise install` installs
 commitlint and the hooks, and lefthook updates the hooks itself when the file
 changes. The `pre-commit` hook there runs `mise run lint:rumdl` when a commit
 touches Markdown or a `.rumdl.toml`, `mise run lint:yamllint` when it touches
 YAML, `mise run lint:agnix` on every commit, fixes the typos of the staged
-files and checks with `mise lock --check` that `mise.lock` covers `mise.toml`.
+files and checks with `mise lock --check` that `mise.lock` covers `.mise.toml`.
 The `pre-push` hook checks the pushed Markdown with Vale and its web links with
 lychee.

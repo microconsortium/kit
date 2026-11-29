@@ -6,7 +6,7 @@ import yaml
 
 from conftest import ROOT
 
-MISE = ["mise.toml", "template/mise.toml"]
+MISE = [".mise.toml", "template/.mise.toml"]
 HOOKS = [".lefthook.yml", "template/.lefthook.yml"]
 # yamllint comes from uv.lock here and from uvx in projects, not from mise.
 TOOLS_OUTSIDE_MISE = {"yamllint"}

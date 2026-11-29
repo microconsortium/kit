@@ -24,7 +24,7 @@ and `{% %}` and lose the suffix; other files are copied as they are. Foreign
 `yamlfmt`, `typos`, Vale, lychee and agnix; Copier 9.19.1, pytest and yamllint
 come from `uv.lock`, commitlint from `bun.lock`. First-time setup is
 `mise install`. Tools come only from `mise.lock`: after a change to
-`mise.toml`, run `mise lock` and commit it. Run the tests (no CI runs them)
+`.mise.toml`, run `mise lock` and commit it. Run the tests (no CI runs them)
 with `mise run test` and the Markdown, YAML, spelling, prose, agent file and
 link lint with `mise run lint` before you hand over a change; the links need
 the network. `mise run fmt` fixes what rumdl, yamlfmt and typos can fix by

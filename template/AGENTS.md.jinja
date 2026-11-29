@@ -2,14 +2,14 @@
 
 ## Setup and checks
 
-`mise` pins the tools in `mise.toml`. First-time setup is `mise install`: it
+`mise` pins the tools in `.mise.toml`. First-time setup is `mise install`: it
 installs the tools, the packages of `package.json` and the git hooks. Tools
 come only from `mise.lock`: in a new repository and after a change to
-`mise.toml`, run `mise lock` and commit it. The `pre-commit` hook checks
+`.mise.toml`, run `mise lock` and commit it. The `pre-commit` hook checks
 `mise.lock`, lints the agent files with agnix and fixes the typos of a commit,
 the `commit-msg` hook checks every commit message with typos, commitlint and
 Vale, the `pre-push` hook the pushed Markdown with Vale and its web links with
-lychee. Valid words that typos flags go to `_typos.toml`, those of Vale to
+lychee. Valid words that typos flags go to `.typos.toml`, those of Vale to
 `.vale/styles/config/vocabularies/Repo/accept.txt`, links that lychee cannot
 check to `.lycheeignore`. Run `mise run lint` before you hand over a change; it
 needs the network for the links. `mise run fmt` fixes what the tools can fix
