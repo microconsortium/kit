@@ -43,6 +43,9 @@ _migrations:
   - version: v0.7.0
     when: "{{ _stage in ['before', 'after'] }}"
     command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/split_project_parts.py"
+  - version: v0.7.0
+    when: "{{ _stage == 'before' }}"
+    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/keep_legacy_typos.py"
 
 # The questions.
 project_slug:

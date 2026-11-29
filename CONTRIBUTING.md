@@ -304,6 +304,7 @@ temporary git repository.
 | `test_adr_toggle` | a recopy with `adr=true` that misses `docs/adr/`; an update with `adr=false` that removes a seed file or keeps the Decisions section of `AGENTS.md` |
 | `test_project_parts_update` | a conflict, `.rej` or lost project part when the base of any composite mechanism changes: Markdown, CODEOWNERS, mise, lefthook or Vale |
 | `test_migrations_from_previous_tag` | lost project words, CODEOWNERS or migrated-file edits on an update from the previous tag to `v0.7.0`; a dirty second update |
+| `test_legacy_typos_file_update` | the loss of a project's `_typos.toml` on an update from before the dot-config rename |
 | `test_project_update` | conflicts and `.rej` files when a project of the previous tag updates to the working tree. Skipped before the first tag |
 | `test_manifest_complete`, `test_update_exclusions_match_manifest` | a rendered path without exactly one class, a manifest key without a file, an unknown class, or update exclusions different from the seed and migrated paths |
 | `test_seed_untouched` | a change to any edited seed file when a project of the previous tag updates to the working tree |

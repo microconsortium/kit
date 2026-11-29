@@ -226,6 +226,20 @@ def test_migrations_from_previous_tag(tmp_path: Path):
     assert run("git", "status", "--porcelain", cwd=project) == ""
 
 
+def test_legacy_typos_file_update(tmp_path: Path):
+    """An update from before the dot-config rename keeps the project's spelling rules."""
+    project = render_project(tmp_path / "project", "v0.2.1")
+    legacy = project / "_typos.toml"
+    with legacy.open("a", encoding="utf-8") as stream:
+        stream.write("# A project edit\n")
+    git_commit_all(project, "from tpl-generic v0.2.1")
+
+    run("copier", "update", "--quiet", "--defaults", "--trust", "--conflict", "rej", "--vcs-ref", "HEAD", cwd=project)
+    _no_leftovers(project)
+    assert not legacy.exists()
+    assert "# A project edit" in (project / ".typos.toml").read_text(encoding="utf-8")
+
+
 def test_project_update(tmp_path: Path, sample: str):
     """A project of the last tag updates to HEAD without conflicts."""
     prev = last_tag()
