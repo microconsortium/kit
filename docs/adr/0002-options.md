@@ -21,6 +21,5 @@ answers.
 ## Consequences
 
 `copier update --defaults` changes nothing in a project when a question
-appears, and a project turns an option on or off with `--data`. Every option
-adds a branch the tests render: a sample in `tests/data/` and a test of the
-switch. The names, types and defaults of the questions are public API.
+appears, and a project turns an option on or off with `--data`. The names,
+types and defaults of the questions are public API.

@@ -1,25 +1,31 @@
-# 0007. Split composite files by tool mechanisms
+# 0007. Split base and project configuration by tool mechanisms
 
 - Status: Accepted
-- Date: 2026-11-29
+- Date: 2026-11-30
 
 ## Context
 
 Projects customize files that also receive template updates. Writing the same
-lines from both sides loses changes or produces rejected hunks. Some formats
-support includes, while others only allow separate sections in one file.
+lines from both sides loses changes or produces rejected hunks. Some tools
+support includes or `extends`, while others only allow separate sections in one
+file.
 
 ## Decision
 
-A composite file has a template-owned base and a project-owned part, separated
-by the native mechanism of its tool. mise uses `.config/mise/conf.d/project.toml`,
-lefthook uses `extends` and `.lefthook/project.yml`, and Vale uses the Base and
-Project vocabularies. Formats without includes use a marker: `## Project` in
-AGENTS.md and CONTRIBUTING.md, and `# Project` in CODEOWNERS. Project files that
-must be created initially are seeds.
+Where a tool supports `conf.d` or `extends`, the template stores its `managed`
+base in `.config/<tool>/generic.*` and the project owns the root config file as
+a `seed` that inherits from it: `.mise.toml` over `.config/mise/conf.d/generic.toml`,
+`.lefthook.yml` over `.config/lefthook/generic.yml`, `.commitlintrc.mjs` over
+`.config/commitlint/generic.mjs`, `.yamllint.yml` over
+`.config/yamllint/generic.yml`, and `biome.json` over
+`.config/biome/generic.json`. Vale uses separate `Base` (`managed`) and
+`Project` (`seed`) vocabularies. Formats without includes use markers in a
+`composite` file: `## Project` in `AGENTS.md` and `CONTRIBUTING.md`, and
+`# Project` / `# Managed by tpl-generic` in `CODEOWNERS`.
 
 ## Consequences
 
-Template updates can change each base without overwriting project extensions.
-Every mechanism has an update test. Projects must place customizations in the
-designated part, and edits too close to a marker can still conflict.
+Projects edit familiar root config files and can override base settings, while
+template updates update `.config/<tool>/generic.*` without overwriting project
+extensions. Edits too close to a marker in `composite` files can still
+conflict.

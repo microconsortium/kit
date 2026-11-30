@@ -1,7 +1,7 @@
 # 0005. The template owns managed files
 
 - Status: Accepted
-- Date: 2026-11-29
+- Date: 2026-11-30
 
 ## Context
 
@@ -13,13 +13,14 @@ explicit customization points for real project differences.
 
 The template owns every managed file as a whole. Where the format allows
 comments, the file carries the header `Managed by tpl-generic: change it
-there`. Customization uses a question or an override file, not a local edit.
-`lint:template` renders `_src_path` at `_commit` from `.copier-answers.yml` and
-diffs every managed path against the project.
+there`. Customization uses a question or a project-owned override file, not a
+local edit. `lint:managed` verifies SHA-256 hashes from `.config/mise/managed.mjs`
+offline in `pre-commit`, `lint:template` (`diff-managed.mjs`) diffs against the
+template repository, and `CODEOWNERS` assigns all managed paths to the template
+maintainers.
 
 ## Consequences
 
-A local edit of a managed file fails `lint:template`, which shows its diff.
-The task needs access to the template repository and runs in `lint`, not in
-the `pre-commit` hook. Managed changes arrive through a template release and
-`copier update`.
+A local edit of a managed file fails `lint:managed` immediately on commit and
+shows its diff in `lint:template`. Managed changes arrive through a template
+release and `copier update`.
