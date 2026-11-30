@@ -1,4 +1,10 @@
 # Codex project MCP configuration.
+[mcp_servers.mise]
+command = "mise"
+args = ["mcp"]
+{%- if adr %}
+
 [mcp_servers.adrs]
 command = "mise"
 args = ["x", "--", "adrs", "mcp", "serve"]
+{%- endif %}

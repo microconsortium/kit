@@ -17,6 +17,10 @@ links that lychee cannot check to `.lycheeignore`. Run `mise run lint` before
 you hand over a change; it needs the network for the links. `mise run fmt`
 fixes what the tools can fix by themselves.
 
+In a new git worktree, run `mise trust && mise install` first. If your shell
+has no `mise hook-env`, run tools via `mise run` or `mise x --`; the project
+also configures `mise mcp` for AI assistants.
+
 ## Rules
 
 Change requests, commit messages and the lint rules: `CONTRIBUTING.md`. How

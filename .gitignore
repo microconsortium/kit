@@ -13,6 +13,9 @@ node_modules/
 # Editor and macOS files.
 .idea/
 .DS_Store
+# Local agent settings and worktrees.
+.claude/settings.local.json
+.claude/worktrees/
 # Python environment and caches of the tests.
 .venv/
 __pycache__/

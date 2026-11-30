@@ -1,18 +1,21 @@
 // Managed by tpl-generic: change it there. Managed paths and SHA-256 hashes.
 export const MANAGED = {
   ".agnix.toml": "00167785b9e5a98d6123ccbf4a8cfcfa0a16bd1915f9bb0c2cc78c2c79f5af68",
+  ".claude/hooks/mise-env.sh": "99123ba2a8433f2e12b7fa62d065e98792babd753dda9daf739618d9f3e322d1",
+  ".claude/settings.json": "1b67c3770c83573b008e3e0bd2ce425444d4244c88a0c9799584f68617c339d3",
   ".config/biome/generic.json": "055088457e7fa14756ae489b7d29baea3cdc6aae603117ea41853a3dd8a6f597",
   ".config/commitlint/generic.mjs": "1ae58d557f6b241e5fc4b062bb09bdcf1e1b836afa8578d55a598ed26a80aa51",
-  ".config/lefthook/generic.yml": "fbffd8372d36474fe8d40a28ad932408048bba26ed9feec37b0f6ac8ba15f379",
+  ".config/lefthook/generic.yml": "546e09e53b13466d79aeeb6984784e9912d132da71b87e18186ef628fde1141d",
   ".config/mise/check-managed.mjs": "d21a6bea50f2b19f8fe9b972c80a7294a3ca4ddc4541bf1986b0ce7e25c4eba2",
   ".config/mise/conf.d/adrs.toml": "3c28e0289b768858d194ca7366d26e0814855fe88fd3fa9c74ac399eabc5200d",
-  ".config/mise/conf.d/generic.toml": "a8f5b98e194b765953de8ab9a879cfa67b95d8a4fc3899106a4a2f2acd38d983",
+  ".config/mise/conf.d/generic.toml": "8ff0141e4d1fd920852bef15f0079a999bd301401d3bf7ad00547e264ab8deef",
   ".config/mise/diff-managed.mjs": "1f1fcd1cfda49ee5f9eb6a5d703b4e854108f0b9dd9e9dc5ad68fde430d4374a",
   ".config/mise/managed.mjs": null,
   ".config/yamllint/generic.yml": "aa8e73d1d0460e52b1fd22120e8a4dd005a5cf728d867e348f97524d9a850b37",
   ".editorconfig": "0fa113e2b5999863c9ed3dba2722f4ab88aea957f631381548012259ceb9d2aa",
   ".gitattributes": "9f7bc4a5292edd31911c4124fcd596604a9ca451fab9b5f42270cc6bb0650aba",
   ".rumdl.toml": "737729604a8c07a2cd8b0ea436a5ef27d4b60118156f7f94306daabdf41d8b90",
+  ".shellcheckrc": "75b61edd3ef21e633f779ef87209be56c82006ff071f994c3b43a1e475527485",
   ".vale.ini": "3fc7d0f1c6731ecf6594f8323ff2d0eb6708f257539cb6e58fe7a3e421ca3834",
   ".vale/styles/config/vocabularies/Base/accept.txt":
     "d4819dcbcfa3843534709bba50f4be7a0926bbdced34ad498e4de1758a3c9298",

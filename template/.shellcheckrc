@@ -1,0 +1,4 @@
+# Managed by tpl-generic: change it there. Strict ShellCheck rules.
+enable=all
+external-sources=true
+severity=style

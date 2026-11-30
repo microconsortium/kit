@@ -24,9 +24,6 @@ _exclude:
   - "{% if adr is not defined or not adr %}/docs/adr{% endif %}"
   - "{% if adr is not defined or not adr %}/adrs.toml{% endif %}"
   - "{% if adr is not defined or not adr %}/.config/mise/conf.d/adrs.toml{% endif %}"
-  - "{% if adr is not defined or not adr %}/.mcp.json{% endif %}"
-  - "{% if adr is not defined or not adr %}/.codex{% endif %}"
-  - "{% if adr is not defined or not adr %}/opencode.json{% endif %}"
   # Seed and migrated paths: owned by the project.
   - "{% if _copier_operation == 'update' %}/.codex/config.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/.commitlintrc.mjs{% endif %}"
