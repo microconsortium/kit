@@ -89,10 +89,11 @@ by itself, such as `mise run lint:rumdl`; `lint` and `fmt` run all of them.
   like errors. It checks a copy of the tracked files, all of them on every
   commit; `agnix explain AS-012` shows a rule. agnix has no build for Intel
   macOS, where `lint:agnix` skips.
-- **Managed files**: `lint:template` renders the template pinned in
-  `.copier-answers.yml` with Copier and diffs the managed paths of
-  `.template-manifest.toml`. It needs access to the template repository and
-  does not run in the `pre-commit` hook.
+- **Managed files**: `lint:managed` verifies `managed` file hashes offline in
+  `pre-commit` against `.config/mise/managed.mjs`; `lint:template` renders the
+  template pinned in `.copier-answers.yml` with Copier and diffs them.
+  `lint:template` needs access to the template repository and does not run in
+  the `pre-commit` hook.
 
 The lasting rule changes come from the template. `.typos.toml`, `.gitignore`,
 `package.json`, the Project vocabulary and `.lycheeignore` belong to this
@@ -115,7 +116,7 @@ mise x -- copier update --defaults --trust --conflict rej
 tracked or staged `.rej` files and conflict markers.
 
 `AGENTS.md` and this file end with a part of the project, under the comment of
-the `Project` heading. `CODEOWNERS` has the same rule below `# Project`.
+the `Project` heading. `CODEOWNERS` has the same rule between `# Project` and `# Managed by tpl-generic`.
 Project mise settings go to `.mise.toml`, lefthook jobs to `.lefthook.yml`,
 commitlint rules to `.commitlintrc.mjs`, yamllint rules to `.yamllint.yml`, and
 Vale words to the Project vocabulary. `README.md`, `DEVELOPMENT.md`,

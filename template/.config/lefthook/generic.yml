@@ -16,6 +16,9 @@ pre-commit:
     # markers in tracked or staged files fail this job.
     - name: rej
       run: mise run lint:rej
+    # Offline hash check: managed files must match .template-manifest.toml.
+    - name: managed
+      run: mise run lint:managed
     # The mise locks cover every tool and platform of both configs; works offline.
     - name: mise-lock
       glob: [.mise.toml, mise.lock, .config/mise/conf.d/*.toml, .config/mise/mise.lock]
