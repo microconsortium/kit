@@ -1,2 +1,0 @@
-git@gitlab.com:microconsortium/templates/tpl-generic.git
-git@gitlab.com:microconsortium/ubiquitous-language.git

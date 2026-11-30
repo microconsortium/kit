@@ -68,12 +68,12 @@ owns them after creation, and later template changes arrive through
 migrations. `mise run lint:template` diffs managed files against the template
 version pinned in `.copier-answers.yml`.
 
-## Lint and tests
+## Lint
 
 `mise` pins the tools in `.mise.toml` and installs them only from `mise.lock`.
 `mise install` sets them up with the packages of `package.json` and the git
 hooks; its first run writes `bun.lock`. Copier is pinned in both `mise.lock`
-and `uv.lock`; pytest and yamllint come from `uv.lock`. The `pre-commit` hook
+and `uv.lock`; yamllint comes from `uv.lock`. The `pre-commit` hook
 checks that the mise locks cover the configs, rejects unfinished update hunks,
 runs the lint on a commit and fixes its typos, the `commit-msg` hook checks the
 message with typos, Vale and commitlint by the rules of
@@ -81,14 +81,10 @@ message with typos, Vale and commitlint by the rules of
 its web links with lychee.
 
 ```bash
-mise run test
 mise run lint
 mise run fmt
 ```
 
-- `test` renders projects from the working tree and lints them, since `lint`
-  does not see what only a project gets: files ending in `.jinja`. No CI runs
-  the tests.
 - `lint` checks the Markdown, the YAML, the spelling, the prose, the agent
   files and the web links of the template; the links need the network.
 - `fmt` fixes what the tools can fix by themselves; what yamllint finds after

@@ -46,7 +46,7 @@ a project of itself. [README.md](README.md) has the commands.
 
 | Path | Becomes |
 | --- | --- |
-| `/` | the template and its own project: `copier.yml`, the docs, the tests and the lint configs |
+| `/` | the template and its own project: `copier.yml`, the docs and the lint configs |
 | `template/` | a generated project |
 
 Every question in `copier.yml` needs a default: projects update with
@@ -58,16 +58,13 @@ and `{% %}` and lose the suffix; other files are copied as they are. Foreign
 
 ### Tools
 
-Python, glab, git-cliff and the test task are project additions in
-`.config/mise/conf.d/project.toml`; Copier 9.19.1, pytest and yamllint also come
-from `uv.lock`, commitlint from `bun.lock`. After a change to either mise
-config, run `mise lock` and commit its locks. Run the tests (no CI runs them)
-with `mise run test`. Deliberate typos go to `tests/testdata/`.
+Python, glab and git-cliff are project additions in
+`.config/mise/conf.d/project.toml`; Copier 9.19.1 and yamllint also come from
+`uv.lock`, commitlint from `bun.lock`. After a change to either mise config, run
+`mise lock` and commit its locks.
 
-`lint` does not see what only a project gets: files ending in `.jinja`. The
-tests render projects from the working tree, uncommitted changes included, and
-lint them. A trial project by hand takes `mise.lock` and `.mise/locks/` from
-here:
+`lint` does not see what only a project gets: files ending in `.jinja`. A trial
+project by hand takes `mise.lock` and `.mise/locks/` from here:
 
 ```bash
 dst="$(mktemp -d)/project"
