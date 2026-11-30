@@ -1,0 +1,6 @@
+---
+pre-commit:
+  jobs:
+    - name: biome
+      glob: ["*.js", "*.mjs"]
+      run: mise run lint:biome

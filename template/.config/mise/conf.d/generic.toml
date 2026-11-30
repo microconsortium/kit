@@ -140,7 +140,7 @@ run = "git ls-files -z -- '*.md' '*.mdx' | xargs -0 lychee"
 # Needs access to the template repository; not part of the pre-commit hook.
 [tasks."lint:template"]
 description = "Lint managed files with copier"
-run = "bun .config/mise/lint-template.mjs"
+run = "bun .config/mise/diff-managed.mjs"
 
 # Offline check against hashes in .template-manifest.toml; runs in pre-commit.
 [tasks."lint:managed"]

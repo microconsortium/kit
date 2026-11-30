@@ -5,6 +5,7 @@
 "core:python"           = "3.13"    # runs Copier and yamllint
 "gitlab:gitlab-org/cli" = "1.131.0" # glab: publishes the releases
 "aqua:orhun/git-cliff"  = "2.14.2"  # versions and release notes from the commits
+"aqua:biomejs/biome"    = "2.6.9"   # JS lint and formatting
 
 [env]
 PYTHONDONTWRITEBYTECODE = "1"
@@ -12,3 +13,11 @@ UV_LINK_MODE            = "copy"  # no hard-link warning when the uv cache is on
 # Python comes from mise, not from uv.
 UV_PYTHON_DOWNLOADS     = "0"
 UV_PYTHON_PREFERENCE    = "only-system"
+
+[tasks."lint:biome"]
+description = "Lint JS with biome"
+run = "git ls-files -z -- '*.js' '*.mjs' | xargs -0 biome check --error-on-warnings"
+
+[tasks."fmt:biome"]
+description = "Fix JS with biome"
+run = "git ls-files -z -- '*.js' '*.mjs' | xargs -0 biome check --write"
