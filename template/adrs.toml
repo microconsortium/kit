@@ -1,0 +1,7 @@
+# Managed by tpl-generic: change it there. ADR settings of adrs.
+adr_dir = "docs/adr"
+default_status = "accepted"
+no_edit = true
+
+[doctor]
+warnings_as_errors = true

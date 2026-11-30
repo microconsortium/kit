@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "adrs": {
+      "command": "mise",
+      "args": ["x", "--", "adrs", "mcp", "serve"]
+    }
+  }
+}

@@ -1,7 +1,10 @@
 # 0003. Stacks are templates of their own
 
-- Status: Accepted
-- Date: 2026-11-29
+Date: 2026-11-29
+
+## Status
+
+Accepted
 
 ## Context
 

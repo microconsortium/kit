@@ -5,6 +5,8 @@ import { MANAGED } from "./managed.mjs";
 
 const project = process.cwd();
 
+const OPTIONAL_MANAGED = new Set(["LICENSE", "adrs.toml", ".config/mise/conf.d/adrs.toml"]);
+
 async function sha256(path) {
   const bytes = await Bun.file(path).bytes();
   return new Bun.CryptoHasher("sha256").update(bytes).digest("hex");
@@ -20,7 +22,7 @@ try {
 
     const file = Bun.file(join(project, path));
     const exists = await file.exists();
-    if (path === "LICENSE" && !exists) {
+    if (!exists && OPTIONAL_MANAGED.has(path)) {
       continue;
     }
     if (!exists) {

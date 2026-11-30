@@ -1,7 +1,10 @@
 # 0005. The template owns managed files
 
-- Status: Accepted
-- Date: 2026-11-30
+Date: 2026-11-30
+
+## Status
+
+Accepted
 
 ## Context
 

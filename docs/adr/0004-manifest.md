@@ -1,7 +1,10 @@
 # 0004. Ownership classification and managed inventory
 
-- Status: Accepted
-- Date: 2026-11-30
+Date: 2026-11-30
+
+## Status
+
+Accepted
 
 ## Context
 

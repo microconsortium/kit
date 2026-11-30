@@ -1,0 +1,4 @@
+# Codex project MCP configuration.
+[mcp_servers.adrs]
+command = "mise"
+args = ["x", "--", "adrs", "mcp", "serve"]

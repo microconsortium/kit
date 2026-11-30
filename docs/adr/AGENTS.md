@@ -1,7 +1,8 @@
 # ADR instructions for agents
 
 An ADR records one decision that is hard to reverse: why it was needed, what
-was decided and what follows from it. [README.md](README.md) says how to record one.
+was decided and what follows from it. [README.md](README.md) says how to manage
+them.
 
 ## When to propose one
 
@@ -29,24 +30,22 @@ a local cleanup.
   change request, and go on with the work without it.
 - A missing ADR is not a review finding.
 
-## Writing one
+## Creating and managing ADRs
 
-- Take the number after the highest one ever used here: deleted ADRs keep
-  their numbers in the history. The file name is `NNNN-short-title.md`:
-  English, lowercase, hyphens, 40 characters at most.
-- Copy `0000-template.md`: the file starts with `# NNNN. Title`, then the
-  lines `- Status: Accepted` and `- Date: YYYY-MM-DD`, then the sections
-  Context, Decision and Consequences, a few sentences each.
+- Always create, update, link and validate ADRs through `adrs` (via the `adrs`
+  MCP server tools `create_adr`, `update_status`, `update_content`, `link_adrs`,
+  `run_doctor`, or via `mise x -- adrs`). Never create or renumber ADR files by
+  hand.
 - State the decision in force, not the story of how it came to be: the history
   of the repository keeps that.
-- Send it in the same change request as the change it describes, and run
+- Send the ADR in the same change request as the change it describes, and run
   `mise run lint`.
 
 ## Changing one
 
 When a decision changes, propose an update of its ADR. With the user's consent,
-update it in the same change request, so that it states only the decision in
-force. A new ADR is for a new decision.
+update it through `adrs` in the same change request, so that it states only the
+decision in force. A new ADR is for a new decision.
 
 ## Referencing
 

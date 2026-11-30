@@ -40,6 +40,12 @@ pre-commit:
     - name: biome
       glob: ["*.json", .commitlintrc.mjs]
       run: mise run lint:biome
+    # The rules of adrs.toml when ADRs are enabled.
+    - name: adrs
+      glob: [docs/adr/*.md, adrs.toml]
+      run: mise run lint:adrs
+      skip:
+        - run: test ! -f adrs.toml
     # The rules of .agnix.toml on every commit: they span files, and agnix
     # takes a fraction of a second.
     - name: agnix

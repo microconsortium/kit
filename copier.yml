@@ -20,13 +20,21 @@ _exclude:
   # A project without a license gets no LICENSE. An update applies this list to
   # the old version too, where a project from before the question has no answer.
   - "{% if license is defined and license == 'none' %}/LICENSE{% endif %}"
-  # A project without ADRs gets no docs/adr/; the same guard for the old version.
+  # A project without ADRs gets no docs/adr/ or adrs configs; the same guard for the old version.
   - "{% if adr is not defined or not adr %}/docs/adr{% endif %}"
-  # Seed and migrated paths of .template-manifest.toml: owned by the project.
+  - "{% if adr is not defined or not adr %}/adrs.toml{% endif %}"
+  - "{% if adr is not defined or not adr %}/.config/mise/conf.d/adrs.toml{% endif %}"
+  - "{% if adr is not defined or not adr %}/.mcp.json{% endif %}"
+  - "{% if adr is not defined or not adr %}/.codex{% endif %}"
+  - "{% if adr is not defined or not adr %}/opencode.json{% endif %}"
+  # Seed and migrated paths: owned by the project.
+  - "{% if _copier_operation == 'update' %}/.codex/config.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/.commitlintrc.mjs{% endif %}"
   - "{% if _copier_operation == 'update' %}/.lefthook.yml{% endif %}"
+  - "{% if _copier_operation == 'update' %}/.mcp.json{% endif %}"
   - "{% if _copier_operation == 'update' %}/.mise.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/.yamllint.yml{% endif %}"
+  - "{% if _copier_operation == 'update' %}/opencode.json{% endif %}"
   - "{% if _copier_operation == 'update' %}/biome.json{% endif %}"
   - "{% if _copier_operation == 'update' %}/.vale/styles/config/vocabularies/Project/accept.txt{% endif %}"
   - "{% if _copier_operation == 'update' %}/README.md{% endif %}"

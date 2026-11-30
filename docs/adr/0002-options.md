@@ -1,7 +1,10 @@
 # 0002. Options are questions of the template
 
-- Status: Accepted
-- Date: 2026-11-29
+Date: 2026-11-29
+
+## Status
+
+Accepted
 
 ## Context
 

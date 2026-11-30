@@ -1,0 +1,10 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "adrs": {
+      "type": "local",
+      "command": ["mise", "x", "--", "adrs", "mcp", "serve"],
+      "enabled": true
+    }
+  }
+}

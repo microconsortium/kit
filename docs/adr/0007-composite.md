@@ -1,7 +1,10 @@
 # 0007. Split base and project configuration by tool mechanisms
 
-- Status: Accepted
-- Date: 2026-11-30
+Date: 2026-11-30
+
+## Status
+
+Accepted
 
 ## Context
 
