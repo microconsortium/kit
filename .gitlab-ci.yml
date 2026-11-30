@@ -1,6 +1,6 @@
 ---
 # Releases only: the checks run in the git hooks and by hand.
-stages: [preview, release]
+stages: [prepare, release]
 
 variables:
   GIT_DEPTH: "0"  # a full clone: git-cliff reads the whole history and the tags
@@ -38,9 +38,9 @@ workflow:
 # new, so a docs-only merge after a pre-release releases nothing. On 0.0.z a
 # breaking change releases 0.1.0, as the 0.x rule says; git-cliff alone would
 # bump the patch.
-release-preview:
+prepare:
   extends: .mise
-  stage: preview
+  stage: prepare
   interruptible: true  # a newer pipeline may cancel it
   script:
     - |
@@ -63,7 +63,7 @@ release-preview:
         git worktree add --quiet --detach "$dir" FETCH_HEAD
         cd "$dir"
         printf '%s\n' "$msg" \
-          | git -c user.name=release-preview -c user.email=release-preview@localhost \
+          | git -c user.name=prepare -c user.email=prepare@localhost \
               commit --quiet --allow-empty --no-verify --file -
       fi
       as=$(git log -1 --format=%B | sed -n 's/^Release-As: *//p' | tail -n 1)
@@ -105,14 +105,14 @@ release:
   interruptible: false  # never cancel halfway
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH  # default branch only
-  needs: [release-preview]  # its version and notes
+  needs: [prepare]  # its version and notes
   variables:
     GLAB_ENABLE_CI_AUTOLOGIN: "true"  # glab signs in with the job token
   script:
     - |
       case "${CLIFF_NEXT:-error}" in
         none) echo "nothing to release"; exit 0 ;;
-        error) echo "release-preview found no version" >&2; exit 1 ;;
+        error) echo "prepare found no version" >&2; exit 1 ;;
       esac
       mise x -- glab release create "$CLIFF_NEXT" --repo "$CI_PROJECT_PATH" \
         --ref "$CI_COMMIT_SHA" --name "$CLIFF_NEXT" --notes-file release-notes.md --no-update

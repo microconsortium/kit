@@ -92,7 +92,7 @@ mise run fmt
 
 ## Releases
 
-The CI jobs of `.gitlab-ci.yml` release the template: `release-preview` shows
+The CI jobs of `.gitlab-ci.yml` release the template: `prepare` shows
 the next version and its notes in every pipeline, `release` on `main` tags
 `vX.Y.Z` and publishes the release. git-cliff computes both from the squash
 commits by `.cliff.toml`; the rules are in

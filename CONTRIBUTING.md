@@ -483,11 +483,11 @@ reads it ([Versioning](#versioning)).
   `BREAKING CHANGE: <what projects do after copier update>`.
 - **Check**: the `commit-msg` hook lints the commits; nothing lints the title
   and the description, so write them by the same rules; only a type outside
-  [Types](#types) fails `release-preview`. A one-commit merge request lands as
+  [Types](#types) fails `prepare`. A one-commit merge request lands as
   is, without the squash template, so its commit follows the same rules, body
   included. GitLab does not rerun pipelines on edits: after editing the title
   or the description, run the pipeline again for a new preview.
-- **Preview**: the `release-preview` CI job prints the version and the release
+- **Preview**: the `prepare` CI job prints the version and the release
   notes the merge request would produce by the rules of `.cliff.toml` (see
   [Releases](#releases)).
 
@@ -527,16 +527,16 @@ the `release` job from the squash commit.
 git-cliff picks the version of each release from the squash commit by the
 rules in [Versioning](#versioning) and `.cliff.toml`, and writes its notes:
 
-- the `release-preview` job computes them in every pipeline: in a merge request
+- the `prepare` job computes them in every pipeline: in a merge request
   for the commit it lands as, on `main` for the commit itself. On 0.0.z it
   turns the patch git-cliff gives a breaking change into 0.1.0, as the 0.x rule
   says;
 - the `release` job on `main` publishes them with glab: the tag `v<version>`
   and a GitLab Release with the notes. There is no `CHANGELOG.md`.
 
-`Release-As: X.Y.Z` in the message sets the version. When `release-preview`
+`Release-As: X.Y.Z` in the message sets the version. When `prepare`
 fails, the merge request cannot be merged. CI runs only these two jobs: the
-tests and the lint run in the git hooks and by hand.
+lint runs in the git hooks and by hand.
 
 After every release, update the root in a separate merge request titled
 `chore: update the root from tpl-generic vX.Y.Z`:
@@ -545,8 +545,8 @@ After every release, update the root in a separate merge request titled
 mise x -- copier update --trust --defaults --conflict rej
 ```
 
-Resolve any rejected hunks and run `mise lock`, the tests and the lint.
-`.cliff.toml` skips `chore`, and `release-preview` shows that this merge request
+Resolve any rejected hunks and run `mise lock` and the lint.
+`.cliff.toml` skips `chore`, and `prepare` shows that this merge request
 releases no version.
 
 The job authenticates with `CI_JOB_TOKEN` (`GLAB_ENABLE_CI_AUTOLOGIN`), so
@@ -559,7 +559,7 @@ Releases API, not by a push, so **Allow Git push requests to the repository**
 in Settings → CI/CD → Job token permissions stays off.
 
 If the `release` job fails, the version and the notes are in the log and the
-artifacts of `release-preview`: a Maintainer reruns the job or publishes the
+artifacts of `prepare`: a Maintainer reruns the job or publishes the
 same tag with `glab release create`. The same locally: the next version (the
 last tag with "nothing to bump" when there is none), then the notes of the
 unreleased commits:
