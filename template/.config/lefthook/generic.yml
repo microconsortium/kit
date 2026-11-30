@@ -32,6 +32,10 @@ pre-commit:
     - name: yamllint
       glob: ["*.yml", "*.yaml"]
       run: mise run lint:yamllint
+    # The rules of tombi.toml.
+    - name: tombi
+      glob: ["*.toml", tombi.toml]
+      run: mise run lint:tombi
     # The rules of .agnix.toml on every commit: they span files, and agnix
     # takes a fraction of a second.
     - name: agnix

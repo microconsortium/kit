@@ -5,28 +5,30 @@
 # bun.lock on its first run. In a new repository, or after a change here, run
 # `mise lock` first: it writes .config/mise/mise.lock and .mise/locks.
 # Commit the lock files, including mise.lock when .mise.toml adds tools.
+
 min_version = "2026.11.12"  # older mise refuses this file
 
 # Exact versions; the prefix names the mise backend that installs the tool.
 [tools]
-"aqua:astral-sh/uv"          = "0.13.9"   # runs Python tools such as Copier and yamllint
-"pipx:copier"                = "9.19.1"   # renders the pinned template for lint:template
-"aqua:evilmartians/lefthook" = "2.2.2"    # git hooks of .lefthook.yml
-"aqua:rvben/rumdl"           = "0.3.5"    # Markdown lint
-"aqua:google/yamlfmt"        = "0.21.0"   # YAML formatter
-"aqua:crate-ci/typos"        = "1.52.2"   # spelling check
-"aqua:vale-cli/vale"         = "3.28.1"   # prose lint
-"aqua:lycheeverse/lychee"    = "0.24.2"   # web link check
+"aqua:astral-sh/uv" = "0.13.9"                                                   # runs Python tools such as Copier and yamllint
+"pipx:copier" = "9.19.1"                                                         # renders the pinned template for lint:template
+"aqua:evilmartians/lefthook" = "2.2.2"                                           # git hooks of .lefthook.yml
+"aqua:rvben/rumdl" = "0.3.5"                                                     # Markdown lint
+"aqua:tombi-toml/tombi" = "1.11.3"                                               # TOML lint and formatting
+"aqua:google/yamlfmt" = "0.21.0"                                                 # YAML formatter
+"aqua:crate-ci/typos" = "1.52.2"                                                 # spelling check
+"aqua:vale-cli/vale" = "3.28.1"                                                  # prose lint
+"aqua:lycheeverse/lychee" = "0.24.2"                                             # web link check
 # No build for Intel macOS: there lint:agnix only says that it skips.
-"github:agent-sh/agnix"      = { version = "0.61.0", os = ["linux", "macos/arm64"] }  # agent file lint
-"core:bun"                   = "1.4.5"    # JavaScript runtime: runs commitlint
-"vfox:jdx/vfox-lua"          = "5.5.1"    # Lua; built from source: needs a C compiler and make
+"github:agent-sh/agnix" = { version = "0.61.0", os = ["linux", "macos/arm64"] }  # agent file lint
+"core:bun" = "1.4.5"                                                             # JavaScript runtime: runs commitlint
+"vfox:jdx/vfox-lua" = "5.5.1"                                                    # Lua; built from source: needs a C compiler and make
 
 [settings]
-lockfile = true  # versions and checksums go to the lock file
+lockfile = true                                                                # versions and checksums go to the lock file
 # Platforms of the lock files. Hooks and tasks are POSIX shell: macOS and Linux only.
 lockfile_platforms = ["linux-arm64", "linux-x64", "macos-arm64", "macos-x64"]
-disable_backends = ["asdf"]  # no asdf plugins: unverified shell scripts
+disable_backends = ["asdf"]                                                    # no asdf plugins: unverified shell scripts
 
 # Only the tools of this repository come from the lock files; global tools keep
 # their own policy. Installs leave the lock files alone: `mise lock` changes them.
@@ -47,11 +49,11 @@ postinstall = [
 # Linters see tracked files only, so untracked notes never fail a run.
 [tasks.lint]
 description = "Lint Markdown, YAML, spelling, prose, agent files and links"
-depends = ["lint:*"]  # every lint:<tool> task, a new one included
+depends = ["lint:*"]                                                         # every lint:<tool> task, a new one included
 
 [tasks.fmt]
 description = "Fix what the tools can fix in Markdown, YAML and spelling"
-depends = ["fmt:*"]  # every fmt:<tool> task, a new one included
+depends = ["fmt:*"]                                                        # every fmt:<tool> task, a new one included
 
 [tasks."lint:rej"]
 description = "Lint rejected hunks and conflict markers with git"
@@ -99,6 +101,14 @@ run = "git ls-files -z -- '*.yml' '*.yaml' | xargs -0 uvx yamllint@1.38.0 --stri
 [tasks."fmt:yamlfmt"]
 description = "Fix the YAML layout with yamlfmt"
 run = "git ls-files -z -- '*.yml' '*.yaml' | xargs -0 yamlfmt"
+
+[tasks."lint:tombi"]
+description = "Lint TOML with tombi"
+run = "git ls-files -z -- '*.toml' | xargs -0 tombi format --check && git ls-files -z -- '*.toml' | xargs -0 tombi lint --error-on-warnings --offline"
+
+[tasks."fmt:tombi"]
+description = "Fix TOML with tombi"
+run = "git ls-files -z -- '*.toml' | xargs -0 tombi format"
 
 [tasks."lint:typos"]
 description = "Lint spelling with typos"
