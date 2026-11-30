@@ -4,9 +4,10 @@ Copier template for microconsortium projects. A project README is a seed:
 template updates leave it unchanged.
 
 Every project gets the files any project needs, whatever the language: editor
-and git settings, the contribution and security rules, the Markdown, YAML,
-spelling, prose, agent file and link lint, the `mise` tasks and the git hooks.
-How to change the template: [CONTRIBUTING.md](CONTRIBUTING.md).
+and git settings, contribution and security rules, AI agent integration
+(`mise hook-env` and `mise mcp`), `mise` tasks, git hooks, and lint for
+Markdown, YAML, TOML, JSON, shell scripts, spelling, prose, agent files and
+links. How to change the template: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Create a project
 
@@ -39,7 +40,7 @@ and gives a new question its default.
 | `project_description` | empty | the sentence under the heading of `README.md` |
 | `owner_team` | `@microconsortium/templates` | the owner in `CODEOWNERS` |
 | `license` | `Apache-2.0` | `LICENSE`: Apache-2.0, MIT, or none without the file |
-| `adr` | `false` | architecture decision records: `docs/adr/` and the Decisions section of `AGENTS.md` |
+| `adr` | `false` | architecture decision records: `docs/adr/`, `adrs.toml`, `lint:adrs`, `adrs` MCP and the Decisions section of `AGENTS.md` |
 
 A recopy with `adr=true` creates the seed files of `docs/adr/`; an update does
 not create or restore seeds. `adr=false` removes the Decisions section of
@@ -54,18 +55,21 @@ Delete the ADRs by hand if they should go too.
 
 ## Who changes what
 
-`.template-manifest.toml` assigns every file of a project to `managed`,
-`reference`, `composite`, `migrated` or `seed`; only Copier changes the service
-file `.copier-answers.yml`. The classes and their owners are in
-[CONTRIBUTING.md](CONTRIBUTING.md#file-ownership).
+Every file of a project belongs to `managed`, `reference`, `composite`,
+`migrated` or `seed`; only Copier changes `.copier-answers.yml`. The classes and
+their owners are in [CONTRIBUTING.md](CONTRIBUTING.md#file-ownership).
 
-`README.md`, `DEVELOPMENT.md` and `docs/adr/**` are seeds: an update neither
-changes them nor restores them after deletion. `.mise.toml` and the Project Vale
-vocabulary are seeds too. Deleting a seed is an opt-out; `copier recopy
---overwrite` creates it again. `package.json`, `.typos.toml` and `.gitignore`
-are migrated: the project owns them after creation, and later template changes
-arrive through migrations. `mise run lint:template` diffs managed files against
-the template version pinned in `.copier-answers.yml`.
+`.config/mise/managed.mjs` lists the `managed` files and their hashes.
+`mise run lint:managed` checks them offline, and `mise run lint:template` diffs
+them against the template version pinned in `.copier-answers.yml`.
+
+`README.md`, `DEVELOPMENT.md`, `docs/adr/**`, `.mise.toml`, `.lefthook.yml`,
+`.commitlintrc.mjs`, `.yamllint.yml`, `biome.json`, `.mcp.json`,
+`.codex/config.toml`, `opencode.json` and the Project Vale vocabulary are seeds:
+an update neither changes them nor restores them after deletion. Deleting a
+seed is an opt-out; `copier recopy --overwrite` creates it again.
+`package.json`, `.typos.toml` and `.gitignore` are migrated: the project owns
+them after creation, and later template changes arrive through migrations.
 
 ## Lint
 
@@ -85,10 +89,13 @@ mise run lint
 mise run fmt
 ```
 
-- `lint` checks the Markdown, the YAML, the spelling, the prose, the agent
-  files and the web links of the template; the links need the network.
-- `fmt` fixes what the tools can fix by themselves; what yamllint finds after
-  it is fixed by hand.
+- `lint` checks Markdown (`rumdl`), YAML (`yamlfmt`, `yamllint`), TOML
+  (`tombi`), JSON/JS (`biome`), shell scripts (`shfmt`, `ShellCheck`), spelling
+  (`typos`), prose (`Vale`), agent files (`agnix`), ADRs (`adrs`, when
+  enabled), managed files and web links (`lychee`, needs the network).
+- `fmt` fixes what the formatters can fix (`rumdl`, `yamlfmt`, `tombi`,
+  `biome`, `shfmt`, `typos`); remaining findings from `yamllint`, `ShellCheck`,
+  `Vale`, `agnix` or `adrs` are fixed by hand.
 
 ## Releases
 
