@@ -9,11 +9,13 @@
 
 # Managed by tpl-generic: requires template maintainer approval.
 /.agnix.toml @microconsortium/templates
+/.config/biome/generic.json @microconsortium/templates
 /.config/commitlint/generic.mjs @microconsortium/templates
 /.config/lefthook/generic.yml @microconsortium/templates
 /.config/mise/check-managed.mjs @microconsortium/templates
+/.config/mise/conf.d/adrs.toml @microconsortium/templates
 /.config/mise/conf.d/generic.toml @microconsortium/templates
-/.config/mise/lint-template.mjs @microconsortium/templates
+/.config/mise/diff-managed.mjs @microconsortium/templates
 /.config/mise/managed.mjs @microconsortium/templates
 /.config/yamllint/generic.yml @microconsortium/templates
 /.editorconfig @microconsortium/templates
@@ -24,4 +26,6 @@
 /.yamlfmt.yml @microconsortium/templates
 /LICENSE @microconsortium/templates
 /SECURITY.md @microconsortium/templates
+/adrs.toml @microconsortium/templates
 /lychee.toml @microconsortium/templates
+/tombi.toml @microconsortium/templates

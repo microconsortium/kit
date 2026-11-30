@@ -1,7 +1,7 @@
 # git-cliff: versions and release notes from Conventional Commits, by the
 # Versioning rules of CONTRIBUTING.md.
 [changelog]
-header = ""  # the release has its own title
+header = ""                                                                                                                                                                                                                                                                    # the release has its own title
 # Links need CI_PROJECT_URL: CI sets it, a local preview has none.
 body = '''
 {%- set url = get_env(name="CI_PROJECT_URL", default="") -%}
@@ -20,7 +20,7 @@ body = '''
 {%- endfor %}
 {% endfor %}
 '''
-trim = false  # the body sets its own blank lines
+trim = false                                                                                                                                                                                                                                                                   # the body sets its own blank lines
 footer = ""
 
 [git]
@@ -28,7 +28,7 @@ conventional_commits = true
 # A commit that is not conventional fails the release instead of being dropped.
 require_conventional = true
 filter_unconventional = false
-split_commits = false  # one commit, one entry, however many lines
+split_commits = false                                                                                           # one commit, one entry, however many lines
 # A breaking commit of a skipped type, such as `docs!:`, still releases.
 protect_breaking_commits = true
 # Versions count from stable tags; pre-releases need Release-As.
@@ -53,4 +53,4 @@ fail_on_unmatched_commit = true
 # 0.1.0.
 features_always_bump_minor = false
 breaking_always_bump_major = false
-initial_tag = "v0.1.0"  # the first release, when there is no tag yet
+initial_tag = "v0.1.0"              # the first release, when there is no tag yet

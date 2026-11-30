@@ -3,15 +3,15 @@
 # below. `mise run lint:agnix` and the pre-commit hook run it with
 # --strict, so warnings fail as well as errors.
 tools = ["claude-code", "codex", "opencode", "antigravity"]  # the rules of other agents are off
-severity = "Info"  # show every finding; notes (Info) do not fail
+severity = "Info"                                            # show every finding; notes (Info) do not fail
 
 # Every rule for these agents is on; a rule goes off only with its reason.
 [rules]
 disabled_rules = [
-  "VER-001",  # the agent versions are those of each developer, not of the repository
+  "VER-001",        # the agent versions are those of each developer, not of the repository
 ]
 
 # Raised so that --strict fails on them.
 [rules.severity]
-AS-008    = "Error"    # a skill description over 1024 characters: the Claude API refuses it
+AS-008 = "Error"       # a skill description over 1024 characters: the Claude API refuses it
 CC-SK-025 = "Warning"  # skill names and descriptions over the listing budget of Claude Code

@@ -9,10 +9,21 @@ ignore-hidden = false
 extend-exclude = [
   ".git/",
   # generated and vendored content
-  "vendor/", "node_modules/", "third_party/", ".venv/", "dist/", "build/",
-  "*.lock", "*.sum", "*.svg", "*.min.js", "*.min.css", "*.map",
+  "vendor/",
+  "node_modules/",
+  "third_party/",
+  ".venv/",
+  "dist/",
+  "build/",
+  "*.lock",
+  "*.sum",
+  "*.svg",
+  "*.min.js",
+  "*.min.css",
+  "*.map",
   # test data: deliberate typos and snapshots
-  "testdata/", "**/__snapshots__/",
+  "testdata/",
+  "**/__snapshots__/",
   # paths of this repository
 ]
 

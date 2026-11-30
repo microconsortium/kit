@@ -1,26 +1,8 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
-  "files": {
-    "includes": [
-      "**",
-      "!.config/commitlint/generic.mjs",
-      "!.config/mise/lint-template.mjs",
-      "!.config/mise/managed.mjs"
-    ]
-  },
-  "formatter": {
-    "enabled": true,
-    "indentStyle": "space",
-    "indentWidth": 2,
-    "lineWidth": 120
-  },
-  "javascript": {
-    "globals": ["Bun"]
-  },
+  "extends": ["./.config/biome/generic.json"],
   "linter": {
-    "enabled": true,
     "rules": {
-      "preset": "all",
       "correctness": {
         "noNodejsModules": "off",
         "noProcessGlobal": "off"
@@ -47,17 +29,6 @@
           },
           "style": {
             "useNamingConvention": "off"
-          }
-        }
-      }
-    },
-    {
-      "includes": ["**/.commitlintrc.mjs", "**/commitlint/generic.mjs"],
-      "linter": {
-        "rules": {
-          "style": {
-            "noDefaultExport": "off",
-            "noMagicNumbers": "off"
           }
         }
       }
