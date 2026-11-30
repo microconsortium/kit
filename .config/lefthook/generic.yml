@@ -40,6 +40,10 @@ pre-commit:
     - name: biome
       glob: ["*.json", .commitlintrc.mjs]
       run: mise run lint:biome
+    # The rules of .shellcheckrc and shfmt: lint:shellcheck runs lint:shfmt first.
+    - name: shellcheck
+      glob: ["*.sh", .shellcheckrc]
+      run: mise run lint:shellcheck
     # The rules of adrs.toml when ADRs are enabled.
     - name: adrs
       glob: [docs/adr/*.md, adrs.toml]

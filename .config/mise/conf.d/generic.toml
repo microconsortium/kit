@@ -17,6 +17,8 @@ min_version = "2026.11.12"  # older mise refuses this file
 "aqua:tombi-toml/tombi" = "1.11.3"                                               # TOML lint and formatting
 "aqua:biomejs/biome" = "2.6.9"                                                   # JSON and commitlint lint and formatting
 "aqua:google/yamlfmt" = "0.21.0"                                                 # YAML formatter
+"aqua:mvdan/sh" = "3.14.1"                                                       # shell script formatter
+"aqua:koalaman/shellcheck" = "0.11.0"                                            # shell script lint
 "aqua:crate-ci/typos" = "1.52.2"                                                 # spelling check
 "aqua:vale-cli/vale" = "3.28.1"                                                  # prose lint
 "aqua:lycheeverse/lychee" = "0.24.2"                                             # web link check
@@ -118,6 +120,29 @@ run = "git ls-files -z -- '*.json' '.commitlintrc.mjs' | xargs -0 biome check --
 [tasks."fmt:biome"]
 description = "Fix JSON and commitlint config with biome"
 run = "git ls-files -z -- '*.json' '.commitlintrc.mjs' | xargs -0 biome check --write"
+
+[tasks."lint:shfmt"]
+description = "Lint shell scripts with shfmt"
+run = '''
+files="$(git ls-files -- '*.sh')"
+[ -z "$files" ] || git ls-files -z -- '*.sh' | xargs -0 shfmt -d -s -i 2 -ci -sr
+'''
+
+# After shfmt: shellcheck then reports only what a formatter cannot fix.
+[tasks."lint:shellcheck"]
+description = "Lint shell scripts with ShellCheck"
+depends = ["lint:shfmt"]
+run = '''
+files="$(git ls-files -- '*.sh')"
+[ -z "$files" ] || git ls-files -z -- '*.sh' | xargs -0 shellcheck
+'''
+
+[tasks."fmt:shfmt"]
+description = "Fix shell scripts with shfmt"
+run = '''
+files="$(git ls-files -- '*.sh')"
+[ -z "$files" ] || git ls-files -z -- '*.sh' | xargs -0 shfmt -w -s -i 2 -ci -sr
+'''
 
 [tasks."lint:typos"]
 description = "Lint spelling with typos"
