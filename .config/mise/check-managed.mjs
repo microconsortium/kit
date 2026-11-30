@@ -1,0 +1,48 @@
+// Managed by tpl-generic: change it there. Verify managed files offline against managed.mjs.
+
+import { join } from "node:path";
+import { MANAGED } from "./managed.mjs";
+
+const project = process.cwd();
+
+async function sha256(path) {
+  const bytes = await Bun.file(path).bytes();
+  return new Bun.CryptoHasher("sha256").update(bytes).digest("hex");
+}
+
+try {
+  let failed = false;
+
+  for (const [path, expected] of Object.entries(MANAGED)) {
+    if (!expected) {
+      continue;
+    }
+
+    const file = Bun.file(join(project, path));
+    const exists = await file.exists();
+    if (path === "LICENSE" && !exists) {
+      continue;
+    }
+    if (!exists) {
+      console.error(`lint:managed: missing managed file ${path}; restore via copier update`);
+      failed = true;
+      continue;
+    }
+
+    const actual = await sha256(join(project, path));
+    const allowed = Array.isArray(expected) ? expected : [expected];
+    if (!allowed.includes(actual)) {
+      console.error(
+        `lint:managed: ${path} was modified; managed files are owned by tpl-generic (change it there or run copier update)`,
+      );
+      failed = true;
+    }
+  }
+
+  if (failed) {
+    process.exitCode = 1;
+  }
+} catch (error) {
+  console.error(`lint:managed: ${error.message}`);
+  process.exitCode = 1;
+}

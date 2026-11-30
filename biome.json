@@ -1,7 +1,12 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
   "files": {
-    "includes": ["**", "!.commitlintrc.mjs", "!.config/mise/lint-template.mjs"]
+    "includes": [
+      "**",
+      "!.config/commitlint/generic.mjs",
+      "!.config/mise/lint-template.mjs",
+      "!.config/mise/managed.mjs"
+    ]
   },
   "formatter": {
     "enabled": true,

@@ -102,10 +102,9 @@ project.
 ## Template updates
 
 Copier generates this project. Only `copier update` changes
-`.copier-answers.yml`. `.template-manifest.toml` assigns every other rendered
-path to `managed`, `reference`, `composite`, `migrated` or `seed`. Change
-managed files in the template repository, not here; `lint:template` catches
-local edits.
+`.copier-answers.yml`. `.config/mise/managed.mjs` lists the `managed` paths.
+Change managed files in the template repository, not here; `lint:managed` and
+`lint:template` catch local edits.
 
 ```bash
 mise x -- copier update --defaults --trust --conflict rej

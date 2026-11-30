@@ -141,3 +141,8 @@ run = "git ls-files -z -- '*.md' '*.mdx' | xargs -0 lychee"
 [tasks."lint:template"]
 description = "Lint managed files with copier"
 run = "bun .config/mise/lint-template.mjs"
+
+# Offline check against hashes in .template-manifest.toml; runs in pre-commit.
+[tasks."lint:managed"]
+description = "Lint managed files offline against manifest hashes"
+run = "bun .config/mise/check-managed.mjs"

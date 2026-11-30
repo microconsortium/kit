@@ -25,10 +25,13 @@ to run and operate the project: `DEVELOPMENT.md`.
 ## Template files
 
 Copier generates the project from the template in `_src_path` of
-`.copier-answers.yml`. `.template-manifest.toml` lists the class of every file:
-change managed files in the template repository, not here; `mise run
-lint:template` checks them. Update with `mise x -- copier update --defaults
---trust --conflict rej`. Never edit `.copier-answers.yml` by hand.
+`.copier-answers.yml`. `.config/mise/managed.mjs` lists the `managed` files:
+`pre-commit` verifies their hashes offline via `mise run lint:managed` and
+`mise run lint:template` diffs them against the template repository.
+
+Do NOT edit `managed` files or `.copier-answers.yml` locally: change `managed`
+files in the template repository and update with
+`mise x -- copier update --defaults --trust --conflict rej`.
 
 ## Decisions
 

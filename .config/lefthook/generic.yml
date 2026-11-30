@@ -1,0 +1,91 @@
+---
+# Managed by tpl-generic: change it there. Base git hooks of lefthook, installed
+# by `mise install`; project jobs go to .lefthook.yml, local overrides to
+# .lefthook-local.yml.
+min_version: 2.2.2
+# A hook fails instead of passing silently when lefthook is missing.
+assert_lefthook_installed: true
+
+# A job with a glob runs only when the commit touches a matching file. The lint
+# jobs check all tracked files, since a renamed heading breaks anchors
+# elsewhere; `mise run fmt` fixes what they find.
+pre-commit:
+  parallel: true
+  jobs:
+    # An unfinished update cannot be committed: rejected hunks and conflict
+    # markers in tracked or staged files fail this job.
+    - name: rej
+      run: mise run lint:rej
+    # Offline hash check: managed files must match .template-manifest.toml.
+    - name: managed
+      run: mise run lint:managed
+    # The mise locks cover every tool and platform of both configs; works offline.
+    - name: mise-lock
+      glob: [.mise.toml, mise.lock, .config/mise/conf.d/*.toml, .config/mise/mise.lock]
+      run: mise lock --check
+    # The rules of .rumdl.toml.
+    - name: rumdl
+      glob: ["*.md", "*.rumdl.toml"]
+      run: mise run lint:rumdl
+    # The rules of .yamlfmt.yml and .yamllint.yml: lint:yamllint runs
+    # lint:yamlfmt first.
+    - name: yamllint
+      glob: ["*.yml", "*.yaml"]
+      run: mise run lint:yamllint
+    # The rules of .agnix.toml on every commit: they span files, and agnix
+    # takes a fraction of a second.
+    - name: agnix
+      run: mise run lint:agnix
+    # Spelling of the staged files: fix and stage, then fail on what is left.
+    # Two jobs: lefthook stages fixes only after a job that succeeds, and a typo
+    # in a file name needs a rename by hand.
+    - name: typos
+      group:
+        piped: true
+        jobs:
+          - name: typos-fix
+            run: >-
+              mise x -- typos --force-exclude
+              --write-changes --no-check-filenames {staged_files} > /dev/null || true
+            stage_fixed: true
+          - name: typos
+            run: mise x -- typos --force-exclude {staged_files}
+
+# The commit message; not while git merges or rebases.
+commit-msg:
+  skip:
+    - merge
+    - rebase
+  jobs:
+    # Spelling, without the comments and, after `commit -v`, the diff below the
+    # scissors line.
+    - name: typos
+      run: >-
+        sed '/^# -\{24\} >8 -\{24\}$/,$d' {1} | git stripspace --strip-comments
+        | mise x -- typos -
+    # The rules of .commitlintrc.mjs.
+    - name: commitlint
+      run: mise x -- bun --bun node_modules/.bin/commitlint --edit {1}
+    # The prose rules of .vale.ini. Messages that git writes itself pass:
+    # merges, reverts, autosquash. Skipped until `vale sync` has run.
+    - name: vale
+      run: >-
+        head -n 1 {1} | grep -qE '^(Merge|Revert|Reapply|fixup!|squash!|amend!) '
+        || mise x -- vale --no-global --path=COMMIT_EDITMSG < {1}
+      skip:
+        - run: test ! -d .vale/styles/.vale-config
+
+# The Markdown of the pushed commits.
+pre-push:
+  jobs:
+    # Vale errors only; `mise run lint:vale` shows the rest. Skipped until
+    # `vale sync` has run.
+    - name: vale
+      glob: ["*.md", "*.mdx"]
+      run: mise x -- vale --no-global --minAlertLevel=error {push_files}
+      skip:
+        - run: test ! -d .vale/styles/.vale-config
+    # Web links: a push has the network. Offline, set LEFTHOOK_EXCLUDE=lychee.
+    - name: lychee
+      glob: ["*.md", "*.mdx"]
+      run: mise x -- lychee {push_files}

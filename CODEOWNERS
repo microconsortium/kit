@@ -1,8 +1,27 @@
 # Who approves changes.
 
 # Base patterns of tpl-generic stay above the Project marker.
-# Add patterns of this project below it.
+# Add patterns of this project between # Project and # Managed by tpl-generic.
 
 # The last matching pattern wins.
 * @microconsortium/templates
 # Project
+
+# Managed by tpl-generic: requires template maintainer approval.
+/.agnix.toml @microconsortium/templates
+/.config/commitlint/generic.mjs @microconsortium/templates
+/.config/lefthook/generic.yml @microconsortium/templates
+/.config/mise/check-managed.mjs @microconsortium/templates
+/.config/mise/conf.d/generic.toml @microconsortium/templates
+/.config/mise/lint-template.mjs @microconsortium/templates
+/.config/mise/managed.mjs @microconsortium/templates
+/.config/yamllint/generic.yml @microconsortium/templates
+/.editorconfig @microconsortium/templates
+/.gitattributes @microconsortium/templates
+/.rumdl.toml @microconsortium/templates
+/.vale.ini @microconsortium/templates
+/.vale/styles/config/vocabularies/Base/accept.txt @microconsortium/templates
+/.yamlfmt.yml @microconsortium/templates
+/LICENSE @microconsortium/templates
+/SECURITY.md @microconsortium/templates
+/lychee.toml @microconsortium/templates

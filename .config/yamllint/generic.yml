@@ -1,0 +1,35 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/yamllint.json
+# Managed by tpl-generic: change it there. YAML rules of yamllint: the default
+# ones, with the changes below; the layout rules match yamlfmt.
+extends: default
+# Gitignore syntax. Tool folders; answers and lock files are generated.
+ignore: |
+  .git/
+  node_modules/
+  .venv/
+  .mise/
+  .copier-answers*.yml
+  pnpm-lock.yaml
+rules:
+  anchors: {forbid-duplicated-anchors: true, forbid-unused-anchors: true}  # each &anchor once, and used
+  braces: {min-spaces-inside-empty: 0, max-spaces-inside-empty: 0}  # `{}`, not `{ }`
+  brackets: {min-spaces-inside-empty: 0, max-spaces-inside-empty: 0}  # `[]`, not `[ ]`
+  document-end: disable  # yamlfmt removes `...`
+  document-start: {present: true}  # `---` on top
+  empty-lines: {max: 1}  # yamlfmt keeps one blank line of a run
+  empty-values: enable  # no `key:` without a value
+  # No `.5`, `1e3`, `.nan` or `.inf`.
+  float-values:
+    require-numeral-before-decimal: true
+    forbid-scientific-notation: true
+    forbid-nan: true
+    forbid-inf: true
+  indentation: {spaces: 2, indent-sequences: true}  # list items indented under their key
+  key-duplicates: {forbid-duplicated-merge-keys: true}  # also two `<<:` in a mapping
+  key-ordering: disable  # order matters: Copier asks questions in file order
+  line-length: {max: 120, allow-non-breakable-inline-mappings: true}  # a long URL may stay in `key: url`
+  octal-values: enable  # no `0755`: YAML 1.1 reads it as an octal number
+  # Double quotes, only where needed; single ones around text with double quotes.
+  quoted-strings: {quote-type: double, required: only-when-needed, allow-quoted-quotes: true}
+  truthy: {allowed-values: ["true", "false"], check-keys: true}  # only true and false, keys included

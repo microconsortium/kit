@@ -3,6 +3,7 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { MANAGED } from "./managed.mjs";
 
 const project = process.cwd();
 const answersPath = join(project, ".copier-answers.yml");
@@ -25,11 +26,7 @@ try {
     throw new Error(`copier copy failed with exit code ${copier.exitCode}`);
   }
 
-  const manifest = Bun.TOML.parse(await Bun.file(join(rendered, ".template-manifest.toml")).text());
-  const managed = Object.entries(manifest.paths)
-    .filter(([, kind]) => kind === "managed")
-    .map(([path]) => path)
-    .sort();
+  const managed = Object.keys(MANAGED).sort();
   let different = false;
 
   for (const path of managed) {
