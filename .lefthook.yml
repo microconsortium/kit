@@ -6,5 +6,5 @@ extends:
 pre-commit:
   jobs:
     - name: biome
-      glob: ["*.js", "*.mjs"]
+      glob: ["*.js", "*.mjs", "*.json"]
       run: mise run lint:biome

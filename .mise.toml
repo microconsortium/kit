@@ -15,9 +15,9 @@ UV_PYTHON_DOWNLOADS = "0"
 UV_PYTHON_PREFERENCE = "only-system"
 
 [tasks."lint:biome"]
-description = "Lint JS with biome"
-run = "git ls-files -z -- '*.js' '*.mjs' | xargs -0 biome check --error-on-warnings"
+description = "Lint JS and JSON with biome"
+run = "git ls-files -z -- '*.js' '*.mjs' '*.json' | xargs -0 biome check --error-on-warnings"
 
 [tasks."fmt:biome"]
-description = "Fix JS with biome"
-run = "git ls-files -z -- '*.js' '*.mjs' | xargs -0 biome check --write"
+description = "Fix JS and JSON with biome"
+run = "git ls-files -z -- '*.js' '*.mjs' '*.json' | xargs -0 biome check --write"
