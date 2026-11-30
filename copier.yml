@@ -23,7 +23,10 @@ _exclude:
   # A project without ADRs gets no docs/adr/; the same guard for the old version.
   - "{% if adr is not defined or not adr %}/docs/adr{% endif %}"
   # Seed and migrated paths of .template-manifest.toml: owned by the project.
+  - "{% if _copier_operation == 'update' %}/.commitlintrc.mjs{% endif %}"
+  - "{% if _copier_operation == 'update' %}/.lefthook.yml{% endif %}"
   - "{% if _copier_operation == 'update' %}/.mise.toml{% endif %}"
+  - "{% if _copier_operation == 'update' %}/.yamllint.yml{% endif %}"
   - "{% if _copier_operation == 'update' %}/.vale/styles/config/vocabularies/Project/accept.txt{% endif %}"
   - "{% if _copier_operation == 'update' %}/README.md{% endif %}"
   - "{% if _copier_operation == 'update' %}/DEVELOPMENT.md{% endif %}"
@@ -49,6 +52,9 @@ _migrations:
   - version: v0.8.0
     when: "{{ _stage == 'before' }}"
     command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/move_mise_base.py"
+  - version: v0.9.0
+    when: "{{ _stage == 'before' }}"
+    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/move_tool_bases.py"
 
 # The questions.
 project_slug:

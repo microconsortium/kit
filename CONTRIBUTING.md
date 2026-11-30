@@ -24,7 +24,7 @@ type(optional scope): description
 - **Attribution**: no `Co-Authored-By` trailers and no Claude attribution
 
 The `commit-msg` hook checks these rules with commitlint, by
-`.commitlintrc.mjs`, which comes from the template, the spelling with
+`.config/commitlint/generic.mjs` and `.commitlintrc.mjs`, the spelling with
 typos and the style with Vale.
 
 ## Setup
@@ -47,7 +47,7 @@ mise install
 The `pre-commit` hook checks the mise locks, rejected update hunks and conflict
 markers, runs the checks below on the Markdown, the YAML and the agent files of
 a commit and fixes only typos with one correction. Project jobs go to
-`.lefthook/project.yml`; local hook overrides go to `.lefthook-local.yml`.
+`.lefthook.yml`; local hook overrides go to `.lefthook-local.yml`.
 
 ## Lint
 
@@ -116,11 +116,12 @@ tracked or staged `.rej` files and conflict markers.
 
 `AGENTS.md` and this file end with a part of the project, under the comment of
 the `Project` heading. `CODEOWNERS` has the same rule below `# Project`.
-Project mise settings go to `.mise.toml`, lefthook jobs
-to `.lefthook/project.yml`, and Vale words to the Project vocabulary.
-`README.md`, `DEVELOPMENT.md`, `docs/adr/**`, the mise project config and the
-Project vocabulary are seeds: updates leave them unchanged and do not restore
-them after deletion. Use `copier recopy --overwrite` to create a seed again.
+Project mise settings go to `.mise.toml`, lefthook jobs to `.lefthook.yml`,
+commitlint rules to `.commitlintrc.mjs`, yamllint rules to `.yamllint.yml`, and
+Vale words to the Project vocabulary. `README.md`, `DEVELOPMENT.md`,
+`docs/adr/**` and those project configs are seeds: updates leave them unchanged
+and do not restore them after deletion. Use `copier recopy --overwrite` to
+create a seed again.
 `package.json`, `.typos.toml` and `.gitignore` are migrated: the project owns
 them, and template changes arrive only through migrations.
 
@@ -218,7 +219,6 @@ has no include.
 | --- | --- |
 | `AGENTS.md`, `CONTRIBUTING.md` above `## Project` | below the comment of `## Project` |
 | `CODEOWNERS` above `# Project` | below `# Project` |
-| `.lefthook.yml` with `extends:` | `.lefthook/project.yml`, optional; a missing file is valid |
 | `.vale/styles/config/vocabularies/Base/accept.txt` | `.vale/styles/config/vocabularies/Project/accept.txt`, a seed; `.vale.ini` enables both |
 
 Template text goes above a marker: a
@@ -338,7 +338,7 @@ checksums and the attestations of the release, and runs no code-block tools.
 [yamlfmt](https://github.com/google/yamlfmt) 0.21.0 formats and
 [yamllint](https://yamllint.readthedocs.io) 1.38.0 checks the YAML here and in
 the projects, with one set of rules: `template/.yamlfmt.yml` and
-`template/.yamllint.yml`. Neither tool takes the config of a parent directory,
+`template/.config/yamllint/generic.yml`. Neither tool takes the config of a parent directory,
 so the root has its own managed copies, like every other project.
 
 ```bash

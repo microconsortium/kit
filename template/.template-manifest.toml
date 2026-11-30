@@ -1,15 +1,16 @@
 # Managed by tpl-generic: change it there. Class of every template path.
 [paths]
+".config/commitlint/generic.mjs" = "managed"
+".config/lefthook/generic.yml" = "managed"
 ".config/mise/conf.d/generic.toml" = "managed"
 ".config/mise/lint-template.mjs" = "managed"
+".config/yamllint/generic.yml" = "managed"
 ".editorconfig" = "managed"
 ".gitattributes" = "managed"
 ".agnix.toml" = "managed"
 ".rumdl.toml" = "managed"
 ".vale.ini" = "managed"
 ".yamlfmt.yml" = "managed"
-".yamllint.yml" = "managed"
-".commitlintrc.mjs" = "managed"
 "lychee.toml" = "managed"
 "SECURITY.md" = "managed"
 "LICENSE" = "managed"
@@ -18,10 +19,12 @@
 "AGENTS.md" = "composite"
 "CONTRIBUTING.md" = "composite"
 "CODEOWNERS" = "composite"
-".lefthook.yml" = "composite"
 ".vale/styles/config/vocabularies/Base/accept.txt" = "managed"
 
+".commitlintrc.mjs" = "seed"
+".lefthook.yml" = "seed"
 ".mise.toml" = "seed"
+".yamllint.yml" = "seed"
 ".vale/styles/config/vocabularies/Project/accept.txt" = "seed"
 
 "package.json" = "migrated"
