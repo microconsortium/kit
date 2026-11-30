@@ -25,6 +25,9 @@ export default {
     "header-max-length": [2, "always", 70],
     // `!` in the header and a BREAKING CHANGE: footer: both or neither.
     "breaking-change-exclamation-mark": [2, "always"],
+    // Blank line before the body and the footer.
+    "body-leading-blank": [2, "always"],
+    "footer-leading-blank": [2, "always"],
     // No co-author trailers.
     "trailer-exists": [2, "never", "Co-Authored-By:"],
     "no-claude-attribution": [2, "always"],

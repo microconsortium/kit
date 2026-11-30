@@ -2,7 +2,7 @@
 export const MANAGED = {
   ".agnix.toml": "00167785b9e5a98d6123ccbf4a8cfcfa0a16bd1915f9bb0c2cc78c2c79f5af68",
   ".config/biome/generic.json": "055088457e7fa14756ae489b7d29baea3cdc6aae603117ea41853a3dd8a6f597",
-  ".config/commitlint/generic.mjs": "fc4fa0166b358ce7bf01faa4915a4ff16383465689e035c418932c217288842a",
+  ".config/commitlint/generic.mjs": "1ae58d557f6b241e5fc4b062bb09bdcf1e1b836afa8578d55a598ed26a80aa51",
   ".config/lefthook/generic.yml": "aa8c088d1df8aa70b7ef19d35a574a5e401e2b89103c09715672c0e751e716b1",
   ".config/mise/check-managed.mjs": "b6e02f747a4887033227675c36ec4ce00205a8746d9c6356c4b34dd80346fb1d",
   ".config/mise/conf.d/generic.toml": "a8f5b98e194b765953de8ab9a879cfa67b95d8a4fc3899106a4a2f2acd38d983",
@@ -12,7 +12,7 @@ export const MANAGED = {
   ".editorconfig": "0fa113e2b5999863c9ed3dba2722f4ab88aea957f631381548012259ceb9d2aa",
   ".gitattributes": "9f7bc4a5292edd31911c4124fcd596604a9ca451fab9b5f42270cc6bb0650aba",
   ".rumdl.toml": "737729604a8c07a2cd8b0ea436a5ef27d4b60118156f7f94306daabdf41d8b90",
-  ".vale.ini": "8f01d770b18a5f74cd5c9a1b5c000fe6c11a3c823e242c65b2eaaa50ed49b22c",
+  ".vale.ini": "3fc7d0f1c6731ecf6594f8323ff2d0eb6708f257539cb6e58fe7a3e421ca3834",
   ".vale/styles/config/vocabularies/Base/accept.txt":
     "d4819dcbcfa3843534709bba50f4be7a0926bbdced34ad498e4de1758a3c9298",
   ".yamlfmt.yml": "a35b9878be496f28452ab69c12360be660cdc94cf640a60189c1f4cc9819786c",
