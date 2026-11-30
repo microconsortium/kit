@@ -25,7 +25,7 @@ workflow:
     # New when the tools change. Per project and CPU: installed tools work only
     # under the path they were installed at.
     key:
-      files: [.mise.toml, mise.lock]
+      files: [.config/mise/mise.lock, mise.lock]
       prefix: mise-amd64-$CI_PROJECT_PATH_SLUG
     paths: [.mise/installs/, .mise/cache/]
   before_script:

@@ -20,7 +20,7 @@ pre-commit:
       run: mise run lint:rej
     # The mise locks cover every tool and platform of both configs; works offline.
     - name: mise-lock
-      glob: [.mise.toml, mise.lock, .config/mise/conf.d/project.toml, .config/mise/mise.lock]
+      glob: [.mise.toml, mise.lock, .config/mise/conf.d/*.toml, .config/mise/mise.lock]
       run: mise lock --check
     # The rules of .rumdl.toml.
     - name: rumdl

@@ -23,7 +23,7 @@ _exclude:
   # A project without ADRs gets no docs/adr/; the same guard for the old version.
   - "{% if adr is not defined or not adr %}/docs/adr{% endif %}"
   # Seed and migrated paths of .template-manifest.toml: owned by the project.
-  - "{% if _copier_operation == 'update' %}/.config/mise/conf.d/project.toml{% endif %}"
+  - "{% if _copier_operation == 'update' %}/.mise.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/.vale/styles/config/vocabularies/Project/accept.txt{% endif %}"
   - "{% if _copier_operation == 'update' %}/README.md{% endif %}"
   - "{% if _copier_operation == 'update' %}/DEVELOPMENT.md{% endif %}"
@@ -46,6 +46,9 @@ _migrations:
   - version: v0.7.0
     when: "{{ _stage == 'before' }}"
     command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/keep_legacy_typos.py"
+  - version: v0.8.0
+    when: "{{ _stage == 'before' }}"
+    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/move_mise_base.py"
 
 # The questions.
 project_slug:

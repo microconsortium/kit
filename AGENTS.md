@@ -2,11 +2,11 @@
 
 ## Setup and checks
 
-`mise` pins the base tools in `.mise.toml`; a project adds its own in
-`.config/mise/conf.d/project.toml`. First-time setup is `mise install`: it
+`mise` pins the base tools in `.config/mise/conf.d/generic.toml`; a project
+configures its own in `.mise.toml`. First-time setup is `mise install`: it
 installs the tools, the packages of `package.json` and the git hooks. In a new
 repository and after a change to either config, run `mise lock` and commit
-`mise.lock`, `.mise/locks/` and a project-config lock if it exists. The
+`.config/mise/mise.lock`, `.config/mise/locks/` and `mise.lock` if it exists. The
 `pre-commit` hook checks the locks and rejected update hunks, lints the agent
 files with agnix and fixes the typos of a commit, the `commit-msg` hook checks
 every commit message with typos, commitlint and Vale, the `pre-push` hook the
@@ -58,19 +58,19 @@ and `{% %}` and lose the suffix; other files are copied as they are. Foreign
 
 ### Tools
 
-Python, glab and git-cliff are project additions in
-`.config/mise/conf.d/project.toml`; Copier 9.19.1 and yamllint also come from
-`uv.lock`, commitlint from `bun.lock`. After a change to either mise config, run
-`mise lock` and commit its locks.
+Python, glab and git-cliff are project additions in `.mise.toml`; Copier
+9.19.1 and yamllint also come from `uv.lock`, commitlint from `bun.lock`. After
+a change to either mise config, run `mise lock` and commit its locks.
 
 `lint` does not see what only a project gets: files ending in `.jinja`. A trial
-project by hand takes `mise.lock` and `.mise/locks/` from here:
+project by hand takes `.config/mise/mise.lock` and `.config/mise/locks/` from
+here:
 
 ```bash
 dst="$(mktemp -d)/project"
 uv run --locked copier copy --vcs-ref HEAD --defaults . "$dst"
-cp mise.lock "$dst"/
-cp -R .mise "$dst"/
+cp .config/mise/mise.lock "$dst"/.config/mise/
+cp -R .config/mise/locks "$dst"/.config/mise/
 cd "$dst" && git init -q && git add -A && mise trust && mise run lint
 ```
 

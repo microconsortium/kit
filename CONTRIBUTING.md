@@ -29,14 +29,15 @@ typos and the style with Vale.
 
 ## Setup
 
-[mise](https://mise.jdx.dev) pins the base tools in `.mise.toml`, which comes
-from the template, and installs them only from `mise.lock`. Project tools and
-tasks go to `.config/mise/conf.d/project.toml`. In a new project, and after a
-change to either config, `mise lock` writes the locks. `mise install` installs
-the tools, the packages of `package.json` and the git hooks; its first run
-writes `bun.lock`. `mise lock` also locks Copier and its Python dependencies in
-`.mise/locks/`. Commit `mise.lock`, `.mise/locks/`, `bun.lock` and, when the
-project config adds tools, `.config/mise/mise.lock`:
+[mise](https://mise.jdx.dev) pins the base tools in
+`.config/mise/conf.d/generic.toml`, which comes from the template, and installs
+them only from `.config/mise/mise.lock`. Project tools and tasks go to
+`.mise.toml`. In a new project, and after a change to either config, `mise lock`
+writes the locks. `mise install` installs the tools, the packages of
+`package.json` and the git hooks; its first run writes `bun.lock`. `mise lock`
+also locks Copier and its Python dependencies in `.config/mise/locks/`. Commit
+`.config/mise/mise.lock`, `.config/mise/locks/`, `bun.lock` and, when `.mise.toml`
+adds tools, `mise.lock`:
 
 ```bash
 mise lock  # in a new project or after a change to a mise config
@@ -115,7 +116,7 @@ tracked or staged `.rej` files and conflict markers.
 
 `AGENTS.md` and this file end with a part of the project, under the comment of
 the `Project` heading. `CODEOWNERS` has the same rule below `# Project`.
-Project mise settings go to `.config/mise/conf.d/project.toml`, lefthook jobs
+Project mise settings go to `.mise.toml`, lefthook jobs
 to `.lefthook/project.yml`, and Vale words to the Project vocabulary.
 `README.md`, `DEVELOPMENT.md`, `docs/adr/**`, the mise project config and the
 Project vocabulary are seeds: updates leave them unchanged and do not restore
@@ -188,12 +189,11 @@ classes: only Copier changes it. Why the manifest:
 - No reference files exist yet. Move content to an external versioned
   artifact when it has a second consumer, such as a stack; update the version
   of its reference by hand. Why references: [ADR 0006](docs/adr/0006-reference.md).
-- `mise.lock`, its native dependency locks in `.mise/locks/`, and `bun.lock`
-  are not shipped: `mise lock` and the first `mise install` write them, and the
-  project commits them. A tool in `.config/mise/conf.d/project.toml` adds
-  `.config/mise/mise.lock`, which the project commits too. Installs read the
-  locks and never change them (`[tool_config] locked = true`); the `pre-commit`
-  hook runs `mise lock --check`.
+- `.config/mise/mise.lock`, its native dependency locks in `.config/mise/locks/`,
+  and `bun.lock` are not shipped: `mise lock` and the first `mise install` write
+  them, and the project commits them. A tool in `.mise.toml` adds `mise.lock`,
+  which the project commits too. Installs read the locks and never change them
+  (`[tool_config] locked = true`); the `pre-commit` hook runs `mise lock --check`.
 - The root is a project of tpl-generic itself, pinned in `.copier-answers.yml`.
   Its managed files are regular files, not symlinks, and `lint:template` checks
   them against that release. Project additions live in the composite and seed
@@ -205,8 +205,8 @@ classes: only Copier changes it. Why the manifest:
   only in its release files: `.gitlab-ci.yml` and glab in `.mise.toml`
   ([Releases](#releases)), and in the link to itself in the project
   `README.md`. The one other exception is the mise backend of agnix in
-  `.mise.toml`, `github:agent-sh/agnix`: it names where the tool comes from,
-  not the host of the repository.
+  `.config/mise/conf.d/generic.toml`, `github:agent-sh/agnix`: it names where
+  the tool comes from, not the host of the repository.
 
 #### Composite files
 
@@ -218,7 +218,6 @@ has no include.
 | --- | --- |
 | `AGENTS.md`, `CONTRIBUTING.md` above `## Project` | below the comment of `## Project` |
 | `CODEOWNERS` above `# Project` | below `# Project` |
-| `.mise.toml` | `.config/mise/conf.d/project.toml`, a seed; `mise lock` locks both configs |
 | `.lefthook.yml` with `extends:` | `.lefthook/project.yml`, optional; a missing file is valid |
 | `.vale/styles/config/vocabularies/Base/accept.txt` | `.vale/styles/config/vocabularies/Project/accept.txt`, a seed; `.vale.ini` enables both |
 
@@ -264,13 +263,14 @@ from `bun.lock`, and it runs on Bun:
 so `package.json` needs no `"type": "module"`.
 
 ```bash
-mise lock  # after a change to .mise.toml
+mise lock  # after a change to a mise config
 mise install
 ```
 
-`mise install` installs the tools from `mise.lock`, then the packages of
-`bun.lock`, the Vale packages and the git hooks. Installs never change
-`mise.lock`: after a version bump in `.mise.toml`, run `mise lock`.
+`mise install` installs the tools from `.config/mise/mise.lock` and
+`mise.lock`, then the packages of `bun.lock`, the Vale packages and the git
+hooks. Installs never change the lock files: after a version bump in
+`.config/mise/conf.d/generic.toml` or `.mise.toml`, run `mise lock`.
 `uv run` installs Copier and yamllint on first use, and lefthook updates the
 hooks itself when `.lefthook.yml` changes.
 
@@ -321,8 +321,9 @@ mise run fmt:rumdl   # fixes what rumdl can fix by itself
 ```
 
 Both take the tracked files only. A single exception goes in a comment on the
-line before it: `<!-- rumdl-disable-next-line MD013 -->`. The pin is in the
-base `.mise.toml`. Its findings change even in patch releases, so a bump is a
+line before it: `<!-- rumdl-disable-next-line MD013 -->`. The pin is in
+`.config/mise/conf.d/generic.toml`. Its findings change even in patch releases,
+so a bump is a
 merge request of its own
 with `mise run fmt` in it.
 

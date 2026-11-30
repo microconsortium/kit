@@ -1,5 +1,6 @@
 # Managed by tpl-generic: change it there. Class of every template path.
 [paths]
+".config/mise/conf.d/generic.toml" = "managed"
 ".config/mise/lint-template.mjs" = "managed"
 ".editorconfig" = "managed"
 ".gitattributes" = "managed"
@@ -17,11 +18,10 @@
 "AGENTS.md" = "composite"
 "CONTRIBUTING.md" = "composite"
 "CODEOWNERS" = "composite"
-".mise.toml" = "composite"
 ".lefthook.yml" = "composite"
 ".vale/styles/config/vocabularies/Base/accept.txt" = "managed"
 
-".config/mise/conf.d/project.toml" = "seed"
+".mise.toml" = "seed"
 ".vale/styles/config/vocabularies/Project/accept.txt" = "seed"
 
 "package.json" = "migrated"
