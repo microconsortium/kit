@@ -15,6 +15,7 @@ min_version = "2026.11.12"  # older mise refuses this file
 "aqua:evilmartians/lefthook" = "2.2.2"                                           # git hooks of .lefthook.yml
 "aqua:rvben/rumdl" = "0.3.5"                                                     # Markdown lint
 "aqua:tombi-toml/tombi" = "1.11.3"                                               # TOML lint and formatting
+"aqua:biomejs/biome" = "2.6.9"                                                   # JSON and commitlint lint and formatting
 "aqua:google/yamlfmt" = "0.21.0"                                                 # YAML formatter
 "aqua:crate-ci/typos" = "1.52.2"                                                 # spelling check
 "aqua:vale-cli/vale" = "3.28.1"                                                  # prose lint
@@ -109,6 +110,14 @@ run = "git ls-files -z -- '*.toml' | xargs -0 tombi format --check && git ls-fil
 [tasks."fmt:tombi"]
 description = "Fix TOML with tombi"
 run = "git ls-files -z -- '*.toml' | xargs -0 tombi format"
+
+[tasks."lint:biome"]
+description = "Lint JSON and commitlint config with biome"
+run = "git ls-files -z -- '*.json' '.commitlintrc.mjs' | xargs -0 biome check --error-on-warnings"
+
+[tasks."fmt:biome"]
+description = "Fix JSON and commitlint config with biome"
+run = "git ls-files -z -- '*.json' '.commitlintrc.mjs' | xargs -0 biome check --write"
 
 [tasks."lint:typos"]
 description = "Lint spelling with typos"

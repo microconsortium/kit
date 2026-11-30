@@ -36,6 +36,10 @@ pre-commit:
     - name: tombi
       glob: ["*.toml", tombi.toml]
       run: mise run lint:tombi
+    # The rules of biome.json.
+    - name: biome
+      glob: ["*.json", .commitlintrc.mjs]
+      run: mise run lint:biome
     # The rules of .agnix.toml on every commit: they span files, and agnix
     # takes a fraction of a second.
     - name: agnix

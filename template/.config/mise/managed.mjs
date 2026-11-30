@@ -1,10 +1,11 @@
 // Managed by tpl-generic: change it there. Managed paths and SHA-256 hashes.
 export const MANAGED = {
   ".agnix.toml": "00167785b9e5a98d6123ccbf4a8cfcfa0a16bd1915f9bb0c2cc78c2c79f5af68",
+  ".config/biome/generic.json": "055088457e7fa14756ae489b7d29baea3cdc6aae603117ea41853a3dd8a6f597",
   ".config/commitlint/generic.mjs": "fc4fa0166b358ce7bf01faa4915a4ff16383465689e035c418932c217288842a",
-  ".config/lefthook/generic.yml": "50aea09e232742e1e7eb06e5c2c6efa1386da572fbdb9b119c263692c3b81f25",
+  ".config/lefthook/generic.yml": "aa8c088d1df8aa70b7ef19d35a574a5e401e2b89103c09715672c0e751e716b1",
   ".config/mise/check-managed.mjs": "b6e02f747a4887033227675c36ec4ce00205a8746d9c6356c4b34dd80346fb1d",
-  ".config/mise/conf.d/generic.toml": "5d103fcdce30c44e281bd62c2f251f17f3d87177f87ee7759c4eeed664f2dd99",
+  ".config/mise/conf.d/generic.toml": "a8f5b98e194b765953de8ab9a879cfa67b95d8a4fc3899106a4a2f2acd38d983",
   ".config/mise/diff-managed.mjs": "1f1fcd1cfda49ee5f9eb6a5d703b4e854108f0b9dd9e9dc5ad68fde430d4374a",
   ".config/mise/managed.mjs": null,
   ".config/yamllint/generic.yml": "aa8e73d1d0460e52b1fd22120e8a4dd005a5cf728d867e348f97524d9a850b37",
