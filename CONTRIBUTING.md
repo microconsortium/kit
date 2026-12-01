@@ -304,7 +304,7 @@ and in the projects:
 
 ### Markdown
 
-[rumdl](https://rumdl.dev) 0.3.5 lints the Markdown here and in the projects,
+[rumdl](https://rumdl.dev) 0.3.10 lints the Markdown here and in the projects,
 with one set of rules:
 
 | Config | Applies to | Content |
@@ -369,7 +369,7 @@ it.
 
 ### Spelling
 
-[typos](https://github.com/crate-ci/typos) 1.52.2 checks the spelling of every
+[typos](https://github.com/crate-ci/typos) 1.53.0 checks the spelling of every
 tracked file here and in the projects, file names included. The initial rules
 are in `template/.typos.toml.jinja`; the rendered file is migrated, so the
 project owns it and template changes arrive through migrations. The root owns
@@ -392,7 +392,7 @@ brings a new dictionary, so a bump is a merge request of its own.
 
 ### Prose
 
-[Vale](https://vale.sh) 3.28.1 checks the prose of the tracked Markdown here and
+[Vale](https://vale.sh) 3.29.0 checks the prose of the tracked Markdown here and
 in the projects and the commit messages, with the same rules:
 
 | Path | Content |
@@ -440,7 +440,7 @@ project, and the template ships none. lychee rejects unknown keys in
 
 ### Agent files
 
-[agnix](https://github.com/agent-sh/agnix) 0.61.0 checks the agent files here
+[agnix](https://github.com/agent-sh/agnix) 0.62.1 checks the agent files here
 and in the projects: `AGENTS.md`, `CLAUDE.md`, skills, hooks, MCP configs and
 the configs of Claude Code, Codex, OpenCode and Antigravity, with one config:
 `template/.agnix.toml`. The root has a managed copy of it.

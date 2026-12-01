@@ -14,7 +14,7 @@ workflow:
 # Base of the jobs: mise with the tools of mise.lock. The -debian image has git
 # and no entrypoint; keep its version equal to the mise that wrote mise.lock.
 .mise:
-  image: ghcr.io/jdx/mise:2026.11.12-debian
+  image: ghcr.io/jdx/mise:2026.12.0-debian
   variables:
     # Tools in the project folder, where the cache can keep them.
     MISE_DATA_DIR: $CI_PROJECT_DIR/.mise
