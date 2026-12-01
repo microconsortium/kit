@@ -13,10 +13,14 @@ UV_LINK_MODE = "copy"                 # no hard-link warning when the uv cache i
 UV_PYTHON_DOWNLOADS = "0"
 UV_PYTHON_PREFERENCE = "only-system"
 
-[tasks."lint:biome"]
-description = "Lint JS and JSON with biome"
-run = "git ls-files -z -- '*.js' '*.mjs' '*.json' | xargs -0 biome check --error-on-warnings"
+[tasks."lint:oxlint"]
+description = "Lint JS with oxlint"
+run = "git ls-files -z -- '*.js' '*.mjs' | xargs -0 oxlint --deny-warnings --report-unused-disable-directives"
 
-[tasks."fmt:biome"]
-description = "Fix JS and JSON with biome"
-run = "git ls-files -z -- '*.js' '*.mjs' '*.json' | xargs -0 biome check --write"
+[tasks."lint:oxfmt"]
+description = "Lint JS and JSON formatting with oxfmt"
+run = "git ls-files -z -- '*.js' '*.mjs' '*.json' | xargs -0 oxfmt --check"
+
+[tasks."fmt:oxfmt"]
+description = "Fix JS and JSON formatting with oxfmt"
+run = "git ls-files -z -- '*.js' '*.mjs' '*.json' | xargs -0 oxfmt --write"

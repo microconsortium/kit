@@ -5,6 +5,9 @@ extends:
   - .config/lefthook/generic.yml
 pre-commit:
   jobs:
-    - name: biome
-      glob: ["*.js", "*.mjs", "*.json"]
-      run: mise run lint:biome
+    - name: oxlint
+      glob: ["*.js", "*.mjs", .oxlintrc.json]
+      run: mise run lint:oxlint
+    - name: oxfmt
+      glob: ["*.js", "*.mjs", "*.json", .oxfmtrc.json]
+      run: mise run lint:oxfmt

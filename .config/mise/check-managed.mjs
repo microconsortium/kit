@@ -1,6 +1,7 @@
 // Managed by tpl-generic: change it there. Verify managed files offline against managed.mjs.
 
 import { join } from "node:path";
+
 import { MANAGED } from "./managed.mjs";
 
 const project = process.cwd();

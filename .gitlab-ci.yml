@@ -19,18 +19,16 @@ workflow:
     # Tools in the project folder, where the cache can keep them.
     MISE_DATA_DIR: $CI_PROJECT_DIR/.mise
     MISE_CACHE_DIR: $CI_PROJECT_DIR/.mise/cache
-    # The image has no C compiler to build Lua, and no job needs it.
-    MISE_DISABLE_TOOLS: vfox:jdx/vfox-lua
   cache:
     # New when the tools change. Per project and CPU: installed tools work only
     # under the path they were installed at.
     key:
-      files: [.config/mise/mise.lock, mise.lock]
+      files: [mise.lock]
       prefix: mise-amd64-$CI_PROJECT_PATH_SLUG
     paths: [.mise/installs/, .mise/cache/]
   before_script:
     # In CI, mise trusts the config without a prompt.
-    - mise install --locked
+    - mise install --locked aqua:orhun/git-cliff gitlab:gitlab-org/cli
 
 # The next version and its notes. A merge request is previewed as the commit it
 # will land as, built locally on the target branch. Release-As: in the message

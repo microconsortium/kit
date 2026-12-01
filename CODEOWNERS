@@ -11,7 +11,6 @@
 /.agnix.toml @microconsortium/templates
 /.claude/hooks/mise-env.sh @microconsortium/templates
 /.claude/settings.json @microconsortium/templates
-/.config/biome/generic.json @microconsortium/templates
 /.config/commitlint/generic.mjs @microconsortium/templates
 /.config/lefthook/generic.yml @microconsortium/templates
 /.config/mise/check-managed.mjs @microconsortium/templates
@@ -19,9 +18,11 @@
 /.config/mise/conf.d/generic.toml @microconsortium/templates
 /.config/mise/diff-managed.mjs @microconsortium/templates
 /.config/mise/managed.mjs @microconsortium/templates
+/.config/oxlint/generic.json @microconsortium/templates
 /.config/yamllint/generic.yml @microconsortium/templates
 /.editorconfig @microconsortium/templates
 /.gitattributes @microconsortium/templates
+/.oxfmtrc.json @microconsortium/templates
 /.rumdl.toml @microconsortium/templates
 /.shellcheckrc @microconsortium/templates
 /.vale.ini @microconsortium/templates

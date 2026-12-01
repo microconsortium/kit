@@ -36,10 +36,14 @@ pre-commit:
     - name: tombi
       glob: ["*.toml", tombi.toml]
       run: mise run lint:tombi
-    # The rules of biome.json.
-    - name: biome
-      glob: ["*.json", .commitlintrc.mjs]
-      run: mise run lint:biome
+    # The rules of .oxlintrc.json.
+    - name: oxlint
+      glob: [.commitlintrc.mjs, .oxlintrc.json]
+      run: mise run lint:oxlint
+    # The rules of .oxfmtrc.json.
+    - name: oxfmt
+      glob: ["*.json", .commitlintrc.mjs, .oxfmtrc.json]
+      run: mise run lint:oxfmt
     # The rules of .shellcheckrc and shfmt: lint:shellcheck runs lint:shfmt first.
     - name: shellcheck
       glob: ["*.sh", .shellcheckrc]

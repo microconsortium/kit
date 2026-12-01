@@ -9,6 +9,8 @@ lefthook
 lychee
 mise
 OpenTofu
+oxfmt
+oxlint
 Renovate
 rumdl
 tpl

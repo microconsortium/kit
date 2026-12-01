@@ -64,7 +64,7 @@ their owners are in [CONTRIBUTING.md](CONTRIBUTING.md#file-ownership).
 them against the template version pinned in `.copier-answers.yml`.
 
 `README.md`, `DEVELOPMENT.md`, `docs/adr/**`, `.mise.toml`, `.lefthook.yml`,
-`.commitlintrc.mjs`, `.yamllint.yml`, `biome.json`, `.mcp.json`,
+`.commitlintrc.mjs`, `.yamllint.yml`, `.oxlintrc.json`, `.mcp.json`,
 `.codex/config.toml`, `opencode.json` and the Project Vale vocabulary are seeds:
 an update neither changes them nor restores them after deletion. Deleting a
 seed is an opt-out; `copier recopy --overwrite` creates it again.
@@ -90,12 +90,13 @@ mise run fmt
 ```
 
 - `lint` checks Markdown (`rumdl`), YAML (`yamlfmt`, `yamllint`), TOML
-  (`tombi`), JSON/JS (`biome`), shell scripts (`shfmt`, `ShellCheck`), spelling
-  (`typos`), prose (`Vale`), agent files (`agnix`), ADRs (`adrs`, when
-  enabled), managed files and web links (`lychee`, needs the network).
+  (`tombi`), JS (`oxlint`), JSON/JS formatting (`oxfmt`), shell scripts
+  (`shfmt`, `ShellCheck`), spelling (`typos`), prose (`Vale`), agent files
+  (`agnix`), ADRs (`adrs`, when enabled), managed files and web links
+  (`lychee`, needs the network).
 - `fmt` fixes what the formatters can fix (`rumdl`, `yamlfmt`, `tombi`,
-  `biome`, `shfmt`, `typos`); remaining findings from `yamllint`, `ShellCheck`,
-  `Vale`, `agnix` or `adrs` are fixed by hand.
+  `oxfmt`, `shfmt`, `typos`); remaining findings from `yamllint`, `oxlint`,
+  `ShellCheck`, `Vale`, `agnix` or `adrs` are fixed by hand.
 
 ## Releases
 
