@@ -34,6 +34,17 @@ lockfile = true                                                                #
 lockfile_platforms = ["linux-arm64", "linux-x64", "macos-arm64", "macos-x64"]
 disable_backends = ["asdf"]                                                    # no asdf plugins: unverified shell scripts
 
+# Agent skills of `packslip:` tools: `mise install` fetches them and links them
+# into .agents/skills, with .claude/skills a link to it; the links stay out of
+# git. A project turns them off in [settings.skills] of .mise.toml.
+[settings.skills]
+fetch = true      # the skills of the release come with the tool
+auto_sync = true  # the links follow `mise install`, `mise use` and `mise upgrade`
+prune = true      # the links of skills no longer active go away
+
+[settings.packslip]
+exec = false  # no tool runs at install to print its skill
+
 # Only the tools of this repository come from the lock files; global tools keep
 # their own policy. Installs leave the lock files alone: `mise lock` changes them.
 [tool_config]

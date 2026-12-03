@@ -44,6 +44,10 @@ mise lock  # in a new project or after a change to a mise config
 mise install
 ```
 
+A tool of the `packslip:` backend can bring agent skills: `mise install` links
+them into `.agents/skills`, with `.claude/skills` a link to it. The links point
+into the installs of mise and stay local; never commit them.
+
 The `pre-commit` hook checks the mise locks, rejected update hunks and conflict
 markers, runs the checks below on the Markdown, the YAML and the agent files of
 a commit and fixes only typos with one correction. Project jobs go to

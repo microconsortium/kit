@@ -32,3 +32,5 @@ __pycache__/
 !/.vale/styles/config/vocabularies/Repo/
 !/.vale/styles/config/vocabularies/Base/
 !/.vale/styles/config/vocabularies/Project/
+# The state of the skill links of mise, untracked in a linked worktree too.
+.mise-skills.json

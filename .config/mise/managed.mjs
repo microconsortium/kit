@@ -7,7 +7,7 @@ export const MANAGED = {
   ".config/lefthook/generic.yml": "09810ece4f96ad92604fcd5fcb0a74885c8c46a7a32cd1ad7b1f11bab72bc980",
   ".config/mise/check-managed.mjs": "edc7714fb3203d8724e05ed20f4172128cdeb7010c5e986f9b7dabfda50ed1e0",
   ".config/mise/conf.d/adrs.toml": "3c28e0289b768858d194ca7366d26e0814855fe88fd3fa9c74ac399eabc5200d",
-  ".config/mise/conf.d/generic.toml": "056925feb420d440fbb6341c54dd080edd2305406213d09fcbd133f930e76f1f",
+  ".config/mise/conf.d/generic.toml": "9856013ff724f12f7d3264c846daf63806a9d76c43c0d758d0d4851f1c8b4107",
   ".config/mise/diff-managed.mjs": "3029bf5da30a0bb03bcd629ddd1b0fbe841d6acc9cd9d79288dd2afd0aebb9ec",
   ".config/mise/managed.mjs": null,
   ".config/oxlint/generic.json": "7898c6a2f9161642f4e29df7e46556dac1077985cf89274d70ae69263fdba19f",
