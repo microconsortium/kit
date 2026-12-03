@@ -41,6 +41,7 @@ and gives a new question its default.
 | `owner_team` | `@microconsortium/templates` | the owner in `CODEOWNERS` |
 | `license` | `Apache-2.0` | `LICENSE`: Apache-2.0, MIT, or none without the file |
 | `adr` | `false` | architecture decision records: `docs/adr/`, `adrs.toml`, `lint:adrs`, `adrs` MCP and the Decisions section of `AGENTS.md` |
+| `meta` | `false` | a meta-repository: `[bootstrap.repos]` in `.mise.toml`, clones in `repos/`, their tasks as `//repos/<name>:<task>`, `repos:*` tasks and the Meta-repository section of `AGENTS.md` |
 
 A recopy with `adr=true` creates the seed files of `docs/adr/`; an update does
 not create or restore seeds. `adr=false` removes the Decisions section of
@@ -52,6 +53,14 @@ mise x -- copier update --defaults --trust --conflict rej --data adr=false
 ```
 
 Delete the ADRs by hand if they should go too.
+
+`meta=true` in an update adds `repos/`, its mise config and the sections of
+`AGENTS.md` and `CODEOWNERS`; the example of `[bootstrap.repos]` comes only with
+a new `.mise.toml`, a seed. Add the repositories to `.mise.toml` by hand:
+
+```bash
+mise x -- copier update --defaults --trust --conflict rej --data meta=true
+```
 
 ## Who changes what
 

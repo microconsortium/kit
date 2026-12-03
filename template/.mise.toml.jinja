@@ -1,0 +1,13 @@
+# Tools and tasks of this project; mise merges them over
+# .config/mise/conf.d/generic.toml.
+# After a change, run `mise lock` and commit mise.lock.
+[tools]
+
+[tasks]
+{%- if meta %}
+
+# The repositories of this meta-repository: `mise bootstrap repos apply` clones
+# them into repos/. A ref pins a branch, a tag or a commit.
+[bootstrap.repos]
+# "repos/api" = { url = "git@gitlab.com:group/api.git", ref = "main" }
+{%- endif %}

@@ -6,7 +6,13 @@ import { MANAGED } from "./managed.mjs";
 
 const project = process.cwd();
 
-const OPTIONAL_MANAGED = new Set(["LICENSE", "adrs.toml", ".config/mise/conf.d/adrs.toml"]);
+const OPTIONAL_MANAGED = new Set([
+  "LICENSE",
+  "adrs.toml",
+  ".config/mise/conf.d/adrs.toml",
+  ".config/mise/conf.d/meta.toml",
+  "repos/.gitignore",
+]);
 
 async function sha256(path) {
   const bytes = await Bun.file(path).bytes();

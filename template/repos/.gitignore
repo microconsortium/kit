@@ -1,0 +1,4 @@
+# Managed by tpl-generic: change it there. The clones of [bootstrap.repos]:
+# each is a repository of its own.
+*
+!.gitignore

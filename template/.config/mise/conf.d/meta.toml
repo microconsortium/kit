@@ -1,0 +1,25 @@
+# Managed by tpl-generic: change it there. The meta-repository: mise clones
+# the repositories of [bootstrap.repos] in .mise.toml into repos/, and their
+# tasks run from here as //repos/<name>:<task>.
+monorepo_root = true
+
+[monorepo]
+config_roots = ["repos/*"]  # every clone; a new one needs no change here
+lockfile = false            # each clone keeps the lock files of its own repository
+
+[tasks."repos:status"]
+description = "Show the repositories that differ from [bootstrap.repos]"
+run = "mise bootstrap repos status --missing"
+
+# A clone with local changes stays as it is. `mise install` in each clone also
+# runs its postinstall hooks: packages, Vale styles and git hooks.
+[tasks."repos:sync"]
+description = "Clone or fast-forward the repositories and install their tools"
+run = [
+  "mise bootstrap repos update --yes --skip-dirty",
+  "mise bootstrap repos exec --continue-on-error -- mise install",
+]
+
+[tasks."repos:lint"]
+description = "Run the lint task of every clone"
+run = "mise run '//repos/...:lint'"

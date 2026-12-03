@@ -18,6 +18,9 @@
 /.config/mise/conf.d/adrs.toml @microconsortium/templates
 {%- endif %}
 /.config/mise/conf.d/generic.toml @microconsortium/templates
+{%- if meta %}
+/.config/mise/conf.d/meta.toml @microconsortium/templates
+{%- endif %}
 /.config/mise/diff-managed.mjs @microconsortium/templates
 /.config/mise/managed.mjs @microconsortium/templates
 /.config/oxlint/generic.json @microconsortium/templates
@@ -38,4 +41,7 @@
 /adrs.toml @microconsortium/templates
 {%- endif %}
 /lychee.toml @microconsortium/templates
+{%- if meta %}
+/repos/.gitignore @microconsortium/templates
+{%- endif %}
 /tombi.toml @microconsortium/templates

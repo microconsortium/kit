@@ -24,6 +24,9 @@ _exclude:
   - "{% if adr is not defined or not adr %}/docs/adr{% endif %}"
   - "{% if adr is not defined or not adr %}/adrs.toml{% endif %}"
   - "{% if adr is not defined or not adr %}/.config/mise/conf.d/adrs.toml{% endif %}"
+  # A project that is not a meta-repository gets no repos/ or meta config; the same guard.
+  - "{% if meta is not defined or not meta %}/repos{% endif %}"
+  - "{% if meta is not defined or not meta %}/.config/mise/conf.d/meta.toml{% endif %}"
   # Seed and migrated paths: owned by the project.
   - "{% if _copier_operation == 'update' %}/.codex/config.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/.commitlintrc.mjs{% endif %}"
@@ -98,3 +101,9 @@ adr:
   type: bool
   help: Record architecture decisions in docs/adr/
   default: false  # --defaults adds no ADRs to an existing project
+meta:
+  type: bool
+  help: >-
+    A meta-repository: mise clones the repositories of .mise.toml into repos/
+    and runs their tasks from here
+  default: false  # --defaults makes no existing project a meta-repository

@@ -5,6 +5,23 @@
 Generated from
 [`tpl-generic`](https://gitlab.com/microconsortium/templates/tpl-generic).
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the change request and commit rules.
+{%- if meta %}
+
+## Repositories
+
+This meta-repository lists its repositories in `[bootstrap.repos]` of
+`.mise.toml`. `repos:sync` clones them into `repos/`, fast-forwards the clean
+ones and runs `mise install` in each:
+
+```bash
+mise trust && mise install
+mise run repos:sync
+```
+
+Trusting this repository trusts the mise configs of the clones too. Run a task
+of a clone from here with `mise run //repos/<name>:<task>`, or the lint of all
+of them with `mise run repos:lint`.
+{%- endif %}
 
 ## Template updates
 

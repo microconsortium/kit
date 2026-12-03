@@ -5,9 +5,10 @@ export const MANAGED = {
   ".claude/settings.json": "1b67c3770c83573b008e3e0bd2ce425444d4244c88a0c9799584f68617c339d3",
   ".config/commitlint/generic.mjs": "1ae58d557f6b241e5fc4b062bb09bdcf1e1b836afa8578d55a598ed26a80aa51",
   ".config/lefthook/generic.yml": "09810ece4f96ad92604fcd5fcb0a74885c8c46a7a32cd1ad7b1f11bab72bc980",
-  ".config/mise/check-managed.mjs": "edc7714fb3203d8724e05ed20f4172128cdeb7010c5e986f9b7dabfda50ed1e0",
+  ".config/mise/check-managed.mjs": "e1d5e55502736c4a246dcf1f2924b18d98b0a79b926a66442f4640869d356af3",
   ".config/mise/conf.d/adrs.toml": "3c28e0289b768858d194ca7366d26e0814855fe88fd3fa9c74ac399eabc5200d",
   ".config/mise/conf.d/generic.toml": "9856013ff724f12f7d3264c846daf63806a9d76c43c0d758d0d4851f1c8b4107",
+  ".config/mise/conf.d/meta.toml": "d42bd68b0c862691dd85ad073623af7800217d1331921569ce44bf155a60fbc8",
   ".config/mise/diff-managed.mjs": "3029bf5da30a0bb03bcd629ddd1b0fbe841d6acc9cd9d79288dd2afd0aebb9ec",
   ".config/mise/managed.mjs": null,
   ".config/oxlint/generic.json": "7898c6a2f9161642f4e29df7e46556dac1077985cf89274d70ae69263fdba19f",
@@ -28,5 +29,6 @@ export const MANAGED = {
   "SECURITY.md": "43b40c50418c2168d93bca31d03152fdb476641e5d36ab09105f1663c585b14f",
   "adrs.toml": "0c0319826a982bf0feb20827797b0f96b4a709f367ac903762a27dfccf9133cb",
   "lychee.toml": "818b2642ea8d6387358f5556e95de9bdd9dd94a189a7caef42ae58121a48c9a8",
+  "repos/.gitignore": "45d7ce0397adcdbdf0954ab7ca0c3c673989bd46fdc04f1b943d25161a94fc00",
   "tombi.toml": "9f2b06b46f58252f922da798a456aee3c3788da87c486eec339c40764523ce5e",
 };
