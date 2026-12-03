@@ -5,9 +5,9 @@ template updates leave it unchanged.
 
 Every project gets the files any project needs, whatever the language: editor
 and git settings, contribution and security rules, AI agent integration
-(`mise hook-env` and `mise mcp`), `mise` tasks, git hooks, and lint for
-Markdown, YAML, TOML, JSON, shell scripts, spelling, prose, agent files and
-links. How to change the template: [CONTRIBUTING.md](CONTRIBUTING.md).
+(`mise hook-env`, `mise mcp` and the skills of `packslip:` tools), `mise`
+tasks, git hooks, and lint for Markdown, YAML, TOML, JSON, shell scripts,
+spelling, prose, agent files and links. How to change the template: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Create a project
 

@@ -64,6 +64,9 @@ _migrations:
   - version: v0.10.0
     when: "{{ _stage == 'before' }}"
     command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/remove_manifest.py"
+  - version: v0.11.0
+    when: "{{ _stage == 'after' }}"
+    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/ignore_skill_state.py"
 
 # The questions.
 project_slug:

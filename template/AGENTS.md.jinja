@@ -19,7 +19,10 @@ fixes what the tools can fix by themselves.
 
 In a new git worktree, run `mise trust && mise install` first. If your shell
 has no `mise hook-env`, run tools via `mise run` or `mise x --`; the project
-also configures `mise mcp` for AI assistants.
+also configures `mise mcp` for AI assistants. The agent skills of
+`packslip:` tools are links that mise makes in `.agents/skills` and
+`.claude/skills`; in a linked worktree git shows them as untracked: never
+commit them.
 
 ## Rules
 
