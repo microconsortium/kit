@@ -101,8 +101,10 @@ commit-msg:
 pre-push:
   jobs:
     # Vale errors in Markdown and comments; .vale.ini picks the files and
-    # `mise run lint:vale` shows the rest. Skipped until `vale sync` has run.
+    # `mise run lint:vale` shows the rest. Links stay out: Vale would read their
+    # targets. Skipped until `vale sync` has run.
     - name: vale
+      file_types: [not symlink]
       run: mise x -- vale --no-global --minAlertLevel=error {push_files}
       skip:
         - run: test ! -d .vale/styles/.vale-config
