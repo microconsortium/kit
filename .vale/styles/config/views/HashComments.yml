@@ -1,0 +1,11 @@
+---
+# Managed by tpl-generic: change it there.
+engine: tree-sitter
+scopes:
+  - expr: |
+      ((comment) @comment
+       (#not-match? @comment "^#[[:space:]]*$")
+       (#not-match? @comment "^#[!:]")
+       (#not-match? @comment "^#[[:space:]]*(?:-[*]-|vim?:|yamllint|yaml-language-server:|shellcheck)")
+       (#not-match? @comment "^#[[:space:]]*(?:renovate:|spellchecker:|cspell:|noqa|nosec|pragma)")
+       (#not-match? @comment "^#[[:space:]]*(?:tombi|taplo|tflint-ignore|checkov:|trivy:|gitleaks:allow)"))

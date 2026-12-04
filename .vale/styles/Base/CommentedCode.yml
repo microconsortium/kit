@@ -1,0 +1,24 @@
+---
+# Managed by tpl-generic: change it there.
+extends: existence
+message: "This looks like commented-out code: delete it, git keeps the history."
+level: warning
+scope: comment
+nonword: true
+raw:
+  - (?m)^[ \t]*(?:#|//|;|--|\*)?[ \t]*
+  - (?:import [\w.]+$|from [\w.]+ import |(?:def|func|fn|function) \w+\(|#include\b
+  - "|return\\b[^\\n]*;$|[\\w.]+\\([^\\n]*\\);$|\\}$)"
+tests:
+  - name: code fires
+    format: py
+    input: |
+      # print(value);
+      x = 1
+    contains: Base.CommentedCode
+  - name: prose is clean
+    format: py
+    input: |
+      # Print the value (if any) before the exit.
+      x = 1
+    absent: Base.CommentedCode

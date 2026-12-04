@@ -1,0 +1,29 @@
+---
+# Managed by tpl-generic: change it there.
+extends: occurrence
+message: "Paragraph of %d words: keep it to 100 or split it."
+level: error
+scope: paragraph
+max: 100
+token: "[^\\s]*\\w[^\\s]*"
+tests:
+  - name: a long paragraph fires
+    input: |
+      word word word word word word word word word word word word word word word
+      word word word word word word word word word word word word word word word
+      word word word word word word word word word word word word word word word
+      word word word word word word word word word word word word word word word
+      word word word word word word word word word word word word word word word
+      word word word word word word word word word word word word word word word
+      word word word word word word word word word word word word word word word
+    contains: Base.Paragraph
+  - name: a short paragraph is clean
+    input: |
+      word word word word word word word word word word word word word word word
+      word word word word word word word word word word word word word word word
+      word word word word word word word word word word word word word word word
+      word word word word word word word word word word word word word word word
+      word word word word word word word word word word word word word word word
+      word word word word word word word word word word word word word word word
+      word word word word word word word word word word
+    absent: Base.Paragraph

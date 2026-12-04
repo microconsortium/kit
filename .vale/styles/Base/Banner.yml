@@ -1,0 +1,23 @@
+---
+# Managed by tpl-generic: change it there.
+extends: existence
+message: "Remove the banner line: use a short comment or split the file."
+level: warning
+scope: comment
+nonword: true
+raw:
+  - (?m)^[ \t]*(?:#|//|;|--|\*)?[ \t]*(?:[-=#*_~+/]{5,}|={2,}[^\n]*={2,})[ \t]*$
+tests:
+  - name: a banner fires
+    format: py
+    input: |
+      # ==========
+      # Settings
+      x = 1
+    contains: Base.Banner
+  - name: plain text is clean
+    format: py
+    input: |
+      # Settings.
+      x = 1
+    absent: Base.Banner

@@ -1,0 +1,26 @@
+---
+# Managed by tpl-generic: change it there.
+extends: occurrence
+message: "List item of %d words: keep it to 50 or make it a paragraph."
+level: error
+scope: list
+max: 50
+token: "[^\\s]*\\w[^\\s]*"
+tests:
+  - name: a long item fires
+    input: |
+      - word word word word word word word word word word word word
+        word word word word word word word word word word word word
+        word word word word word word word word word word word word
+        word word word word word word word word word word word word
+        word word word word word word word
+    contains: Base.ListItem
+  - name: short items are clean
+    input: |
+      - word word word word word word word word word word word word
+        word word word word word word word word word word word word
+        word word word word word word
+      - word word word word word word word word word word word word
+        word word word word word word word word word word word word
+        word word word word word word
+    absent: Base.ListItem

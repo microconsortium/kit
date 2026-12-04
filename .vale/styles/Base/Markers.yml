@@ -1,0 +1,20 @@
+---
+# Managed by tpl-generic: change it there.
+extends: existence
+message: Replace '%s' with a tracked 'TODO(#123):' or fix it now.
+level: error
+raw:
+  - \b(?:FIXME|XXX|HACK|KLUDGE)\b
+tests:
+  - name: a marker fires
+    format: go
+    input: |
+      // FIXME the cache is wrong
+      var x = 1
+    contains: Base.Markers
+  - name: a tracked TODO is clean
+    format: go
+    input: |
+      // TODO(#123): the cache is wrong
+      var x = 1
+    absent: Base.Markers

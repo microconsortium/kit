@@ -1,0 +1,18 @@
+---
+# Managed by tpl-generic: change it there.
+engine: textfsm
+template: |
+  Value List Comment ( .*|)
+
+  Start
+    ^\s*#(?:!|:)
+    ^\s*#\s*(?:-\*-|vim?:|yamllint|yaml-language-server:|shellcheck|hadolint|renovate:)
+    ^\s*#\s*(?:spellchecker:|cspell:|noqa|nosec|nosemgrep|nolint|pragma|type:)
+    ^\s*#\s*(?:pylint:|mypy:|ruff:|fmt:|isort:|tombi|taplo|tflint-ignore|tfsec:)
+    ^\s*#\s*(?:trivy:|checkov:|gitleaks:allow|eslint|oxlint|biome-ignore|prettier-ignore)
+    ^\s*#\s*(?:@ts-|rumdl-|markdownlint-|vale |syntax=|escape=|check=|go:|nix:)
+    ^\s*#${Comment}\s*$
+scopes:
+  - name: comment
+    expr: Comment
+    type: md

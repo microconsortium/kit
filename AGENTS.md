@@ -7,16 +7,26 @@ configures its own in `.mise.toml`. First-time setup is `mise install`: it
 installs the tools, the packages of `package.json` and the git hooks. In a new
 repository and after a change to either config, run `mise lock` and commit
 `.config/mise/mise.lock` and `.config/mise/locks/`, and `mise.lock` and
-`.mise/locks/` if they exist. The `pre-commit` hook checks the locks and
-rejected update hunks, lints the agent
-files with agnix and fixes the typos of a commit, the `commit-msg` hook checks
-every commit message with typos, commitlint and Vale, the `pre-push` hook the
-pushed Markdown with Vale and its web links with lychee. Valid words of the
-project go to `.vale/styles/config/vocabularies/Project/accept.txt`; Base
-belongs to the template. Valid words that typos flags go to `.typos.toml`,
-links that lychee cannot check to `.lycheeignore`. Run `mise run lint` before
-you hand over a change; it needs the network for the links. `mise run fmt`
-fixes what the tools can fix by themselves.
+`.mise/locks/` if they exist.
+
+The `pre-commit` hook checks the locks and rejected update hunks, lints the
+agent files with agnix and fixes the typos of a commit. The `commit-msg` hook
+checks every commit message with typos, commitlint and Vale. The `pre-push`
+hook checks the Markdown and the comments of the pushed files with Vale and
+their web links with lychee.
+
+Valid words of the project go to
+`.vale/styles/config/vocabularies/Project/accept.txt`; Base belongs to the
+template. Valid words that typos flags go to `.typos.toml`, links that lychee
+cannot check to `.lycheeignore`. Run `mise run lint` before you hand over a
+change; it needs the network for the links. `mise run fmt` fixes what the tools
+can fix by themselves.
+
+Vale limits the size of comments: 100 characters a line, 8 lines a line
+comment, 30 lines a block comment or docstring, 50 words a paragraph and 25 a
+sentence. Markdown has its limits in `CONTRIBUTING.md`. The limits have no
+exceptions: shorten the text or move the details to the docs. A `TODO` names
+its issue, as in `TODO(#123):`.
 
 In a new git worktree, run `mise trust && mise install` first. If your shell
 has no `mise hook-env`, run tools via `mise run` or `mise x --`; the project

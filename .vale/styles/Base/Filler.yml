@@ -1,0 +1,31 @@
+---
+# Managed by tpl-generic: change it there.
+extends: existence
+message: "Remove '%s': it adds no meaning."
+level: error
+ignorecase: true
+tokens:
+  - actually
+  - as you can see
+  - basically
+  - clearly
+  - essentially
+  - "it is worth noting(?: that)?"
+  - "it should be noted(?: that)?"
+  - needless to say
+  - note that
+  - obviously
+  - of course
+  - "please note(?: that)?"
+  - really
+  - simply
+  - very
+tests:
+  - name: filler fires
+    input: |
+      Note that the task simply checks the links.
+    contains: Base.Filler
+  - name: plain text is clean
+    input: |
+      The task checks the links.
+    absent: Base.Filler
