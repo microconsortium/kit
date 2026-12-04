@@ -19,8 +19,9 @@ Valid words of the project go to
 `.vale/styles/config/vocabularies/Project/accept.txt`; Base belongs to the
 template. Valid words that typos flags go to `.typos.toml`, links that lychee
 cannot check to `.lycheeignore`. Run `mise run lint` before you hand over a
-change; it needs the network for the links. `mise run fmt` fixes what the tools
-can fix by themselves.
+change; it needs the network for the links. A lint task whose files did not
+change replays its last pass; `mise run --force lint` runs every task anyway.
+`mise run fmt` fixes what the tools can fix by themselves.
 
 Vale limits the size of comments: 100 characters a line, 8 lines a line
 comment, 30 lines a block comment or docstring, 50 words a paragraph and 25 a

@@ -9,16 +9,20 @@ assert_lefthook_installed: true
 # A job with a glob runs only when the commit touches a matching file. The lint
 # jobs check all tracked files, since a renamed heading breaks anchors
 # elsewhere; `mise run fmt` fixes what they find.
+#
+# The jobs run at once and need no packages: --no-deps keeps them from running
+# the [deps] of mise in parallel. The commit-msg jobs run one at a time and
+# install what is stale.
 pre-commit:
   parallel: true
   jobs:
     # An unfinished update cannot be committed: rejected hunks and conflict
     # markers in tracked or staged files fail this job.
     - name: rej
-      run: mise run lint:rej
+      run: mise run --no-deps lint:rej
     # Offline hash check: managed files must match .template-manifest.toml.
     - name: managed
-      run: mise run lint:managed
+      run: mise run --no-deps lint:managed
     # The mise locks cover every tool and platform of both configs; works offline.
     - name: mise-lock
       glob: [.mise.toml, mise.lock, .config/mise/conf.d/*.toml, .config/mise/mise.lock]
@@ -26,38 +30,38 @@ pre-commit:
     # The rules of .rumdl.toml.
     - name: rumdl
       glob: ["*.md", "*.rumdl.toml"]
-      run: mise run lint:rumdl
+      run: mise run --no-deps lint:rumdl
     # The rules of .yamlfmt.yml and .yamllint.yml: lint:yamllint runs
     # lint:yamlfmt first.
     - name: yamllint
       glob: ["*.yml", "*.yaml"]
-      run: mise run lint:yamllint
+      run: mise run --no-deps lint:yamllint
     # The rules of tombi.toml.
     - name: tombi
       glob: ["*.toml", tombi.toml]
-      run: mise run lint:tombi
+      run: mise run --no-deps lint:tombi
     # The rules of .oxlintrc.json.
     - name: oxlint
       glob: [.commitlintrc.mjs, .oxlintrc.json]
-      run: mise run lint:oxlint
+      run: mise run --no-deps lint:oxlint
     # The rules of .oxfmtrc.json.
     - name: oxfmt
       glob: ["*.json", .commitlintrc.mjs, .oxfmtrc.json]
-      run: mise run lint:oxfmt
+      run: mise run --no-deps lint:oxfmt
     # The rules of .shellcheckrc and shfmt: lint:shellcheck runs lint:shfmt first.
     - name: shellcheck
       glob: ["*.sh", .shellcheckrc]
-      run: mise run lint:shellcheck
+      run: mise run --no-deps lint:shellcheck
     # The rules of adrs.toml when ADRs are enabled.
     - name: adrs
       glob: [docs/adr/*.md, adrs.toml]
-      run: mise run lint:adrs
+      run: mise run --no-deps lint:adrs
       skip:
         - run: test ! -f adrs.toml
     # The rules of .agnix.toml on every commit: they span files, and agnix
     # takes a fraction of a second.
     - name: agnix
-      run: mise run lint:agnix
+      run: mise run --no-deps lint:agnix
     # Spelling of the staged files: fix and stage, then fail on what is left.
     # Two jobs: lefthook stages fixes only after a job that succeeds, and a typo
     # in a file name needs a rename by hand.
@@ -67,11 +71,11 @@ pre-commit:
         jobs:
           - name: typos-fix
             run: >-
-              mise x -- typos --force-exclude
+              mise x --no-deps -- typos --force-exclude
               --write-changes --no-check-filenames {staged_files} > /dev/null || true
             stage_fixed: true
           - name: typos
-            run: mise x -- typos --force-exclude {staged_files}
+            run: mise x --no-deps -- typos --force-exclude {staged_files}
 
 # The commit message; not while git merges or rebases.
 commit-msg:

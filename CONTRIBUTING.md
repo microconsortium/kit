@@ -325,8 +325,11 @@ mise install
 
 `mise install` installs the tools from `.config/mise/mise.lock` and
 `mise.lock`, then the packages of `bun.lock`, the Vale packages and the git
-hooks. Installs never change the lock files: after a version bump in
-`.config/mise/conf.d/generic.toml` or `.mise.toml`, run `mise lock`.
+hooks. The packages and the Vale packages come from the `[deps]` providers
+`packages` and `vale` of `generic.toml`: `mise run` and `mise x` install them
+again when their sources change. Installs never change the lock files: after
+a version bump in `.config/mise/conf.d/generic.toml` or `.mise.toml`, run
+`mise lock`.
 `uv run` installs Copier and yamllint on first use, and lefthook updates the
 hooks itself when `.lefthook.yml` changes.
 
@@ -355,8 +358,14 @@ and in the projects:
   `lint:template` uses Copier to compare managed files with the pinned template,
   needs access to its repository and is not in the `pre-commit` hook. `lint:rej`
   uses git to find unfinished update hunks and runs in `pre-commit`.
+- A task on tracked files extends a task template of `generic.toml`:
+  `tracked` runs `vars.cmd` on the tracked files of the `git ls-files`
+  patterns in `vars.files`, and `cached` keeps the result for the files of the
+  glob `vars.sources`. An offline `lint:<tool>` extends `cached`;
+  `fmt:<tool>` and `lint:lychee` extend `tracked`.
 - A git hook job that runs a task has the name of its tool, so
-  `LEFTHOOK_EXCLUDE=<tool>` skips it.
+  `LEFTHOOK_EXCLUDE=<tool>` skips it. A `pre-commit` job calls
+  `mise run --no-deps`: the jobs run at once and need no packages.
 
 ### Markdown
 
@@ -467,10 +476,10 @@ mise run lint:vale  # fails on errors only
 
 Vale runs from the root with `--no-global` on every tracked file. `.vale.ini`
 picks the files by section, and `IgnoredPaths` leaves out locks, vendored and
-generated files. `vale sync`, which `mise install` runs, downloads the packages
-Std and Commits and the code grammars of this Vale version into
-`.vale/styles/`. Git ignores them; it tracks the vocabularies, the Base rules
-and the views. Without the network the Vale hooks are skipped.
+generated files. `vale sync`, which the `vale` provider of `[deps]` runs,
+downloads the packages Std and Commits and the code grammars of this Vale
+version into `.vale/styles/`. Git ignores them; it tracks the vocabularies, the
+Base rules and the views. Without the network the Vale hooks are skipped.
 
 The limits are in the project `CONTRIBUTING.md`, under Prose limits. Each rule
 of `.vale/styles/Base/` carries its test cases, and `lint:vale` runs them with

@@ -49,6 +49,12 @@ mise installs tools only through the backends in `enable_backends` of
 `generic.toml`. A project that needs another backend, such as `npm`, sets the
 whole list in `[settings]` of `.mise.toml`: its list replaces the base one.
 
+`mise run` and `mise x` install the packages and the Vale styles again when
+`package.json`, `bun.lock`, `.vale.ini` or `generic.toml` change: the `[deps]`
+providers `packages` and `vale` of `generic.toml`, which `mise deps --list`
+shows. They run in CI too; a job that needs neither passes `--no-deps`. A
+failed `vale sync` stops nothing, and the next mise command tries again.
+
 A tool of the `packslip:` backend can bring agent skills, and `[skills]` in
 `.mise.toml` declares a skill from a GitHub repository. `mise install` links
 both into `.agents/skills`, with `.claude/skills` a link to it. The links point
@@ -70,7 +76,9 @@ network and fails on any advisory, also one that no version fixes yet.
 The `pre-commit` hook checks the mise locks, rejected update hunks and conflict
 markers. It runs the checks below on the Markdown, the YAML and the agent files
 of a commit and fixes only typos with one correction. Project jobs go to
-`.lefthook.yml`; local hook overrides go to `.lefthook-local.yml`.
+`.lefthook.yml`; local hook overrides go to `.lefthook-local.yml`. The jobs of
+`pre-commit` run at once, so a job that runs mise passes `--no-deps`: two
+`vale sync` at once break each other.
 
 ## Lint
 
@@ -84,6 +92,9 @@ mise run fmt
 
 Each tool has its own task, `lint:<tool>`, and `fmt:<tool>` where it can fix
 by itself, such as `mise run lint:rumdl`; `lint` and `fmt` run all of them.
+A `lint:<tool>` that needs no network keeps its result: with the same files,
+configs, task and tools, mise replays the log of its last pass.
+`mise run --force lint` runs every task anyway.
 
 - **Markdown**: rumdl, by the rules in `.rumdl.toml`. A single exception goes
   in a comment on the line before it: `<!-- rumdl-disable-next-line MD013 -->`.
@@ -120,6 +131,17 @@ by itself, such as `mise run lint:rumdl`; `lint` and `fmt` run all of them.
 The lasting rule changes come from the template. `.typos.toml`, `.gitignore`,
 `package.json`, the Project vocabulary and `.lycheeignore` belong to this
 project.
+
+A project changes the files of a tool in `.mise.toml`: a block of the task
+with only `vars` keeps the command. `vars.files` holds the `git ls-files`
+patterns of the tracked files. `vars.sources` is one glob, with braces for
+several, of what the result depends on: a file type missing there reruns
+nothing when it changes.
+
+```toml
+[tasks."lint:rumdl"]
+vars = { files = "'*.md' '*.mdx'", sources = "{**/*.md,**/*.mdx,.rumdl.toml}" }
+```
 
 ### Prose limits
 
