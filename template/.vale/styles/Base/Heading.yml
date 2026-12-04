@@ -1,0 +1,18 @@
+---
+# Managed by tpl-generic: change it there.
+extends: existence
+message: "Heading over 60 characters: shorten it."
+level: error
+scope: heading
+nonword: true
+raw:
+  - ^[^\n]{61,}$
+tests:
+  - name: a long heading fires
+    input: |
+      # This heading keeps going with words until it is past sixty chars
+    contains: Base.Heading
+  - name: a short heading is clean
+    input: |
+      # A short heading
+    absent: Base.Heading

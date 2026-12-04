@@ -48,7 +48,9 @@ commit_parsers = [
 fail_on_unmatched_commit = true
 
 [bump]
-# 0.x: feat bumps the patch, a breaking change the minor; SemVer from 1.0.0.
+# 0.x: feat bumps the patch, and a breaking change bumps the minor. Plain
+# SemVer starts at 1.0.0.
+#
 # On 0.0.z git-cliff bumps the patch for a breaking change; CI raises it to
 # 0.1.0.
 features_always_bump_minor = false

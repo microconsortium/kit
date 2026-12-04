@@ -49,7 +49,9 @@ A tool of the `packslip:` backend can bring agent skills, and `[skills]` in
 `.mise.toml` declares a skill from a GitHub repository. `mise install` links
 both into `.agents/skills`, with `.claude/skills` a link to it. The links point
 into the installs of mise and stay local; never commit them. Read a skill
-before you declare it: agents act on its instructions. `mise lock` pins a
+before you declare it: agents act on its instructions.
+
+`mise lock` pins a
 declared skill to a commit in `mise.lock`; when it says that the lockfile
 cannot record skills, run `mise lock --upgrade` once. The new format locks
 every dependency of a PyPI tool, and only a wheel can be locked: a tool
@@ -62,8 +64,8 @@ global ones, against the known vulnerabilities in OSV.dev. It needs the
 network and fails on any advisory, also one that no version fixes yet.
 
 The `pre-commit` hook checks the mise locks, rejected update hunks and conflict
-markers, runs the checks below on the Markdown, the YAML and the agent files of
-a commit and fixes only typos with one correction. Project jobs go to
+markers. It runs the checks below on the Markdown, the YAML and the agent files
+of a commit and fixes only typos with one correction. Project jobs go to
 `.lefthook.yml`; local hook overrides go to `.lefthook-local.yml`.
 
 ## Lint
@@ -90,17 +92,16 @@ by itself, such as `mise run lint:rumdl`; `lint` and `fmt` run all of them.
   comment at the end of the line:
   `# spellchecker:disable-line`, or `<!-- spellchecker:disable-line -->` in
   Markdown.
-- **Prose**: Vale, on the tracked Markdown, by `.vale.ini` and the packages
-  `vale sync` downloads. Wrong terms and repeated words are errors and block
-  the `pre-push` hook; the rest only shows. Project words go to
-  `.vale/styles/config/vocabularies/Project/accept.txt`; the Base vocabulary
-  and the rules belong to the template.
+- **Prose**: Vale, on the tracked Markdown and the comments of code and
+  configs, by `.vale.ini`, the rules in `.vale/styles/Base/` and what
+  `vale sync` downloads. Errors block the `pre-push` hook; the rest only shows.
+  Project words go to `.vale/styles/config/vocabularies/Project/accept.txt`;
+  the rest belongs to the template, see [Prose limits](#prose-limits).
 - **Links**: lychee, on the web links of the tracked Markdown, by
   `lychee.toml`; it needs the network. The `pre-push` hook checks the pushed
-  Markdown; offline, push with `LEFTHOOK_EXCLUDE=lychee`. Local links and
-  anchors are checked by rumdl. A 403 or a 429 passes, `.lycheecache` keeps
-  the passes for a day. A link that lychee cannot check goes to
-  `.lycheeignore`, one regular expression per line.
+  Markdown; offline, push with `LEFTHOOK_EXCLUDE=lychee`. rumdl checks local
+  links. A 403 or a 429 passes, and `.lycheecache` keeps passes for a day.
+  `.lycheeignore` lists the links that lychee cannot check.
 - **Agent files**: agnix, on `AGENTS.md`, `CLAUDE.md`, skills, hooks and MCP
   configs, by `.agnix.toml`, with `--strict`: warnings fail
   like errors. It checks a copy of the tracked files, all of them on every
@@ -115,6 +116,38 @@ by itself, such as `mise run lint:rumdl`; `lint` and `fmt` run all of them.
 The lasting rule changes come from the template. `.typos.toml`, `.gitignore`,
 `package.json`, the Project vocabulary and `.lycheeignore` belong to this
 project.
+
+### Prose limits
+
+Vale reads comments as prose. It reads them in the languages it has a grammar
+for, and in YAML, TOML, shell, Dockerfile, Makefile, ignore files, INI, HCL,
+Nix, SQL and the other files of `.vale.ini`. Directives such as
+`# shellcheck disable` are not prose, and trailing comments of a file without
+a grammar go unchecked.
+
+| Text | Limit |
+| --- | --- |
+| Comment line | 100 characters; a line with a link passes |
+| Run of line comments | 8 lines |
+| Block comment or docstring | 30 lines |
+| Comment paragraph | 50 words |
+| Comment sentence | 25 words |
+| Markdown paragraph | 100 words |
+| Markdown sentence | 30 words |
+| List item | 50 words |
+| Table cell | 30 words |
+| Heading | 60 characters |
+| Document | 5000 words |
+
+A `TODO` names its issue: `TODO(#123):`, `TODO(group/project#123):` or
+`TODO(KEY-123):`. `FIXME`, `XXX`, `HACK` and `KLUDGE` fail, as do wordy phrases
+such as `in order to` and filler such as `note that`. Commented-out code and
+banner lines only warn.
+
+Comments at the ends of adjacent lines, aligned in one column, read as one
+comment; a blank line splits them. The limits have no project exceptions:
+shorten the text or move the details to the docs. The first `vale sync`
+downloads the code grammars of this Vale version from its release.
 
 ## Template updates
 

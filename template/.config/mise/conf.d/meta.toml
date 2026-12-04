@@ -13,8 +13,8 @@ run = "mise bootstrap repos status --missing"
 
 # A clone with local changes stays as it is; a branch missing on origin stops
 # the update. The commands get the [env] of this repository, but .miserc.toml
-# keeps its config out of the clones: `mise install` in each clone installs and
-# hooks only that clone: packages, Vale styles and git hooks.
+# keeps its config out of the clones. `mise install` in each clone sets up only
+# that clone: packages, Vale styles and git hooks.
 [tasks."repos:sync"]
 description = "Clone or fast-forward the repositories and install their tools"
 run = [

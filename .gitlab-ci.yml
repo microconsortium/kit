@@ -31,7 +31,9 @@ workflow:
     - mise install --locked aqua:orhun/git-cliff gitlab:gitlab-org/cli
 
 # The next version and its notes. A merge request is previewed as the commit it
-# will land as, built locally on the target branch. Release-As: in the message
+# will land as, built locally on the target branch.
+#
+# Release-As: in the message
 # sets the version. Pre-release tags count when deciding whether anything is
 # new, so a docs-only merge after a pre-release releases nothing. On 0.0.z a
 # breaking change releases 0.1.0, as the 0.x rule says; git-cliff alone would

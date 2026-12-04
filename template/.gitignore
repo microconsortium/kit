@@ -18,7 +18,8 @@ node_modules/
 .claude/worktrees/
 # The state of the skill links of mise, untracked in a linked worktree too.
 .mise-skills.json
-# Vale packages of `vale sync`; only the vocabulary files are tracked.
+# Vale packages of `vale sync`; tracked are the vocabularies, the Base rules and
+# the comment views.
 /.vale/styles/*
 !/.vale/styles/config/
 /.vale/styles/config/*
@@ -27,3 +28,7 @@ node_modules/
 !/.vale/styles/config/vocabularies/Repo/
 !/.vale/styles/config/vocabularies/Base/
 !/.vale/styles/config/vocabularies/Project/
+!/.vale/styles/Base/
+!/.vale/styles/config/views/
+/.vale/styles/config/views/*
+!/.vale/styles/config/views/*Comments.yml

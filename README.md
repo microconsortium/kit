@@ -3,11 +3,12 @@
 Copier template for microconsortium projects. A project README is a seed:
 template updates leave it unchanged.
 
-Every project gets the files any project needs, whatever the language: editor
-and git settings, contribution and security rules, AI agent integration
-(`mise hook-env`, `mise mcp` and the skills of `packslip:` tools), `mise`
-tasks, git hooks, and lint for Markdown, YAML, TOML, JSON, shell scripts,
-spelling, prose, agent files and links. How to change the template: [CONTRIBUTING.md](CONTRIBUTING.md).
+Every project gets the files any project needs, whatever the language. They
+are editor and git settings, contribution and security rules, AI agent
+integration (`mise hook-env`, `mise mcp` and the skills of `packslip:` tools),
+`mise` tasks and git hooks. The lint covers Markdown, YAML, TOML, JSON, shell
+scripts, spelling, prose and comments, agent files and links. How to change the
+template: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Create a project
 
@@ -88,10 +89,10 @@ packages of `package.json` and the git hooks; its first run writes `bun.lock`.
 Copier is pinned in both `.config/mise/mise.lock` and `uv.lock`; yamllint comes
 from `uv.lock`. The `pre-commit` hook
 checks that the mise locks cover the configs, rejects unfinished update hunks,
-runs the lint on a commit and fixes its typos, the `commit-msg` hook checks the
-message with typos, Vale and commitlint by the rules of
-`.commitlintrc.mjs`, the `pre-push` hook the pushed Markdown with Vale and
-its web links with lychee.
+runs the lint on a commit and fixes its typos. The `commit-msg` hook checks the
+message with typos, Vale and commitlint by the rules of `.commitlintrc.mjs`.
+The `pre-push` hook checks the Markdown and the comments of the pushed files
+with Vale and their web links with lychee.
 
 ```bash
 mise run lint

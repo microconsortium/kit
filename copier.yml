@@ -72,6 +72,9 @@ _migrations:
   - version: v0.10.9
     when: "{{ _stage == 'after' }}"
     command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/ignore_skill_state.py"
+  - version: v0.11.0
+    when: "{{ _stage == 'after' }}"
+    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/track_vale_rules.py"
 
 # The questions.
 project_slug:

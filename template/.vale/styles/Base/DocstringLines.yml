@@ -1,0 +1,84 @@
+---
+# Managed by tpl-generic: change it there.
+extends: existence
+message: "Docstring over 30 lines: shorten it or move the details to the docs."
+level: error
+scope: raw
+nonword: true
+raw:
+  - (?m)^[ \t]*[rRuUbBfF]{0,2}(?<q>"""|'{3})
+  - (?:(?:(?!\k<q>)[^\n])*\n){30,}
+  - (?:(?!\k<q>)[^\n])*\k<q>
+tests:
+  - name: a long docstring fires
+    format: py
+    input: |
+      def f():
+          """Summary.
+          Line 0.
+          Line 1.
+          Line 2.
+          Line 3.
+          Line 4.
+          Line 5.
+          Line 6.
+          Line 7.
+          Line 8.
+          Line 9.
+          Line 10.
+          Line 11.
+          Line 12.
+          Line 13.
+          Line 14.
+          Line 15.
+          Line 16.
+          Line 17.
+          Line 18.
+          Line 19.
+          Line 20.
+          Line 21.
+          Line 22.
+          Line 23.
+          Line 24.
+          Line 25.
+          Line 26.
+          Line 27.
+          Line 28.
+          Line 29.
+          """
+    contains: Base.DocstringLines
+  - name: a short docstring is clean
+    format: py
+    input: |
+      def f():
+          """Summary.
+          Line 0.
+          Line 1.
+          Line 2.
+          Line 3.
+          Line 4.
+          Line 5.
+          Line 6.
+          Line 7.
+          Line 8.
+          Line 9.
+          Line 10.
+          Line 11.
+          Line 12.
+          Line 13.
+          Line 14.
+          Line 15.
+          Line 16.
+          Line 17.
+          Line 18.
+          Line 19.
+          Line 20.
+          Line 21.
+          Line 22.
+          Line 23.
+          Line 24.
+          Line 25.
+          Line 26.
+          Line 27.
+          """
+    absent: Base.DocstringLines

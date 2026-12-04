@@ -97,13 +97,12 @@ commit-msg:
       skip:
         - run: test ! -d .vale/styles/.vale-config
 
-# The Markdown of the pushed commits.
+# The files of the pushed commits.
 pre-push:
   jobs:
-    # Vale errors only; `mise run lint:vale` shows the rest. Skipped until
-    # `vale sync` has run.
+    # Vale errors in Markdown and comments; .vale.ini picks the files and
+    # `mise run lint:vale` shows the rest. Skipped until `vale sync` has run.
     - name: vale
-      glob: ["*.md", "*.mdx"]
       run: mise x -- vale --no-global --minAlertLevel=error {push_files}
       skip:
         - run: test ! -d .vale/styles/.vale-config

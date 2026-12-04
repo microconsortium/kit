@@ -1,0 +1,29 @@
+---
+# Managed by tpl-generic: change it there.
+extends: existence
+message: "Link the TODO to an issue: 'TODO(#123):', 'TODO(group/project#123):' or 'TODO(KEY-123):'."
+level: error
+nonword: true
+raw:
+  - \bTODO\b(?!\((?:#\d+|[\w.-]+(?:/[\w.-]+)*#\d+|[A-Z][A-Z0-9]+-\d+)\):)
+tests:
+  - name: a bare TODO fires
+    format: py
+    input: |
+      # TODO fix the cache
+      x = 1
+    contains: Base.Todo
+  - name: a person is not an issue
+    format: py
+    input: |
+      # TODO(kirill): fix the cache
+      x = 1
+    contains: Base.Todo
+  - name: an issue is clean
+    format: go
+    input: |
+      // TODO(#123): fix the cache
+      // TODO(group/project#45): fix the index
+      // TODO(OPS-7): fix the queue
+      var x = 1
+    absent: Base.Todo

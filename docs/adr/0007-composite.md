@@ -1,4 +1,4 @@
-# 0007. Split base and project configuration by tool mechanisms
+# 0007. Split base and project configs by tool mechanisms
 
 Date: 2026-11-30
 
@@ -16,8 +16,8 @@ file.
 ## Decision
 
 Where a tool supports `conf.d` or `extends`, the template stores its `managed`
-base in `.config/<tool>/generic.*` and the project owns the root config file as
-a `seed` that inherits from it: `.mise.toml` over `.config/mise/conf.d/generic.toml`,
+base in `.config/<tool>/generic.*`. The project owns the root config file as a
+`seed` that inherits from it: `.mise.toml` over `.config/mise/conf.d/generic.toml`,
 `.lefthook.yml` over `.config/lefthook/generic.yml`, `.commitlintrc.mjs` over
 `.config/commitlint/generic.mjs`, `.yamllint.yml` over
 `.config/yamllint/generic.yml`, and `biome.json` over

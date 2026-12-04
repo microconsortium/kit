@@ -1,0 +1,39 @@
+---
+# Managed by tpl-generic: change it there.
+extends: substitution
+message: Use '%s' instead of '%s'.
+level: error
+ignorecase: true
+swap:
+  a large number of: many
+  a number of: some|several
+  at this point in time: now
+  at the present time: now
+  by means of: by
+  due to the fact that: because
+  for the purpose of: for|to
+  has the ability to: can
+  in order to: to
+  in the event that: if
+  is able to: can
+  leverage: use
+  leveraged: used
+  leverages: uses
+  make use of: use
+  prior to: before
+  subsequent to: after
+  utilize: use
+  utilized: used
+  utilizes: uses
+  utilizing: using
+  with regard to: about
+  with respect to: about
+tests:
+  - name: a wordy phrase fires
+    input: |
+      Run the task in order to check the links.
+    contains: Base.Wordy
+  - name: a plain phrase is clean
+    input: |
+      Run the task to check the links.
+    absent: Base.Wordy

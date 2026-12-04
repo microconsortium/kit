@@ -7,16 +7,26 @@ configures its own in `.mise.toml`. First-time setup is `mise install`: it
 installs the tools, the packages of `package.json` and the git hooks. In a new
 repository and after a change to either config, run `mise lock` and commit
 `.config/mise/mise.lock` and `.config/mise/locks/`, and `mise.lock` and
-`.mise/locks/` if they exist. The `pre-commit` hook checks the locks and
-rejected update hunks, lints the agent
-files with agnix and fixes the typos of a commit, the `commit-msg` hook checks
-every commit message with typos, commitlint and Vale, the `pre-push` hook the
-pushed Markdown with Vale and its web links with lychee. Valid words of the
-project go to `.vale/styles/config/vocabularies/Project/accept.txt`; Base
-belongs to the template. Valid words that typos flags go to `.typos.toml`,
-links that lychee cannot check to `.lycheeignore`. Run `mise run lint` before
-you hand over a change; it needs the network for the links. `mise run fmt`
-fixes what the tools can fix by themselves.
+`.mise/locks/` if they exist.
+
+The `pre-commit` hook checks the locks and rejected update hunks, lints the
+agent files with agnix and fixes the typos of a commit. The `commit-msg` hook
+checks every commit message with typos, commitlint and Vale. The `pre-push`
+hook checks the Markdown and the comments of the pushed files with Vale and
+their web links with lychee.
+
+Valid words of the project go to
+`.vale/styles/config/vocabularies/Project/accept.txt`; Base belongs to the
+template. Valid words that typos flags go to `.typos.toml`, links that lychee
+cannot check to `.lycheeignore`. Run `mise run lint` before you hand over a
+change; it needs the network for the links. `mise run fmt` fixes what the tools
+can fix by themselves.
+
+Vale limits the size of comments: 100 characters a line, 8 lines a line
+comment, 30 lines a block comment or docstring, 50 words a paragraph and 25 a
+sentence. Markdown has its limits in `CONTRIBUTING.md`. The limits have no
+exceptions: shorten the text or move the details to the docs. A `TODO` names
+its issue, as in `TODO(#123):`.
 
 In a new git worktree, run `mise trust && mise install` first. If your shell
 has no `mise hook-env`, run tools via `mise run` or `mise x --`; the project
@@ -57,10 +67,11 @@ git ignores here. Each clone is a repository of its own, with its own
 `AGENTS.md`, branches and change requests: follow its rules and commit a
 change of it there, never here. Inside a clone this file does not apply.
 `.miserc.toml` stops mise at `repos/`: a clone loads only its own config.
-`mise run repos:status` shows the clones that differ from the config,
-`mise run repos:sync` clones and updates the clean ones and
+
+`mise run repos:status` shows the clones that differ from the config, and
+`mise run repos:sync` clones and updates the clean ones.
 `mise run //repos/<name>:<task>` runs a task of a clone with its own tools
-and `[env]`; `mise run repos:audit` checks the tools here and in every clone
+and `[env]`. `mise run repos:audit` checks the tools here and in every clone
 for known vulnerabilities. A clone on a branch missing on origin stops
 `repos:sync`: push the branch or switch the clone. git ignores `repos/` here,
 so search a clone by its path. Keep the linked worktrees of a clone outside

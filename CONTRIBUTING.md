@@ -165,10 +165,12 @@ everywhere: `_min_copier_version`, `uv.lock`, the commands here and in the
 ### Options
 
 An option of a project is a question in `copier.yml` with a default, and the
-files it adds stay in `template/`: an `_exclude` entry leaves them out without
+files it adds stay in `template/`. An `_exclude` entry leaves them out without
 the answer, guarded by `is not defined` for the old version on an update, as
 `license` and `adr` do. The default keeps what projects had before the
-question, so `--defaults` changes nothing in them. A question is renamed or
+question, so `--defaults` changes nothing in them.
+
+A question is renamed or
 removed only with `!` and a migration of the answers. Text that only an option
 brings goes under `{% if %}` in the file of the template, with no blank lines
 left without it. Why questions: [ADR 0002](docs/adr/0002-options.md); a
@@ -221,11 +223,10 @@ classes: only Copier changes it. Why the manifest:
   `.cliff.toml` and `.gitlab-ci.yml` belong to the template alone and stay
   outside the project manifest.
 - Projects get no CI config and name no git host. The template names GitLab
-  only in its release files: `.gitlab-ci.yml` and glab in `.mise.toml`
-  ([Releases](#releases)), and in the link to itself in the project
-  `README.md`. The one other exception is the mise backend of agnix in
-  `.config/mise/conf.d/generic.toml`, `github:agent-sh/agnix`: it names where
-  the tool comes from, not the host of the repository.
+  only in its release files, `.gitlab-ci.yml` and glab in `.mise.toml`
+  ([Releases](#releases)), and in its link in the project `README.md`. The
+  agnix backend `github:agent-sh/agnix` names where the tool comes from, not
+  the host of the repository.
 
 #### Composite files
 
@@ -373,7 +374,9 @@ second run: `include_document_start`, `pad_line_comments: 2`,
 `retain_line_breaks_single`, `scan_folded_as_literal`, `drop_merge_tag`, paths
 in doublestar mode. `trim_trailing_whitespace` and `strip_directives` stay off:
 they change data. Recheck both properties before changing an option or bumping
-yamlfmt. yamllint runs `--strict`, with every opt-in rule on and set to match
+yamlfmt.
+
+yamllint runs `--strict`, with every opt-in rule on and set to match
 yamlfmt, except `key-ordering` (Copier asks the questions in file order) and
 `document-end` (yamlfmt removes `...`).
 yamlfmt ignores unknown keys silently: check a change with
@@ -410,26 +413,40 @@ brings a new dictionary, so a bump is a merge request of its own.
 
 ### Prose
 
-[Vale](https://vale.sh) 3.29.0 checks the prose of the tracked Markdown here and
-in the projects and the commit messages, with the same rules:
+[Vale](https://vale.sh) 3.29.0 checks the Markdown, the comments of code and
+configs and the commit messages, here and in the projects, with the same rules:
 
 | Path | Content |
 | --- | --- |
-| `template/.vale.ini`, `template/.vale/styles/config/vocabularies/Base/` | the rules and the base words owned by the template |
+| `template/.vale.ini`, `template/.vale/styles/Base/` | the rules owned by the template |
+| `template/.vale/styles/config/views/*Comments.yml` | the views that find comments, owned by the template |
+| `template/.vale/styles/config/vocabularies/Base/` | the base words owned by the template |
 | `template/.vale/styles/config/vocabularies/Project/` | the seed vocabulary owned by the project |
-| `.vale.ini`, `.vale/styles/config/vocabularies/Base/`, `.vale/styles/config/vocabularies/Project/` | the managed rules and base words, plus the words of this repository |
+| `.vale.ini`, `.vale/styles/` | the managed rules, views and base words, plus the words of this repository |
 
 ```bash
 mise run lint:vale  # fails on errors only
 ```
 
-Vale runs from the root with `--no-global`. `vale sync`, which `mise install`
-runs, downloads the packages Std and Commits from their releases into
-`.vale/styles/`, which git ignores but for the vocabulary; it needs the
-network, and without it the Vale hooks are skipped. Errors are wrong terms,
-words of `reject.txt` and repeated words; the rest only shows. A change of the
-rules goes to both `.vale.ini`. Every Vale release and every package version is
-a merge request of its own.
+Vale runs from the root with `--no-global` on every tracked file. `.vale.ini`
+picks the files by section, and `IgnoredPaths` leaves out locks, vendored and
+generated files. `vale sync`, which `mise install` runs, downloads the packages
+Std and Commits and the code grammars of this Vale version into
+`.vale/styles/`. Git ignores them; it tracks the vocabularies, the Base rules
+and the views. Without the network the Vale hooks are skipped.
+
+The limits are in the project `CONTRIBUTING.md`, under Prose limits. Each rule
+of `.vale/styles/Base/` carries its test cases, and `lint:vale` runs them with
+`vale test --coverage`: every rule must fire in one. Vale reads code comments
+with its grammars. The tree-sitter view `HashComments` reads YAML, TOML and
+shell, and the `textfsm` views read the files without a grammar.
+
+A view leaves out directives. A new file type goes to the comment section of
+`.vale.ini` and a view section: Vale reads every line of a type it does not
+know as prose. The line rules read the raw file, because Vale splits a comment
+into paragraphs before the other rules see it. A change of the rules goes to
+both `.vale.ini`. Every Vale release and every package version is a merge
+request of its own.
 
 ### Links
 
@@ -470,19 +487,23 @@ mise run lint:agnix  # what the pre-commit hook runs
 Every rule for Claude Code, Codex, OpenCode and Antigravity is on, the generic
 ones for Agent Skills and `AGENTS.md` included; the rules of other agents are
 off. agnix runs with `--strict`: warnings fail like errors, notes only show. A
-rule goes off in `disabled_rules` only with its reason. Two rules are raised so
-that they fail: `AS-008`, a skill description over 1024 characters, and
-`CC-SK-025`, skills over the listing budget of Claude Code. The limits of
-agnix are its own and fixed: `SKILL.md` up to 500 lines and about 5000 tokens
-of body (`AS-012`, `AS-021`), `CLAUDE.md` up to 200 lines (`CC-MEM-014`),
-`AGENTS.md` up to the 32 KiB that Codex reads (`CDX-AG-009`).
+rule goes off in `disabled_rules` only with its reason.
+
+Two rules are raised so that they fail: `AS-008`, a skill description over
+1024 characters, and `CC-SK-025`, skills over the listing budget of Claude
+Code. The limits of agnix are its own and fixed. `SKILL.md` has up to 500
+lines and about 5000 tokens of body (`AS-012`, `AS-021`). `CLAUDE.md` has up
+to 200 lines (`CC-MEM-014`), `AGENTS.md` the 32 KiB that Codex reads
+(`CDX-AG-009`).
 `agnix explain AS-012` shows a rule with its sources.
 
 agnix walks the whole tree, git-ignored files included, so `lint:agnix`
 checks a copy of the tracked files; its rules span files, so the hook runs on
 every commit. agnix has no build for Intel macOS: there `lint:agnix` only
 says that it skips, and the tests of agnix skip too. Its telemetry is opt-in
-and off. agnix comes from `mise.lock` through the `github:` backend of mise,
+and off.
+
+agnix comes from `mise.lock` through the `github:` backend of mise,
 which checks the checksums and the attestations of the release; from 0.62.1
 on, `attestations_since` refuses a release without attestations. Its rules
 change from release to release, so a bump is a merge request of its own, with
@@ -505,7 +526,8 @@ reads it ([Versioning](#versioning)).
   and the description, so write them by the same rules; only a type outside
   [Types](#types) fails `prepare`. A one-commit merge request lands as
   is, without the squash template, so its commit follows the same rules, body
-  included. GitLab does not rerun pipelines on edits: after editing the title
+  included.
+- **Edits**: GitLab does not rerun pipelines on edits. After editing the title
   or the description, run the pipeline again for a new preview.
 - **Preview**: the `prepare` CI job prints the version and the release
   notes the merge request would produce by the rules of `.cliff.toml` (see
@@ -572,9 +594,9 @@ releases no version.
 The job authenticates with `CI_JOB_TOKEN` (`GLAB_ENABLE_CI_AUTOLOGIN`), so
 there is no secret to store or rotate: project access tokens are not available
 on the Free tier of GitLab.com. The job token acts with the permissions of the
-user who started the pipeline, so the tag and the release are created on
-behalf of the Maintainer who merged the merge request; Settings → Repository →
-Protected tags lets Maintainers create `v*`. glab creates the tag through the
+user who started the pipeline, so the Maintainer who merged the merge request
+creates the tag and the release. Settings → Repository → Protected tags lets
+Maintainers create `v*`. glab creates the tag through the
 Releases API, not by a push, so **Allow Git push requests to the repository**
 in Settings → CI/CD → Job token permissions stays off.
 
@@ -632,9 +654,8 @@ The rules above, the list of types included, live in
 git hook of [`.lefthook.yml`](.lefthook.yml); `mise install` installs
 commitlint and the hooks, and lefthook updates the hooks itself when the file
 changes. The `pre-commit` hook there runs `lint:rej` and `lint:agnix` on every
-commit, `mise run lint:rumdl` when a commit touches Markdown or a
-`.rumdl.toml`, `mise run lint:yamllint` when it touches YAML, fixes the typos
-of the staged files and checks with `mise lock --check` that the mise locks
-cover the configs.
-The `pre-push` hook checks the pushed Markdown with Vale and its web links with
-lychee.
+commit. It runs `mise run lint:rumdl` when a commit touches Markdown or a
+`.rumdl.toml` and `mise run lint:yamllint` when it touches YAML. It fixes the
+typos of the staged files and checks with `mise lock --check` that the mise
+locks cover the configs. The `pre-push` hook checks the Markdown and the
+comments of the pushed files with Vale and their web links with lychee.
