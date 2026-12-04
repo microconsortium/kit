@@ -114,5 +114,5 @@ release:
         none) echo "nothing to release"; exit 0 ;;
         error) echo "prepare found no version" >&2; exit 1 ;;
       esac
-      mise x -- glab release create "$CLIFF_NEXT" --repo "$CI_PROJECT_PATH" \
+      mise x --no-deps -- glab release create "$CLIFF_NEXT" --repo "$CI_PROJECT_PATH" \
         --ref "$CI_COMMIT_SHA" --name "$CLIFF_NEXT" --notes-file release-notes.md --no-update

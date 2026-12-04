@@ -2,11 +2,10 @@
 # Managed by tpl-generic: change it there. Base tools, settings and tasks of mise.
 # Project tools and tasks go to .mise.toml.
 #
-# `mise install` sets up the tools, the packages and the git hooks, and writes
-# bun.lock on its first run. In a new repository, or after a change here, run
-# `mise lock` first: it writes .config/mise/mise.lock and .config/mise/locks/.
-# Commit the lock files, including mise.lock and .mise/locks/ when .mise.toml
-# adds tools.
+# `mise install` sets up the tools, the packages, the Vale styles and the git
+# hooks. In a new repository, or after a change here, run `mise lock` first: it
+# writes .config/mise/mise.lock and .config/mise/locks/. Commit the lock files,
+# including mise.lock and .mise/locks/ when .mise.toml adds tools.
 
 min_version = "2026.12.3"  # older mise refuses this file
 
@@ -68,13 +67,59 @@ locked = true
 # After `mise install`.
 [hooks]
 postinstall = [
-  # commitlint, pinned in package.json; not in CI
-  '[ -n "$CI" ] || bun install --silent',
-  # Vale packages; offline, run `vale sync` again later; not in CI
-  '[ -n "$CI" ] || vale --no-global sync > /dev/null || echo "vale sync failed: no Vale packages" >&2',
+  # The packages and Vale styles of [deps] below; not in CI
+  '[ -n "$CI" ] || mise deps',
   # Git hooks; not in CI, and not outside a git repository
   '[ -n "$CI" ] || ! git rev-parse --git-dir >/dev/null 2>&1 || lefthook install',
 ]
+
+# Before each `mise run` and `mise x`, in CI too, mise runs a provider whose
+# sources changed or whose outputs are missing. `--no-deps` skips them, and a
+# provider that fails stops the command. `mise deps --list` shows them.
+#
+# The packages of package.json, commitlint among them. Not the built-in bun
+# provider: it waits for bun.lock, which only the first install writes.
+[deps.packages]
+auto = true
+sources = ["package.json", "bun.lock"]
+outputs = ["node_modules"]
+run = "bun install"
+
+# The Vale packages and code grammars of .vale.ini, for the Vale of this file.
+# A failed sync leaves no stamp and stops nothing: the next command tries again.
+# Two syncs at once break each other: the parallel hook jobs pass --no-deps.
+[deps.vale]
+auto = true
+sources = [".vale.ini", ".config/mise/conf.d/generic.toml"]
+outputs = [".vale/styles/.synced"]
+run = '''
+if vale --no-global sync > /dev/null; then
+  touch .vale/styles/.synced
+else
+  rm -f .vale/styles/.synced
+  echo "vale sync failed: the next mise command tries again" >&2
+fi
+'''
+
+# A tool task runs vars.cmd on the tracked files that the `git ls-files`
+# patterns of vars.files pick; xargs runs nothing when no file matches. To
+# change the files, a project sets vars in a block of the task in .mise.toml,
+# without run: the command stays.
+[task_templates.tracked]
+run = "git ls-files -z -- {{ vars.files }} | xargs -0 -r {{ vars.cmd }}"
+
+# A lint task that keeps its result: with unchanged sources, task and tools, mise
+# replays the log of its last pass. `mise run --force` runs it anyway. Files
+# that git ignores are no sources, and mise skips the large ignored folders.
+#
+# vars.sources is one glob of the files and configs that the tool reads, with
+# braces for several. A file type that a project adds to vars.files goes there
+# too: else its changes rerun nothing.
+[task_templates.cached]
+run = "git ls-files -z -- {{ vars.files }} | xargs -0 -r {{ vars.cmd }}"
+sources = ["{{ vars.sources }}", "!@gitignore", "!**/node_modules/**", "!.claude/worktrees/**"]
+outputs = []
+cache = { enabled = true }
 
 # Linters see tracked files only, so untracked notes never fail a run.
 [tasks.lint]
@@ -111,74 +156,89 @@ exit "$status"
 
 [tasks."lint:rumdl"]
 description = "Lint Markdown with rumdl"
-run = "git ls-files -z -- '*.md' | xargs -0 rumdl check --deny-config-warnings"
+extends = "cached"
+vars = { files = "'*.md'", cmd = "rumdl check --deny-config-warnings", sources = "{**/*.md,.rumdl.toml}" }
 
 [tasks."fmt:rumdl"]
 description = "Fix Markdown with rumdl"
-run = "git ls-files -z -- '*.md' | xargs -0 rumdl fmt"
+extends = "tracked"
+vars = { files = "'*.md'", cmd = "rumdl fmt" }
 
 [tasks."lint:yamlfmt"]
 description = "Lint the YAML layout with yamlfmt"
-run = "git ls-files -z -- '*.yml' '*.yaml' | xargs -0 yamlfmt -lint"
+extends = "cached"
+vars = { files = "'*.yml' '*.yaml'", cmd = "yamlfmt -lint", sources = "**/*.{yml,yaml}" }
 
 # After yamlfmt: yamllint then reports only what a formatter cannot fix.
 # yamllint is not a mise tool: uvx pins it.
 [tasks."lint:yamllint"]
 description = "Lint YAML with yamllint"
+extends = "cached"
 depends = ["lint:yamlfmt"]
-run = "git ls-files -z -- '*.yml' '*.yaml' | xargs -0 uvx yamllint@1.38.0 --strict"
+vars = { files = "'*.yml' '*.yaml'", cmd = "uvx yamllint@1.38.0 --strict", sources = "**/*.{yml,yaml}" }
 
 [tasks."fmt:yamlfmt"]
 description = "Fix the YAML layout with yamlfmt"
-run = "git ls-files -z -- '*.yml' '*.yaml' | xargs -0 yamlfmt"
+extends = "tracked"
+vars = { files = "'*.yml' '*.yaml'", cmd = "yamlfmt" }
 
 # Not the dependency locks of mise: it writes them, and mise.lock holds their
 # digests.
 [tasks."lint:tombi"]
 description = "Lint TOML with tombi"
-run = "git ls-files -z -- '*.toml' ':!:.mise/locks/' ':!:.config/mise/locks/' | xargs -0 tombi format --check && git ls-files -z -- '*.toml' ':!:.mise/locks/' ':!:.config/mise/locks/' | xargs -0 tombi lint --error-on-warnings --offline"
+extends = "cached"
+vars = { files = "'*.toml' ':!:.mise/locks/' ':!:.config/mise/locks/'", sources = "**/*.toml" }
+run = [
+  "git ls-files -z -- {{ vars.files }} | xargs -0 -r tombi format --check",
+  "git ls-files -z -- {{ vars.files }} | xargs -0 -r tombi lint --error-on-warnings --offline",
+]
 
 [tasks."fmt:tombi"]
 description = "Fix TOML with tombi"
-run = "git ls-files -z -- '*.toml' ':!:.mise/locks/' ':!:.config/mise/locks/' | xargs -0 tombi format"
+extends = "tracked"
+vars = { files = "'*.toml' ':!:.mise/locks/' ':!:.config/mise/locks/'", cmd = "tombi format" }
 
 [tasks."lint:oxlint"]
 description = "Lint commitlint config with oxlint"
-run = "git ls-files -z -- '.commitlintrc.mjs' | xargs -0 oxlint --deny-warnings --report-unused-disable-directives"
+extends = "cached"
+vars.files = "'.commitlintrc.mjs'"
+vars.cmd = "oxlint --deny-warnings --report-unused-disable-directives"
+vars.sources = "**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,json,jsonc}"
 
 [tasks."lint:oxfmt"]
 description = "Lint JSON and commitlint config formatting with oxfmt"
-run = "git ls-files -z -- '*.json' '.commitlintrc.mjs' | xargs -0 oxfmt --check"
+extends = "cached"
+vars.files = "'*.json' '.commitlintrc.mjs'"
+vars.cmd = "oxfmt --check"
+vars.sources = "**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,json,jsonc}"
 
 [tasks."fmt:oxfmt"]
 description = "Fix JSON and commitlint config formatting with oxfmt"
-run = "git ls-files -z -- '*.json' '.commitlintrc.mjs' | xargs -0 oxfmt --write"
+extends = "tracked"
+vars = { files = "'*.json' '.commitlintrc.mjs'", cmd = "oxfmt --write" }
 
 [tasks."lint:shfmt"]
 description = "Lint shell scripts with shfmt"
-run = '''
-files="$(git ls-files -- '*.sh')"
-[ -z "$files" ] || git ls-files -z -- '*.sh' | xargs -0 shfmt -d -s -i 2 -ci -sr
-'''
+extends = "cached"
+vars = { files = "'*.sh'", cmd = "shfmt -d -s -i 2 -ci -sr", sources = "**/*.sh" }
 
 # After shfmt: shellcheck then reports only what a formatter cannot fix.
 [tasks."lint:shellcheck"]
 description = "Lint shell scripts with ShellCheck"
+extends = "cached"
 depends = ["lint:shfmt"]
-run = '''
-files="$(git ls-files -- '*.sh')"
-[ -z "$files" ] || git ls-files -z -- '*.sh' | xargs -0 shellcheck
-'''
+vars = { files = "'*.sh'", cmd = "shellcheck", sources = "{**/*.sh,.shellcheckrc}" }
 
 [tasks."fmt:shfmt"]
 description = "Fix shell scripts with shfmt"
-run = '''
-files="$(git ls-files -- '*.sh')"
-[ -z "$files" ] || git ls-files -z -- '*.sh' | xargs -0 shfmt -w -s -i 2 -ci -sr
-'''
+extends = "tracked"
+vars = { files = "'*.sh'", cmd = "shfmt -w -s -i 2 -ci -sr" }
 
+# typos reads the file list from stdin: every tracked file, its name included.
 [tasks."lint:typos"]
 description = "Lint spelling with typos"
+extends = "cached"
+vars = { sources = "**" }
 run = "git ls-files | typos --force-exclude --file-list -"
 
 # A file name with a typo stays for a human: a rename would bypass git.
@@ -186,12 +246,13 @@ run = "git ls-files | typos --force-exclude --file-list -"
 description = "Fix spelling with typos where the fix is certain"
 run = "git ls-files | typos --force-exclude --write-changes --no-check-filenames --file-list -"
 
-# The packages and grammars come from `vale sync`, which `mise install` runs.
-# .vale.ini picks the files. A missing grammar fails the task, where Vale itself
-# would skip the comments. Vale would follow a tracked link into its target, so
-# the links stay out.
+# The packages and grammars come from [deps.vale]. .vale.ini picks the files. A
+# missing grammar fails the task, where Vale itself would skip the comments.
+# Vale would follow a tracked link into its target, so the links stay out.
 [tasks."lint:vale"]
 description = "Lint prose and comments with Vale"
+extends = "cached"
+vars = { sources = "**" }
 run = '''
 err="$(mktemp)"
 trap 'rm -f "$err"' EXIT
@@ -199,7 +260,7 @@ git ls-files -z | xargs -0 sh -c 'for f; do [ -L "$f" ] || printf "%s\0" "$f"; d
   | xargs -0 vale --no-global 2>"$err" && status=0 || status=$?
 cat "$err" >&2
 if grep -q 'is not installed' "$err"; then
-  echo "lint:vale: a grammar is missing, run: vale --no-global sync" >&2
+  echo "lint:vale: a grammar is missing, run: mise deps --force vale" >&2
   exit 1
 fi
 [ "$status" -eq 0 ] || exit "$status"
@@ -214,6 +275,8 @@ out="$(vale --no-global test --coverage .vale/styles/Base 2>&1)" || {
 # without a root one. The sed shows the paths of the repository.
 [tasks."lint:agnix"]
 description = "Lint the agent files with agnix"
+extends = "cached"
+vars = { sources = "**" }
 run = '''
 if [ "$(uname -sm)" = "Darwin x86_64" ]; then
   echo "lint:agnix: agnix has no build for Intel macOS, skipped" >&2
@@ -230,7 +293,8 @@ exit "$status"
 # Needs the network. Local links and anchors are rumdl's.
 [tasks."lint:lychee"]
 description = "Lint the web links of the Markdown with lychee"
-run = "git ls-files -z -- '*.md' '*.mdx' | xargs -0 lychee"
+extends = "tracked"
+vars = { files = "'*.md' '*.mdx'", cmd = "lychee" }
 
 # Needs access to the template repository; not part of the pre-commit hook.
 [tasks."lint:template"]
