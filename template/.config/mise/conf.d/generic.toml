@@ -3,8 +3,9 @@
 # Project tools and tasks go to .mise.toml.
 # `mise install` sets up the tools, the packages and the git hooks, and writes
 # bun.lock on its first run. In a new repository, or after a change here, run
-# `mise lock` first: it writes .config/mise/mise.lock and .mise/locks.
-# Commit the lock files, including mise.lock when .mise.toml adds tools.
+# `mise lock` first: it writes .config/mise/mise.lock and .config/mise/locks/.
+# Commit the lock files, including mise.lock and .mise/locks/ when .mise.toml
+# adds tools.
 
 min_version = "2026.12.3"  # older mise refuses this file
 
@@ -125,13 +126,15 @@ run = "git ls-files -z -- '*.yml' '*.yaml' | xargs -0 uvx yamllint@1.38.0 --stri
 description = "Fix the YAML layout with yamlfmt"
 run = "git ls-files -z -- '*.yml' '*.yaml' | xargs -0 yamlfmt"
 
+# Not the dependency locks of mise: it writes them, and mise.lock holds their
+# digests.
 [tasks."lint:tombi"]
 description = "Lint TOML with tombi"
-run = "git ls-files -z -- '*.toml' | xargs -0 tombi format --check && git ls-files -z -- '*.toml' | xargs -0 tombi lint --error-on-warnings --offline"
+run = "git ls-files -z -- '*.toml' ':!:.mise/locks/' ':!:.config/mise/locks/' | xargs -0 tombi format --check && git ls-files -z -- '*.toml' ':!:.mise/locks/' ':!:.config/mise/locks/' | xargs -0 tombi lint --error-on-warnings --offline"
 
 [tasks."fmt:tombi"]
 description = "Fix TOML with tombi"
-run = "git ls-files -z -- '*.toml' | xargs -0 tombi format"
+run = "git ls-files -z -- '*.toml' ':!:.mise/locks/' ':!:.config/mise/locks/' | xargs -0 tombi format"
 
 [tasks."lint:oxlint"]
 description = "Lint commitlint config with oxlint"

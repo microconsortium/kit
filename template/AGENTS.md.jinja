@@ -6,8 +6,9 @@
 configures its own in `.mise.toml`. First-time setup is `mise install`: it
 installs the tools, the packages of `package.json` and the git hooks. In a new
 repository and after a change to either config, run `mise lock` and commit
-`.config/mise/mise.lock`, `.config/mise/locks/` and `mise.lock` if it exists. The
-`pre-commit` hook checks the locks and rejected update hunks, lints the agent
+`.config/mise/mise.lock` and `.config/mise/locks/`, and `mise.lock` and
+`.mise/locks/` if they exist. The `pre-commit` hook checks the locks and
+rejected update hunks, lints the agent
 files with agnix and fixes the typos of a commit, the `commit-msg` hook checks
 every commit message with typos, commitlint and Vale, the `pre-push` hook the
 pushed Markdown with Vale and its web links with lychee. Valid words of the

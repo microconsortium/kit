@@ -197,7 +197,8 @@ classes: only Copier changes it. Why the manifest:
 - `.config/mise/mise.lock`, its native dependency locks in `.config/mise/locks/`,
   and `bun.lock` are not shipped: `mise lock` and the first `mise install` write
   them, and the project commits them. A tool in `.mise.toml` adds `mise.lock`,
-  which the project commits too. Installs read the locks and never change them
+  and a PyPI or npm tool there its dependency locks in `.mise/locks/`, which the
+  project commits too. Installs read the locks and never change them
   (`[tool_config] locked = true`); the `pre-commit` hook runs `mise lock --check`.
 - The root is a project of tpl-generic itself, pinned in `.copier-answers.yml`.
   Its managed files are regular files, not symlinks, and `lint:template` checks
