@@ -42,7 +42,7 @@ export const MANAGED = {
   ".vale/styles/config/views/HashLineComments.yml": "ea08a26c57c09fc231b9d6cd7faf2945672ba146605f9936ffa5b5807ca2776a",
   ".vale/styles/config/views/IniComments.yml": "915c8f42cf111224642ca0ac913c41fd6041550325b814ded18b013c590bc705",
   ".vale/styles/config/views/SlashComments.yml": "3850f7ed0301d20408292263210a188892e3ab8fdf8c801ef0324a79d3c0861f",
-  ".vale/styles/Base/DocstringLines.yml": "e4b000273485f1fd592fbc18c51af7fd574b575e1ae998dab47621f2875e10f2",
+  ".vale/styles/Base/DocstringLines.yml": "16181e9a78b3c3de795109ed4cd7e7266cb58c47fb7fe8922bba3537e5b714a4",
   ".vale/styles/config/vocabularies/Base/accept.txt":
     "68c0d26979be7ff86f1e80e5758f52a782c59b3988d39012257703d46cefaa42",
   ".yamlfmt.yml": "a35b9878be496f28452ab69c12360be660cdc94cf640a60189c1f4cc9819786c",
