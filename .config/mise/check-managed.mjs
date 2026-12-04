@@ -11,6 +11,8 @@ const OPTIONAL_MANAGED = new Set([
   "adrs.toml",
   ".config/mise/conf.d/adrs.toml",
   ".config/mise/conf.d/meta.toml",
+  ".config/mise/claude-excludes.mjs",
+  ".miserc.toml",
   "repos/.gitignore",
 ]);
 

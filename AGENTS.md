@@ -6,8 +6,9 @@
 configures its own in `.mise.toml`. First-time setup is `mise install`: it
 installs the tools, the packages of `package.json` and the git hooks. In a new
 repository and after a change to either config, run `mise lock` and commit
-`.config/mise/mise.lock`, `.config/mise/locks/` and `mise.lock` if it exists. The
-`pre-commit` hook checks the locks and rejected update hunks, lints the agent
+`.config/mise/mise.lock` and `.config/mise/locks/`, and `mise.lock` and
+`.mise/locks/` if they exist. The `pre-commit` hook checks the locks and
+rejected update hunks, lints the agent
 files with agnix and fixes the typos of a commit, the `commit-msg` hook checks
 every commit message with typos, commitlint and Vale, the `pre-push` hook the
 pushed Markdown with Vale and its web links with lychee. Valid words of the
@@ -20,9 +21,9 @@ fixes what the tools can fix by themselves.
 In a new git worktree, run `mise trust && mise install` first. If your shell
 has no `mise hook-env`, run tools via `mise run` or `mise x --`; the project
 also configures `mise mcp` for AI assistants. The agent skills of
-`packslip:` tools are links that mise makes in `.agents/skills` and
-`.claude/skills`; in a linked worktree git shows them as untracked: never
-commit them.
+`packslip:` tools and of `[skills]` in `.mise.toml` are links that mise makes
+in `.agents/skills` and `.claude/skills`; in a linked worktree git shows them
+as untracked: never commit them.
 
 ## Rules
 
