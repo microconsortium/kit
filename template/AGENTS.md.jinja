@@ -20,9 +20,9 @@ fixes what the tools can fix by themselves.
 In a new git worktree, run `mise trust && mise install` first. If your shell
 has no `mise hook-env`, run tools via `mise run` or `mise x --`; the project
 also configures `mise mcp` for AI assistants. The agent skills of
-`packslip:` tools are links that mise makes in `.agents/skills` and
-`.claude/skills`; in a linked worktree git shows them as untracked: never
-commit them.
+`packslip:` tools and of `[skills]` in `.mise.toml` are links that mise makes
+in `.agents/skills` and `.claude/skills`; in a linked worktree git shows them
+as untracked: never commit them.
 
 ## Rules
 
@@ -59,10 +59,12 @@ change of it there, never here. Inside a clone this file does not apply.
 `mise run repos:status` shows the clones that differ from the config,
 `mise run repos:sync` clones and updates the clean ones and
 `mise run //repos/<name>:<task>` runs a task of a clone with its own tools
-and `[env]`. A clone on a branch missing on origin stops `repos:sync`: push the
-branch or switch the clone. git ignores `repos/` here, so search a clone by its
-path. Keep the linked worktrees of a clone outside `repos/`. Do not run
-`mise bootstrap` alone: it also applies the global config of the machine.
+and `[env]`; `mise run repos:audit` checks the tools here and in every clone
+for known vulnerabilities. A clone on a branch missing on origin stops
+`repos:sync`: push the branch or switch the clone. git ignores `repos/` here,
+so search a clone by its path. Keep the linked worktrees of a clone outside
+`repos/`. Do not run `mise bootstrap` alone: it also applies the global config
+of the machine.
 {%- endif %}
 
 ## Project

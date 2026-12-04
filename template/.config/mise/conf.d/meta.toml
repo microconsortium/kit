@@ -26,3 +26,9 @@ run = [
 [tasks."repos:lint"]
 description = "Run the lint task of every clone"
 run = "mise run '//repos/...:lint'"
+
+# Each clone with its own config, without the global one. Any advisory fails
+# the task, also one that no version fixes yet.
+[tasks."repos:audit"]
+description = "Check the tools here and in every clone for known vulnerabilities"
+run = "mise audit --monorepo --no-global"

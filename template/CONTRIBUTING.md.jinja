@@ -37,16 +37,26 @@ writes the locks. `mise install` installs the tools, the packages of
 `package.json` and the git hooks; its first run writes `bun.lock`. `mise lock`
 also locks Copier and its Python dependencies in `.config/mise/locks/`. Commit
 `.config/mise/mise.lock`, `.config/mise/locks/`, `bun.lock` and, when `.mise.toml`
-adds tools, `mise.lock`:
+adds tools or skills, `mise.lock`:
 
 ```bash
 mise lock  # in a new project or after a change to a mise config
 mise install
 ```
 
-A tool of the `packslip:` backend can bring agent skills: `mise install` links
-them into `.agents/skills`, with `.claude/skills` a link to it. The links point
-into the installs of mise and stay local; never commit them.
+A tool of the `packslip:` backend can bring agent skills, and `[skills]` in
+`.mise.toml` declares a skill from a GitHub repository. `mise install` links
+both into `.agents/skills`, with `.claude/skills` a link to it. The links point
+into the installs of mise and stay local; never commit them. Read a skill
+before you declare it: agents act on its instructions. `mise lock` pins a
+declared skill to a commit in `mise.lock`; when it says that the lockfile
+cannot record skills, run `mise lock --upgrade` once. `mise skills upgrade`
+moves the skills to the newest commit of their branch that is a day old;
+commit `mise.lock` after it.
+
+`mise audit --no-global` checks the tools of the configs here, without your
+global ones, against the known vulnerabilities in OSV.dev. It needs the
+network and fails on any advisory, also one that no version fixes yet.
 
 The `pre-commit` hook checks the mise locks, rejected update hunks and conflict
 markers, runs the checks below on the Markdown, the YAML and the agent files of

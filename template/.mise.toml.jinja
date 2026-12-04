@@ -4,6 +4,11 @@
 [tools]
 
 [tasks]
+
+# Agent skills from GitHub repositories, linked into .agents/skills. Read a
+# skill before you add it: agents act on it. `mise lock` pins its commit.
+[skills]
+# web-design-guidelines = { source = "github:vercel-labs/agent-skills" }
 {%- if meta %}
 
 # The repositories of this meta-repository: `mise bootstrap repos apply` clones

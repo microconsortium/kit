@@ -469,7 +469,8 @@ checks a copy of the tracked files; its rules span files, so the hook runs on
 every commit. agnix has no build for Intel macOS: there `lint:agnix` only
 says that it skips, and the tests of agnix skip too. Its telemetry is opt-in
 and off. agnix comes from `mise.lock` through the `github:` backend of mise,
-which checks the checksums and the attestations of the release. Its rules
+which checks the checksums and the attestations of the release; from 0.62.1
+on, `attestations_since` refuses a release without attestations. Its rules
 change from release to release, so a bump is a merge request of its own, with
 the findings fixed in it.
 
