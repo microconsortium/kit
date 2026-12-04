@@ -28,12 +28,13 @@ sentence. Markdown has its limits in `CONTRIBUTING.md`. The limits have no
 exceptions: shorten the text or move the details to the docs. A `TODO` names
 its issue, as in `TODO(#123):`.
 
-In a new git worktree, run `mise trust && mise install` first. If your shell
-has no `mise hook-env`, run tools via `mise run` or `mise x --`; the project
-also configures `mise mcp` for AI assistants. The agent skills of
-`packslip:` tools and of `[skills]` in `.mise.toml` are links that mise makes
-in `.agents/skills` and `.claude/skills`; in a linked worktree git shows them
-as untracked: never commit them.
+In a new git worktree, run `mise trust && mise install` first. A worktree in
+`.claude/worktrees/` loads only its own mise config: `.miserc.toml` stops the
+search there. If your shell has no `mise hook-env`, run tools via `mise run`
+or `mise x --`; the project also configures `mise mcp` for AI assistants. The
+agent skills of `packslip:` tools and of `[skills]` in `.mise.toml` are links
+that mise makes in `.agents/skills` and `.claude/skills`; in a linked worktree
+git shows them as untracked: never commit them.
 
 ## Rules
 
