@@ -18,9 +18,13 @@ mise trust && mise install
 mise run repos:sync
 ```
 
-Trusting this repository trusts the mise configs of the clones too. Run a task
-of a clone from here with `mise run //repos/<name>:<task>`, or the lint of all
-of them with `mise run repos:lint`.
+Trusting this repository trusts the mise configs of the clones too.
+`.miserc.toml` stops mise at `repos/`, so a clone gets none of the tools,
+settings and `[env]` of this repository, `mise.local.toml` included.
+`repos:sync` also keeps `CLAUDE.md` and `AGENTS.md` of this repository out of
+Claude Code sessions in the clones, in their `.claude/settings.local.json`. Run
+a task of a clone from here with `mise run //repos/<name>:<task>`, or the lint
+of all of them with `mise run repos:lint`.
 {%- endif %}
 
 ## Template updates

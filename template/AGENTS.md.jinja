@@ -54,12 +54,15 @@ When to propose an ADR and how to write one:
 meta-repository; `mise bootstrap repos apply` clones them into `repos/`, which
 git ignores here. Each clone is a repository of its own, with its own
 `AGENTS.md`, branches and change requests: follow its rules and commit a
-change of it there, never here. mise loads this config in the clones too: keep
-tools and `[env]` that a clone must not get out of it. `mise run repos:status`
-shows the clones that differ from the config, `mise run repos:sync` clones and
-updates the clean ones and `mise run //repos/<name>:<task>` runs a task of a
-clone. Do not run `mise bootstrap` alone: it also applies the global config of
-the machine.
+change of it there, never here. Inside a clone this file does not apply.
+`.miserc.toml` stops mise at `repos/`: a clone loads only its own config.
+`mise run repos:status` shows the clones that differ from the config,
+`mise run repos:sync` clones and updates the clean ones and
+`mise run //repos/<name>:<task>` runs a task of a clone with its own tools
+and `[env]`. A clone on a branch missing on origin stops `repos:sync`: push the
+branch or switch the clone. git ignores `repos/` here, so search a clone by its
+path. Keep the linked worktrees of a clone outside `repos/`. Do not run
+`mise bootstrap` alone: it also applies the global config of the machine.
 {%- endif %}
 
 ## Project

@@ -11,12 +11,15 @@ lockfile = false            # each clone keeps the lock files of its own reposit
 description = "Show the repositories that differ from [bootstrap.repos]"
 run = "mise bootstrap repos status --missing"
 
-# A clone with local changes stays as it is. `mise install` in each clone also
-# runs its postinstall hooks: packages, Vale styles and git hooks.
+# A clone with local changes stays as it is; a branch missing on origin stops
+# the update. The commands get the [env] of this repository, but .miserc.toml
+# keeps its config out of the clones: `mise install` in each clone installs and
+# hooks only that clone: packages, Vale styles and git hooks.
 [tasks."repos:sync"]
 description = "Clone or fast-forward the repositories and install their tools"
 run = [
   "mise bootstrap repos update --yes --skip-dirty",
+  "bun .config/mise/claude-excludes.mjs",
   "mise bootstrap repos exec --continue-on-error -- mise install",
 ]
 

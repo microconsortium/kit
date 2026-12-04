@@ -1,0 +1,4 @@
+# Managed by tpl-generic: change it there. Early settings of mise: the search
+# for config files stops at repos/, so a clone loads only its own config and
+# none of the tools, settings and [env] of this repository.
+ceiling_paths = ["{{ config_root }}/repos"]  # config_root: the directory of this file

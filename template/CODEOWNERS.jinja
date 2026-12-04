@@ -14,6 +14,9 @@
 /.config/commitlint/generic.mjs @microconsortium/templates
 /.config/lefthook/generic.yml @microconsortium/templates
 /.config/mise/check-managed.mjs @microconsortium/templates
+{%- if meta %}
+/.config/mise/claude-excludes.mjs @microconsortium/templates
+{%- endif %}
 {%- if adr %}
 /.config/mise/conf.d/adrs.toml @microconsortium/templates
 {%- endif %}
@@ -27,6 +30,9 @@
 /.config/yamllint/generic.yml @microconsortium/templates
 /.editorconfig @microconsortium/templates
 /.gitattributes @microconsortium/templates
+{%- if meta %}
+/.miserc.toml @microconsortium/templates
+{%- endif %}
 /.oxfmtrc.json @microconsortium/templates
 /.rumdl.toml @microconsortium/templates
 /.shellcheckrc @microconsortium/templates

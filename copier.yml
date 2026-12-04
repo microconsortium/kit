@@ -27,6 +27,8 @@ _exclude:
   # A project that is not a meta-repository gets no repos/ or meta config; the same guard.
   - "{% if meta is not defined or not meta %}/repos{% endif %}"
   - "{% if meta is not defined or not meta %}/.config/mise/conf.d/meta.toml{% endif %}"
+  - "{% if meta is not defined or not meta %}/.config/mise/claude-excludes.mjs{% endif %}"
+  - "{% if meta is not defined or not meta %}/.miserc.toml{% endif %}"
   # Seed and migrated paths: owned by the project.
   - "{% if _copier_operation == 'update' %}/.codex/config.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/.commitlintrc.mjs{% endif %}"
