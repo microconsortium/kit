@@ -28,8 +28,7 @@ min_version = "2026.12.3"  # older mise refuses this file
 "aqua:vale-cli/vale" = "3.29.0"       # prose and comment lint
 "aqua:lycheeverse/lychee" = "0.24.2"  # web link check
 
-"core:bun" = "1.4.5"           # JavaScript runtime: runs commitlint
-"vfox:jdx/vfox-lua" = "5.5.1"  # Lua, built from source: needs cc and make
+"core:bun" = "1.4.5"  # JavaScript runtime: runs commitlint
 
 # Agent file lint. No build for Intel macOS: there lint:agnix only says that it
 # skips. From 0.62.1 on, every release must carry GitHub attestations.
@@ -42,7 +41,10 @@ attestations_since = "0.62.1"
 lockfile = true                                                                # versions and checksums go to the lock file
 # Platforms of the lock files. Hooks and tasks are POSIX shell: macOS and Linux only.
 lockfile_platforms = ["linux-arm64", "linux-x64", "macos-arm64", "macos-x64"]
-disable_backends = ["asdf"]                                                    # no asdf plugins: unverified shell scripts
+# The only backends that install tools; pypi covers pipx:. Any other fails, such
+# as asdf with its unverified shell scripts. A project that needs one more sets
+# the whole list in .mise.toml: its list replaces this one.
+enable_backends = ["core", "aqua", "github", "pypi", "packslip"]
 # [skills] of .mise.toml needs it; it turns on every experimental feature of mise.
 experimental = true
 

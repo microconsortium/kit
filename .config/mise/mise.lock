@@ -448,24 +448,3 @@ version = "9.19.1"
 backend = "pipx:copier"
 specifiers = ["9.19.1"]
 uv = { path = "locks/pipx-copier/9.19.1", digest = "sha256:8f2ae5f2be3ea78095f77f6b245164442aa5f4f0d75fae9033cd749f6017fed4" }
-
-[[tools."vfox:jdx/vfox-lua"]]
-version = "5.5.1"
-backend = "vfox:jdx/vfox-lua"
-specifiers = ["5.5.1"]
-
-[tools."vfox:jdx/vfox-lua"."platforms.linux-arm64"]
-checksum = "sha256:1c4b4068d67061f2a2231ad2b5422e77acea1487ea9890f6320af614f4373dce"
-url = "https://www.lua.org/ftp/lua-5.5.1.tar.gz"
-
-[tools."vfox:jdx/vfox-lua"."platforms.linux-x64"]
-checksum = "sha256:1c4b4068d67061f2a2231ad2b5422e77acea1487ea9890f6320af614f4373dce"
-url = "https://www.lua.org/ftp/lua-5.5.1.tar.gz"
-
-[tools."vfox:jdx/vfox-lua"."platforms.macos-arm64"]
-checksum = "sha256:1c4b4068d67061f2a2231ad2b5422e77acea1487ea9890f6320af614f4373dce"
-url = "https://www.lua.org/ftp/lua-5.5.1.tar.gz"
-
-[tools."vfox:jdx/vfox-lua"."platforms.macos-x64"]
-checksum = "sha256:1c4b4068d67061f2a2231ad2b5422e77acea1487ea9890f6320af614f4373dce"
-url = "https://www.lua.org/ftp/lua-5.5.1.tar.gz"

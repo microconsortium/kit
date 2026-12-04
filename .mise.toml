@@ -6,6 +6,10 @@
 "gitlab:gitlab-org/cli" = "1.131.0"  # glab: publishes the releases
 "aqua:orhun/git-cliff" = "2.14.2"    # versions and release notes from the commits
 
+# The list of generic.toml and gitlab for glab: this list replaces that one.
+[settings]
+enable_backends = ["core", "aqua", "github", "gitlab", "pypi", "packslip"]
+
 [env]
 PYTHONDONTWRITEBYTECODE = "1"
 UV_LINK_MODE = "copy"                 # no hard-link warning when the uv cache is on another disk

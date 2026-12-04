@@ -45,6 +45,10 @@ mise lock  # in a new project or after a change to a mise config
 mise install
 ```
 
+mise installs tools only through the backends in `enable_backends` of
+`generic.toml`. A project that needs another backend, such as `npm`, sets the
+whole list in `[settings]` of `.mise.toml`: its list replaces the base one.
+
 A tool of the `packslip:` backend can bring agent skills, and `[skills]` in
 `.mise.toml` declares a skill from a GitHub repository. `mise install` links
 both into `.agents/skills`, with `.claude/skills` a link to it. The links point
@@ -306,8 +310,8 @@ lines starting with `<<<<<<<` or `>>>>>>>` in both the worktree and index.
 
 ### Template setup
 
-[mise](https://mise.jdx.dev) pins Python, uv, Bun, Lua, lefthook, glab,
-git-cliff, rumdl, yamlfmt, typos, Vale, lychee, agnix and Copier. Copier and
+[mise](https://mise.jdx.dev) pins Python, uv, Bun, lefthook, glab, git-cliff,
+rumdl, yamlfmt, typos, Vale, lychee, agnix and Copier. Copier and
 yamllint also come from `uv.lock`; the pipx backend
 of mise locks Copier and its Python dependencies through uv. commitlint comes
 from `bun.lock`, and it runs on Bun:
