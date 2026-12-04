@@ -186,13 +186,15 @@ run = "git ls-files | typos --force-exclude --write-changes --no-check-filenames
 
 # The packages and grammars come from `vale sync`, which `mise install` runs.
 # .vale.ini picks the files. A missing grammar fails the task, where Vale itself
-# would skip the comments.
+# would skip the comments. Vale would follow a tracked link into its target, so
+# the links stay out.
 [tasks."lint:vale"]
 description = "Lint prose and comments with Vale"
 run = '''
 err="$(mktemp)"
 trap 'rm -f "$err"' EXIT
-git ls-files -z | xargs -0 vale --no-global 2>"$err" && status=0 || status=$?
+git ls-files -z | xargs -0 sh -c 'for f; do [ -L "$f" ] || printf "%s\0" "$f"; done' sh \
+  | xargs -0 vale --no-global 2>"$err" && status=0 || status=$?
 cat "$err" >&2
 if grep -q 'is not installed' "$err"; then
   echo "lint:vale: a grammar is missing, run: vale --no-global sync" >&2
