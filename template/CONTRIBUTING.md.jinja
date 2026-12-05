@@ -52,6 +52,13 @@ mise installs tools only through the backends in `enable_backends` of
 `generic.toml`. A project that needs another backend, such as `npm`, sets the
 whole list in `[settings]` of `.mise.toml`: its list replaces the base one.
 
+mise checks every download against the checksum in the lock. When the release
+of a tool, such as uv or rumdl, has attestations, mise checks them on every
+download too: `locked_verify_provenance` in `generic.toml`. Without it, mise
+trusts a lock entry that records them, and an edited lock could swap the tool.
+A tool without attestations has only its checksum: in a lock diff, check where
+its URL points.
+
 `mise run` and `mise x` install the packages and the Vale styles again when
 `package.json`, `bun.lock`, `.vale.ini` or `generic.toml` change: the `[deps]`
 providers `packages` and `vale` of `generic.toml`, which `mise deps --list`

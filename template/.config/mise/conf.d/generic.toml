@@ -40,6 +40,9 @@ attestations_since = "0.62.1"
 lockfile = true                                                                # versions and checksums go to the lock file
 # Platforms of the lock files. Hooks and tasks are POSIX shell: macOS and Linux only.
 lockfile_platforms = ["linux-arm64", "linux-x64", "macos-arm64", "macos-x64"]
+# A download is checked against the attestations of its release even when the
+# lock records them: an edited lock cannot swap an attested tool.
+locked_verify_provenance = true
 # The only backends that install tools; pypi covers pipx:. Any other fails, such
 # as asdf with its unverified shell scripts. A project that needs one more sets
 # the whole list in .mise.toml: its list replaces this one.
