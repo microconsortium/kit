@@ -45,6 +45,9 @@ mise lock  # in a new project or after a change to a mise config
 mise install
 ```
 
+`mise doctor project` checks the setup: the tools, the packages, the Vale
+styles and the git hooks. A check that fails names the command that fixes it.
+
 mise installs tools only through the backends in `enable_backends` of
 `generic.toml`. A project that needs another backend, such as `npm`, sets the
 whole list in `[settings]` of `.mise.toml`: its list replaces the base one.
@@ -73,8 +76,8 @@ skills to the newest commit of their branch that is a day old; commit
 global ones, against the known vulnerabilities in OSV.dev. It needs the
 network and fails on any advisory, also one that no version fixes yet.
 
-The `pre-commit` hook checks the mise locks, rejected update hunks and conflict
-markers. It runs the checks below on the Markdown, the YAML and the agent files
+The `pre-commit` hook checks the mise locks and configs, rejected update hunks
+and conflict markers. It runs the checks below on the Markdown, the YAML and the agent files
 of a commit and fixes only typos with one correction. Project jobs go to
 `.lefthook.yml`; local hook overrides go to `.lefthook-local.yml`. The jobs of
 `pre-commit` run at once, so a job that runs mise passes `--no-deps`: two
@@ -126,6 +129,10 @@ of a task.
   like errors. It checks a copy of the tracked files, all of them on every
   commit; `agnix explain AS-012` shows a rule. agnix has no build for Intel
   macOS, where `lint:agnix` skips.
+- **mise configs**: `lint:mise` runs `mise tasks validate` on the tasks of
+  this project and `mise config explain` on its mise configs. It fails on a
+  cycle, an unknown task, a broken glob, an empty script or a key that mise
+  does not read, warnings included.
 - **Managed files**: `lint:managed` verifies `managed` file hashes offline in
   `pre-commit` against `.config/mise/managed.mjs`; `lint:template` renders the
   template pinned in `.copier-answers.yml` with Copier and diffs them.
