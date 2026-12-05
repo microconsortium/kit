@@ -18,10 +18,16 @@ their web links with lychee.
 Valid words of the project go to
 `.vale/styles/config/vocabularies/Project/accept.txt`; Base belongs to the
 template. Valid words that typos flags go to `.typos.toml`, links that lychee
-cannot check to `.lycheeignore`. Run `mise run lint` before you hand over a
-change; it needs the network for the links. A lint task whose files did not
-change replays its last pass; `mise run --force lint` runs every task anyway.
-`mise run fmt` fixes what the tools can fix by themselves.
+cannot check to `.lycheeignore`. `mise run fmt` fixes what the tools can fix
+by themselves.
+
+Run `mise run -c lint` before you hand over a change: `-c` runs every task
+after a failure too. It needs the network for the links; offline,
+`mise run -c --tag offline` leaves out them and the template diff. A lint task
+whose files did not change replays its last pass; `--force` runs it anyway.
+Under `MISE_TASK_OUTPUT=summary`, which the project configs of Claude Code and
+Codex set, a task that passes prints one line: `mise tasks log <task>` shows
+its output.
 
 Vale limits the size of comments: 100 characters a line, 8 lines a line
 comment, 30 lines a block comment or docstring, 50 words a paragraph and 25 a
