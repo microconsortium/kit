@@ -106,6 +106,28 @@ else
 fi
 '''
 
+# `mise doctor project` checks the setup here and prints what to run for a check
+# that fails. Nothing else runs the checks.
+[doctor.checks.tools]
+description = "The tools of the mise configs are installed"
+run = 'test -z "$(mise ls --current --missing --no-header)"'
+hint = "run: mise install"
+
+[doctor.checks.packages]
+description = "The packages of package.json are installed and up to date"
+run = "mise deps --explain packages > /dev/null"
+hint = "run: mise deps packages"
+
+[doctor.checks.vale]
+description = "Vale has the packages and grammars of .vale.ini"
+run = "mise deps --explain vale > /dev/null"
+hint = "run: mise deps --force vale"
+
+[doctor.checks.hooks]
+description = "The git hooks of lefthook are installed"
+run = "lefthook check-install"
+hint = "run: mise x -- lefthook install"
+
 # A tool task runs vars.cmd on the tracked files that the `git ls-files`
 # patterns of vars.files pick; xargs runs nothing when no file matches. To
 # change the files, a project sets vars in a block of the task in .mise.toml,
@@ -319,3 +341,10 @@ timeout = "5m"
 description = "Lint managed files offline against manifest hashes"
 tags = ["offline"]
 run = "bun .config/mise/check-managed.mjs"
+
+# Cycles, unknown tasks, broken globs and keys that mise does not read, in the
+# tasks and configs here. The global config and git-ignored files stay out.
+[tasks."lint:mise"]
+description = "Lint the tasks and config keys of mise with mise"
+tags = ["offline"]
+run = "bun .config/mise/check-mise.mjs"

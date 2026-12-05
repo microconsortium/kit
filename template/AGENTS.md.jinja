@@ -4,13 +4,14 @@
 
 `mise` pins the base tools in `.config/mise/conf.d/generic.toml`; a project
 configures its own in `.mise.toml`. First-time setup is `mise install`: it
-installs the tools, the packages of `package.json` and the git hooks. In a new
-repository and after a change to either config, run `mise lock` and commit
-`.config/mise/mise.lock` and `.config/mise/locks/`, and `mise.lock` and
+installs the tools, the packages of `package.json` and the git hooks;
+`mise doctor project` checks them and names the command for what is amiss. In
+a new repository and after a change to either config, run `mise lock` and
+commit `.config/mise/mise.lock` and `.config/mise/locks/`, and `mise.lock` and
 `.mise/locks/` if they exist.
 
-The `pre-commit` hook checks the locks and rejected update hunks, lints the
-agent files with agnix and fixes the typos of a commit. The `commit-msg` hook
+The `pre-commit` hook checks the locks, the mise configs and rejected update
+hunks, lints the agent files with agnix and fixes the typos of a commit. The `commit-msg` hook
 checks every commit message with typos, commitlint and Vale. The `pre-push`
 hook checks the Markdown and the comments of the pushed files with Vale and
 their web links with lychee.
