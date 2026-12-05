@@ -1,4 +1,9 @@
-# Codex project MCP configuration.
+# Codex project configuration: the MCP servers and the environment of commands.
+
+# A mise task that passes prints one line; `mise tasks log <task>` shows its output.
+[shell_environment_policy]
+set = { MISE_TASK_OUTPUT = "summary" }
+
 [mcp_servers.mise]
 command = "mise"
 args = ["mcp"]

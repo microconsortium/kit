@@ -4,4 +4,5 @@
 
 [tasks."lint:adrs"]
 description = "Lint ADRs with adrs"
+tags = ["offline"]
 run = "adrs doctor --warnings-as-errors"

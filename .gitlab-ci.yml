@@ -16,16 +16,18 @@ workflow:
 .mise:
   image: ghcr.io/jdx/mise:2026.12.3-debian
   variables:
-    # Tools in the project folder, where the cache can keep them.
+    # Tools and downloads in the project folder, where the cache can keep them.
     MISE_DATA_DIR: $CI_PROJECT_DIR/.mise
     MISE_CACHE_DIR: $CI_PROJECT_DIR/.mise/cache
   cache:
-    # New when the tools change. Per project and CPU: installed tools work only
-    # under the path they were installed at.
+    # The downloads alone: mise checks a kept download against the checksum in
+    # mise.lock, but trusts a kept install unchecked. A checksum marked
+    # mise-versions reuses nothing, see the lock of glab and git-cliff in
+    # CONTRIBUTING.md. A new cache when the tools change.
     key:
       files: [mise.lock]
-      prefix: mise-amd64-$CI_PROJECT_PATH_SLUG
-    paths: [.mise/installs/, .mise/cache/]
+      prefix: mise-downloads
+    paths: [.mise/cache/downloads-cas/]
   before_script:
     # In CI, mise trusts the config without a prompt.
     - mise install --locked aqua:orhun/git-cliff gitlab:gitlab-org/cli

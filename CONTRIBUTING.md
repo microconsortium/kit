@@ -355,6 +355,16 @@ a version bump in `.config/mise/conf.d/generic.toml` or `.mise.toml`, run
 `uv run` installs Copier and yamllint on first use, and lefthook updates the
 hooks itself when `.lefthook.yml` changes.
 
+CI caches the downloads of glab and git-cliff and checks them against
+`mise.lock`. mise reuses no download whose checksum it took from its versions
+host: the lock marks such a checksum `checksum_source = "mise-versions"`. After
+a bump of glab or git-cliff, lock without that host, so that the checksums
+come from the release:
+
+```bash
+MISE_USE_VERSIONS_HOST=0 mise lock
+```
+
 A trial project from the working tree, without a release. `--vcs-ref HEAD`
 takes the last commit together with uncommitted changes: Copier includes a
 dirty local template automatically and warns with `DirtyLocalWarning`.
@@ -385,6 +395,12 @@ and in the projects:
   patterns in `vars.files`, and `cached` keeps the result for the files of the
   glob `vars.sources`. An offline `lint:<tool>` extends `cached`;
   `fmt:<tool>` and `lint:lychee` extend `tracked`.
+- A lint task that needs no network has the tag `offline`, from `cached` or
+  its own `tags`, for `mise run --tag offline`. A task that needs the network
+  has a `timeout`, so that a server that hangs stops it.
+- Every task keeps the output of its last run for `mise tasks log`. The agent
+  configs set `MISE_TASK_OUTPUT=summary`: a task that passes prints one line,
+  a failure its whole output.
 - A git hook job that runs a task has the name of its tool, so
   `LEFTHOOK_EXCLUDE=<tool>` skips it. A `pre-commit` job calls
   `mise run --no-deps`: the jobs run at once and need no packages.

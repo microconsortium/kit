@@ -94,7 +94,11 @@ Each tool has its own task, `lint:<tool>`, and `fmt:<tool>` where it can fix
 by itself, such as `mise run lint:rumdl`; `lint` and `fmt` run all of them.
 A `lint:<tool>` that needs no network keeps its result: with the same files,
 configs, task and tools, mise replays the log of its last pass.
-`mise run --force lint` runs every task anyway.
+`mise run --force lint` runs every task anyway, and `mise run -c lint` goes on
+after a failure. Every lint task that needs no network has the tag `offline`:
+`mise run --tag offline` runs all but `lint:lychee` and `lint:template`, which
+stop after 5 minutes. `mise tasks log <task>` shows the output of the last run
+of a task.
 
 - **Markdown**: rumdl, by the rules in `.rumdl.toml`. A single exception goes
   in a comment on the line before it: `<!-- rumdl-disable-next-line MD013 -->`.
@@ -142,6 +146,9 @@ nothing when it changes.
 [tasks."lint:rumdl"]
 vars = { files = "'*.md' '*.mdx'", sources = "{**/*.md,**/*.mdx,.rumdl.toml}" }
 ```
+
+A lint task of the project that needs no network takes `tags = ["offline"]`;
+one that extends the `cached` template of `generic.toml` has the tag already.
 
 ### Prose limits
 

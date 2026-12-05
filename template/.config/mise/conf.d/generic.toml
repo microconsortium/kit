@@ -59,6 +59,11 @@ prune = true      # links of inactive skills go away
 [settings.packslip]
 exec = false  # no tool runs at install to print its skill
 
+# Every task keeps the output of its last run: `mise tasks log <task>` shows it,
+# also after the one line of a pass under MISE_TASK_OUTPUT=summary.
+[settings.task]
+logs = true
+
 # Only the tools of this repository come from the lock files; global tools keep
 # their own policy. Installs leave the lock files alone: `mise lock` changes them.
 [tool_config]
@@ -108,14 +113,16 @@ fi
 [task_templates.tracked]
 run = "git ls-files -z -- {{ vars.files }} | xargs -0 -r {{ vars.cmd }}"
 
-# A lint task that keeps its result: with unchanged sources, task and tools, mise
-# replays the log of its last pass. `mise run --force` runs it anyway. Files
-# that git ignores are no sources, and mise skips the large ignored folders.
+# An offline lint task, for `mise run --tag offline`, that keeps its result. With
+# unchanged sources, task and tools, mise replays the log of its last pass.
+# `mise run --force` runs it anyway. Files that git ignores are no sources, and
+# mise skips the large ignored folders.
 #
 # vars.sources is one glob of the files and configs that the tool reads, with
 # braces for several. A file type that a project adds to vars.files goes there
 # too: else its changes rerun nothing.
 [task_templates.cached]
+tags = ["offline"]
 run = "git ls-files -z -- {{ vars.files }} | xargs -0 -r {{ vars.cmd }}"
 sources = ["{{ vars.sources }}", "!@gitignore", "!**/node_modules/**", "!.claude/worktrees/**"]
 outputs = []
@@ -132,6 +139,7 @@ depends = ["fmt:*"]                                                        # eve
 
 [tasks."lint:rej"]
 description = "Lint rejected hunks and conflict markers with git"
+tags = ["offline"]
 run = '''
 status=0
 rejected="$(git ls-files --cached -- '*.rej')"
@@ -272,7 +280,8 @@ out="$(vale --no-global test --coverage .vale/styles/Base 2>&1)" || {
 
 # agnix walks the whole tree, git-ignored files included, so it checks a copy
 # of the tracked files. Its rules span files, such as a nested AGENTS.md
-# without a root one. The sed shows the paths of the repository.
+# without a root one. The sed shows the paths of the repository. A check in the
+# script, not skip_if: `mise run --force` ignores skip_if.
 [tasks."lint:agnix"]
 description = "Lint the agent files with agnix"
 extends = "cached"
@@ -290,18 +299,23 @@ printf '%s\n' "$out" | sed "s|$dir/||g; s|$dir|.|g"
 exit "$status"
 '''
 
-# Needs the network. Local links and anchors are rumdl's.
+# Needs the network; a server that hangs stops it after 5 minutes. Local links
+# and anchors are rumdl's.
 [tasks."lint:lychee"]
 description = "Lint the web links of the Markdown with lychee"
 extends = "tracked"
 vars = { files = "'*.md' '*.mdx'", cmd = "lychee" }
+timeout = "5m"
 
-# Needs access to the template repository; not part of the pre-commit hook.
+# Needs access to the template repository, and stops after 5 minutes; not part
+# of the pre-commit hook.
 [tasks."lint:template"]
 description = "Lint managed files with copier"
 run = "bun .config/mise/diff-managed.mjs"
+timeout = "5m"
 
 # Offline check against hashes in .template-manifest.toml; runs in pre-commit.
 [tasks."lint:managed"]
 description = "Lint managed files offline against manifest hashes"
+tags = ["offline"]
 run = "bun .config/mise/check-managed.mjs"
