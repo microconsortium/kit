@@ -369,16 +369,6 @@ a version bump in `.config/mise/conf.d/generic.toml` or `.mise.toml`, run
 `uv run` installs Copier and yamllint on first use, and lefthook updates the
 hooks itself when `.lefthook.yml` changes.
 
-CI caches the downloads of glab and git-cliff and checks them against
-`mise.lock`. mise reuses no download whose checksum it took from its versions
-host: the lock marks such a checksum `checksum_source = "mise-versions"`. After
-a bump of glab or git-cliff, lock without that host, so that the checksums
-come from the release:
-
-```bash
-MISE_USE_VERSIONS_HOST=0 mise lock
-```
-
 A trial project from the working tree, without a release. `--vcs-ref HEAD`
 takes the last commit together with uncommitted changes: Copier includes a
 dirty local template automatically and warns with `DirtyLocalWarning`.

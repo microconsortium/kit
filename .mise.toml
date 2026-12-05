@@ -1,7 +1,6 @@
 # Tools and tasks of this project; mise merges them over
 # .config/mise/conf.d/generic.toml.
-# After a change, run `mise lock` and commit mise.lock too. For the CI cache, a
-# bump of glab or git-cliff is locked with `MISE_USE_VERSIONS_HOST=0 mise lock`.
+# After a change, run `mise lock` and commit mise.lock too.
 [tools]
 "core:python" = "3.13"               # runs Copier and yamllint
 "gitlab:gitlab-org/cli" = "1.131.0"  # glab: publishes the releases
