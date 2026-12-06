@@ -13,7 +13,7 @@ export const MANAGED = {
   ".config/mise/conf.d/adrs.toml": "822e4fc50e24f06cf299828ae3bdc2e8678effeff50334a218d3438076b17ac8",
   ".config/mise/conf.d/generic.toml": "f63c0fa467606450b5fc265cbb62430710e7c48f3afed144edbe7ab557d83938",
   ".config/mise/conf.d/meta.toml": "ff64d1a3833f24970f8871e1610f58147a0239b073b01cdc816a7c59d9749205",
-  ".config/mise/diff-managed.mjs": "3029bf5da30a0bb03bcd629ddd1b0fbe841d6acc9cd9d79288dd2afd0aebb9ec",
+  ".config/mise/diff-managed.mjs": "d79cf368793618b26b527b767cf5d3ffffc9cb3e848bb7609979fe3c241f7840",
   ".config/mise/managed.mjs": null,
   ".config/oxlint/generic.json": "7898c6a2f9161642f4e29df7e46556dac1077985cf89274d70ae69263fdba19f",
   ".config/yamllint/generic.yml": "aa8e73d1d0460e52b1fd22120e8a4dd005a5cf728d867e348f97524d9a850b37",

@@ -26,6 +26,7 @@ try {
       "copy",
       "--quiet",
       "--defaults",
+      "--skip-tasks",
       "--vcs-ref",
       answers._commit,
       "--data-file",
