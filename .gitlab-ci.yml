@@ -14,7 +14,7 @@ workflow:
 # Base of the jobs: mise with the tools of mise.lock. The -debian image has git
 # and no entrypoint; keep its version equal to the mise that wrote mise.lock.
 .mise:
-  image: ghcr.io/jdx/mise:2026.12.3-debian
+  image: ghcr.io/jdx/mise:2026.12.4-debian
   # No cache: the two tools download in seconds and are checked against the lock.
   before_script:
     # In CI, mise trusts the config without a prompt.

@@ -22,3 +22,10 @@ tables-out-of-order = "error"
 [schema]
 enabled = true
 strict = true
+
+# The schema of mise for .mise.toml, not strict: strict mode rejects `source`
+# of a `path:` skill. lint:mise still fails on a key that mise does not read.
+[[schemas]]
+path = "https://mise.jdx.dev/schema/mise.json"
+include = [".mise.toml"]
+strict = false

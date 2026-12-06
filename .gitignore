@@ -37,5 +37,5 @@ __pycache__/
 !/.vale/styles/config/views/*Comments.yml
 # The state of the skill links of mise, untracked in a linked worktree too.
 .mise-skills.json
-# The link of `mise install` to .agents/skills: Claude Code reads only its own.
+# The skill links of mise for Claude Code, untracked in a linked worktree too.
 /.claude/skills
