@@ -9,7 +9,7 @@ export const MANAGED = {
   ".config/mise/check-mise.mjs": "ee01667478b9c3426defc0814fd713ef6bf96b206cf7fc1dd4a371a4e95f6246",
   ".config/mise/claude-excludes.mjs": "153f86426713e77b038988b00227ace219a8f550744b2609d94ab6309a1ca919",
   ".config/mise/conf.d/adrs.toml": "f719bc7f5b42e60388164a938111e3e0b49e271928ac7f2e3e36792efd67fa54",
-  ".config/mise/conf.d/generic.toml": "32ddead951dbfcb2472116a85832f0dd1542a0393e5cdcd158805ce177eea4d3",
+  ".config/mise/conf.d/generic.toml": "62572102078c7eae501a9495717b6920d11f595723ce3ed04e25df71d6cf58a3",
   ".config/mise/conf.d/meta.toml": "6a398410898aa04ae4d29493ef829061b83a17a4ba982959a1f98178e3a70dae",
   ".config/mise/diff-managed.mjs": "3029bf5da30a0bb03bcd629ddd1b0fbe841d6acc9cd9d79288dd2afd0aebb9ec",
   ".config/mise/managed.mjs": null,

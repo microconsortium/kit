@@ -17,6 +17,8 @@ node_modules/
 # Local agent settings and worktrees.
 .claude/settings.local.json
 .claude/worktrees/
+# The link of `mise install` to .agents/skills: Claude Code reads only its own.
+/.claude/skills
 # The state of the skill links of mise, untracked in a linked worktree too.
 .mise-skills.json
 # Vale packages of `vale sync`; tracked are the vocabularies, the Base rules and

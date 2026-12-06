@@ -51,9 +51,8 @@ enable_backends = ["core", "aqua", "github", "pypi", "packslip"]
 experimental = true
 
 # Agent skills of `packslip:` tools and of [skills] in .mise.toml: `mise install`
-# fetches them and links them into .agents/skills. .claude/skills links to it, and
-# the links stay out of git. A project turns them off in [settings.skills] of
-# .mise.toml.
+# fetches them and links them into .agents/skills, out of git.
+# A project turns them off in [settings.skills] of .mise.toml.
 [settings.skills]
 fetch = true      # `mise install` fetches the skills
 auto_sync = true  # the links follow install, use and upgrade
@@ -79,6 +78,8 @@ postinstall = [
   '[ -n "$CI" ] || mise deps',
   # Git hooks; not in CI, and not outside a git repository
   '[ -n "$CI" ] || ! git rev-parse --git-dir >/dev/null 2>&1 || lefthook install',
+  # Claude Code reads no .agents/skills: a local, ignored link; not in CI
+  '[ -n "$CI" ] || [ ! -d .agents/skills ] || [ -e .claude/skills ] || [ -L .claude/skills ] || { mkdir -p .claude && ln -s ../.agents/skills .claude/skills; }',
 ]
 
 # Before each `mise run` and `mise x`, in CI too, mise runs a provider whose

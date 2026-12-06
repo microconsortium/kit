@@ -76,8 +76,11 @@ failed `vale sync` stops nothing, and the next mise command tries again.
 
 A tool of the `packslip:` backend can bring agent skills, and `[skills]` in
 `.mise.toml` declares a skill from a GitHub repository. `mise install` links
-both into `.agents/skills`, with `.claude/skills` a link to it. The links point
-into the installs of mise and stay local; never commit them. Read a skill
+both into `.agents/skills`, where the project keeps its own skills too. The
+links point into the installs of mise and stay local; never commit them.
+Claude Code reads only `.claude/skills`: `mise install` links it to
+`.agents/skills`, and git ignores the link. A file of one agent goes to git
+only when no open standard covers it. Read a skill
 before you declare it: agents act on its instructions.
 
 `mise lock` pins a
