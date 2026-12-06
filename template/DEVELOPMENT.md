@@ -26,9 +26,11 @@ enable `mise` tools in their non-interactive shells on your machine:
 
 See [mise coding agents](https://mise.jdx.dev/agents.html) for details.
 
-A tool of the `packslip:` backend can bring agent skills for its version.
-`mise install` links them into `.agents/skills`, and `.claude/skills` to it
-for Claude Code, and keeps the links out of git. `mise skills ls` lists them;
+A tool of the `packslip:` backend can bring agent skills for its version, and
+`[skills]` in `.mise.toml` declares the others, the own ones too.
+`mise install` links them into `.agents/skills` and `.claude/skills` and keeps
+the links out of git; after a move of the project, `mise skills sync` links
+them again. `mise skills ls` lists them;
 `mise skills sync -g` links the skills of your global tools into your home
 directory. `MISE_SKILLS_AUTO_SYNC=0` turns the links off on your machine. See
 [mise skills](https://mise.jdx.dev/dev-tools/packslip-resources.html#skills).

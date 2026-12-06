@@ -5,9 +5,11 @@
 
 [tasks]
 
-# Agent skills from GitHub repositories, linked into .agents/skills. Read a
-# skill before you add it: agents act on it. `mise lock` pins its commit.
+# Agent skills: `mise skills add <URL>` adds one from GitHub. An own skill
+# lives in .agents/skills/<name>; lint:skills checks its entry. Read a skill
+# first: agents act on it.
 [skills]
+# release-notes = { source = "path:.agents/skills/release-notes" }
 # web-design-guidelines = { source = "github:vercel-labs/agent-skills" }
 {%- if meta %}
 

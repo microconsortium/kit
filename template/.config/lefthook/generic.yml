@@ -23,6 +23,9 @@ pre-commit:
     # Agent rules only in AGENTS.md, skills only in .agents/skills; works offline.
     - name: agents
       run: mise run --no-deps lint:agents
+    # Each own skill has its entry in [skills] of .mise.toml; works offline.
+    - name: skills
+      run: mise run --no-deps lint:skills
     # The mise locks cover every tool and platform of both configs; works offline.
     - name: mise-lock
       glob: [.mise.toml, mise.lock, .config/mise/conf.d/*.toml, .config/mise/mise.lock]

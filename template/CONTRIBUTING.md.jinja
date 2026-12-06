@@ -35,7 +35,10 @@ them only from `.config/mise/mise.lock`. Project tools and tasks go to
 `.mise.toml`. In a new project, and after a change to either config, `mise lock`
 writes the locks. `mise install` installs the tools, the packages of
 `package.json` and the git hooks; its first run writes `bun.lock`. `mise lock`
-also locks Copier and its Python dependencies in `.config/mise/locks/`. Commit
+also locks Copier and its Python dependencies in `.config/mise/locks/`. Copier
+runs on its own Python of mise, outside the shell. `mise lock` can write that
+graph only once this Python is installed: when it says the graph is
+unavailable, run `mise install` and `mise lock` again. Commit
 `.config/mise/mise.lock`, `.config/mise/locks/`, `bun.lock` and, when `.mise.toml`
 adds tools or skills, `mise.lock`, and `.mise/locks/` for its PyPI and npm
 tools:
@@ -74,22 +77,30 @@ providers `packages` and `vale` of `generic.toml`, which `mise deps --list`
 shows. They run in CI too; a job that needs neither passes `--no-deps`. A
 failed `vale sync` stops nothing, and the next mise command tries again.
 
-A tool of the `packslip:` backend can bring agent skills, and `[skills]` in
-`.mise.toml` declares a skill from a GitHub repository. `mise install` links
-both into `.agents/skills`, where the project keeps its own skills too. The
-links point into the installs of mise and stay local; never commit them.
-Claude Code reads only `.claude/skills`: `mise install` links it to
-`.agents/skills`, and git ignores the link. A file of one agent goes to git
-only when no open standard covers it. Read a skill
-before you declare it: agents act on its instructions.
+A tool of the `packslip:` backend can bring agent skills; every other skill
+has its entry in `[skills]` of `.mise.toml`. `mise skills add <URL>` adds a
+skill from GitHub: it fetches the skill, writes the entry and locks it. An own
+skill lives in `.agents/skills/<name>`, the dir of the open standard, with the
+entry `source = "path:.agents/skills/<name>"`. `lint:skills` fails on an own
+skill without its entry, on an entry with another path and on `[skills]` in
+another config. Read a skill before you declare it: agents act on its
+instructions.
+
+`mise install` links the skills into each dir of `skills.dirs`:
+`.agents/skills` and `.claude/skills`, which Claude Code reads. The links hold
+absolute paths and stay local: git ignores them, never commit them. After a
+move of the project, `mise skills sync` links them again. A file of one agent
+goes to git only when no open standard covers it.
 
 `mise lock` pins a
-declared skill to a commit in `mise.lock`; when it says that the lockfile
-cannot record skills, run `mise lock --upgrade` once. The new format locks
-every dependency of a PyPI tool, and only a wheel can be locked: a tool
-released only as source no longer installs. `mise skills upgrade` moves the
-skills to the newest commit of their branch that is a day old; commit
-`mise.lock` after it.
+declared skill from GitHub to a commit in `mise.lock`; when it says that the
+lockfile cannot record skills, run `mise lock --upgrade` once. The new format
+locks every dependency of a PyPI tool, and only a wheel can be locked: a tool
+released only as source no longer installs. A skill with `ref` follows its
+branch or tag; with `version`, such as `"latest"` or `"2"`, it follows the
+GitHub releases. `mise outdated` lists the skills an upgrade would move, and
+`mise skills upgrade` moves them, by default to a release or commit that is a
+day old; commit `mise.lock` after it.
 
 `mise audit --no-global` checks the tools of the configs here, without your
 global ones, against the known vulnerabilities in OSV.dev. It needs the
@@ -159,6 +170,9 @@ of a task.
   file against `AGENTS.md` its own way, and Claude Code skips `AGENTS.md` next
   to a `CLAUDE.md`. `mise doctor project` warns of a local `CLAUDE.local.md`
   or `AGENTS.override.md`, which hide `AGENTS.md` too.
+- **Skills**: `lint:skills` fails on an own skill without its entry in
+  `[skills]` of `.mise.toml`, on an entry with another path and on `[skills]`
+  in another config.
 - **Shell**: shfmt formats and ShellCheck checks the tracked `*.sh` files, by
   `.shellcheckrc`.
 - **mise configs**: `lint:mise` runs `mise tasks validate` on the tasks of

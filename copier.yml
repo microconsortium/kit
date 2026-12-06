@@ -83,6 +83,9 @@ _migrations:
   - version: v0.13.0
     when: "{{ _stage == 'before' }}"
     command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/keep_comment_limits.py"
+  - version: v0.13.3
+    when: "{{ _stage == 'after' }}"
+    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/declare_own_skills.py"
 
 # The questions.
 project_slug:
