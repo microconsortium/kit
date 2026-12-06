@@ -35,14 +35,20 @@ prepare:
       notes="$CI_PROJECT_DIR/release-notes.md"
       : > "$notes"  # the artifact exists even when nothing is released
       if [ -n "${CI_MERGE_REQUEST_IID:-}" ]; then
+        git fetch --quiet origin "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+        # A merge request without changes, such as an empty Release-As commit,
+        # has no diff base: then the fork point of the target branch.
+        base=${CI_MERGE_REQUEST_DIFF_BASE_SHA:-}
+        if [ -z "$base" ]; then
+          base=$(git merge-base FETCH_HEAD "$CI_COMMIT_SHA")
+        fi
         # Assigned, not inlined in the test: set -e then stops on a git error.
-        commits=$(git rev-list --count "${CI_MERGE_REQUEST_DIFF_BASE_SHA:?}..$CI_COMMIT_SHA")
+        commits=$(git rev-list --count "$base..$CI_COMMIT_SHA")
         if [ "$commits" -eq 1 ]; then
           msg=$(git log -1 --format=%B "$CI_COMMIT_SHA")
         else
           msg=$(printf '%s\n\n%s\n' "${CI_MERGE_REQUEST_TITLE#Draft: }" "${CI_MERGE_REQUEST_DESCRIPTION:-}")
         fi
-        git fetch --quiet origin "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
         dir=$(mktemp -d)
         git worktree add --quiet --detach "$dir" FETCH_HEAD
         cd "$dir"
