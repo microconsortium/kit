@@ -1,0 +1,49 @@
+# Managed by tpl-generic: change it there. The agent files that git must not
+# track, in the syntax of .gitignore: `lint:agents` fails on any of them. Rules
+# go in AGENTS.md and skills in .agents/skills, the open standards; each agent
+# ranks a file of its own against AGENTS.md its own way, or skips AGENTS.md.
+
+# Rules of one agent
+CLAUDE.md
+CLAUDE.local.md
+**/.claude/rules/
+GEMINI.md
+**/.agents/rules/
+**/.agent/rules/
+AGENT.md
+AGENTS.override.md
+AGENTS.local.md
+**/.kimi-code/AGENTS.md
+**/.junie/AGENTS.md
+**/.junie/guidelines.md
+**/.junie/rules/
+.cursorrules
+**/.cursor/rules/
+**/.github/copilot-instructions.md
+**/.github/instructions/
+.windsurfrules
+**/.windsurf/rules/
+**/.devin/rules/
+.clinerules
+**/.cline/rules/
+.roorules
+**/.roo/rules/
+**/.roo/rules-*/
+/.rules
+**/.continue/rules/
+
+# Skill dirs but .agents/skills, as a dir or a link
+**/.claude/skills
+**/.agent/skills
+**/.codex/skills
+**/.opencode/skills
+**/.gemini/skills
+**/.kimi-code/skills
+**/.cursor/skills
+**/.github/skills
+**/.devin/skills
+**/.windsurf/skills
+**/.cline/skills
+**/.clinerules/skills
+**/.roo/skills
+**/.junie/skills

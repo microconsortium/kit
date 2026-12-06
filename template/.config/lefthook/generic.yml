@@ -20,6 +20,9 @@ pre-commit:
     # Offline hash check: managed files must match .template-manifest.toml.
     - name: managed
       run: mise run --no-deps lint:managed
+    # Agent rules only in AGENTS.md, skills only in .agents/skills; works offline.
+    - name: agents
+      run: mise run --no-deps lint:agents
     # The mise locks cover every tool and platform of both configs; works offline.
     - name: mise-lock
       glob: [.mise.toml, mise.lock, .config/mise/conf.d/*.toml, .config/mise/mise.lock]

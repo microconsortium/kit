@@ -152,6 +152,13 @@ of a task.
   checks the whole tree on every commit, without the paths in `exclude` of
   `.agnix.toml`: agnix reads git-ignored files too. `agnix explain AS-012`
   shows a rule. agnix has no build for Intel macOS, where `lint:agnix` skips.
+- **One source for agents**: `lint:agents` fails on a tracked file of one
+  agent that `.config/agents/forbidden` lists: `CLAUDE.md`, `GEMINI.md`,
+  `.cursorrules`, Copilot instructions and the like, and every skill dir but
+  `.agents/skills`. Each agent ranks such a
+  file against `AGENTS.md` its own way, and Claude Code skips `AGENTS.md` next
+  to a `CLAUDE.md`. `mise doctor project` warns of a local `CLAUDE.local.md`
+  or `AGENTS.override.md`, which hide `AGENTS.md` too.
 - **Shell**: shfmt formats and ShellCheck checks the tracked `*.sh` files, by
   `.shellcheckrc`.
 - **mise configs**: `lint:mise` runs `mise tasks validate` on the tasks of
