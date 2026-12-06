@@ -11,12 +11,12 @@ tests:
   - name: a long sentence fires
     format: py
     input: |
-      # {{ (['word'] * (comment_sentence_words + 1)) | join(' ') }}.
+      # {{ (['w'] * (comment_sentence_words + 1)) | join(' ') }}.
       x = 1
     contains: Base.CommentSentence
   - name: a short sentence is clean
     format: py
     input: |
-      # {{ (['word'] * comment_sentence_words) | join(' ') }}.
+      # {{ (['w'] * comment_sentence_words) | join(' ') }}.
       x = 1
     absent: Base.CommentSentence

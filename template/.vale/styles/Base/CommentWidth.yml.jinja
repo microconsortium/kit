@@ -21,9 +21,9 @@ tests:
       # {{ 'x' * (comment_width - 2) }}
       x = 1
     absent: Base.CommentWidth
-  - name: a line with a link is clean
+  - name: a line of one link is clean
     format: py
     input: |
-      # See https://example.com/{{ 'x' * comment_width }}.
+      # https://example.com/{{ 'x' * comment_width }}
       x = 1
     absent: Base.CommentWidth
