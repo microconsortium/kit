@@ -32,3 +32,8 @@ to it, and keeps the links out of git. `mise skills ls` lists them;
 `mise skills sync -g` links the skills of your global tools into your home
 directory. `MISE_SKILLS_AUTO_SYNC=0` turns the links off on your machine. See
 [mise skills](https://mise.jdx.dev/dev-tools/packslip-resources.html#skills).
+
+## Tasks
+
+`mise tasks` lists the tasks with their descriptions, and `mise run` without a
+task name opens a picker.

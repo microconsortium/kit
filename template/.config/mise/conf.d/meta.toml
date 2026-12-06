@@ -23,9 +23,11 @@ run = [
   "mise bootstrap repos exec --continue-on-error -- mise install",
 ]
 
+# One task graph with the lint tasks of the clones, so -c and -j work across
+# them. Without a clone, it runs nothing.
 [tasks."repos:lint"]
 description = "Run the lint task of every clone"
-run = "mise run '//repos/...:lint'"
+depends = [{ task = "//repos/...:lint", optional = true }]
 
 # Each clone with its own config, without the global one. Any advisory fails
 # the task, also one that no version fixes yet.
