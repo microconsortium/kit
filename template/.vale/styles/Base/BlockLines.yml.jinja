@@ -1,0 +1,33 @@
+---
+# Managed by tpl-generic: change it there.
+# The limit is the answer comment_block_lines of Copier.
+extends: existence
+message: "Block comment over {{ comment_block_lines }} lines: shorten it or move the details to the docs."
+level: error
+scope: raw
+nonword: true
+raw:
+  - (?m)^[ \t]*/\*(?=[\s*!])
+  - (?:(?:(?!\*/)[^\n])*\n){{ '{%d,}' % comment_block_lines }}
+  - (?:(?!\*/)[^\n])*\*/
+tests:
+  - name: a long block fires
+    format: js
+    input: |
+      /**
+{%- for i in range(comment_block_lines) %}
+       * Line {{ i }}.
+{%- endfor %}
+       */
+      const a = 1;
+    contains: Base.BlockLines
+  - name: a short block is clean
+    format: js
+    input: |
+      /**
+{%- for i in range(comment_block_lines - 2) %}
+       * Line {{ i }}.
+{%- endfor %}
+       */
+      const a = 1;
+    absent: Base.BlockLines

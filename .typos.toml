@@ -1,6 +1,5 @@
-# Spelling rules of typos, initially from tpl-generic. The project owns this
-# file; later template changes arrive through migrations. typos reads only the
-# nearest .typos.toml of a file: keep one, at the root.
+# Spelling rules of typos, from tpl-generic; the project owns this file.
+# typos reads only the nearest .typos.toml: keep one, at the root.
 
 [files]
 # Hidden files too: the hooks pass CI configs and the like by name.

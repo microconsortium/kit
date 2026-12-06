@@ -1,6 +1,6 @@
-// Managed by tpl-generic: change it there. Keep CLAUDE.md and AGENTS.md of this
-// meta-repository out of Claude Code sessions in its clones. Claude Code loads
-// them from every parent directory, and a clone follows only its own rules.
+// Managed by tpl-generic: change it there.
+// Keep CLAUDE.md and AGENTS.md of this meta-repository out of Claude Code in
+// its clones. Claude Code loads them from every parent folder.
 
 import { existsSync, realpathSync } from "node:fs";
 import { mkdir, readdir } from "node:fs/promises";

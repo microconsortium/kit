@@ -1,0 +1,22 @@
+---
+# Managed by tpl-generic: change it there.
+# The limit is the answer comment_sentence_words of Copier.
+extends: occurrence
+message: "Comment sentence of %d words: keep it to {{ comment_sentence_words }}."
+level: error
+scope: sentence
+max: {{ comment_sentence_words }}
+token: "[^\\s]*\\w[^\\s]*"
+tests:
+  - name: a long sentence fires
+    format: py
+    input: |
+      # {{ (['word'] * (comment_sentence_words + 1)) | join(' ') }}.
+      x = 1
+    contains: Base.CommentSentence
+  - name: a short sentence is clean
+    format: py
+    input: |
+      # {{ (['word'] * comment_sentence_words) | join(' ') }}.
+      x = 1
+    absent: Base.CommentSentence

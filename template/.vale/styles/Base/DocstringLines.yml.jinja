@@ -1,0 +1,104 @@
+---
+# Managed by tpl-generic: change it there.
+# The limit is the answer comment_block_lines of Copier.
+extends: existence
+message: "Docstring over {{ comment_block_lines }} lines: shorten it or move the details to the docs."
+level: error
+scope: raw
+nonword: true
+# From an opening to the end of the file its delimiter comes an even number of
+# times, from a closing an odd one: a closing quote never starts a match.
+raw:
+  - (?m)^[ \t]*(?:@\w+[ \t]+)?[rRuUbBfF]{0,2}
+  - (?:(?=(?:"""(?>(?:[^"]+|"(?!""))*)"""(?>(?:[^"]+|"(?!""))*))*\z)|(?=(?:'''(?>(?:[^']+|'(?!''))*)'''(?>(?:[^']+|'(?!''))*))*\z))
+  - (?<q>"""|''')
+  - (?:(?:(?!\k<q>)[^\n])*\n){{ '{%d,}' % comment_block_lines }}
+  - (?:(?!\k<q>)[^\n])*\k<q>
+tests:
+  - name: a long docstring fires
+    format: py
+    input: |
+      def f():
+          """Summary.
+{%- for i in range(comment_block_lines) %}
+          Line {{ i }}.
+{%- endfor %}
+          """
+    contains: Base.DocstringLines
+  - name: a long Elixir doc fires
+    format: ex
+    input: |
+      defmodule M do
+        @doc """
+        Summary.
+{%- for i in range(comment_block_lines) %}
+        Line {{ i }}.
+{%- endfor %}
+        """
+        def f, do: 1
+      end
+    contains: Base.DocstringLines
+  - name: a short docstring is clean
+    format: py
+    input: |
+      def f():
+          """Summary.
+{%- for i in range(comment_block_lines - 2) %}
+          Line {{ i }}.
+{%- endfor %}
+          """
+    absent: Base.DocstringLines
+  - name: closing quotes do not open a docstring
+    format: py
+    input: |
+      def f():
+          """Summary.
+
+          Details.
+          """
+{%- for i in range(comment_block_lines + 1) %}
+          x{{ i }} = {{ i }}
+{%- endfor %}
+
+      def g():
+          '''Summary.
+          '''
+{%- for i in range(comment_block_lines + 1) %}
+          x{{ i }} = {{ i }}
+{%- endfor %}
+
+      def h():
+          """Summary."""
+          '''Summary.'''
+    absent: Base.DocstringLines
+  - name: a module docstring is clean
+    format: py
+    input: |
+      """Summary.
+      """
+{%- for i in range(comment_block_lines + 1) %}
+      x{{ i }} = {{ i }}
+{%- endfor %}
+
+      def g():
+          """Summary."""
+    absent: Base.DocstringLines
+  - name: a long string in code is clean
+    format: py
+    input: |
+      def q():
+          """Run the query."""
+          query = """
+          SELECT
+{%- for i in range(comment_block_lines + 1) %}
+          c{{ i }},
+{%- endfor %}
+          1
+      """
+{%- for i in range(comment_block_lines + 1) %}
+          x{{ i }} = {{ i }}
+{%- endfor %}
+
+      def h():
+          """Summary."""
+    absent: Base.DocstringLines

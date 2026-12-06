@@ -1,8 +1,8 @@
 ---
 # Managed by tpl-generic: change it there. YAML layout of yamlfmt.
-# Unknown keys are ignored silently: check a change with `yamlfmt -print_conf`.
-# Paths are doublestar globs, where `.` is a pattern: run without paths or with
-# file paths.
+# Unknown keys pass silently: check with `yamlfmt -print_conf`.
+
+# A path is a doublestar glob: run with file paths or none.
 match_type: doublestar
 include: ["**/*.{yml,yaml}"]
 # Tool folders; answers and lock files are generated.

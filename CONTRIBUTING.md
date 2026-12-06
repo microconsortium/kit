@@ -538,8 +538,10 @@ downloads the packages Std and Commits and the code grammars of this Vale
 version into `.vale/styles/`. Git ignores them; it tracks the vocabularies, the
 Base rules and the views. Without the network the Vale hooks are skipped.
 
-The limits are in the project `CONTRIBUTING.md`, under Prose limits. Each rule
-of `.vale/styles/Base/` carries its test cases, and `lint:vale` runs them with
+The limits are in the project `CONTRIBUTING.md`, under Prose limits. The
+comment rules render their limits and test cases from the `comment_*` answers,
+so `managed.mjs` has no hash for them and only `lint:template` checks them.
+Each rule of `.vale/styles/Base/` carries its test cases, and `lint:vale` runs them with
 `vale test --coverage`: every rule must fire in one. Vale reads code comments
 with its grammars. The tree-sitter view `HashComments` reads YAML, TOML and
 shell, and the `textfsm` views read the files without a grammar.

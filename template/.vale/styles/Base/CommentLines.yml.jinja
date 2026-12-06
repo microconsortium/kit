@@ -1,0 +1,28 @@
+---
+# Managed by tpl-generic: change it there.
+# The limit is the answer comment_lines of Copier.
+extends: existence
+message: "Comment over {{ comment_lines }} lines: shorten it or move the details to the docs."
+level: error
+scope: raw
+nonword: true
+raw:
+  - (?m)^([ \t]*)(#|//|;|--)(?![A-Za-z!:])[^\n]*\n
+  - (?:\1\2(?![A-Za-z!:])[^\n]*(?:\n|$)){{ '{%d,}' % comment_lines }}
+tests:
+  - name: one line too many fires
+    format: py
+    input: |
+{%- for i in range(comment_lines + 1) %}
+      # Line {{ i }}.
+{%- endfor %}
+      x = 1
+    contains: Base.CommentLines
+  - name: lines at the limit are clean
+    format: py
+    input: |
+{%- for i in range(comment_lines) %}
+      # Line {{ i }}.
+{%- endfor %}
+      x = 1
+    absent: Base.CommentLines

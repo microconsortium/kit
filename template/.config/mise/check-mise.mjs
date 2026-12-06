@@ -1,4 +1,5 @@
-// Managed by tpl-generic: change it there. Lint the tasks and config keys of mise.
+// Managed by tpl-generic: change it there.
+// Lint the tasks and config keys of mise.
 
 import { isAbsolute, relative } from "node:path";
 
@@ -15,8 +16,8 @@ function mise(args) {
   }
 }
 
-// Files of this repository: not the global config, and not git-ignored ones,
-// such as mise.local.toml or the clones of a meta-repository.
+// Files of this repository: not the global config and not git-ignored ones,
+// such as mise.local.toml.
 function ours(paths) {
   const inside = paths.filter((path) => {
     const rel = relative(project, path);

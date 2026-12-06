@@ -11,9 +11,8 @@
 # web-design-guidelines = { source = "github:vercel-labs/agent-skills" }
 {%- if meta %}
 
-# The repositories of this meta-repository: `mise bootstrap repos apply` clones
-# them into repos/. Without a ref, a clone stays on its branch and `repos:sync`
-# fast-forwards it. A ref pins a branch, a tag or a commit and checks it out.
+# Repositories that `mise bootstrap repos apply` clones into repos/. A ref
+# pins a branch, tag or commit; without one, `repos:sync` fast-forwards.
 [bootstrap.repos]
 # "repos/api" = { url = "git@gitlab.com:group/api.git" }
 {%- endif %}

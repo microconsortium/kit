@@ -1,6 +1,6 @@
-// Managed by tpl-generic: change it there. Commit message rules of
-// CONTRIBUTING.md, checked by the commit-msg hook. A rule is [level, when, value]:
-// level 2 fails the commit, 0 turns the rule off.
+// Managed by tpl-generic: change it there.
+// Commit message rules of CONTRIBUTING.md. A rule is [level, when, value].
+// Level 2 fails the commit, 0 turns the rule off.
 
 // Claude session links and "Generated with Claude Code" lines.
 const attribution = /claude\.ai\/code|claude\.com\/claude-code|generated with \[?claude code/iu;

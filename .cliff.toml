@@ -43,16 +43,13 @@ commit_parsers = [
   { message = "^perf", group = "<!-- 2 -->Performance" },
   { message = "^(refactor|style|docs|test|chore|build|ops)", group = "<!-- 3 -->Other changes", skip = true },
 ]
-# A type commitlint does not allow, say from an unlinted merge request title,
-# fails the preview instead of releasing a patch.
+# A type that commitlint does not allow fails the preview instead of
+# releasing a patch.
 fail_on_unmatched_commit = true
 
 [bump]
-# 0.x: feat bumps the patch, and a breaking change bumps the minor. Plain
-# SemVer starts at 1.0.0.
-#
-# On 0.0.z git-cliff bumps the patch for a breaking change; CI raises it to
-# 0.1.0.
+# 0.x: feat bumps the patch, and a breaking change bumps the minor. On 0.0.z
+# git-cliff bumps the patch for a breaking change; CI raises it to 0.1.0.
 features_always_bump_minor = false
 breaking_always_bump_major = false
 initial_tag = "v0.1.0"              # the first release, when there is no tag yet

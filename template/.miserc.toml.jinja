@@ -1,11 +1,9 @@
-# Managed by tpl-generic: change it there. Early settings of mise, read before
-# its config files. mise renders the template tags in the comments; unrendered,
-# the file is still valid TOML.
-#
+# Managed by tpl-generic: change it there.
+# Early settings of mise. mise renders the tags in the comments.
 {%- if meta %}
-# The config search stops at repos/, so a clone loads only its own config and
-# none of the tools, settings and [env] here. A worktree in .claude/worktrees/
-# loads only its own config too: `mise install` there runs no hooks here.
+
+# Clones in repos/ and worktrees in .claude/worktrees/ load only their own
+# config, without the tools, [env] and hooks here.
 {% raw -%}
 ceiling_paths = [
   "{{ config_root }}/repos",
@@ -14,8 +12,9 @@ ceiling_paths = [
   # {% endif %}
 ]{% endraw %}
 {%- else %}
-# A worktree in .claude/worktrees/ loads only its own config, so `mise install`
-# there runs no hooks in the main checkout.
+
+# A worktree in .claude/worktrees/ loads only its own config: `mise install`
+# there runs no hooks here.
 {% raw -%}
 # {% if config_root | dirname is ending_with(pat="/.claude/worktrees") %}
 ceiling_paths = ["{{ config_root | dirname }}"]

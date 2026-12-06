@@ -1,5 +1,4 @@
-# Tools and tasks of this project; mise merges them over
-# .config/mise/conf.d/generic.toml.
+# Tools and tasks of this project, merged over conf.d/generic.toml.
 # After a change, run `mise lock` and commit mise.lock too.
 [tools]
 "core:python" = "3.13"               # runs Copier and yamllint
@@ -17,8 +16,8 @@ UV_LINK_MODE = "copy"                 # no hard-link warning when the uv cache i
 UV_PYTHON_DOWNLOADS = "0"
 UV_PYTHON_PREFERENCE = "only-system"
 
-# oxlint and oxfmt also check the scripts here and in template/; the base
-# command stays, and the base sources cover these files.
+# oxlint and oxfmt also check the scripts here and in template/. The base
+# command and sources stay.
 [tasks."lint:oxlint"]
 description = "Lint JS with oxlint"
 vars = { files = "'*.js' '*.mjs'" }

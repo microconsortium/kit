@@ -20,11 +20,11 @@ _exclude:
   # A project without a license gets no LICENSE. An update applies this list to
   # the old version too, where a project from before the question has no answer.
   - "{% if license is defined and license == 'none' %}/LICENSE{% endif %}"
-  # A project without ADRs gets no docs/adr/ or adrs configs; the same guard for the old version.
+  # Without ADRs, no docs/adr/ or adrs configs; the same guard.
   - "{% if adr is not defined or not adr %}/docs/adr{% endif %}"
   - "{% if adr is not defined or not adr %}/adrs.toml{% endif %}"
   - "{% if adr is not defined or not adr %}/.config/mise/conf.d/adrs.toml{% endif %}"
-  # A project that is not a meta-repository gets no repos/ or meta config; the same guard.
+  # Without meta, no repos/ or meta configs; the same guard.
   - "{% if meta is not defined or not meta %}/repos{% endif %}"
   - "{% if meta is not defined or not meta %}/.config/mise/conf.d/meta.toml{% endif %}"
   - "{% if meta is not defined or not meta %}/.config/mise/claude-excludes.mjs{% endif %}"
@@ -45,7 +45,7 @@ _exclude:
   - "{% if _copier_operation == 'update' %}/.typos.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/.gitignore{% endif %}"
 
-# Ownership migrations save project lines before the merge and restore them after.
+# Migrations save project lines before the merge and restore them after.
 _migrations:
   - version: v0.7.0
     when: "{{ _stage in ['before', 'after'] }}"
@@ -80,6 +80,9 @@ _migrations:
   - version: v0.12.10
     when: "{{ _stage == 'after' }}"
     command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/ignore_claude_skills.py"
+  - version: v0.13.0
+    when: "{{ _stage == 'before' }}"
+    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/keep_comment_limits.py"
 
 # The questions.
 project_slug:
@@ -117,3 +120,31 @@ meta:
     A meta-repository: mise clones the repositories of .mise.toml into repos/
     and runs their tasks from here
   default: false  # --defaults makes no existing project a meta-repository
+
+# Comment limits of Vale. A project from before v0.13.0 keeps its old limits:
+# a migration writes them to its answers.
+comment_width:
+  type: int
+  help: Most characters in a comment line
+  default: 80
+  validator: "{% if not 40 <= comment_width <= 200 %}From 40 to 200{% endif %}"
+comment_lines:
+  type: int
+  help: Most lines in a run of line comments
+  default: 4
+  validator: "{% if not 1 <= comment_lines <= 100 %}From 1 to 100{% endif %}"
+comment_block_lines:
+  type: int
+  help: Most lines in a block comment or docstring
+  default: 15
+  validator: "{% if not 3 <= comment_block_lines <= 200 %}From 3 to 200{% endif %}"
+comment_words:
+  type: int
+  help: Most words in a comment paragraph
+  default: 30
+  validator: "{% if not 5 <= comment_words <= 500 %}From 5 to 500{% endif %}"
+comment_sentence_words:
+  type: int
+  help: Most words in a comment sentence
+  default: 20
+  validator: "{% if not 5 <= comment_sentence_words <= 100 %}From 5 to 100{% endif %}"

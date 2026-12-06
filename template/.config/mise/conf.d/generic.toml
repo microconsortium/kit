@@ -1,11 +1,8 @@
 #:schema https://mise.jdx.dev/schema/mise.json
-# Managed by tpl-generic: change it there. Base tools, settings and tasks of mise.
-# Project tools and tasks go to .mise.toml.
-#
-# `mise install` sets up the tools, the packages, the Vale styles and the git
-# hooks. In a new repository, or after a change here, run `mise lock` first: it
-# writes .config/mise/mise.lock and .config/mise/locks/. Commit the lock files,
-# including mise.lock and .mise/locks/ when .mise.toml adds tools.
+# Managed by tpl-generic: change it there.
+# Base tools, settings and tasks of mise; the project's go to .mise.toml.
+
+# After a change here, run `mise lock` and commit the lock files.
 
 min_version = "2026.12.3"  # older mise refuses this file
 
@@ -18,10 +15,11 @@ min_version = "2026.12.3"  # older mise refuses this file
 "aqua:rvben/rumdl" = "0.3.10"             # Markdown lint
 "aqua:tombi-toml/tombi" = "1.11.3"        # TOML lint and formatting
 "aqua:oxc-project/oxc/oxlint" = "1.96.0"  # JavaScript and TypeScript lint
-"aqua:oxc-project/oxc/oxfmt" = "0.81.0"   # JSON, JS and TS formatting
-"aqua:google/yamlfmt" = "0.21.0"          # YAML formatter
-"aqua:mvdan/sh" = "3.15.0"                # shell script formatter
-"aqua:koalaman/shellcheck" = "0.11.0"     # shell script lint
+
+"aqua:oxc-project/oxc/oxfmt" = "0.81.0"  # JSON, JS and TS formatting
+"aqua:google/yamlfmt" = "0.21.0"         # YAML formatter
+"aqua:mvdan/sh" = "3.15.0"               # shell script formatter
+"aqua:koalaman/shellcheck" = "0.11.0"    # shell script lint
 
 "aqua:crate-ci/typos" = "1.53.0"      # spelling check
 "aqua:vale-cli/vale" = "3.29.0"       # prose and comment lint
@@ -38,21 +36,18 @@ attestations_since = "0.62.1"
 
 [settings]
 lockfile = true                                                                # versions and checksums go to the lock file
-# Platforms of the lock files. Hooks and tasks are POSIX shell: macOS and Linux only.
+# Lock platforms: the hooks and tasks are POSIX shell.
 lockfile_platforms = ["linux-arm64", "linux-x64", "macos-arm64", "macos-x64"]
-# A download is checked against the attestations of its release even when the
-# lock records them: an edited lock cannot swap an attested tool.
+# Check downloads against their release attestations, even when locked.
 locked_verify_provenance = true
-# The only backends that install tools; pypi covers pipx:. Any other fails, such
-# as asdf with its unverified shell scripts. A project that needs one more sets
-# the whole list in .mise.toml: its list replaces this one.
+# The only backends allowed; others, such as asdf, fail. A project that needs
+# one more sets the whole list in .mise.toml.
 enable_backends = ["core", "aqua", "github", "pypi", "packslip"]
-# [skills] of .mise.toml needs it; it turns on every experimental feature of mise.
+# [skills] of .mise.toml needs it; it turns on all experimental features.
 experimental = true
 
-# Agent skills of `packslip:` tools and of [skills] in .mise.toml: `mise install`
-# fetches them and links them into .agents/skills, out of git.
-# A project turns them off in [settings.skills] of .mise.toml.
+# Agent skills of `packslip:` tools and [skills]: `mise install` links them
+# into .agents/skills, outside git. A project turns them off in .mise.toml.
 [settings.skills]
 fetch = true      # `mise install` fetches the skills
 auto_sync = true  # the links follow install, use and upgrade
@@ -61,13 +56,11 @@ prune = true      # links of inactive skills go away
 [settings.packslip]
 exec = false  # no tool runs at install to print its skill
 
-# Every task keeps the output of its last run: `mise tasks log <task>` shows it,
-# also after the one line of a pass under MISE_TASK_OUTPUT=summary.
+# Every task keeps its last output: `mise tasks log <task>` shows it.
 [settings.task]
 logs = true
 
-# Only the tools of this repository come from the lock files; global tools keep
-# their own policy. Installs leave the lock files alone: `mise lock` changes them.
+# The tools here come from the locks; only `mise lock` changes them.
 [tool_config]
 locked = true
 
@@ -82,21 +75,18 @@ postinstall = [
   '[ -n "$CI" ] || [ ! -d .agents/skills ] || [ -e .claude/skills ] || [ -L .claude/skills ] || { mkdir -p .claude && ln -s ../.agents/skills .claude/skills; }',
 ]
 
-# Before each `mise run` and `mise x`, in CI too, mise runs a provider whose
-# sources changed or whose outputs are missing. `--no-deps` skips them, and a
-# provider that fails stops the command. `mise deps --list` shows them.
+# `mise run` and `mise x` first run each stale provider; `--no-deps` skips.
 #
-# The packages of package.json, commitlint among them. Not the built-in bun
-# provider: it waits for bun.lock, which only the first install writes.
+# The packages of package.json. Not the built-in bun provider: it waits for
+# bun.lock, which only the first install writes.
 [deps.packages]
 auto = true
 sources = ["package.json", "bun.lock"]
 outputs = ["node_modules"]
 run = "bun install"
 
-# The Vale packages and code grammars of .vale.ini, for the Vale of this file.
-# A failed sync leaves no stamp and stops nothing: the next command tries again.
-# Two syncs at once break each other: the parallel hook jobs pass --no-deps.
+# The Vale packages and grammars of .vale.ini. A failed sync stops nothing:
+# the next command tries again. Parallel hook jobs pass --no-deps.
 [deps.vale]
 auto = true
 sources = [".vale.ini", ".config/mise/conf.d/generic.toml"]
@@ -132,21 +122,13 @@ description = "The git hooks of lefthook are installed"
 run = "lefthook check-install"
 hint = "run: mise x -- lefthook install"
 
-# A tool task runs vars.cmd on the tracked files that the `git ls-files`
-# patterns of vars.files pick; xargs runs nothing when no file matches. To
-# change the files, a project sets vars in a block of the task in .mise.toml,
-# without run: the command stays.
+# Runs `vars.cmd` on the tracked files that `vars.files` picks. A project
+# sets other files in .mise.toml and keeps the command.
 [task_templates.tracked]
 run = "git ls-files -z -- {{ vars.files }} | xargs -0 -r {{ vars.cmd }}"
 
-# An offline lint task, for `mise run --tag offline`, that keeps its result. With
-# unchanged sources, task and tools, mise replays the log of its last pass.
-# `mise run --force` runs it anyway. Files that git ignores are no sources, and
-# mise skips the large ignored folders.
-#
-# vars.sources is one glob of the files and configs that the tool reads, with
-# braces for several. A file type that a project adds to vars.files goes there
-# too: else its changes rerun nothing.
+# An offline lint task: with unchanged sources, mise replays its last pass.
+# `vars.sources` is one glob of the files the tool reads.
 [task_templates.cached]
 tags = ["offline"]
 run = "git ls-files -z -- {{ vars.files }} | xargs -0 -r {{ vars.cmd }}"
@@ -202,12 +184,10 @@ description = "Fix the YAML layout with yamlfmt"
 extends = "tracked"
 vars = { files = "'*.yml' '*.yaml'", cmd = "yamlfmt" }
 
-# Not the dependency locks of mise: it writes them, and mise.lock holds their
-# digests.
+# Not the dependency locks: mise writes them.
 #
-# tombi checks a file against its JSON schema from its cache, and fetches a
-# schema that is missing or a day old. Offline it uses the cache of any age,
-# and a schema it never fetched fails. With --offline that file would pass.
+# tombi fetches a schema that is missing or a day old. Offline it uses the
+# cache, and a schema it never fetched fails: --offline would pass it.
 [tasks."lint:tombi"]
 description = "Lint TOML with tombi"
 extends = "cached"
@@ -270,9 +250,8 @@ run = "git ls-files | typos --force-exclude --file-list -"
 description = "Fix spelling with typos where the fix is certain"
 run = "git ls-files | typos --force-exclude --write-changes --no-check-filenames --file-list -"
 
-# The packages and grammars come from [deps.vale]. Vale gets the tracked files,
-# and .vale.ini picks among them: a walk of the tree would read the ignored ones
-# too. Then the test cases of the Base rules.
+# Vale gets the tracked files, and .vale.ini picks among them; a walk would
+# read ignored files too. Then the test cases of the Base rules.
 [tasks."lint:vale"]
 description = "Lint prose and comments with Vale"
 extends = "cached"
@@ -282,9 +261,8 @@ run = [
   "vale --no-global test --coverage .vale/styles/Base",
 ]
 
-# agnix walks the whole tree, as its rules span files, such as a nested
-# AGENTS.md without a root one. The paths in exclude of .agnix.toml stay out.
-# The Intel check is in the task, not in skip_if: `mise run --force` ignores it.
+# agnix walks the whole tree: its rules span files. The Intel check is here,
+# not in skip_if, which `mise run --force` ignores.
 [tasks."lint:agnix"]
 description = "Lint the agent files with agnix"
 extends = "cached"

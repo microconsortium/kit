@@ -1,18 +1,15 @@
 ---
-# Managed by tpl-generic: change it there. Base git hooks of lefthook, installed
-# by `mise install`; project jobs go to .lefthook.yml, local overrides to
-# .lefthook-local.yml.
+# Managed by tpl-generic: change it there. Base git hooks of lefthook.
+# Project jobs go to .lefthook.yml, local overrides to .lefthook-local.yml.
 min_version: 2.2.4
 # A hook fails instead of passing silently when lefthook is missing.
 assert_lefthook_installed: true
 
-# A job with a glob runs only when the commit touches a matching file. The lint
-# jobs check all tracked files, since a renamed heading breaks anchors
-# elsewhere; `mise run fmt` fixes what they find.
-#
-# The jobs run at once and need no packages: --no-deps keeps them from running
-# the [deps] of mise in parallel. The commit-msg jobs run one at a time and
-# install what is stale.
+# A job with a glob runs when the commit touches a matching file. Lint jobs
+# check all tracked files: a renamed heading breaks anchors elsewhere.
+
+# The jobs run at once, so --no-deps keeps them from running [deps] in
+# parallel. The commit-msg jobs run one at a time and install what is stale.
 pre-commit:
   parallel: true
   jobs:
@@ -67,8 +64,7 @@ pre-commit:
     - name: agnix
       run: mise run --no-deps lint:agnix
     # Spelling of the staged files: fix and stage, then fail on what is left.
-    # Two jobs: lefthook stages fixes only after a job that succeeds, and a typo
-    # in a file name needs a rename by hand.
+    # Two jobs: lefthook stages fixes only after a job that passes.
     - name: typos
       group:
         piped: true
@@ -108,9 +104,9 @@ commit-msg:
 # The files of the pushed commits.
 pre-push:
   jobs:
-    # Vale errors in Markdown and comments; .vale.ini picks the files and
-    # `mise run lint:vale` shows the rest. Links stay out: Vale would read their
-    # targets. Skipped until `vale sync` has run.
+    # Vale errors in Markdown and comments; `mise run lint:vale` shows the
+    # rest. Symlinks stay out: Vale would read their targets. Skipped until
+    # `vale sync` has run.
     - name: vale
       file_types: [not symlink]
       run: mise x -- vale --no-global --minAlertLevel=error {push_files}

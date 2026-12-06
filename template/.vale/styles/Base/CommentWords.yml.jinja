@@ -1,0 +1,30 @@
+---
+# Managed by tpl-generic: change it there.
+# The limit is the answer comment_words of Copier.
+extends: occurrence
+message: "Comment paragraph of %d words: keep it to {{ comment_words }} or split it."
+level: error
+scope: comment
+max: {{ comment_words }}
+token: "[^\\s]*\\w[^\\s]*"
+tests:
+  - name: a long paragraph fires
+    format: py
+    input: |
+{%- for line in (['word'] * (comment_words + 1)) | batch(10) %}
+      # {{ line | join(' ') }}
+{%- endfor %}
+      x = 1
+    contains: Base.CommentWords
+  - name: two short paragraphs are clean
+    format: py
+    input: |
+{%- for line in (['word'] * (comment_words // 2)) | batch(10) %}
+      # {{ line | join(' ') }}
+{%- endfor %}
+      #
+{%- for line in (['word'] * (comment_words // 2)) | batch(10) %}
+      # {{ line | join(' ') }}
+{%- endfor %}
+      x = 1
+    absent: Base.CommentWords

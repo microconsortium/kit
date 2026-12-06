@@ -20,14 +20,8 @@ workflow:
     # In CI, mise trusts the config without a prompt.
     - mise install --locked aqua:orhun/git-cliff gitlab:gitlab-org/cli
 
-# The next version and its notes. A merge request is previewed as the commit it
-# will land as, built locally on the target branch.
-#
-# Release-As: in the message
-# sets the version. Pre-release tags count when deciding whether anything is
-# new, so a docs-only merge after a pre-release releases nothing. On 0.0.z a
-# breaking change releases 0.1.0, as the 0.x rule says; git-cliff alone would
-# bump the patch.
+# The next version and its notes, for a merge request as the commit it lands
+# as. Release-As: sets the version; on 0.0.z a break releases 0.1.0.
 prepare:
   extends: .mise
   stage: prepare
@@ -104,5 +98,6 @@ release:
         none) echo "nothing to release"; exit 0 ;;
         error) echo "prepare found no version" >&2; exit 1 ;;
       esac
-      mise x --no-deps -- glab release create "$CLIFF_NEXT" --repo "$CI_PROJECT_PATH" \
-        --ref "$CI_COMMIT_SHA" --name "$CLIFF_NEXT" --notes-file release-notes.md --no-update
+      mise x --no-deps -- glab release create "$CLIFF_NEXT" \
+        --repo "$CI_PROJECT_PATH" --ref "$CI_COMMIT_SHA" --name "$CLIFF_NEXT" \
+        --notes-file release-notes.md --no-update

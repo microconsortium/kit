@@ -43,6 +43,11 @@ and gives a new question its default.
 | `license` | `Apache-2.0` | `LICENSE`: Apache-2.0, MIT, or none without the file |
 | `adr` | `false` | architecture decision records: `docs/adr/`, `adrs.toml`, `lint:adrs`, `adrs` MCP and the Decisions section of `AGENTS.md` |
 | `meta` | `false` | a meta-repository: `[bootstrap.repos]` in `.mise.toml`, clones in `repos/` isolated by `.miserc.toml`, their tasks as `//repos/<name>:<task>`, `repos:*` tasks and the Meta-repository section of `AGENTS.md` |
+| `comment_width` | `80` | the most characters in a comment line |
+| `comment_lines` | `4` | the most lines in a run of line comments |
+| `comment_block_lines` | `15` | the most lines in a block comment or docstring |
+| `comment_words` | `30` | the most words in a comment paragraph |
+| `comment_sentence_words` | `20` | the most words in a comment sentence |
 
 A recopy with `adr=true` creates the seed files of `docs/adr/`; an update does
 not create or restore seeds. `adr=false` removes the Decisions section of
@@ -61,6 +66,15 @@ a new `.mise.toml`, a seed. Add the repositories to `.mise.toml` by hand:
 
 ```bash
 mise x -- copier update --defaults --trust --conflict rej --data meta=true
+```
+
+The `comment_*` limits go to the Vale rules of `.vale/styles/Base/` and to
+the Prose limits of `CONTRIBUTING.md`. A project from before v0.13.0 keeps 100,
+8, 30, 50 and 25: a migration writes them to its answers. Another limit comes
+with an update:
+
+```bash
+mise x -- copier update --defaults --trust --conflict rej --data comment_width=100
 ```
 
 ## Who changes what
