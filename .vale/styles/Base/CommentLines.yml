@@ -1,38 +1,31 @@
 ---
 # Managed by tpl-generic: change it there.
+# The limit is the answer comment_lines of Copier.
 extends: existence
-message: "Comment over 8 lines: shorten it or move the details to the docs."
+message: "Comment over 4 lines: shorten it or move the details to the docs."
 level: error
 scope: raw
 nonword: true
 raw:
   - (?m)^([ \t]*)(#|//|;|--)(?![A-Za-z!:])[^\n]*\n
-  - (?:\1\2(?![A-Za-z!:])[^\n]*(?:\n|$)){8,}
+  - (?:\1\2(?![A-Za-z!:])[^\n]*(?:\n|$)){4,}
 tests:
-  - name: nine lines fire
+  - name: one line too many fires
     format: py
     input: |
-      # One.
-      # Two.
-      # Three.
-      # Four.
-      # Five.
-      # Six.
-      # Seven.
-      # Eight.
-      # Nine.
+      # Line 0.
+      # Line 1.
+      # Line 2.
+      # Line 3.
+      # Line 4.
       x = 1
     contains: Base.CommentLines
-  - name: eight lines are clean
+  - name: lines at the limit are clean
     format: py
     input: |
-      # One.
-      # Two.
-      # Three.
-      # Four.
-      # Five.
-      # Six.
-      # Seven.
-      # Eight.
+      # Line 0.
+      # Line 1.
+      # Line 2.
+      # Line 3.
       x = 1
     absent: Base.CommentLines

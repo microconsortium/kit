@@ -1,25 +1,22 @@
 ---
 # Managed by tpl-generic: change it there.
+# The limit is the answer comment_sentence_words of Copier.
 extends: occurrence
-message: "Comment sentence of %d words: keep it to 25."
+message: "Comment sentence of %d words: keep it to 20."
 level: error
 scope: sentence
-max: 25
+max: 20
 token: "[^\\s]*\\w[^\\s]*"
 tests:
   - name: a long sentence fires
     format: py
     input: |
-      # word word word word word word word word word word word word
-      # word word word word word word word word word word word word
-      # word word.
+      # word word word word word word word word word word word word word word word word word word word word word.
       x = 1
     contains: Base.CommentSentence
   - name: a short sentence is clean
     format: py
     input: |
-      # word word word word word word word word word word word word
-      # word word word word word word word word word word word word
-      # word.
+      # word word word word word word word word word word word word word word word word word word word word.
       x = 1
     absent: Base.CommentSentence

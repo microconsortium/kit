@@ -30,19 +30,23 @@ Under `MISE_TASK_OUTPUT=summary`, which the project configs of Claude Code and
 Codex set, a task that passes prints one line: `mise tasks log <task>` shows
 its output.
 
-Vale limits the size of comments: 100 characters a line, 8 lines a line
-comment, 30 lines a block comment or docstring, 50 words a paragraph and 25 a
-sentence. Markdown has its limits in `CONTRIBUTING.md`. The limits have no
-exceptions: shorten the text or move the details to the docs. A `TODO` names
-its issue, as in `TODO(#123):`.
+Vale limits the size of comments: 80 characters a line,
+4 lines a line comment, 15 lines a block comment or docstring,
+30 words a paragraph and 20 a sentence. Markdown has its
+limits in `CONTRIBUTING.md`. A file has no exceptions: shorten the text or move
+the details to the docs. A `TODO` names its issue, as in `TODO(#123):`.
 
 In a new git worktree, run `mise trust && mise install` first. A worktree in
 `.claude/worktrees/` loads only its own mise config: `.miserc.toml` stops the
 search there. If your shell has no `mise hook-env`, run tools via `mise run`
-or `mise x --`; the project also configures `mise mcp` for AI assistants. The
-agent skills of `packslip:` tools and of `[skills]` in `.mise.toml` are links
-that mise makes in `.agents/skills` and `.claude/skills`; in a linked worktree
-git shows them as untracked: never commit them.
+or `mise x --`; the project also configures `mise mcp` for AI assistants.
+
+Git holds only the agent files of open standards: `AGENTS.md` and the skills
+in `.agents/skills`. The skills of `packslip:` tools and of `[skills]` in
+`.mise.toml` are links that mise makes in `.agents/skills`, and
+`.claude/skills` is a link to it that `mise install` makes for Claude Code.
+Git ignores these links; in a linked worktree it shows the skill links as
+untracked: never commit them.
 
 ## Rules
 

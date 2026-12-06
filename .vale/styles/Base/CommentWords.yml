@@ -1,31 +1,29 @@
 ---
 # Managed by tpl-generic: change it there.
+# The limit is the answer comment_words of Copier.
 extends: occurrence
-message: "Comment paragraph of %d words: keep it to 50 or split it."
+message: "Comment paragraph of %d words: keep it to 30 or split it."
 level: error
 scope: comment
-max: 50
+max: 30
 token: "[^\\s]*\\w[^\\s]*"
 tests:
   - name: a long paragraph fires
     format: py
     input: |
-      # word word word word word word word word word word word word
-      # word word word word word word word word word word word word
-      # word word word word word word word word word word word word
-      # word word word word word word word word word word word word
-      # word word word
+      # word word word word word word word word word word
+      # word word word word word word word word word word
+      # word word word word word word word word word word
+      # word
       x = 1
     contains: Base.CommentWords
   - name: two short paragraphs are clean
     format: py
     input: |
-      # word word word word word word word word word word word word
-      # word word word word word word word word word word word word
-      # word
+      # word word word word word word word word word word
+      # word word word word word
       #
-      # word word word word word word word word word word word word
-      # word word word word word word word word word word word word
-      # word
+      # word word word word word word word word word word
+      # word word word word word
       x = 1
     absent: Base.CommentWords

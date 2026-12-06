@@ -51,6 +51,12 @@ styles and the git hooks. A check that fails names the command that fixes it.
 Your own settings of mise go to `mise.local.toml`. git ignores every local
 config of mise, `*.local.toml`, such as `.config/mise/config.local.toml`.
 
+`mise lsp` is a language server for the mise configs and no other TOML file.
+An editor that runs it for TOML marks unknown keys, wrong values, unknown tasks
+and cycles as you type, and completes keys and tool names. Leave the format to
+tombi: `mise lsp` formats in the style of `mise fmt`, which differs from tombi
+and reorders keys.
+
 mise installs tools only through the backends in `enable_backends` of
 `generic.toml`. A project that needs another backend, such as `npm`, sets the
 whole list in `[settings]` of `.mise.toml`: its list replaces the base one.
@@ -70,8 +76,11 @@ failed `vale sync` stops nothing, and the next mise command tries again.
 
 A tool of the `packslip:` backend can bring agent skills, and `[skills]` in
 `.mise.toml` declares a skill from a GitHub repository. `mise install` links
-both into `.agents/skills`, with `.claude/skills` a link to it. The links point
-into the installs of mise and stay local; never commit them. Read a skill
+both into `.agents/skills`, where the project keeps its own skills too. The
+links point into the installs of mise and stay local; never commit them.
+Claude Code reads only `.claude/skills`: `mise install` links it to
+`.agents/skills`, and git ignores the link. A file of one agent goes to git
+only when no open standard covers it. Read a skill
 before you declare it: agents act on its instructions.
 
 `mise lock` pins a
@@ -183,11 +192,11 @@ a grammar go unchecked.
 
 | Text | Limit |
 | --- | --- |
-| Comment line | 100 characters; a line with a link passes |
-| Run of line comments | 8 lines |
-| Block comment or docstring | 30 lines |
-| Comment paragraph | 50 words |
-| Comment sentence | 25 words |
+| Comment line | 80 characters; a line with a link passes |
+| Run of line comments | 4 lines |
+| Block comment or docstring | 15 lines |
+| Comment paragraph | 30 words |
+| Comment sentence | 20 words |
 | Markdown paragraph | 100 words |
 | Markdown sentence | 30 words |
 | List item | 50 words |
@@ -201,9 +210,11 @@ such as `in order to` and filler such as `note that`. Commented-out code and
 banner lines only warn.
 
 Comments at the ends of adjacent lines, aligned in one column, read as one
-comment; a blank line splits them. The limits have no project exceptions:
-shorten the text or move the details to the docs. The first `vale sync`
-downloads the code grammars of this Vale version from its release.
+comment; a blank line splits them. A file has no exceptions: shorten the
+text or move the details to the docs. The comment limits are the `comment_*`
+answers of Copier: `copier update --data comment_width=100` changes one, for
+the whole project. The first `vale sync` downloads the code grammars of this
+Vale version from its release.
 
 ## Template updates
 

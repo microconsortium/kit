@@ -1,13 +1,10 @@
-# Managed by tpl-generic: change it there. Rules of agnix for the agent files:
-# AGENTS.md, CLAUDE.md, skills, hooks, MCP and the configs of the agents
-# below. `mise run lint:agnix` and the pre-commit hook run it with
-# --strict, so warnings fail as well as errors.
-tools = ["claude-code", "codex", "opencode", "antigravity"]  # the rules of other agents are off
-severity = "Info"                                            # show every finding; notes (Info) do not fail
+# Managed by tpl-generic: change it there.
+# Rules of agnix for the agent files. It runs with --strict: warnings fail.
+tools = ["claude-code", "codex", "opencode", "antigravity"]  # the other agents are off
+severity = "Info"                                            # show all; Info does not fail
 
-# agnix walks git-ignored files too. These stay out: its defaults, the local
-# settings and worktrees of Claude Code, the clones of a meta-repository and a
-# Python environment.
+# agnix walks git-ignored files too. These stay out: its defaults, local
+# settings and worktrees of Claude Code, meta clones and Python environments.
 exclude = [
   "node_modules/**",
   ".git/**",
@@ -26,5 +23,5 @@ disabled_rules = [
 
 # Raised so that --strict fails on them.
 [rules.severity]
-AS-008 = "Error"       # a skill description over 1024 characters: the Claude API refuses it
-CC-SK-025 = "Warning"  # skill names and descriptions over the listing budget of Claude Code
+AS-008 = "Error"       # a skill description over 1024 characters
+CC-SK-025 = "Warning"  # skills over the listing budget of Claude Code

@@ -1,22 +1,29 @@
 ---
 # Managed by tpl-generic: change it there.
+# The limit is the answer comment_width of Copier.
 extends: existence
-message: "Comment line over 100 characters: wrap it."
+message: "Comment line over 80 characters: wrap it."
 level: error
 scope: raw
 nonword: true
 raw:
-  - (?m)^[ \t]*(?:#|//|;|--|\*)(?![^\n]*://)[^\n]{100,}$
+  - (?m)^[ \t]*(?:#|//|;|--|\*)(?![^\n]*://)[^\n]{80,}$
 tests:
   - name: a long line fires
     format: py
     input: |
-      # This line of the comment goes on and on with more words so that it runs past the one hundred characters limit.
+      # xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
       x = 1
     contains: Base.CommentWidth
+  - name: a line at the limit is clean
+    format: py
+    input: |
+      # xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+      x = 1
+    absent: Base.CommentWidth
   - name: a line with a link is clean
     format: py
     input: |
-      # See https://example.com/a/very/long/path/that/keeps/going/and/going/until/it/passes/one/hundred/chars.
+      # See https://example.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.
       x = 1
     absent: Base.CommentWidth

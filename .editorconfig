@@ -1,4 +1,4 @@
-# Managed by tpl-generic: change it there. Editor settings, see editorconfig.org.
+# Managed by tpl-generic: change it there. Editor settings: editorconfig.org.
 # The top config: editors look for no other one in parent folders.
 root = true
 
