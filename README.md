@@ -12,9 +12,14 @@ template: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Create a project
 
+A new project needs git, uv and mise; uv brings the Python of Copier. Copier
+creates the project and its git repository, `mise install` sets up the rest
+from the locks. `--trust` lets Copier run the `git init` task:
+
 ```bash
-uv run --locked copier copy \
+uvx copier@9.19.1 copy --trust \
   https://gitlab.com/microconsortium/templates/tpl-generic.git my-project
+cd my-project && mise trust && mise install
 ```
 
 ## Update a project
@@ -54,7 +59,7 @@ not create or restore seeds. `adr=false` removes the Decisions section of
 `AGENTS.md` but keeps `docs/adr/`:
 
 ```bash
-mise x -- copier recopy --overwrite --defaults --data adr=true
+mise x -- copier recopy --overwrite --defaults --trust --data adr=true
 mise x -- copier update --defaults --trust --conflict rej --data adr=false
 ```
 

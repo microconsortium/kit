@@ -423,7 +423,7 @@ takes the last commit together with uncommitted changes: Copier includes a
 dirty local template automatically and warns with `DirtyLocalWarning`.
 
 ```bash
-uv run --locked copier copy --vcs-ref HEAD --defaults . /tmp/my-project
+uv run --locked copier copy --trust --vcs-ref HEAD --defaults . /tmp/my-project
 ```
 
 ### Lint tasks

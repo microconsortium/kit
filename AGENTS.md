@@ -105,10 +105,10 @@ here:
 
 ```bash
 dst="$(mktemp -d)/project"
-uv run --locked copier copy --vcs-ref HEAD --defaults . "$dst"
+uv run --locked copier copy --trust --vcs-ref HEAD --defaults . "$dst"
 cp .config/mise/mise.lock "$dst"/.config/mise/
 cp -R .config/mise/locks "$dst"/.config/mise/
-cd "$dst" && git init -q && git add -A && mise trust && mise run lint
+cd "$dst" && git add -A && mise trust && mise run lint
 ```
 
 ### Agent rules of the projects

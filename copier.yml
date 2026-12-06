@@ -87,6 +87,12 @@ _migrations:
     when: "{{ _stage == 'after' }}"
     command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/declare_own_skills.py"
 
+# A new project gets its own git repository: the hooks and the lint need one.
+# Not inside another repository. Tasks need --trust; lint:template skips them.
+_tasks:
+  - command: git rev-parse --git-dir >/dev/null 2>&1 || git init --quiet
+    when: "{{ _copier_operation == 'copy' }}"
+
 # The questions.
 project_slug:
   type: str
