@@ -116,6 +116,10 @@ of a task.
   `.yamlfmt.yml` and `.yamllint.yml`. What yamllint finds after `fmt` you fix
   by hand. A single exception goes in a comment at the end of the line, rules
   separated by spaces: `# yamllint disable-line rule:line-length`.
+- **TOML**: tombi, by the rules in `tombi.toml` and the JSON schema of each
+  file: its `#:schema` line or the SchemaStore catalog. tombi caches the
+  schemas for a day; offline it uses them at any age, and a schema it never
+  fetched fails `lint:tombi`.
 - **Spelling**: typos, on every tracked file and file name, by the rules and
   the words of this project in `.typos.toml`. A single exception goes in a
   comment at the end of the line:

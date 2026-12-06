@@ -9,7 +9,7 @@ export const MANAGED = {
   ".config/mise/check-mise.mjs": "ee01667478b9c3426defc0814fd713ef6bf96b206cf7fc1dd4a371a4e95f6246",
   ".config/mise/claude-excludes.mjs": "153f86426713e77b038988b00227ace219a8f550744b2609d94ab6309a1ca919",
   ".config/mise/conf.d/adrs.toml": "f719bc7f5b42e60388164a938111e3e0b49e271928ac7f2e3e36792efd67fa54",
-  ".config/mise/conf.d/generic.toml": "7ce3d39edba889dd1108bdfad3138a56ca30c08f68dd37db7ccbf8d8913bc743",
+  ".config/mise/conf.d/generic.toml": "f606cb4995cb5c48a490f155e82321767432f9dac5ae1fb9c68314fe9950d3d7",
   ".config/mise/conf.d/meta.toml": "c0baa4bb1312bd2353084260d780583d84fc688eb5afa2dd4aa831ca5f0f57e7",
   ".config/mise/diff-managed.mjs": "3029bf5da30a0bb03bcd629ddd1b0fbe841d6acc9cd9d79288dd2afd0aebb9ec",
   ".config/mise/managed.mjs": null,
@@ -48,7 +48,7 @@ export const MANAGED = {
   ".vale/styles/config/views/SlashComments.yml": "3850f7ed0301d20408292263210a188892e3ab8fdf8c801ef0324a79d3c0861f",
   ".vale/styles/Base/DocstringLines.yml": "16181e9a78b3c3de795109ed4cd7e7266cb58c47fb7fe8922bba3537e5b714a4",
   ".vale/styles/config/vocabularies/Base/accept.txt":
-    "68c0d26979be7ff86f1e80e5758f52a782c59b3988d39012257703d46cefaa42",
+    "a24783738598d26537e6f6fb1a3c803dee0b5040890785a96e856e15d44d5fcc",
   ".yamlfmt.yml": "a35b9878be496f28452ab69c12360be660cdc94cf640a60189c1f4cc9819786c",
   LICENSE: [
     "5ab625e74999649eab1fec061f0ffd86d7dd83fd00ecf04276782d9bd807b15f",

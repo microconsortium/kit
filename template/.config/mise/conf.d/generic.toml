@@ -217,13 +217,17 @@ vars = { files = "'*.yml' '*.yaml'", cmd = "yamlfmt" }
 
 # Not the dependency locks of mise: it writes them, and mise.lock holds their
 # digests.
+#
+# tombi checks a file against its JSON schema from its cache, and fetches a
+# schema that is missing or a day old. Offline it uses the cache of any age,
+# and a schema it never fetched fails. With --offline that file would pass.
 [tasks."lint:tombi"]
 description = "Lint TOML with tombi"
 extends = "cached"
 vars = { files = "'*.toml' ':!:.mise/locks/' ':!:.config/mise/locks/'", sources = "**/*.toml" }
 run = [
   "git ls-files -z -- {{ vars.files }} | xargs -0 -r tombi format --check",
-  "git ls-files -z -- {{ vars.files }} | xargs -0 -r tombi lint --error-on-warnings --offline",
+  "git ls-files -z -- {{ vars.files }} | xargs -0 -r tombi lint --error-on-warnings",
 ]
 
 [tasks."fmt:tombi"]

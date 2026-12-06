@@ -13,6 +13,7 @@ oxfmt
 oxlint
 Renovate
 rumdl
+tombi
 tpl
 uv
 Vale
