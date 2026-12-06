@@ -34,11 +34,7 @@ typos and the style with Vale.
 them only from `.config/mise/mise.lock`. Project tools and tasks go to
 `.mise.toml`. In a new project, and after a change to either config, `mise lock`
 writes the locks. `mise install` installs the tools, the packages of
-`package.json` and the git hooks; its first run writes `bun.lock`. `mise lock`
-also locks Copier and its Python dependencies in `.config/mise/locks/`. Copier
-runs on its own Python of mise, outside the shell. `mise lock` can write that
-graph only once this Python is installed: when it says the graph is
-unavailable, run `mise install` and `mise lock` again. Commit
+`package.json` and the git hooks; its first run writes `bun.lock`. Commit
 `.config/mise/mise.lock`, `.config/mise/locks/`, `bun.lock` and, when `.mise.toml`
 adds tools or skills, `mise.lock`, and `.mise/locks/` for its PyPI and npm
 tools:
@@ -47,6 +43,12 @@ tools:
 mise lock  # in a new project or after a change to a mise config
 mise install
 ```
+
+`mise lock` also locks Copier and its Python dependencies in
+`.config/mise/locks/`. Copier runs on its own Python of mise, outside the
+shell. `mise lock` can write that graph only once this Python is installed:
+when it says the graph is unavailable, run `mise install` and `mise lock`
+again.
 
 `mise doctor project` checks the setup: the tools, the packages, the Vale
 styles and the git hooks. A check that fails names the command that fixes it.
