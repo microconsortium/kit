@@ -3,32 +3,32 @@
 lockfile_version = 4
 
 [[tools."aqua:astral-sh/uv"]]
-version = "0.13.10"
+version = "0.13.13"
 backend = "aqua:astral-sh/uv"
-specifiers = ["0.13.10"]
+specifiers = ["0.13.13"]
 
 [tools."aqua:astral-sh/uv"."platforms.linux-arm64"]
-checksum = "sha256:14590f644805a6234ffe071154340669e38137f38e60aa9629690119704107d2"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/788884668"
+checksum = "sha256:0fde2c32458c8679c6abfd391a99a3c313527d777859ac2331aa9882bff0aa9e"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/832743801"
 provenance = "github-attestations"
 
 [tools."aqua:astral-sh/uv"."platforms.linux-x64"]
-checksum = "sha256:bf65ac1a0af10f92c522d91ac096c7c0a39657647b155577e7836c2cbbb4526c"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/788885027"
+checksum = "sha256:f5721ccf97321af0b405ca7d615a830a332848e3dfb293bcd93e95c829ab37a9"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/832744071"
 provenance = "github-attestations"
 
 [tools."aqua:astral-sh/uv"."platforms.macos-arm64"]
-checksum = "sha256:e419bf07533bdbf48795fc793601c834dd79db57a8c49ce8e25cfe3a8639958d"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/788884643"
+checksum = "sha256:9e859ab62a9ad9a37ad8f33bb6982fd1529f1d6cd166355b77eb30fec703a5e5"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/832743768"
 provenance = "github-attestations"
 
 [tools."aqua:astral-sh/uv"."platforms.macos-x64"]
-checksum = "sha256:153e03197588204c04fc4c81cc4bafbfa4280222a385e4ee36a87aeec0ae63b4"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/788884988"
+checksum = "sha256:3d03adbdd9f943190a6cc21042396d084f5389a2f2fdeea947616ed8f39d90f5"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/832744032"
 provenance = "github-attestations"
 
 [[tools."aqua:crate-ci/typos"]]
@@ -61,32 +61,32 @@ url = "https://github.com/crate-ci/typos/releases/download/v1.53.0/typos-v1.53.0
 url_api = "https://api.github.com/repos/crate-ci/typos/releases/assets/815615423"
 
 [[tools."aqua:evilmartians/lefthook"]]
-version = "2.2.4"
+version = "2.3.1"
 backend = "aqua:evilmartians/lefthook"
-specifiers = ["2.2.4"]
+specifiers = ["2.3.1"]
 
 [tools."aqua:evilmartians/lefthook"."platforms.linux-arm64"]
-checksum = "sha256:c3526916773c64e7a20a79aefd862b54eb3ec638762d2e32e054e576e9bfb08b"
-url = "https://github.com/evilmartians/lefthook/releases/download/v2.2.4/lefthook_2.2.4_Linux_aarch64.gz"
-url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/795193026"
+checksum = "sha256:18b6075bbab71155da7f4c06d579b81a1611d5327d5381f4978071c966bdac0e"
+url = "https://github.com/evilmartians/lefthook/releases/download/v2.3.1/lefthook_2.3.1_Linux_aarch64.gz"
+url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/834070588"
 provenance = "github-attestations"
 
 [tools."aqua:evilmartians/lefthook"."platforms.linux-x64"]
-checksum = "sha256:d2ab071d60703a3d3fdc3ea4ac4172cc151a97a3623b83f1003ce1a8eb68e2b3"
-url = "https://github.com/evilmartians/lefthook/releases/download/v2.2.4/lefthook_2.2.4_Linux_x86_64.gz"
-url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/795192860"
+checksum = "sha256:985c0bfedb3f9b255dae7fa89fdccadd1983c7bf90a9f0f878bf43e235e3ea31"
+url = "https://github.com/evilmartians/lefthook/releases/download/v2.3.1/lefthook_2.3.1_Linux_x86_64.gz"
+url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/834070486"
 provenance = "github-attestations"
 
 [tools."aqua:evilmartians/lefthook"."platforms.macos-arm64"]
-checksum = "sha256:d021736a6f73d308f65284f64b162675c8c579ee88baa8fd278c51c73edf7c40"
-url = "https://github.com/evilmartians/lefthook/releases/download/v2.2.4/lefthook_2.2.4_MacOS_arm64.gz"
-url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/795192785"
+checksum = "sha256:d90048211aa0ae4a4ecd54bf29fe9fb62c6ee2998c6de3e7f933e4e65246b7f0"
+url = "https://github.com/evilmartians/lefthook/releases/download/v2.3.1/lefthook_2.3.1_MacOS_arm64.gz"
+url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/834070540"
 provenance = "github-attestations"
 
 [tools."aqua:evilmartians/lefthook"."platforms.macos-x64"]
-checksum = "sha256:8f05ba19dfe0de79ff6246990896537f5f4b4b0d802d584be4c766c29b8a04c4"
-url = "https://github.com/evilmartians/lefthook/releases/download/v2.2.4/lefthook_2.2.4_MacOS_x86_64.gz"
-url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/795192855"
+checksum = "sha256:819b7a533fa9881e9db71792314413cbd87ebe2abd107e2d48cc8b14e0e28714"
+url = "https://github.com/evilmartians/lefthook/releases/download/v2.3.1/lefthook_2.3.1_MacOS_x86_64.gz"
+url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/834070526"
 provenance = "github-attestations"
 
 [[tools."aqua:google/yamlfmt"]]
@@ -119,33 +119,33 @@ url = "https://github.com/google/yamlfmt/releases/download/v0.21.0/yamlfmt_0.21.
 url_api = "https://api.github.com/repos/google/yamlfmt/releases/assets/336650207"
 
 [[tools."aqua:koalaman/shellcheck"]]
-version = "0.11.0"
+version = "0.12.0"
 backend = "aqua:koalaman/shellcheck"
-specifiers = ["0.11.0"]
+specifiers = ["0.12.0"]
 
 [tools."aqua:koalaman/shellcheck"."platforms.linux-arm64"]
-checksum = "sha256:12b331c1d2db6b9eb13cfca64306b1b157a86eb69db83023e261eaa7e7c14588"
+checksum = "sha256:ce1d8583a588c1065afc6808ee2d80746d463228323281e625300b3c5df35491"
 checksum_source = "mise-versions"
-url = "https://github.com/koalaman/shellcheck/releases/download/v0.11.0/shellcheck-v0.11.0.linux.aarch64.tar.xz"
-url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/279056934"
+url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.aarch64.tar.xz"
+url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569078"
 
 [tools."aqua:koalaman/shellcheck"."platforms.linux-x64"]
-checksum = "sha256:8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198"
+checksum = "sha256:28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754"
 checksum_source = "mise-versions"
-url = "https://github.com/koalaman/shellcheck/releases/download/v0.11.0/shellcheck-v0.11.0.linux.x86_64.tar.xz"
-url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/279056942"
+url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.xz"
+url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569156"
 
 [tools."aqua:koalaman/shellcheck"."platforms.macos-arm64"]
-checksum = "sha256:56affdd8de5527894dca6dc3d7e0a99a873b0f004d7aabc30ae407d3f48b0a79"
+checksum = "sha256:4ea9ce683eb2a3350fb87940161b0c2c15e5d98dff3f410860401c9c9664c11a"
 checksum_source = "mise-versions"
-url = "https://github.com/koalaman/shellcheck/releases/download/v0.11.0/shellcheck-v0.11.0.darwin.aarch64.tar.xz"
-url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/279056932"
+url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.darwin.aarch64.tar.xz"
+url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569010"
 
 [tools."aqua:koalaman/shellcheck"."platforms.macos-x64"]
-checksum = "sha256:3c89db4edcab7cf1c27bff178882e0f6f27f7afdf54e859fa041fca10febe4c6"
+checksum = "sha256:31b90f7479ff233e612e5a30b8120bd16194bc7453e9dfdbec40328ad791850a"
 checksum_source = "mise-versions"
-url = "https://github.com/koalaman/shellcheck/releases/download/v0.11.0/shellcheck-v0.11.0.darwin.x86_64.tar.xz"
-url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/279056930"
+url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.darwin.x86_64.tar.xz"
+url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569011"
 
 [[tools."aqua:lycheeverse/lychee"]]
 version = "0.24.2"
@@ -264,61 +264,61 @@ url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.96.0/oxlin
 url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/812686756"
 
 [[tools."aqua:rvben/rumdl"]]
-version = "0.3.10"
+version = "0.3.11"
 backend = "aqua:rvben/rumdl"
-specifiers = ["0.3.10"]
+specifiers = ["0.3.11"]
 
 [tools."aqua:rvben/rumdl"."platforms.linux-arm64"]
-checksum = "sha256:6a2024ebd2841034e311e6447196a1a669ba089f1949fd3ae444305edd4b66c7"
-url = "https://github.com/rvben/rumdl/releases/download/v0.3.10/rumdl-v0.3.10-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/809471375"
+checksum = "sha256:a785d3541031cda8deda474c757ca04ae5d21ea1011a56379317adc4c7278811"
+url = "https://github.com/rvben/rumdl/releases/download/v0.3.11/rumdl-v0.3.11-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/835890609"
 provenance = "github-attestations"
 
 [tools."aqua:rvben/rumdl"."platforms.linux-x64"]
-checksum = "sha256:21d03418add1dee37337fab0efd956db6797454c28626978d104219b946616fd"
-url = "https://github.com/rvben/rumdl/releases/download/v0.3.10/rumdl-v0.3.10-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/809471374"
+checksum = "sha256:5b384eb1de11941f7c4cf4fa2bb79596ecdb61e6d5cb52b1ff5efdb3efef346e"
+url = "https://github.com/rvben/rumdl/releases/download/v0.3.11/rumdl-v0.3.11-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/835890606"
 provenance = "github-attestations"
 
 [tools."aqua:rvben/rumdl"."platforms.macos-arm64"]
-checksum = "sha256:cc4980510625d9e676aa54608f0fdb3f50a157b7791cf4cef64994b11646bbe5"
-url = "https://github.com/rvben/rumdl/releases/download/v0.3.10/rumdl-v0.3.10-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/809471385"
+checksum = "sha256:8543fef547f3a7482b12c54d4f5bc270f59f452f142a1acca6c8d6ed38265fc8"
+url = "https://github.com/rvben/rumdl/releases/download/v0.3.11/rumdl-v0.3.11-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/835890612"
 provenance = "github-attestations"
 
 [tools."aqua:rvben/rumdl"."platforms.macos-x64"]
-checksum = "sha256:c454cfb398a05afd7485b6651040fbc92c1583b2a8c8f4f42b073aef7c4bc8f1"
-url = "https://github.com/rvben/rumdl/releases/download/v0.3.10/rumdl-v0.3.10-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/809471377"
+checksum = "sha256:938f1101045e5ffb5e6d1429d293217230f7a9bad59b00ae347bb0257aa0ff85"
+url = "https://github.com/rvben/rumdl/releases/download/v0.3.11/rumdl-v0.3.11-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/835890610"
 provenance = "github-attestations"
 
 [[tools."aqua:tombi-toml/tombi"]]
-version = "1.11.3"
+version = "1.11.4"
 backend = "aqua:tombi-toml/tombi"
-specifiers = ["1.11.3"]
+specifiers = ["1.11.4"]
 
 [tools."aqua:tombi-toml/tombi"."platforms.linux-arm64"]
-checksum = "sha256:083614471a69e15f147ba68c96fe1e3ea02e8efe38d6bcdb4606b5a37ab8758a"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.11.3/tombi-cli-1.11.3-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/755626402"
+checksum = "sha256:b87d2a5b98e3c489e290da7565173b9578f0bfdd0993b8dbba50396a92efabe8"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.11.4/tombi-cli-1.11.4-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/826137081"
 provenance = "github-attestations"
 
 [tools."aqua:tombi-toml/tombi"."platforms.linux-x64"]
-checksum = "sha256:36672279d05f093455f01fa5a2799a8cc2162a9195cbbb23f0f8d1107d0de497"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.11.3/tombi-cli-1.11.3-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/755626452"
+checksum = "sha256:6f9146498d2c3f8a1db9a4ea5b3b3e32ab1000c53d9392b6141aafc0c22d0b6b"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.11.4/tombi-cli-1.11.4-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/826137165"
 provenance = "github-attestations"
 
 [tools."aqua:tombi-toml/tombi"."platforms.macos-arm64"]
-checksum = "sha256:4e7daae9197910fe3717d241e5ca85cafd0f7f0ead988056fdd0b2cf2a447600"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.11.3/tombi-cli-1.11.3-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/755626399"
+checksum = "sha256:b80f3efcb6ea9bab05b26855d1c4c2173bddbcf77da89494c0c04c62facaa92c"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.11.4/tombi-cli-1.11.4-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/826137083"
 provenance = "github-attestations"
 
 [tools."aqua:tombi-toml/tombi"."platforms.macos-x64"]
-checksum = "sha256:642900713c3cb04adf45264117649e5f4731395b62cbafee8a9a2824fa479684"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.11.3/tombi-cli-1.11.3-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/755626407"
+checksum = "sha256:50fa598299dc4f4fbd4cdbbfd6bde11c57fbf6853a65511099ad8c886ec2d01f"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.11.4/tombi-cli-1.11.4-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/826137085"
 provenance = "github-attestations"
 
 [[tools."aqua:vale-cli/vale"]]
@@ -401,56 +401,56 @@ url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-darwin-x6
 url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/766783409"
 
 [[tools."github:agent-sh/agnix"]]
-version = "0.62.1"
+version = "0.63.0"
 backend = "github:agent-sh/agnix"
-specifiers = ["0.62.1"]
+specifiers = ["0.63.0"]
 
 [tools."github:agent-sh/agnix"."platforms.linux-arm64"]
-checksum = "sha256:ff37b948a2caadca0a5cefb23df703612509403a7cb9f8eaf06a6d6a1c5f3438"
-url = "https://github.com/agent-sh/agnix/releases/download/v0.62.1/agnix-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/812154753"
+checksum = "sha256:eae11591ea41ca60437f6b07aaab45a2d1e7637c49e3321139e6c953985e7cd3"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.63.0/agnix-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/832597482"
 provenance = "github-attestations"
 
 [tools."github:agent-sh/agnix"."platforms.linux-x64"]
-checksum = "sha256:58b92308bbc6d403a2b308759920a1806067402f0512d4ba8a8104b1f849a57d"
-url = "https://github.com/agent-sh/agnix/releases/download/v0.62.1/agnix-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/812154730"
+checksum = "sha256:8a747a8ff8c6a072de838c9fad3bd495a2af0ba74fc873e988f72f9c2e088bcf"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.63.0/agnix-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/832597450"
 provenance = "github-attestations"
 
 [tools."github:agent-sh/agnix"."platforms.macos-arm64"]
-checksum = "sha256:5bc8740e975bf1bbc00468dfa7b34f0d6b23ebf67cc0d90e9fee559119ce1018"
-url = "https://github.com/agent-sh/agnix/releases/download/v0.62.1/agnix-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/812154756"
+checksum = "sha256:64a19dbadcf70a0cf6229246d69eb50db6012486339a14391c54263c72301e8b"
+url = "https://github.com/agent-sh/agnix/releases/download/v0.63.0/agnix-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/agent-sh/agnix/releases/assets/832597491"
 provenance = "github-attestations"
 
 [[tools."github:joshrotenberg/adrs"]]
-version = "0.13.0"
+version = "0.13.1"
 backend = "github:joshrotenberg/adrs"
-specifiers = ["0.13.0"]
+specifiers = ["0.13.1"]
 
 [tools."github:joshrotenberg/adrs"."platforms.linux-arm64"]
-checksum = "sha256:d006a2d78e0de24750e4b0a03ad973e6eab61120af684222dcc4acb0089b44ac"
-checksum_source = "mise-versions"
-url = "https://github.com/joshrotenberg/adrs/releases/download/v0.13.0/adrs-aarch64-unknown-linux-gnu.tar.xz"
-url_api = "https://api.github.com/repos/joshrotenberg/adrs/releases/assets/696839411"
+checksum = "sha256:b7456242d97c87a41048913a3408dcf261a5427941bfac39979a28aa70f6fc60"
+url = "https://github.com/joshrotenberg/adrs/releases/download/v0.13.1/adrs-aarch64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/joshrotenberg/adrs/releases/assets/830726923"
+provenance = "github-attestations"
 
 [tools."github:joshrotenberg/adrs"."platforms.linux-x64"]
-checksum = "sha256:15dee3fb41f22d1e511ad3bfe3ca03969bb8259ba7ce6f1b8040cba7c0ec8b04"
-checksum_source = "mise-versions"
-url = "https://github.com/joshrotenberg/adrs/releases/download/v0.13.0/adrs-x86_64-unknown-linux-gnu.tar.xz"
-url_api = "https://api.github.com/repos/joshrotenberg/adrs/releases/assets/696839449"
+checksum = "sha256:d3f08529ea086280519c78b28274ea99b673003b265bb40b2cd21f9104c60334"
+url = "https://github.com/joshrotenberg/adrs/releases/download/v0.13.1/adrs-x86_64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/joshrotenberg/adrs/releases/assets/830726979"
+provenance = "github-attestations"
 
 [tools."github:joshrotenberg/adrs"."platforms.macos-arm64"]
-checksum = "sha256:16af3d067cfcd4c537c925c80751a318a88261d96d33757700d538791edf9e5d"
-checksum_source = "mise-versions"
-url = "https://github.com/joshrotenberg/adrs/releases/download/v0.13.0/adrs-aarch64-apple-darwin.tar.xz"
-url_api = "https://api.github.com/repos/joshrotenberg/adrs/releases/assets/696839408"
+checksum = "sha256:ec291f5c57d9a63e475bf1b387884c019ce94d8797cf2644dbabf518937b6431"
+url = "https://github.com/joshrotenberg/adrs/releases/download/v0.13.1/adrs-aarch64-apple-darwin.tar.xz"
+url_api = "https://api.github.com/repos/joshrotenberg/adrs/releases/assets/830726927"
+provenance = "github-attestations"
 
 [tools."github:joshrotenberg/adrs"."platforms.macos-x64"]
-checksum = "sha256:c68b8ddd2c99e40a11d76950cf531c589cd5dcbf6dba431cf6585255c0037749"
-checksum_source = "mise-versions"
-url = "https://github.com/joshrotenberg/adrs/releases/download/v0.13.0/adrs-x86_64-apple-darwin.tar.xz"
-url_api = "https://api.github.com/repos/joshrotenberg/adrs/releases/assets/696839434"
+checksum = "sha256:d9fde26531a7665311c9c44ce7a84894793e2347c6fac0a2a30bb19646e39a75"
+url = "https://github.com/joshrotenberg/adrs/releases/download/v0.13.1/adrs-x86_64-apple-darwin.tar.xz"
+url_api = "https://api.github.com/repos/joshrotenberg/adrs/releases/assets/830726959"
+provenance = "github-attestations"
 
 [[tools."pypi:copier"]]
 version = "9.19.1"

@@ -1,6 +1,6 @@
 # Managed by tpl-generic: change it there. ADR tool and tasks.
 [tools]
-"github:joshrotenberg/adrs" = "0.13.0"  # creates, manages and lints ADRs
+"github:joshrotenberg/adrs" = "0.13.1"  # creates, manages and lints ADRs
 
 [tasks."lint:adrs"]
 description = "Lint ADRs with adrs"

@@ -2,7 +2,7 @@
 # After a change, run `mise lock` and commit mise.lock too.
 [tools]
 "core:python" = "3.13"               # runs yamllint; Copier has its own
-"gitlab:gitlab-org/cli" = "1.131.0"  # glab: publishes the releases
+"gitlab:gitlab-org/cli" = "1.135.0"  # glab: publishes the releases
 "aqua:orhun/git-cliff" = "2.14.2"    # versions and release notes from the commits
 
 # The list of generic.toml and gitlab for glab: this list replaces that one.

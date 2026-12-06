@@ -460,7 +460,7 @@ and in the projects:
 
 ### Markdown
 
-[rumdl](https://rumdl.dev) 0.3.10 lints the Markdown here and in the projects,
+[rumdl](https://rumdl.dev) 0.3.11 lints the Markdown here and in the projects,
 with one set of rules:
 
 | Config | Applies to | Content |
@@ -614,7 +614,7 @@ project, and the template ships none. lychee rejects unknown keys in
 
 ### Agent files
 
-[agnix](https://github.com/agent-sh/agnix) 0.62.1 checks the agent files here
+[agnix](https://github.com/agent-sh/agnix) 0.63.0 checks the agent files here
 and in the projects: `AGENTS.md`, `CLAUDE.md`, skills, hooks, MCP configs and
 the configs of Claude Code, Codex, OpenCode and Antigravity, with one config:
 `template/.agnix.toml`. The root has a managed copy of it.
