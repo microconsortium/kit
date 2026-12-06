@@ -11,12 +11,12 @@ tests:
   - name: a long sentence fires
     format: py
     input: |
-      # word word word word word word word word word word word word word word word word word word word word word.
+      # w w w w w w w w w w w w w w w w w w w w w.
       x = 1
     contains: Base.CommentSentence
   - name: a short sentence is clean
     format: py
     input: |
-      # word word word word word word word word word word word word word word word word word word word word.
+      # w w w w w w w w w w w w w w w w w w w w.
       x = 1
     absent: Base.CommentSentence

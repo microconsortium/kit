@@ -11,6 +11,7 @@
 /.agnix.toml @microconsortium/templates
 /.claude/hooks/mise-env.sh @microconsortium/templates
 /.claude/settings.json @microconsortium/templates
+/.config/agents/forbidden @microconsortium/templates
 /.config/commitlint/generic.mjs @microconsortium/templates
 /.config/lefthook/generic.yml @microconsortium/templates
 /.config/mise/check-managed.mjs @microconsortium/templates

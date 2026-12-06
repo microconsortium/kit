@@ -42,7 +42,8 @@ search there. If your shell has no `mise hook-env`, run tools via `mise run`
 or `mise x --`; the project also configures `mise mcp` for AI assistants.
 
 Git holds only the agent files of open standards: `AGENTS.md` and the skills
-in `.agents/skills`. The skills of `packslip:` tools and of `[skills]` in
+in `.agents/skills`; `lint:agents` fails on `CLAUDE.md`, `GEMINI.md` and the
+other files of one agent. The skills of `packslip:` tools and of `[skills]` in
 `.mise.toml` are links that mise makes in `.agents/skills`, and
 `.claude/skills` is a link to it that `mise install` makes for Claude Code.
 Git ignores these links; in a linked worktree it shows the skill links as

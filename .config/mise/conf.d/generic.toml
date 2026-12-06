@@ -122,6 +122,13 @@ description = "The git hooks of lefthook are installed"
 run = "lefthook check-install"
 hint = "run: mise x -- lefthook install"
 
+# Local files that hide AGENTS.md: Claude Code skips it next to CLAUDE.local.md,
+# and Codex reads AGENTS.override.md instead.
+[doctor.checks.agents]
+description = "No local file hides AGENTS.md from an agent"
+run = 'test -z "$(git ls-files --others --ignored -x CLAUDE.local.md -x AGENTS.override.md)"'
+hint = "move your rules to AGENTS.md and remove CLAUDE.local.md or AGENTS.override.md"
+
 # Runs `vars.cmd` on the tracked files that `vars.files` picks. A project
 # sets other files in .mise.toml and keeps the command.
 [task_templates.tracked]
@@ -295,6 +302,12 @@ timeout = "5m"
 description = "Lint managed files offline against manifest hashes"
 tags = ["offline"]
 run = "bun .config/mise/check-managed.mjs"
+
+# The agent files that .config/agents/forbidden lists fail when tracked.
+[tasks."lint:agents"]
+description = "Lint agent files: rules only in AGENTS.md, skills in .agents/skills"
+tags = ["offline"]
+run = "! git ls-files --cached --ignored --exclude-from=.config/agents/forbidden | grep ."
 
 # Cycles, unknown tasks, broken globs and keys that mise does not read, in the
 # tasks and configs here. The global config and git-ignored files stay out.
