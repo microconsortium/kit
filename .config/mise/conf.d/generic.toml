@@ -12,7 +12,7 @@ min_version = "2026.12.3"  # older mise refuses this file
 # Exact versions; the prefix names the mise backend that installs the tool.
 [tools]
 "aqua:astral-sh/uv" = "0.13.10"         # runs Python tools: Copier, yamllint
-"pipx:copier" = "9.19.1"                # renders the template for lint:template
+"pypi:copier" = "9.19.1"                # renders the template for lint:template
 "aqua:evilmartians/lefthook" = "2.2.4"  # git hooks of .lefthook.yml
 
 "aqua:rvben/rumdl" = "0.3.10"             # Markdown lint
@@ -162,30 +162,16 @@ depends = ["lint:*"]                                                         # e
 description = "Fix what the tools can fix in Markdown, YAML and spelling"
 depends = ["fmt:*"]                                                        # every fmt:<tool> task, a new one included
 
+# Each command fails on what it finds, by its `!`. Only the first and the last
+# conflict marker: a line of = is also a Markdown heading.
 [tasks."lint:rej"]
 description = "Lint rejected hunks and conflict markers with git"
 tags = ["offline"]
-run = '''
-status=0
-rejected="$(git ls-files --cached -- '*.rej')"
-if [ -n "$rejected" ]; then
-  printf 'Tracked or staged rejected hunks:\n%s\n' "$rejected" >&2
-  status=1
-fi
-markers() {
-  git grep -n -E "$@" -e '^(<<<<<<< |>>>>>>> )' -- .
-  code=$?
-  if [ "$code" -gt 1 ]; then
-    return "$code"
-  fi
-  if [ "$code" -eq 0 ]; then
-    status=1
-  fi
-}
-markers || exit $?
-markers --cached || exit $?
-exit "$status"
-'''
+run = [
+  "! git ls-files --cached -- '*.rej' | grep .",
+  "! git grep -n -E '^(<<<<<<< |>>>>>>> )' -- .",
+  "! git grep --cached -n -E '^(<<<<<<< |>>>>>>> )' -- .",
+]
 
 [tasks."lint:rumdl"]
 description = "Lint Markdown with rumdl"
@@ -217,13 +203,17 @@ vars = { files = "'*.yml' '*.yaml'", cmd = "yamlfmt" }
 
 # Not the dependency locks of mise: it writes them, and mise.lock holds their
 # digests.
+#
+# tombi checks a file against its JSON schema from its cache, and fetches a
+# schema that is missing or a day old. Offline it uses the cache of any age,
+# and a schema it never fetched fails. With --offline that file would pass.
 [tasks."lint:tombi"]
 description = "Lint TOML with tombi"
 extends = "cached"
 vars = { files = "'*.toml' ':!:.mise/locks/' ':!:.config/mise/locks/'", sources = "**/*.toml" }
 run = [
   "git ls-files -z -- {{ vars.files }} | xargs -0 -r tombi format --check",
-  "git ls-files -z -- {{ vars.files }} | xargs -0 -r tombi lint --error-on-warnings --offline",
+  "git ls-files -z -- {{ vars.files }} | xargs -0 -r tombi lint --error-on-warnings",
 ]
 
 [tasks."fmt:tombi"]
@@ -279,34 +269,21 @@ run = "git ls-files | typos --force-exclude --file-list -"
 description = "Fix spelling with typos where the fix is certain"
 run = "git ls-files | typos --force-exclude --write-changes --no-check-filenames --file-list -"
 
-# The packages and grammars come from [deps.vale]. .vale.ini picks the files. A
-# missing grammar fails the task, where Vale itself would skip the comments.
-# Vale would follow a tracked link into its target, so the links stay out.
+# The packages and grammars come from [deps.vale]. Vale gets the tracked files,
+# and .vale.ini picks among them: a walk of the tree would read the ignored ones
+# too. Then the test cases of the Base rules.
 [tasks."lint:vale"]
 description = "Lint prose and comments with Vale"
 extends = "cached"
 vars = { sources = "**" }
-run = '''
-err="$(mktemp)"
-trap 'rm -f "$err"' EXIT
-git ls-files -z | xargs -0 sh -c 'for f; do [ -L "$f" ] || printf "%s\0" "$f"; done' sh \
-  | xargs -0 vale --no-global 2>"$err" && status=0 || status=$?
-cat "$err" >&2
-if grep -q 'is not installed' "$err"; then
-  echo "lint:vale: a grammar is missing, run: mise deps --force vale" >&2
-  exit 1
-fi
-[ "$status" -eq 0 ] || exit "$status"
-out="$(vale --no-global test --coverage .vale/styles/Base 2>&1)" || {
-  printf '%s\n' "$out"
-  exit 1
-}
-'''
+run = [
+  "git ls-files -z | xargs -0 vale --no-global",
+  "vale --no-global test --coverage .vale/styles/Base",
+]
 
-# agnix walks the whole tree, git-ignored files included, so it checks a copy
-# of the tracked files. Its rules span files, such as a nested AGENTS.md
-# without a root one. The sed shows the paths of the repository. A check in the
-# script, not skip_if: `mise run --force` ignores skip_if.
+# agnix walks the whole tree, as its rules span files, such as a nested
+# AGENTS.md without a root one. The paths in exclude of .agnix.toml stay out.
+# The Intel check is in the task, not in skip_if: `mise run --force` ignores it.
 [tasks."lint:agnix"]
 description = "Lint the agent files with agnix"
 extends = "cached"
@@ -314,14 +291,9 @@ vars = { sources = "**" }
 run = '''
 if [ "$(uname -sm)" = "Darwin x86_64" ]; then
   echo "lint:agnix: agnix has no build for Intel macOS, skipped" >&2
-  exit 0
+else
+  agnix --strict .
 fi
-dir="$(cd "$(mktemp -d)" && pwd -P)"
-trap 'rm -rf "${dir:?}"' EXIT
-git ls-files -z | tar --null -T - -cf - | tar -xf - -C "$dir"
-out="$(agnix --strict "$dir" 2>&1)" && status=0 || status=$?
-printf '%s\n' "$out" | sed "s|$dir/||g; s|$dir|.|g"
-exit "$status"
 '''
 
 # Needs the network; a server that hangs stops it after 5 minutes. Local links
@@ -335,7 +307,7 @@ timeout = "5m"
 # Needs access to the template repository, and stops after 5 minutes; not part
 # of the pre-commit hook.
 [tasks."lint:template"]
-description = "Lint managed files with copier"
+description = "Lint managed files with Copier"
 run = "bun .config/mise/diff-managed.mjs"
 timeout = "5m"
 

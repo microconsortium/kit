@@ -48,6 +48,9 @@ mise install
 `mise doctor project` checks the setup: the tools, the packages, the Vale
 styles and the git hooks. A check that fails names the command that fixes it.
 
+Your own settings of mise go to `mise.local.toml`. git ignores every local
+config of mise, `*.local.toml`, such as `.config/mise/config.local.toml`.
+
 mise installs tools only through the backends in `enable_backends` of
 `generic.toml`. A project that needs another backend, such as `npm`, sets the
 whole list in `[settings]` of `.mise.toml`: its list replaces the base one.
@@ -116,6 +119,10 @@ of a task.
   `.yamlfmt.yml` and `.yamllint.yml`. What yamllint finds after `fmt` you fix
   by hand. A single exception goes in a comment at the end of the line, rules
   separated by spaces: `# yamllint disable-line rule:line-length`.
+- **TOML**: tombi, by the rules in `tombi.toml` and the JSON schema of each
+  file: its `#:schema` line or the SchemaStore catalog. tombi caches the
+  schemas for a day; offline it uses them at any age, and a schema it never
+  fetched fails `lint:tombi`.
 - **Spelling**: typos, on every tracked file and file name, by the rules and
   the words of this project in `.typos.toml`. A single exception goes in a
   comment at the end of the line:
@@ -132,10 +139,12 @@ of a task.
   links. A 403 or a 429 passes, and `.lycheecache` keeps passes for a day.
   `.lycheeignore` lists the links that lychee cannot check.
 - **Agent files**: agnix, on `AGENTS.md`, `CLAUDE.md`, skills, hooks and MCP
-  configs, by `.agnix.toml`, with `--strict`: warnings fail
-  like errors. It checks a copy of the tracked files, all of them on every
-  commit; `agnix explain AS-012` shows a rule. agnix has no build for Intel
-  macOS, where `lint:agnix` skips.
+  configs, by `.agnix.toml`, with `--strict`: warnings fail like errors. It
+  checks the whole tree on every commit, without the paths in `exclude` of
+  `.agnix.toml`: agnix reads git-ignored files too. `agnix explain AS-012`
+  shows a rule. agnix has no build for Intel macOS, where `lint:agnix` skips.
+- **Shell**: shfmt formats and ShellCheck checks the tracked `*.sh` files, by
+  `.shellcheckrc`.
 - **mise configs**: `lint:mise` runs `mise tasks validate` on the tasks of
   this project and `mise config explain` on its mise configs. It fails on a
   cycle, an unknown task, a broken glob, an empty script or a key that mise
@@ -354,10 +363,9 @@ lines starting with `<<<<<<<` or `>>>>>>>` in both the worktree and index.
 ### Template setup
 
 [mise](https://mise.jdx.dev) pins Python, uv, Bun, lefthook, glab, git-cliff,
-rumdl, yamlfmt, typos, Vale, lychee, agnix and Copier. Copier and
-yamllint also come from `uv.lock`; the pipx backend
-of mise locks Copier and its Python dependencies through uv. commitlint comes
-from `bun.lock`, and it runs on Bun:
+rumdl, yamlfmt, typos, Vale, lychee, agnix and Copier. Copier and yamllint
+also come from `uv.lock`; the pypi backend of mise locks Copier and its Python
+dependencies through uv. commitlint comes from `bun.lock`, and it runs on Bun:
 `bun --bun node_modules/.bin/commitlint`, without Node. Its config is `.mjs`,
 so `package.json` needs no `"type": "module"`.
 
@@ -592,11 +600,12 @@ to 200 lines (`CC-MEM-014`), `AGENTS.md` the 32 KiB that Codex reads
 (`CDX-AG-009`).
 `agnix explain AS-012` shows a rule with its sources.
 
-agnix walks the whole tree, git-ignored files included, so `lint:agnix`
-checks a copy of the tracked files; its rules span files, so the hook runs on
-every commit. agnix has no build for Intel macOS: there `lint:agnix` only
-says that it skips, and the tests of agnix skip too. Its telemetry is opt-in
-and off.
+agnix walks the whole tree, git-ignored files included, so `exclude` in
+`.agnix.toml` keeps out the local settings and worktrees of Claude Code, the
+clones of a meta-repository and `.venv`. Its rules span files, so the hook
+runs on every commit. agnix has no build for Intel macOS: there `lint:agnix`
+only says that it skips, and the tests of agnix skip too. Its telemetry is
+opt-in and off.
 
 agnix comes from `mise.lock` through the `github:` backend of mise,
 which checks the checksums and the attestations of the release; from 0.62.1

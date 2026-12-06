@@ -5,8 +5,9 @@
 !.env.example
 # Packages of `bun install`.
 node_modules/
-# Local overrides of mise and lefthook.
-.mise.local.toml
+# Local overrides of lefthook, and of mise in every config file name, such as
+# mise.local.toml and .config/mise/config.local.toml.
+*.local.toml
 .lefthook-local.yml
 # The links that lychee saw pass.
 .lycheecache

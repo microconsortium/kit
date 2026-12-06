@@ -443,8 +443,8 @@ checksum_source = "mise-versions"
 url = "https://github.com/joshrotenberg/adrs/releases/download/v0.13.0/adrs-x86_64-apple-darwin.tar.xz"
 url_api = "https://api.github.com/repos/joshrotenberg/adrs/releases/assets/696839434"
 
-[[tools."pipx:copier"]]
+[[tools."pypi:copier"]]
 version = "9.19.1"
-backend = "pipx:copier"
+backend = "pypi:copier"
 specifiers = ["9.19.1"]
-uv = { path = "locks/pipx-copier/9.19.1", digest = "sha256:8f2ae5f2be3ea78095f77f6b245164442aa5f4f0d75fae9033cd749f6017fed4" }
+uv = { path = "locks/pypi-copier/9.19.1", digest = "sha256:6b79bd9f9c1e97f07d382892508e27a1f74de4e035ccfb80298a7defdc14b2ca" }

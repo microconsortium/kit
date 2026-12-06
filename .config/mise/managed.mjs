@@ -1,6 +1,6 @@
 // Managed by tpl-generic: change it there. Managed paths and SHA-256 hashes.
 export const MANAGED = {
-  ".agnix.toml": "00167785b9e5a98d6123ccbf4a8cfcfa0a16bd1915f9bb0c2cc78c2c79f5af68",
+  ".agnix.toml": "cd63a757c950537d94c84067781cfd791741099b60eea7381a484ce4bda3b83a",
   ".claude/hooks/mise-env.sh": "99123ba2a8433f2e12b7fa62d065e98792babd753dda9daf739618d9f3e322d1",
   ".claude/settings.json": "fd60b69954081a6ce0d578db47deced03697d8d8748f8a72c2834b8b8127dd96",
   ".config/commitlint/generic.mjs": "1ae58d557f6b241e5fc4b062bb09bdcf1e1b836afa8578d55a598ed26a80aa51",
@@ -9,8 +9,8 @@ export const MANAGED = {
   ".config/mise/check-mise.mjs": "ee01667478b9c3426defc0814fd713ef6bf96b206cf7fc1dd4a371a4e95f6246",
   ".config/mise/claude-excludes.mjs": "153f86426713e77b038988b00227ace219a8f550744b2609d94ab6309a1ca919",
   ".config/mise/conf.d/adrs.toml": "f719bc7f5b42e60388164a938111e3e0b49e271928ac7f2e3e36792efd67fa54",
-  ".config/mise/conf.d/generic.toml": "045be5168352fdd628c4720accaf2768c75322f73c4bbc802dcabc621273013c",
-  ".config/mise/conf.d/meta.toml": "c0baa4bb1312bd2353084260d780583d84fc688eb5afa2dd4aa831ca5f0f57e7",
+  ".config/mise/conf.d/generic.toml": "32ddead951dbfcb2472116a85832f0dd1542a0393e5cdcd158805ce177eea4d3",
+  ".config/mise/conf.d/meta.toml": "6a398410898aa04ae4d29493ef829061b83a17a4ba982959a1f98178e3a70dae",
   ".config/mise/diff-managed.mjs": "3029bf5da30a0bb03bcd629ddd1b0fbe841d6acc9cd9d79288dd2afd0aebb9ec",
   ".config/mise/managed.mjs": null,
   ".config/oxlint/generic.json": "7898c6a2f9161642f4e29df7e46556dac1077985cf89274d70ae69263fdba19f",
@@ -48,7 +48,7 @@ export const MANAGED = {
   ".vale/styles/config/views/SlashComments.yml": "3850f7ed0301d20408292263210a188892e3ab8fdf8c801ef0324a79d3c0861f",
   ".vale/styles/Base/DocstringLines.yml": "16181e9a78b3c3de795109ed4cd7e7266cb58c47fb7fe8922bba3537e5b714a4",
   ".vale/styles/config/vocabularies/Base/accept.txt":
-    "68c0d26979be7ff86f1e80e5758f52a782c59b3988d39012257703d46cefaa42",
+    "e296667686b618780a1b29282c8d4dafe8ee2090c99e35d330abce09d918ed5f",
   ".yamlfmt.yml": "a35b9878be496f28452ab69c12360be660cdc94cf640a60189c1f4cc9819786c",
   LICENSE: [
     "5ab625e74999649eab1fec061f0ffd86d7dd83fd00ecf04276782d9bd807b15f",
