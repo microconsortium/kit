@@ -1,5 +1,5 @@
 # Changed only by copier update.
-_commit: v0.13.7
+_commit: v0.13.8
 _src_path: git@gitlab.com:microconsortium/templates/tpl-generic.git
 adr: true
 comment_block_lines: 15
