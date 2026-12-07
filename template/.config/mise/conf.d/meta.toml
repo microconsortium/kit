@@ -17,7 +17,7 @@ run = "mise bootstrap repos status --missing"
 description = "Clone or fast-forward the repositories and install their tools"
 run = [
   "mise bootstrap repos update --yes --skip-dirty",
-  "bun .config/mise/claude-excludes.mjs",
+  { task = "repos:claude-excludes" },
   "mise bootstrap repos exec --continue-on-error -- mise install",
 ]
 

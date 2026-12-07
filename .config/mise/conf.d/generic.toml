@@ -302,38 +302,11 @@ extends = "tracked"
 vars = { files = "'*.md' '*.mdx'", cmd = "lychee" }
 timeout = "5m"
 
-# Needs access to the template repository, and stops after 5 minutes; not part
-# of the pre-commit hook.
-[tasks."lint:template"]
-description = "Lint managed files with Copier"
-run = "bun .config/mise/diff-managed.mjs"
-timeout = "5m"
-
-# Offline check against hashes in .template-manifest.toml; runs in pre-commit.
-[tasks."lint:managed"]
-description = "Lint managed files offline against manifest hashes"
-tags = ["offline"]
-run = "bun .config/mise/check-managed.mjs"
-
 # The agent files that .config/agents/forbidden lists fail when tracked.
 [tasks."lint:agents"]
 description = "Lint agent files: rules only in AGENTS.md, skills in .agents/skills"
 tags = ["offline"]
 run = "! git ls-files --cached --ignored --exclude-from=.config/agents/forbidden | grep ."
-
-# Each skill in .agents/skills has its entry in [skills] of .mise.toml: mise
-# links only declared skills into .claude/skills.
-[tasks."lint:skills"]
-description = "Lint the skills: each one declared in [skills] of .mise.toml"
-tags = ["offline"]
-run = "bun .config/mise/check-skills.mjs"
-
-# Cycles, unknown tasks, broken globs and keys that mise does not read, in the
-# tasks and configs here. The global config and git-ignored files stay out.
-[tasks."lint:mise"]
-description = "Lint the tasks and config keys of mise with mise"
-tags = ["offline"]
-run = "bun .config/mise/check-mise.mjs"
 
 # Scans git history, staged edits and tracked diff without touching .env.
 [tasks."lint:betterleaks"]

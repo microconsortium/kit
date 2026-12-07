@@ -1,3 +1,7 @@
+#!/usr/bin/env bun
+//MISE description="Lint skills: each one declared in [skills] of .mise.toml"
+//MISE tags=["offline"]
+
 // Managed by tpl-generic: change it there.
 // Lint the skills: every own skill has its entry in [skills] of .mise.toml.
 

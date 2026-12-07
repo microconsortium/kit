@@ -1,12 +1,15 @@
+#!/usr/bin/env bun
+//MISE description="Lint managed files with Copier"
+//MISE timeout="5m"
+
 // Managed by tpl-generic: change it there. Check managed files with Copier.
 
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { MANAGED } from "./managed.mjs";
-
 const project = process.cwd();
+const { MANAGED } = await import(join(project, ".config/mise/managed.mjs"));
 const answersPath = join(project, ".copier-answers.yml");
 const temporary = await mkdtemp(join(tmpdir(), "tpl-generic-"));
 

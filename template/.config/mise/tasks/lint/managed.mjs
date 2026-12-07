@@ -1,18 +1,21 @@
+#!/usr/bin/env bun
+//MISE description="Lint managed files offline against manifest hashes"
+//MISE tags=["offline"]
+
 // Managed by tpl-generic: change it there.
 // Verify managed files offline against managed.mjs.
 
 import { join } from "node:path";
 
-import { MANAGED } from "./managed.mjs";
-
 const project = process.cwd();
+const { MANAGED } = await import(join(project, ".config/mise/managed.mjs"));
 
 const OPTIONAL_MANAGED = new Set([
   "LICENSE",
   "adrs.toml",
   ".config/mise/conf.d/adrs.toml",
   ".config/mise/conf.d/meta.toml",
-  ".config/mise/claude-excludes.mjs",
+  ".config/mise/tasks/repos/claude-excludes.mjs",
   "repos/.gitignore",
 ]);
 

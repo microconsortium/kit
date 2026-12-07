@@ -27,7 +27,7 @@ _exclude:
   # Without meta, no repos/ or meta configs; the same guard.
   - "{% if meta is not defined or not meta %}/repos{% endif %}"
   - "{% if meta is not defined or not meta %}/.config/mise/conf.d/meta.toml{% endif %}"
-  - "{% if meta is not defined or not meta %}/.config/mise/claude-excludes.mjs{% endif %}"
+  - "{% if meta is not defined or not meta %}/.config/mise/tasks/repos/claude-excludes.mjs{% endif %}"
   # Seed and migrated paths: owned by the project.
   - "{% if _copier_operation == 'update' %}/.betterleaks.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/.codex/config.toml{% endif %}"

@@ -1,3 +1,7 @@
+#!/usr/bin/env bun
+//MISE description="Lint the tasks and config keys of mise with mise"
+//MISE tags=["offline"]
+
 // Managed by tpl-generic: change it there.
 // Lint the tasks and config keys of mise.
 
