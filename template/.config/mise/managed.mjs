@@ -11,7 +11,7 @@ export const MANAGED = {
   ".config/mise/check-skills.mjs": "7a0e1971b95ef799a252c584572d68b55dfa10d19868bdb6b348cec0bebc5eb9",
   ".config/mise/claude-excludes.mjs": "3b8b8533e7e1a7e1668a9add3f0697347b90e36e0ca39791b71cad182ea7c10a",
   ".config/mise/conf.d/adrs.toml": "822e4fc50e24f06cf299828ae3bdc2e8678effeff50334a218d3438076b17ac8",
-  ".config/mise/conf.d/generic.toml": "93c86fb5007942fb9b1cde14cf1a7b9eca4ba416eda22f724ea1e218cb513e01",
+  ".config/mise/conf.d/generic.toml": "45fc036322cd69ad28eaedc2cf7a03f0c87125af1f31c0b4ac0ab18751f41a4f",
   ".config/mise/conf.d/meta.toml": "ff64d1a3833f24970f8871e1610f58147a0239b073b01cdc816a7c59d9749205",
   ".config/mise/diff-managed.mjs": "d79cf368793618b26b527b767cf5d3ffffc9cb3e848bb7609979fe3c241f7840",
   ".config/mise/managed.mjs": null,

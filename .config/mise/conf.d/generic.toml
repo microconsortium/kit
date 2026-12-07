@@ -4,7 +4,7 @@
 
 # After a change here, run `mise lock` and commit the lock files.
 
-min_version = "2026.12.4"  # older mise refuses this file
+min_version = "2026.12.5"  # older mise refuses this file
 
 # Exact versions; the prefix names the mise backend that installs the tool.
 [tools]
@@ -13,15 +13,15 @@ min_version = "2026.12.4"  # older mise refuses this file
 
 "aqua:rvben/rumdl" = "0.3.11"             # Markdown lint
 "aqua:tombi-toml/tombi" = "1.11.4"        # TOML lint and formatting
-"aqua:oxc-project/oxc/oxlint" = "1.96.0"  # JavaScript and TypeScript lint
+"aqua:oxc-project/oxc/oxlint" = "1.97.0"  # JavaScript and TypeScript lint
 
-"aqua:oxc-project/oxc/oxfmt" = "0.81.0"  # JSON, JS and TS formatting
+"aqua:oxc-project/oxc/oxfmt" = "0.82.0"  # JSON, JS and TS formatting
 "aqua:google/yamlfmt" = "0.21.0"         # YAML formatter
 "aqua:mvdan/sh" = "3.15.0"               # shell script formatter
 "aqua:koalaman/shellcheck" = "0.12.0"    # shell script lint
 
 "aqua:crate-ci/typos" = "1.53.0"      # spelling check
-"aqua:vale-cli/vale" = "3.29.0"       # prose and comment lint
+"aqua:vale-cli/vale" = "3.30.0"       # prose and comment lint
 "aqua:lycheeverse/lychee" = "0.24.2"  # web link check
 
 "core:bun" = "1.4.5"  # JavaScript runtime: runs commitlint
@@ -29,7 +29,7 @@ min_version = "2026.12.4"  # older mise refuses this file
 # Agent file lint. No build for Intel macOS: there lint:agnix only says that it
 # skips. From 0.62.1 on, every release must carry GitHub attestations.
 [tools."github:agent-sh/agnix"]
-version = "0.63.0"
+version = "0.65.1"
 os = ["linux", "macos/arm64"]
 attestations_since = "0.62.1"
 
