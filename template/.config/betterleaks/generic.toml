@@ -1,0 +1,8 @@
+# Managed by tpl-generic: change it there. Base secret rules of betterleaks.
+# Project allowlists and custom rules go to .betterleaks.toml.
+
+title = "tpl-generic betterleaks config"
+betterleaksMinVersion = "v1.10.1"
+
+[extend]
+useDefault = true

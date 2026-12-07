@@ -29,6 +29,7 @@ _exclude:
   - "{% if meta is not defined or not meta %}/.config/mise/conf.d/meta.toml{% endif %}"
   - "{% if meta is not defined or not meta %}/.config/mise/claude-excludes.mjs{% endif %}"
   # Seed and migrated paths: owned by the project.
+  - "{% if _copier_operation == 'update' %}/.betterleaks.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/.codex/config.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/.commitlintrc.mjs{% endif %}"
   - "{% if _copier_operation == 'update' %}/.lefthook.yml{% endif %}"

@@ -69,6 +69,12 @@ pre-commit:
     # takes a fraction of a second.
     - name: agnix
       run: mise run --no-deps lint:agnix
+    # Secret scanning of staged edits before they enter git history.
+    - name: betterleaks
+      run: >-
+        mise x --no-deps -- betterleaks git --staged --no-banner --redact
+        --confidence low --max-archive-depth 8 --max-decode-depth 5
+        --config .betterleaks.toml .
     # Spelling of the staged files: fix and stage, then fail on what is left.
     # Two jobs: lefthook stages fixes only after a job that passes.
     - name: typos
