@@ -16,15 +16,12 @@ file.
 ## Decision
 
 Where a tool supports `conf.d` or `extends`, the template stores its `managed`
-base in `.config/<tool>/generic.*`. The project owns the root config file as a
-`seed` that inherits from it: `.mise.toml` over `.config/mise/conf.d/generic.toml`,
-`.lefthook.yml` over `.config/lefthook/generic.yml`, `.commitlintrc.mjs` over
-`.config/commitlint/generic.mjs`, `.yamllint.yml` over
-`.config/yamllint/generic.yml`, and `biome.json` over
-`.config/biome/generic.json`. Vale uses separate `Base` (`managed`) and
-`Project` (`seed`) vocabularies. Formats without includes use markers in a
-`composite` file: `## Project` in `AGENTS.md` and `CONTRIBUTING.md`, and
-`# Project` / `# Managed by tpl-generic` in `CODEOWNERS`.
+base in `.config/<tool>/generic.*`, and the project owns the root config file
+as a `seed` that inherits from it. Where a tool splits rules across directories,
+the template owns a `Base` (`managed`) folder and the project owns a `Project`
+(`seed`) folder. Formats without includes use markers in a `composite` file:
+`## Project` in `AGENTS.md` and `CONTRIBUTING.md`, and `# Project` /
+`# Managed by tpl-generic` in `CODEOWNERS`.
 
 ## Consequences
 

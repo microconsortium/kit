@@ -38,11 +38,11 @@ pre-commit:
     - name: rumdl
       glob: ["*.md", "*.rumdl.toml"]
       run: mise run --no-deps lint:rumdl
-    # The rules of .yamlfmt.yml and .yamllint.yml: lint:yamllint runs
+    # The rules of .yamlfmt.yml and .ryl.toml: lint:ryl runs
     # lint:yamlfmt first.
-    - name: yamllint
-      glob: ["*.yml", "*.yaml"]
-      run: mise run --no-deps lint:yamllint
+    - name: ryl
+      glob: ["*.yml", "*.yaml", .ryl.toml]
+      run: mise run --no-deps lint:ryl
     # The rules of tombi.toml.
     - name: tombi
       glob: ["*.toml", tombi.toml]

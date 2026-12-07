@@ -22,7 +22,7 @@
 /.config/mise/tasks/lint/skills.mjs @microconsortium/templates
 /.config/mise/tasks/lint/template.mjs @microconsortium/templates
 /.config/oxlint/generic.json @microconsortium/templates
-/.config/yamllint/generic.yml @microconsortium/templates
+/.ryl.toml @microconsortium/templates
 /.editorconfig @microconsortium/templates
 /.gitattributes @microconsortium/templates
 /.miserc.toml @microconsortium/templates

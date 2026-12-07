@@ -137,10 +137,10 @@ of a task.
 
 - **Markdown**: rumdl, by the rules in `.rumdl.toml`. A single exception goes
   in a comment on the line before it: `<!-- rumdl-disable-next-line MD013 -->`.
-- **YAML**: yamlfmt formats and yamllint checks, by the rules in
-  `.yamlfmt.yml` and `.yamllint.yml`. What yamllint finds after `fmt` you fix
-  by hand. A single exception goes in a comment at the end of the line, rules
-  separated by spaces: `# yamllint disable-line rule:line-length`.
+- **YAML**: yamlfmt formats and ryl checks, by the rules in `.yamlfmt.yml`
+  and `.ryl.toml`. What ryl finds after `fmt` you fix by hand. A single
+  exception goes in a comment at the end of the line, rules separated by
+  spaces: `# ryl disable-line rule:line-length`.
 - **TOML**: tombi, by the rules in `tombi.toml` and the JSON schema of each
   file: its `#:schema` line or the SchemaStore catalog. tombi caches the
   schemas for a day; offline it uses them at any age, and a schema it never
@@ -257,8 +257,8 @@ tracked or staged `.rej` files and conflict markers.
 `AGENTS.md` and this file end with a part of the project, under the comment of
 the `Project` heading. `CODEOWNERS` has the same rule between `# Project` and `# Managed by tpl-generic`.
 Project mise settings go to `.mise.toml`, lefthook jobs to `.lefthook.yml`,
-commitlint rules to `.commitlintrc.mjs`, yamllint rules to `.yamllint.yml`, and
-Vale words to the Project vocabulary. `README.md`, `DEVELOPMENT.md`,
+commitlint rules to `.commitlintrc.mjs`, and Vale words to the Project
+vocabulary. `README.md`, `DEVELOPMENT.md`,
 `docs/adr/**` and those project configs are seeds: updates leave them unchanged
 and do not restore them after deletion. Use `copier recopy --overwrite` to
 create a seed again.
@@ -397,7 +397,7 @@ lines starting with `<<<<<<<` or `>>>>>>>` in both the worktree and index.
 ### Template setup
 
 [mise](https://mise.jdx.dev) pins Python, uv, Bun, lefthook, glab, git-cliff,
-rumdl, yamlfmt, typos, Vale, lychee, agnix and Copier. Copier and yamllint
+rumdl, yamlfmt, typos, Vale, lychee, agnix and Copier. Copier and ryl
 also come from `uv.lock`; the pypi backend of mise locks Copier and its Python
 dependencies through uv. commitlint comes from `bun.lock`, and it runs on Bun:
 `bun --bun node_modules/.bin/commitlint`, without Node. Its config is `.mjs`,
@@ -415,7 +415,7 @@ hooks. The packages and the Vale packages come from the `[deps]` providers
 again when their sources change. Installs never change the lock files: after
 a version bump in `.config/mise/conf.d/generic.toml` or `.mise.toml`, run
 `mise lock`.
-`uv run` installs Copier and yamllint on first use, and lefthook updates the
+`uv run` installs Copier and ryl on first use, and lefthook updates the
 hooks itself when `.lefthook.yml` changes.
 
 A trial project from the working tree, without a release. `--vcs-ref HEAD`
@@ -432,8 +432,8 @@ uv run --locked copier copy --trust --vcs-ref HEAD --defaults . /tmp/my-project
 and in the projects:
 
 - `lint:<tool>` checks with the tool, `fmt:<tool>` fixes what the tool can fix
-  by itself. `<tool>` is the name of its command, such as `rumdl` or
-  `yamllint`, and the task reads the config of that tool.
+  by itself. `<tool>` is the name of its command, such as `rumdl` or `ryl`,
+  and the task reads the config of that tool.
 - Every `fmt:<tool>` has a `lint:<tool>` that fails on what it would change.
 - The description says what the task checks, as `<Lint|Fix> <what> with
   <tool>`, so `mise tasks` shows it to someone who does not know the tool.
@@ -492,14 +492,14 @@ checksums and the attestations of the release, and runs no code-block tools.
 ### YAML
 
 [yamlfmt](https://github.com/google/yamlfmt) 0.21.0 formats and
-[yamllint](https://yamllint.readthedocs.io) 1.38.0 checks the YAML here and in
+[ryl](https://github.com/owenlamont/ryl) 0.30.0 checks the YAML here and in
 the projects, with one set of rules: `template/.yamlfmt.yml` and
-`template/.config/yamllint/generic.yml`. Neither tool takes the config of a parent directory,
+`template/.ryl.toml`. Neither tool takes the config of a parent directory,
 so the root has its own managed copies, like every other project.
 
 ```bash
-mise run lint:yamllint  # what the pre-commit hook runs, after lint:yamlfmt
-mise run fmt:yamlfmt    # fixes the layout; the rest of yamllint is by hand
+mise run lint:ryl       # what the pre-commit hook runs, after lint:yamlfmt
+mise run fmt:yamlfmt    # fixes the layout; the rest of ryl is by hand
 ```
 
 The tasks take the tracked files only. Answers files and lock files are
@@ -513,14 +513,14 @@ in doublestar mode. `trim_trailing_whitespace` and `strip_directives` stay off:
 they change data. Recheck both properties before changing an option or bumping
 yamlfmt.
 
-yamllint runs `--strict`, with every opt-in rule on and set to match
-yamlfmt, except `key-ordering` (Copier asks the questions in file order) and
-`document-end` (yamlfmt removes `...`).
+ryl runs `--strict`, with the rules set to match yamlfmt, except `key-ordering`
+(Copier asks the questions in file order) and `document-end` (yamlfmt removes
+`...`).
 yamlfmt ignores unknown keys silently: check a change with
-`mise x -- yamlfmt -print_conf`. A single yamllint exception goes at the end of
-the line: `# yamllint disable-line rule:line-length` (rules separated by spaces,
+`mise x -- yamlfmt -print_conf`. A single ryl exception goes at the end of
+the line: `# ryl disable-line rule:line-length` (rules separated by spaces,
 not commas). yamlfmt comes from `mise.lock` (checksum and signature checked by
-aqua), yamllint from `uv.lock` here and from `uvx` in the projects; both
+aqua), ryl from `uv.lock` here and from `uvx` in the projects; both
 versions are also in the project docs, which `test_tool_versions_pinned`
 checks. A bump of either is a merge request of its own, with `mise run fmt` in
 it.

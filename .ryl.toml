@@ -1,0 +1,84 @@
+# Managed by tpl-generic: change it there. YAML rules of ryl: the default
+# ones, with the changes below; the layout rules match yamlfmt.
+exclude = [
+  ".git/",
+  "node_modules/",
+  ".venv/",
+  ".mise/",
+  ".copier-answers*.yml",
+  "pnpm-lock.yaml",
+]
+
+[files]
+yaml = [
+  "*.yaml",
+  "*.yml",
+  ".yamllint",
+]
+
+[lint.rules]
+colons = "enable"
+commas = "enable"
+document-end = "disable"
+empty-values = "enable"
+hyphens = "enable"
+key-ordering = "disable"
+new-line-at-end-of-file = "enable"
+new-lines = "enable"
+octal-values = "enable"
+trailing-spaces = "enable"
+
+[lint.rules.anchors]
+forbid-duplicated-anchors = true
+forbid-unused-anchors = true
+
+[lint.rules.braces]
+max-spaces-inside-empty = 0
+min-spaces-inside-empty = 0
+
+[lint.rules.brackets]
+max-spaces-inside-empty = 0
+min-spaces-inside-empty = 0
+
+[lint.rules.comments]
+level = "warning"
+
+[lint.rules.comments-indentation]
+level = "warning"
+
+[lint.rules.document-start]
+level = "warning"
+present = true
+
+[lint.rules.empty-lines]
+max = 1
+
+[lint.rules.float-values]
+forbid-inf = true
+forbid-nan = true
+forbid-scientific-notation = true
+require-numeral-before-decimal = true
+
+[lint.rules.indentation]
+indent-sequences = true
+spaces = 2
+
+[lint.rules.key-duplicates]
+forbid-duplicated-merge-keys = true
+
+[lint.rules.line-length]
+allow-non-breakable-inline-mappings = true
+max = 120
+
+[lint.rules.quoted-strings]
+allow-quoted-quotes = true
+quote-type = "double"
+required = "only-when-needed"
+
+[lint.rules.truthy]
+allowed-values = [
+  "true",
+  "false",
+]
+check-keys = true
+level = "warning"

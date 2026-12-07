@@ -1,3 +1,0 @@
----
-# YAML rules of this project; extends .config/yamllint/generic.yml.
-extends: .config/yamllint/generic.yml

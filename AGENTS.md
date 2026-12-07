@@ -96,7 +96,7 @@ and `{% %}` and lose the suffix; other files are copied as they are. Foreign
 ### Tools
 
 Python, glab and git-cliff are project additions in `.mise.toml`; Copier
-9.19.1 and yamllint also come from `uv.lock`, commitlint from `bun.lock`. After
+9.19.1 and ryl also come from `uv.lock`, commitlint from `bun.lock`. After
 a change to either mise config, run `mise lock` and commit its locks.
 
 `lint` does not see what only a project gets: files ending in `.jinja`. A trial

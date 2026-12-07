@@ -13,6 +13,7 @@ oxfmt
 oxlint
 Renovate
 rumdl
+ryl
 shfmt
 tombi
 tpl
