@@ -9,7 +9,7 @@ min_version = "2026.12.4"  # older mise refuses this file
 # Exact versions; the prefix names the mise backend that installs the tool.
 [tools]
 "aqua:astral-sh/uv" = "0.13.13"         # runs Python tools: Copier, yamllint
-"aqua:evilmartians/lefthook" = "2.3.1"  # git hooks of .lefthook.yml
+"aqua:evilmartians/lefthook" = "2.3.2"  # git hooks of .lefthook.yml
 
 "aqua:rvben/rumdl" = "0.3.11"             # Markdown lint
 "aqua:tombi-toml/tombi" = "1.11.4"        # TOML lint and formatting

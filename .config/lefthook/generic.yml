@@ -1,7 +1,7 @@
 ---
 # Managed by tpl-generic: change it there. Base git hooks of lefthook.
 # Project jobs go to .lefthook.yml, local overrides to .lefthook-local.yml.
-min_version: 2.3.1
+min_version: 2.3.2
 # A hook fails instead of passing silently when lefthook is missing.
 assert_lefthook_installed: true
 
