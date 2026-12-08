@@ -11,7 +11,7 @@ min_version = "2026.12.5"  # older mise refuses this file
 "aqua:astral-sh/uv" = "0.13.13"         # runs Python tools: Copier, ryl
 "aqua:evilmartians/lefthook" = "2.3.2"  # git hooks of .lefthook.yml
 
-"aqua:rvben/rumdl" = "0.3.11"             # Markdown lint
+"aqua:rvben/rumdl" = "0.4.0"              # Markdown lint
 "aqua:tombi-toml/tombi" = "1.11.4"        # TOML lint and formatting
 "aqua:oxc-project/oxc/oxlint" = "1.97.0"  # JavaScript and TypeScript lint
 
@@ -178,12 +178,12 @@ run = [
 [tasks."lint:rumdl"]
 description = "Lint Markdown with rumdl"
 extends = "cached"
-vars = { files = "'*.md'", cmd = "rumdl check --deny-config-warnings", sources = "{**/*.md,.rumdl.toml}" }
+vars = { files = "'*.md'", cmd = "rumdl check --deny-config-warnings --no-cache --fail-on any --output-format full", sources = "{**/*.md,.rumdl.toml}" }
 
 [tasks."fmt:rumdl"]
 description = "Fix Markdown with rumdl"
 extends = "tracked"
-vars = { files = "'*.md'", cmd = "rumdl fmt" }
+vars = { files = "'*.md'", cmd = "rumdl fmt --deny-config-warnings --preflight --no-cache" }
 
 [tasks."lint:yamlfmt"]
 description = "Lint the YAML layout with yamlfmt"

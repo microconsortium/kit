@@ -14,13 +14,35 @@ style = "atx"
 [MD004]
 style = "dash"
 
-# Line length: `rumdl fmt` rewraps long paragraphs; code blocks count too.
+# Trailing spaces: flag even runs that render no line break.
+[MD009]
+strict = true
+
+# No tabs, including inside code blocks.
+[MD010]
+code-blocks = true
+
+# Line length: rewrap paragraphs; stern flags wrappable text with URLs.
 [MD013]
 reflow = true
+stern = true
+front-matter = true
+
+# Duplicate headings: check the whole document, not only siblings.
+[MD024]
+siblings-only = false
+
+# Blockquotes: check list items after `>` for extra spaces too.
+[MD027]
+list-items = true
 
 # Ordered lists count up: 1. 2. 3.
 [MD029]
 style = "ordered"
+
+# Lists: require a blank line or indentation instead of lazy continuation.
+[MD032]
+allow-lazy-continuation = false
 
 # Inline HTML: only collapsible sections.
 [MD033]
@@ -30,14 +52,16 @@ allowed-elements = ["details", "summary"]
 [MD035]
 style = "---"
 
-# Code blocks name their language; an unknown name warns.
+# Code blocks name their language consistently; an unknown name fails.
 [MD040]
-unknown-language-action = "warn"
+style = "consistent"
+unknown-language-action = "error"
 
-# Proper names with the right case. Only names that never appear in slugs:
-# a heading may be a slug.
+# Proper names with the right case on whole tokens. Only names that never
+# appear in slugs: a heading may be a slug.
 [MD044]
 names = ["Copier", "JavaScript", "TypeScript", "Markdown"]
+whole-words = true
 
 # Code blocks: fenced, not indented.
 [MD046]
@@ -55,17 +79,28 @@ style = "asterisk"
 [MD050]
 style = "asterisk"
 
-# Links to headings: the anchor matches the case too.
+# Links to headings: match case and check front matter and HTML comments.
 [MD051]
 ignore-case = false
+check-frontmatter = true
+html-comments = true
+
+# Reference links: check `[text]` shortcut syntax too.
+[MD052]
+shortcut-syntax = true
 
 # Table rows start and end with `|`.
 [MD055]
 style = "leading_and_trailing"
 
-# Relative links lead to existing files; a link from the root, `/path`, warns.
+# Relative links lead to existing files; warn on `/path`, reject redundant
+# `..` and self-links, and check front matter and HTML comments.
 [MD057]
 absolute-links = "warn"
+compact-paths = true
+self-referential-links = true
+check-frontmatter = true
+html-comments = true
 
 # Tables: one space around a cell, no padding to align columns.
 [MD060]
@@ -80,6 +115,38 @@ terms = ["TODO", "FIXME", "XXX"]
 style = "sentence-case"
 min-level = 2
 
+# MkDocs nav: warn on absolute links and omitted docs files.
+[MD074]
+absolute-links = "warn"
+omitted-files = "warn"
+
+# List item spacing: keep each list consistent.
+[MD076]
+style = "consistent"
+
+# List continuation lines: align with the item content.
+[MD077]
+style = "aligned"
+
 # A heading may have only subsections, without text of its own.
 [MD082]
 allow-parent-headings = true
+
+# Mojibake: check code blocks too.
+[MD083]
+ignore-code-blocks = false
+
+# Invisible Unicode characters: report anywhere in the document.
+[MD084]
+strict = true
+
+# Replace smart quotes, non-ASCII dashes and spaces with ASCII equivalents.
+[MD088]
+normalize-quotes = true
+normalize-dashes = true
+normalize-spaces = true
+check-frontmatter = true
+
+# Prefer literal Unicode characters over named and numeric HTML references.
+[MD099]
+numeric = true

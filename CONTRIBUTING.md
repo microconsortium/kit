@@ -460,7 +460,7 @@ and in the projects:
 
 ### Markdown
 
-[rumdl](https://rumdl.dev) 0.3.11 lints the Markdown here and in the projects,
+[rumdl](https://rumdl.dev) 0.4.0 lints the Markdown here and in the projects,
 with one set of rules:
 
 | Config | Applies to | Content |
@@ -660,7 +660,7 @@ reads it ([Versioning](#versioning)).
 - **Title**: the commit header, see [Commit messages](#commit-messages). Mark
   unfinished work with the Draft status, not in the title.
 - **Description**: the commit body, plain text without headings or checklists:
-  1–3 lines on why, `Closes #N` for an issue. With `!` in the title, end it with
+  1-3 lines on why, `Closes #N` for an issue. With `!` in the title, end it with
   `BREAKING CHANGE: <what projects do after copier update>`.
 - **Check**: the `commit-msg` hook lints the commits; nothing lints the title
   and the description, so write them by the same rules; only a type outside
@@ -678,7 +678,7 @@ reads it ([Versioning](#versioning)).
 [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html), tags `vX.Y.Z`, set only by
 the `release` job from the squash commit.
 
-- **Public API**: what the projects rely on — question names, types, choices
+- **Public API**: what the projects rely on - question names, types, choices
   and defaults; the answers file; `_subdirectory`, `_templates_suffix`; the
   paths of project files and their classes in `.template-manifest.toml`;
   `_min_copier_version`.
@@ -776,7 +776,7 @@ type(optional scope): description
 - **Breaking changes**: `!` before the colon and a `BREAKING CHANGE:` footer
 - **Body**: optional in local commits, required in a merge request (its
   description)
-- **Attribution**: no `Co-Authored-By` trailers and no Claude attribution —
+- **Attribution**: no `Co-Authored-By` trailers and no Claude attribution -
   agent session links, `Generated with Claude Code` lines
 
 #### Examples
