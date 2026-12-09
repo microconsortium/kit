@@ -1,8 +1,10 @@
 # Managed by tpl-generic: change it there.
 # Local secrets; .env.example is the committed sample.
+# SOPS-encrypted files use .env.sops.* (for example .env.sops.yaml).
 .env
 .env.*
 !.env.example
+!.env.sops.*
 # Packages of `bun install`.
 node_modules/
 # Local overrides of lefthook, and of mise in every config file name, such as

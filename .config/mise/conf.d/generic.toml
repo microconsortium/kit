@@ -6,6 +6,37 @@
 
 min_version = "2026.12.5"  # older mise refuses this file
 
+# Mask sensitive values in task output and `mise set`.
+redactions = [
+  "*_TOKEN",
+  "*_SECRET",
+  "*_SECRET_*",
+  "*_PASSWORD",
+  "*_PASS",
+  "*_PASSPHRASE",
+  "PGPASSWORD",
+  "*_API_KEY",
+  "*_SECRET_KEY",
+  "*_PRIVATE_KEY",
+  "*_ACCESS_KEY",
+  "*_SIGNING_KEY",
+  "*_ENCRYPTION_KEY",
+  "*_MASTER_KEY",
+  "*_DEPLOY_KEY",
+  "*_AUTH_KEY",
+  "SECRET_KEY_BASE",
+  "*_CREDENTIAL*",
+  "*_DSN",
+  "*_CONNECTION_STRING",
+  "DATABASE_URL",
+  "REDIS_URL",
+  "MONGO_URI",
+  "MONGODB_URI",
+  "AMQP_URL",
+  "RABBITMQ_URL",
+  "SMTP_URL",
+]
+
 # Exact versions; the prefix names the mise backend that installs the tool.
 [tools]
 "aqua:astral-sh/uv" = "0.13.13"         # runs Python tools: Copier, ryl

@@ -2,6 +2,9 @@
   "env": {
     "MISE_TASK_OUTPUT": "summary"
   },
+  "permissions": {
+    "deny": ["Read(.env)", "Read(.env.*)", "Read(*.local.toml)"]
+  },
   "hooks": {
     "SessionStart": [
       {

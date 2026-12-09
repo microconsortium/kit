@@ -51,6 +51,13 @@ GitHub. mise links the skills into `.agents/skills` and `.claude/skills`, which
 Claude Code reads. Git ignores these links; in a linked worktree it may show
 them as untracked: never commit them.
 
+## Secrets
+
+Read `.env.example` for variable names instead of `.env`, `.env.*`, or
+`*.local.toml`. Keep secret values out of `[env]` when an AI agent should not
+see them. Declare `[secrets.fnox]` and grant keys per task with
+`secrets = [...]` so `mise` masks them in task output.
+
 ## Rules
 
 Change requests, commit messages and the lint rules: `CONTRIBUTING.md`. How
