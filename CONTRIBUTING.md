@@ -53,6 +53,12 @@ again.
 `mise doctor project` checks the setup: the tools, the packages, the Vale
 styles and the git hooks. A check that fails names the command that fixes it.
 
+To put the installed tools on `PATH`, follow
+[Activate mise in your shell](https://mise.jdx.dev/shell-setup.html) and check
+with `mise doctor`. Without activation, run tools via `mise run` or
+`mise x --`. `mise completion <shell> --install` adds tab completion for
+commands, flags, tools and tasks.
+
 Your own settings of mise go to `mise.local.toml`. git ignores every local
 config of mise, `*.local.toml`, such as `.config/mise/config.local.toml`.
 

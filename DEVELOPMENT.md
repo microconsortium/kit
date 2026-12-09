@@ -19,6 +19,9 @@ enable `mise` tools in their non-interactive shells on your machine:
   fi
   ```
 
+  If `mise` is not on `PATH` there (for example, at `~/.local/bin/mise`), write
+  its full path in place of `mise`.
+
 - **Login shells (such as Codex):** add `"$HOME/.local/share/mise/shims"` to
   `PATH` in `~/.zprofile` or `~/.bash_profile`. Shims pass `[env]` only to
   launched tools (not the shell itself) and fail outside trusted project
