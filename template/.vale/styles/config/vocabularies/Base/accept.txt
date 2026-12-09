@@ -16,7 +16,6 @@ rumdl
 ryl
 shfmt
 tombi
-tpl
 uv
 Vale
 yamlfmt

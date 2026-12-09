@@ -1,5 +1,5 @@
 ---
-# Managed by tpl-generic: change it there.
+# Managed by Kit: change it there.
 extends: existence
 message: "Link the TODO to an issue: 'TODO(#123):', 'TODO(group/project#123):' or 'TODO(KEY-123):'."
 level: error

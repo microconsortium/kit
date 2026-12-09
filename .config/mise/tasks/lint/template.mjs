@@ -2,7 +2,7 @@
 //MISE description="Lint managed files with Copier"
 //MISE timeout="5m"
 
-// Managed by tpl-generic: change it there. Check managed files with Copier.
+// Managed by Kit: change it there. Check managed files with Copier.
 
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -11,7 +11,7 @@ import { join } from "node:path";
 const project = process.cwd();
 const { MANAGED } = await import(join(project, ".config/mise/managed.mjs"));
 const answersPath = join(project, ".copier-answers.yml");
-const temporary = await mkdtemp(join(tmpdir(), "tpl-generic-"));
+const temporary = await mkdtemp(join(tmpdir(), "kit-"));
 
 try {
   const answers = Bun.YAML.parse(await Bun.file(answersPath).text());
@@ -75,7 +75,7 @@ try {
   }
 
   if (different) {
-    console.error("lint:template: managed files differ; change them in tpl-generic or update this project");
+    console.error("lint:template: managed files differ; change them in Kit or update this project");
     process.exitCode = 1;
   }
 } catch (error) {

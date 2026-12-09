@@ -1,5 +1,5 @@
 ---
-# Managed by tpl-generic: change it there.
+# Managed by Kit: change it there.
 extends: metric
 message: "Document of %s words: keep it to 5000 or split it."
 level: error

@@ -1,4 +1,4 @@
-// Commit message rules of this project; extends .config/commitlint/generic.mjs.
+// Commit message rules of this project; extends .config/commitlint/kit.mjs.
 export default {
-  extends: ["./.config/commitlint/generic.mjs"],
+  extends: ["./.config/commitlint/kit.mjs"],
 };

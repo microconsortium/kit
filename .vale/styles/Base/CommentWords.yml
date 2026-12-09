@@ -1,5 +1,5 @@
 ---
-# Managed by tpl-generic: change it there.
+# Managed by Kit: change it there.
 # The limit is the answer comment_words of Copier.
 extends: occurrence
 message: "Comment paragraph of %d words: keep it to 30 or split it."

@@ -1,5 +1,5 @@
 ---
-# tpl-generic: the questions and settings of every project. Every question
+# Kit: the questions and settings of every project. Every question
 # needs a default, so projects update with --defaults.
 
 # Copier settings.
@@ -46,48 +46,6 @@ _exclude:
   - "{% if _copier_operation == 'update' %}/.typos.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/.gitignore{% endif %}"
 
-# Migrations save project lines before the merge and restore them after.
-_migrations:
-  - version: v0.7.0
-    when: "{{ _stage in ['before', 'after'] }}"
-    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/split_vale_vocab.py"
-  - version: v0.7.0
-    when: "{{ _stage in ['before', 'after'] }}"
-    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/split_codeowners.py"
-  - version: v0.7.0
-    when: "{{ _stage in ['before', 'after'] }}"
-    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/split_project_parts.py"
-  - version: v0.7.0
-    when: "{{ _stage == 'before' }}"
-    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/keep_legacy_typos.py"
-  - version: v0.8.0
-    when: "{{ _stage == 'before' }}"
-    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/move_mise_base.py"
-  - version: v0.9.0
-    when: "{{ _stage == 'before' }}"
-    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/move_tool_bases.py"
-  - version: v0.10.0
-    when: "{{ _stage == 'before' }}"
-    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/remove_manifest.py"
-  - version: v0.10.9
-    when: "{{ _stage == 'after' }}"
-    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/ignore_skill_state.py"
-  - version: v0.11.0
-    when: "{{ _stage == 'after' }}"
-    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/track_vale_rules.py"
-  - version: v0.12.8
-    when: "{{ _stage == 'after' }}"
-    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/ignore_local_configs.py"
-  - version: v0.12.10
-    when: "{{ _stage == 'after' }}"
-    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/ignore_claude_skills.py"
-  - version: v0.13.0
-    when: "{{ _stage == 'before' }}"
-    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/keep_comment_limits.py"
-  - version: v0.13.3
-    when: "{{ _stage == 'after' }}"
-    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/declare_own_skills.py"
-
 # A new project gets its own git repository: the hooks and the lint need one.
 # Not inside another repository. Tasks need --trust; lint:template skips them.
 _tasks:
@@ -131,8 +89,7 @@ meta:
     and runs their tasks from here
   default: false  # --defaults makes no existing project a meta-repository
 
-# Comment limits of Vale. A project from before v0.13.0 keeps its old limits:
-# a migration writes them to its answers.
+# Comment limits of Vale.
 comment_width:
   type: int
   help: Most characters in a comment line

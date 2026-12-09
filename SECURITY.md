@@ -1,4 +1,4 @@
-<!-- Managed by tpl-generic: change it there. -->
+<!-- Managed by Kit: change it there. -->
 
 # Security policy
 

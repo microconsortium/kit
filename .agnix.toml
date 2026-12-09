@@ -1,4 +1,4 @@
-# Managed by tpl-generic: change it there.
+# Managed by Kit: change it there.
 # Rules of agnix for the agent files. It runs with --strict: warnings fail.
 tools = ["claude-code", "codex", "opencode", "antigravity"]  # the other agents are off
 severity = "Info"                                            # show all; Info does not fail

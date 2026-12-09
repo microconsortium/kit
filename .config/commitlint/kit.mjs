@@ -1,4 +1,4 @@
-// Managed by tpl-generic: change it there.
+// Managed by Kit: change it there.
 // Commit message rules of CONTRIBUTING.md. A rule is [level, when, value].
 // Level 2 fails the commit, 0 turns the rule off.
 

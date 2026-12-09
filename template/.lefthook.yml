@@ -1,5 +1,5 @@
 ---
 # Git hooks of this project; lefthook merges them over
-# .config/lefthook/generic.yml. Local overrides go to .lefthook-local.yml.
+# .config/lefthook/kit.yml. Local overrides go to .lefthook-local.yml.
 extends:
-  - .config/lefthook/generic.yml
+  - .config/lefthook/kit.yml

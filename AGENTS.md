@@ -2,7 +2,7 @@
 
 ## Setup and checks
 
-`mise` pins the base tools in `.config/mise/conf.d/generic.toml`; a project
+`mise` pins the base tools in `.config/mise/conf.d/kit.toml`; a project
 configures its own in `.mise.toml`. First-time setup is `mise install`: it
 installs the tools, the packages of `package.json` and the git hooks;
 `mise doctor project` checks them and names the command for what is amiss. In
@@ -85,7 +85,7 @@ When to propose an ADR and how to write one:
 
 ### Layout
 
-This repository is tpl-generic, a Copier template that generates projects and
+This repository is Kit, a Copier template that generates projects and
 a project of itself. [README.md](README.md) has the commands.
 
 | Path | Becomes |

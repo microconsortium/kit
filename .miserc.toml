@@ -1,4 +1,4 @@
-# Managed by tpl-generic: change it there.
+# Managed by Kit: change it there.
 # Early settings of mise. mise renders the tags in the comments.
 
 # A worktree in .claude/worktrees/ loads only its own config: `mise install`

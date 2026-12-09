@@ -31,7 +31,7 @@
   },
   "overrides": [
     {
-      "files": ["**/.commitlintrc.mjs", "**/commitlint/generic.mjs"],
+      "files": ["**/.commitlintrc.mjs", "**/commitlint/kit.mjs"],
       "rules": {
         "eslint/no-magic-numbers": "off",
         "import/no-anonymous-default-export": "off",

@@ -1,4 +1,4 @@
-# Contributing to tpl-generic
+# Contributing to Kit
 
 ## Change requests
 
@@ -24,13 +24,13 @@ type(optional scope): description
 - **Attribution**: no `Co-Authored-By` trailers and no Claude attribution
 
 The `commit-msg` hook checks these rules with commitlint, by
-`.config/commitlint/generic.mjs` and `.commitlintrc.mjs`, the spelling with
+`.config/commitlint/kit.mjs` and `.commitlintrc.mjs`, the spelling with
 typos and the style with Vale.
 
 ## Setup
 
 [mise](https://mise.jdx.dev) pins the base tools in
-`.config/mise/conf.d/generic.toml`, which comes from the template, and installs
+`.config/mise/conf.d/kit.toml`, which comes from the template, and installs
 them only from `.config/mise/mise.lock`. Project tools and tasks go to
 `.mise.toml`. In a new project, and after a change to either config, `mise lock`
 writes the locks. `mise install` installs the tools, the packages of
@@ -69,19 +69,19 @@ tombi: `mise lsp` formats in the style of `mise fmt`, which differs from tombi
 and reorders keys.
 
 mise installs tools only through the backends in `enable_backends` of
-`generic.toml`. A project that needs another backend, such as `npm`, sets the
+`kit.toml`. A project that needs another backend, such as `npm`, sets the
 whole list in `[settings]` of `.mise.toml`: its list replaces the base one.
 
 mise checks every download against the checksum in the lock. When the release
 of a tool, such as uv or rumdl, has attestations, mise checks them on every
-download too: `locked_verify_provenance` in `generic.toml`. Without it, mise
+download too: `locked_verify_provenance` in `kit.toml`. Without it, mise
 trusts a lock entry that records them, and an edited lock could swap the tool.
 A tool without attestations has only its checksum: in a lock diff, check where
 its URL points.
 
 `mise run` and `mise x` install the packages and the Vale styles again when
-`package.json`, `bun.lock`, `.vale.ini` or `generic.toml` change: the `[deps]`
-providers `packages` and `vale` of `generic.toml`, which `mise deps --list`
+`package.json`, `bun.lock`, `.vale.ini` or `kit.toml` change: the `[deps]`
+providers `packages` and `vale` of `kit.toml`, which `mise deps --list`
 shows. They run in CI too; a job that needs neither passes `--no-deps`. A
 failed `vale sync` stops nothing, and the next mise command tries again.
 
@@ -209,7 +209,7 @@ vars = { files = "'*.md' '*.mdx'", sources = "{**/*.md,**/*.mdx,.rumdl.toml}" }
 ```
 
 A lint task of the project that needs no network takes `tags = ["offline"]`;
-one that extends the `cached` template of `generic.toml` has the tag already.
+one that extends the `cached` template of `kit.toml` has the tag already.
 
 ### Prose limits
 
@@ -261,7 +261,7 @@ mise x -- copier update --defaults --trust --conflict rej
 tracked or staged `.rej` files and conflict markers.
 
 `AGENTS.md` and this file end with a part of the project, under the comment of
-the `Project` heading. `CODEOWNERS` has the same rule between `# Project` and `# Managed by tpl-generic`.
+the `Project` heading. `CODEOWNERS` has the same rule between `# Project` and `# Managed by Kit`.
 Project mise settings go to `.mise.toml`, lefthook jobs to `.lefthook.yml`,
 commitlint rules to `.commitlintrc.mjs`, and Vale words to the Project
 vocabulary. `README.md`, `DEVELOPMENT.md`,
@@ -277,7 +277,7 @@ them, and template changes arrive only through migrations.
 
 ### Layout
 
-tpl-generic is a Copier template: it generates projects, and `copier update`
+Kit is a Copier template: it generates projects, and `copier update`
 brings its new releases to them. Every project starts generic, whatever the
 language. The repository has two levels:
 
@@ -322,7 +322,7 @@ classes: only Copier changes it. Why the manifest:
 | `migrated` | the project owns the file after creation; later changes of the template arrive through migrations, not a full render |
 | `seed` | the template creates the file once; an update leaves it to the project |
 
-- Every managed file has the header `Managed by tpl-generic: change it there`
+- Every managed file has the header `Managed by Kit: change it there`
   where its format allows comments. `lint:template` renders the template at
   `_src_path` and `_commit` of the project and diffs every managed path. It
   needs access to that repository, belongs to `lint`, and does not run in the
@@ -344,7 +344,7 @@ classes: only Copier changes it. Why the manifest:
   and a PyPI or npm tool there its dependency locks in `.mise/locks/`, which the
   project commits too. Installs read the locks and never change them
   (`[tool_config] locked = true`); the `pre-commit` hook runs `mise lock --check`.
-- The root is a project of tpl-generic itself, pinned in `.copier-answers.yml`.
+- The root is a project of Kit itself, pinned in `.copier-answers.yml`.
   Its managed files are regular files, not symlinks, and `lint:template` checks
   them against that release. Project additions live in the composite and seed
   files like those of any other project.
@@ -417,9 +417,9 @@ mise install
 `mise install` installs the tools from `.config/mise/mise.lock` and
 `mise.lock`, then the packages of `bun.lock`, the Vale packages and the git
 hooks. The packages and the Vale packages come from the `[deps]` providers
-`packages` and `vale` of `generic.toml`: `mise run` and `mise x` install them
+`packages` and `vale` of `kit.toml`: `mise run` and `mise x` install them
 again when their sources change. Installs never change the lock files: after
-a version bump in `.config/mise/conf.d/generic.toml` or `.mise.toml`, run
+a version bump in `.config/mise/conf.d/kit.toml` or `.mise.toml`, run
 `mise lock`.
 `uv run` installs Copier and ryl on first use, and lefthook updates the
 hooks itself when `.lefthook.yml` changes.
@@ -449,7 +449,7 @@ and in the projects:
   `lint:template` uses Copier to compare managed files with the pinned template,
   needs access to its repository and is not in the `pre-commit` hook. `lint:rej`
   uses git to find unfinished update hunks and runs in `pre-commit`.
-- A task on tracked files extends a task template of `generic.toml`:
+- A task on tracked files extends a task template of `kit.toml`:
   `tracked` runs `vars.cmd` on the tracked files of the `git ls-files`
   patterns in `vars.files`, and `cached` keeps the result for the files of the
   glob `vars.sources`. An offline `lint:<tool>` extends `cached`;
@@ -484,7 +484,7 @@ mise run fmt:rumdl   # fixes what rumdl can fix by itself
 
 Both take the tracked files only. A single exception goes in a comment on the
 line before it: `<!-- rumdl-disable-next-line MD013 -->`. The pin is in
-`.config/mise/conf.d/generic.toml`. Its findings change even in patch releases,
+`.config/mise/conf.d/kit.toml`. Its findings change even in patch releases,
 so a bump is a
 merge request of its own
 with `mise run fmt` in it.
@@ -754,7 +754,7 @@ When `prepare` fails, the merge request cannot be merged. CI runs only these two
 and by hand.
 
 After every release, update the root in a separate merge request titled
-`chore: update the root from tpl-generic vX.Y.Z`:
+`chore: update the root from Kit vX.Y.Z`:
 
 ```bash
 mise x -- copier update --trust --defaults --conflict rej

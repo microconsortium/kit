@@ -1,4 +1,4 @@
-# tpl-generic
+# Kit
 
 Copier template for microconsortium projects. A project README is a seed:
 template updates leave it unchanged.
@@ -18,7 +18,7 @@ from the locks. `--trust` lets Copier run the `git init` task:
 
 ```bash
 uvx copier@9.19.1 copy --trust \
-  https://gitlab.com/microconsortium/templates/tpl-generic.git my-project
+  https://gitlab.com/microconsortium/templates/kit.git my-project
 cd my-project && mise trust && mise install
 ```
 
@@ -74,9 +74,7 @@ mise x -- copier update --defaults --trust --conflict rej --data meta=true
 ```
 
 The `comment_*` limits go to the Vale rules of `.vale/styles/Base/` and to
-the Prose limits of `CONTRIBUTING.md`. A project from before v0.13.0 keeps 100,
-8, 30, 50 and 25: a migration writes them to its answers. Another limit comes
-with an update:
+the Prose limits of `CONTRIBUTING.md`. Another limit comes with an update:
 
 ```bash
 mise x -- copier update --defaults --trust --conflict rej --data comment_width=100
@@ -102,7 +100,7 @@ them after creation, and later template changes arrive through migrations.
 
 ## Lint
 
-`mise` pins the tools in `.config/mise/conf.d/generic.toml` and installs them
+`mise` pins the tools in `.config/mise/conf.d/kit.toml` and installs them
 only from `.config/mise/mise.lock`. `mise install` sets them up with the
 packages of `package.json` and the git hooks; its first run writes `bun.lock`.
 Copier is pinned in both `.config/mise/mise.lock` and `uv.lock`; yamllint comes

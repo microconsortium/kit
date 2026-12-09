@@ -1,5 +1,5 @@
 # Secret scanning rules of this project; extends
-# .config/betterleaks/generic.toml.
+# .config/betterleaks/kit.toml.
 
 [extend]
-path = ".config/betterleaks/generic.toml"
+path = ".config/betterleaks/kit.toml"

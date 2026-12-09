@@ -15,7 +15,7 @@ explicit customization points for real project differences.
 ## Decision
 
 The template owns every managed file as a whole. Where the format allows
-comments, the file carries the header `Managed by tpl-generic: change it
+comments, the file carries the header `Managed by Kit: change it
 there`. Customization uses a question or a project-owned override file, not a
 local edit. `lint:managed` verifies SHA-256 hashes from `.config/mise/managed.mjs`
 offline in `pre-commit`, `lint:template` (`diff-managed.mjs`) diffs against the

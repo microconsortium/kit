@@ -1,4 +1,4 @@
-# Managed by tpl-generic: change it there. YAML rules of ryl: the default
+# Managed by Kit: change it there. YAML rules of ryl: the default
 # ones, with the changes below; the layout rules match yamlfmt.
 exclude = [
   ".git/",

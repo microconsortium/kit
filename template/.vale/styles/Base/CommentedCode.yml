@@ -1,5 +1,5 @@
 ---
-# Managed by tpl-generic: change it there.
+# Managed by Kit: change it there.
 extends: existence
 message: "This looks like commented-out code: delete it, git keeps the history."
 level: warning

@@ -16,16 +16,16 @@ file.
 ## Decision
 
 Where a tool supports `conf.d` or `extends`, the template stores its `managed`
-base in `.config/<tool>/generic.*`, and the project owns the root config file
+base in `.config/<tool>/kit.*`, and the project owns the root config file
 as a `seed` that inherits from it. Where a tool splits rules across directories,
 the template owns a `Base` (`managed`) folder and the project owns a `Project`
 (`seed`) folder. Formats without includes use markers in a `composite` file:
 `## Project` in `AGENTS.md` and `CONTRIBUTING.md`, and `# Project` /
-`# Managed by tpl-generic` in `CODEOWNERS`.
+`# Managed by Kit` in `CODEOWNERS`.
 
 ## Consequences
 
 Projects edit familiar root config files and can override base settings, while
-template updates update `.config/<tool>/generic.*` without overwriting project
+template updates update `.config/<tool>/kit.*` without overwriting project
 extensions. Edits too close to a marker in `composite` files can still
 conflict.

@@ -1,4 +1,4 @@
-# Managed by tpl-generic: change it there.
+# Managed by Kit: change it there.
 # Local secrets; .env.example is the committed sample.
 # SOPS-encrypted files use .env.sops.* (for example .env.sops.yaml).
 .env

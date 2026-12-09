@@ -1,5 +1,5 @@
 ---
-# Managed by tpl-generic: change it there.
+# Managed by Kit: change it there.
 extends: substitution
 message: Use '%s' instead of '%s'.
 level: error

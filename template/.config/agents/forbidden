@@ -1,4 +1,4 @@
-# Managed by tpl-generic: change it there. The agent files that git must not
+# Managed by Kit: change it there. The agent files that git must not
 # track, in the syntax of .gitignore: `lint:agents` fails on any of them. Rules
 # go in AGENTS.md and skills in .agents/skills, the open standards; each agent
 # ranks a file of its own against AGENTS.md its own way, or skips AGENTS.md.

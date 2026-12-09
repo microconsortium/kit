@@ -1,23 +1,23 @@
 # Who approves changes.
 
-# Base patterns of tpl-generic stay above the Project marker.
-# Add patterns of this project between # Project and # Managed by tpl-generic.
+# Base patterns of Kit stay above the Project marker.
+# Add patterns of this project between # Project and # Managed by Kit.
 
 # The last matching pattern wins.
 * {{ owner_team }}
 # Project
 
-# Managed by tpl-generic: requires template maintainer approval.
+# Managed by Kit: requires template maintainer approval.
 /.agnix.toml @microconsortium/templates
 /.claude/hooks/mise-env.sh @microconsortium/templates
 /.claude/settings.json @microconsortium/templates
 /.config/agents/forbidden @microconsortium/templates
-/.config/commitlint/generic.mjs @microconsortium/templates
-/.config/lefthook/generic.yml @microconsortium/templates
+/.config/commitlint/kit.mjs @microconsortium/templates
+/.config/lefthook/kit.yml @microconsortium/templates
 {%- if adr %}
 /.config/mise/conf.d/adrs.toml @microconsortium/templates
 {%- endif %}
-/.config/mise/conf.d/generic.toml @microconsortium/templates
+/.config/mise/conf.d/kit.toml @microconsortium/templates
 {%- if meta %}
 /.config/mise/conf.d/meta.toml @microconsortium/templates
 {%- endif %}
@@ -29,7 +29,7 @@
 {%- if meta %}
 /.config/mise/tasks/repos/claude-excludes.mjs @microconsortium/templates
 {%- endif %}
-/.config/oxlint/generic.json @microconsortium/templates
+/.config/oxlint/kit.json @microconsortium/templates
 /.ryl.toml @microconsortium/templates
 /.editorconfig @microconsortium/templates
 /.gitattributes @microconsortium/templates

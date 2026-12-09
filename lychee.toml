@@ -1,4 +1,4 @@
-# Managed by tpl-generic: change it there.
+# Managed by Kit: change it there.
 # Web links of the tracked Markdown; rumdl checks local files and anchors.
 # Links that lychee cannot check go to .lycheeignore, one regex per line.
 scheme = ["https", "http"]

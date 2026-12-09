@@ -418,7 +418,7 @@ wheels = [
 ]
 
 [[package]]
-name = "templates-tpl-generic"
+name = "templates-kit"
 version = "0"
 source = { virtual = "." }
 

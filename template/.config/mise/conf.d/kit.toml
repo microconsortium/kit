@@ -1,5 +1,5 @@
 #:schema https://mise.jdx.dev/schema/mise.json
-# Managed by tpl-generic: change it there.
+# Managed by Kit: change it there.
 # Base tools, settings and tasks of mise; the project's go to .mise.toml.
 
 # After a change here, run `mise lock` and commit the lock files.
@@ -132,7 +132,7 @@ run = "bun install"
 # the next command tries again. Parallel hook jobs pass --no-deps.
 [deps.vale]
 auto = true
-sources = [".vale.ini", ".config/mise/conf.d/generic.toml"]
+sources = [".vale.ini", ".config/mise/conf.d/kit.toml"]
 outputs = [".vale/styles/.synced"]
 run = '''
 if vale --no-global sync > /dev/null; then

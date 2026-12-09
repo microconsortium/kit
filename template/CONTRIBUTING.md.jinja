@@ -24,13 +24,13 @@ type(optional scope): description
 - **Attribution**: no `Co-Authored-By` trailers and no Claude attribution
 
 The `commit-msg` hook checks these rules with commitlint, by
-`.config/commitlint/generic.mjs` and `.commitlintrc.mjs`, the spelling with
+`.config/commitlint/kit.mjs` and `.commitlintrc.mjs`, the spelling with
 typos and the style with Vale.
 
 ## Setup
 
 [mise](https://mise.jdx.dev) pins the base tools in
-`.config/mise/conf.d/generic.toml`, which comes from the template, and installs
+`.config/mise/conf.d/kit.toml`, which comes from the template, and installs
 them only from `.config/mise/mise.lock`. Project tools and tasks go to
 `.mise.toml`. In a new project, and after a change to either config, `mise lock`
 writes the locks. `mise install` installs the tools, the packages of
@@ -69,19 +69,19 @@ tombi: `mise lsp` formats in the style of `mise fmt`, which differs from tombi
 and reorders keys.
 
 mise installs tools only through the backends in `enable_backends` of
-`generic.toml`. A project that needs another backend, such as `npm`, sets the
+`kit.toml`. A project that needs another backend, such as `npm`, sets the
 whole list in `[settings]` of `.mise.toml`: its list replaces the base one.
 
 mise checks every download against the checksum in the lock. When the release
 of a tool, such as uv or rumdl, has attestations, mise checks them on every
-download too: `locked_verify_provenance` in `generic.toml`. Without it, mise
+download too: `locked_verify_provenance` in `kit.toml`. Without it, mise
 trusts a lock entry that records them, and an edited lock could swap the tool.
 A tool without attestations has only its checksum: in a lock diff, check where
 its URL points.
 
 `mise run` and `mise x` install the packages and the Vale styles again when
-`package.json`, `bun.lock`, `.vale.ini` or `generic.toml` change: the `[deps]`
-providers `packages` and `vale` of `generic.toml`, which `mise deps --list`
+`package.json`, `bun.lock`, `.vale.ini` or `kit.toml` change: the `[deps]`
+providers `packages` and `vale` of `kit.toml`, which `mise deps --list`
 shows. They run in CI too; a job that needs neither passes `--no-deps`. A
 failed `vale sync` stops nothing, and the next mise command tries again.
 
@@ -209,7 +209,7 @@ vars = { files = "'*.md' '*.mdx'", sources = "{**/*.md,**/*.mdx,.rumdl.toml}" }
 ```
 
 A lint task of the project that needs no network takes `tags = ["offline"]`;
-one that extends the `cached` template of `generic.toml` has the tag already.
+one that extends the `cached` template of `kit.toml` has the tag already.
 
 ### Prose limits
 
@@ -261,7 +261,7 @@ mise x -- copier update --defaults --trust --conflict rej
 tracked or staged `.rej` files and conflict markers.
 
 `AGENTS.md` and this file end with a part of the project, under the comment of
-the `Project` heading. `CODEOWNERS` has the same rule between `# Project` and `# Managed by tpl-generic`.
+the `Project` heading. `CODEOWNERS` has the same rule between `# Project` and `# Managed by Kit`.
 Project mise settings go to `.mise.toml`, lefthook jobs to `.lefthook.yml`,
 commitlint rules to `.commitlintrc.mjs`, and Vale words to the Project
 vocabulary. `README.md`, `DEVELOPMENT.md`,

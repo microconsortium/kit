@@ -1,5 +1,5 @@
 #:schema https://www.schemastore.org/tombi.json
-# Managed by tpl-generic: change it there. TOML rules of tombi.
+# Managed by Kit: change it there. TOML rules of tombi.
 
 toml-version = "v1.0.0"
 
