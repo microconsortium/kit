@@ -58,24 +58,45 @@ prepare:
       fi
       as=$(git log -1 --format=%B | sed -n 's/^Release-As: *//p' | tail -n 1)
       last=$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || true)
-      any=$("$cliff" --config "$config" --offline --bumped-version \
-        --tag-pattern '^v[0-9]+\.[0-9]+\.[0-9]+(-(alpha|beta|rc)\.[0-9]+)?$')
-      if [ -z "$as" ] && [ "$any" = "$last" ]; then
-        next=none
-      elif [ -n "$as" ]; then
+      # Stable tags only count for the config; a pre-release needs this one.
+      pre='^v[0-9]+\.[0-9]+\.[0-9]+(-(alpha|beta|rc)\.[0-9]+)?$'
+      if [ -n "$as" ]; then
         next=v$as
-      else
-        next=$("$cliff" --config "$config" --offline --bumped-version)
-        case "$next" in
-          v0.0.*)
-            # Captured, not piped: under pipefail an early-exiting reader fails.
-            context=$("$cliff" --config "$config" --offline --unreleased --context)
-            case "$context" in *'"breaking":true'*) next=v0.1.0 ;; esac
+      elif [ -n "$last" ] && [ "${last#*-}" != "$last" ]; then
+        # The last tag is a pre-release: git-cliff would count from the last
+        # stable tag. Only Release-As releases; any other entry fails.
+        since=$("$cliff" --config "$config" --offline --unreleased \
+          --tag-pattern "$pre" --strip all)
+        case "$since" in
+          *'### '*)
+            echo "a release after $last needs Release-As" >&2
+            exit 1
             ;;
         esac
+        next=none
+      else
+        any=$("$cliff" --config "$config" --offline --bumped-version \
+          --tag-pattern "$pre")
+        if [ "$any" = "$last" ]; then
+          next=none
+        else
+          next=$("$cliff" --config "$config" --offline --bumped-version)
+          case "$next" in
+            v0.0.*)
+              # Captured, not piped: under pipefail an early-exiting reader fails.
+              context=$("$cliff" --config "$config" --offline --unreleased --context)
+              case "$context" in *'"breaking":true'*) next=v0.1.0 ;; esac
+              ;;
+          esac
+        fi
       fi
       if [ "$next" != none ]; then
-        "$cliff" --config "$config" --offline --unreleased --tag "$next" --strip all > "$notes"
+        # A pre-release has notes since the last tag of any kind.
+        case "$next" in
+          *-*) set -- --tag-pattern "$pre" ;;
+          *) set -- ;;
+        esac
+        "$cliff" --config "$config" --offline --unreleased --tag "$next" --strip all "$@" > "$notes"
         cat "$notes"
       fi
       echo "git-cliff: next release $next (last tag ${last:-none})"

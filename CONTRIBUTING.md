@@ -731,9 +731,9 @@ The stage says how much the API may still change:
   `Release-As: 1.0.0` on top of the last `rc`.
 - git-cliff counts stable tags only (`tag_pattern`). While the last tag is a
   pre-release, a merge request that releases (`feat`, `fix`, `perf` or
-  breaking) carries `Release-As:` too. Without it the version comes from the
-  last stable tag and falls below the pre-release. CI does not check this yet.
-  A merge request that releases nothing needs none.
+  breaking) carries `Release-As:` too. Without it the version would come from
+  the last stable tag and fall below the pre-release, so `prepare` fails. A
+  merge request that releases nothing needs none.
 - Projects take a pre-release with `copier update --prereleases`; without the
   flag they stay on the last stable tag.
 
