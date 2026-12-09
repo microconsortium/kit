@@ -705,10 +705,37 @@ the `release` job from the squash commit.
   by the next version.
 - Pre-releases are `-alpha.N`, `-beta.N`, `-rc.N` only: Copier sorts tags by
   PEP 440, ignores other suffixes and skips pre-releases without
-  `--prereleases`. No build metadata.
+  `--prereleases`. No build metadata. The stages are in
+  [Pre-releases](#pre-releases).
 - No tags by hand.
-- 1.0.0: the breaking change that declares the API stable carries
-  `Release-As: 1.0.0`; `.cliff.toml` needs no change.
+- 1.0.0: the stable API starts with `1.0.0-alpha.1` on top of the 0.x tags,
+  which stay. `.cliff.toml` needs no change.
+
+#### Pre-releases
+
+The stage says how much the API may still change:
+
+| Stage | When | Changes | For |
+| --- | --- | --- | --- |
+| `alpha.N` | The API is not fixed and the features are incomplete | Anything, breaking too, without notice | Us and trial projects |
+| `beta.N` | The features and the API are frozen | Fixes; breaking only when a bug cannot be fixed without it | Real projects that update by hand |
+| `rc.N` | No known blockers, and a beta ran on real projects | Fixes of blockers only; no features, no breaking | Anyone who checks before the release |
+| `X.Y.Z` | The last `rc` lived without new issues | None: the code is that of the `rc` | Everyone |
+
+- `N` counts up within a stage and restarts at 1 in the next:
+  `1.0.0-alpha.2`, `1.0.0-beta.1`, `1.0.0-rc.1`, `1.0.0`.
+- A stage goes forward only. Reopening the API starts the alpha of the next
+  version.
+- Every move to a next stage is deliberate: the commit says it with
+  `Release-As: 1.0.0-beta.1`. The stable release is an empty commit with
+  `Release-As: 1.0.0` on top of the last `rc`.
+- git-cliff counts stable tags only (`tag_pattern`). While the last tag is a
+  pre-release, a merge request that releases (`feat`, `fix`, `perf` or
+  breaking) carries `Release-As:` too. Without it the version comes from the
+  last stable tag and falls below the pre-release. CI does not check this yet.
+  A merge request that releases nothing needs none.
+- Projects take a pre-release with `copier update --prereleases`; without the
+  flag they stay on the last stable tag.
 
 ### Releases
 
@@ -722,9 +749,9 @@ rules in [Versioning](#versioning) and `.cliff.toml`, and writes its notes:
 - the `release` job on `main` publishes them with glab: the tag `v<version>`
   and a GitLab Release with the notes. There is no `CHANGELOG.md`.
 
-`Release-As: X.Y.Z` in the message sets the version. When `prepare`
-fails, the merge request cannot be merged. CI runs only these two jobs: the
-lint runs in the git hooks and by hand.
+`Release-As: X.Y.Z` in the message sets the version; a pre-release adds its stage, as in [Pre-releases](#pre-releases).
+When `prepare` fails, the merge request cannot be merged. CI runs only these two jobs: the lint runs in the git hooks
+and by hand.
 
 After every release, update the root in a separate merge request titled
 `chore: update the root from tpl-generic vX.Y.Z`:
