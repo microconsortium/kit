@@ -44,7 +44,7 @@ and gives a new question its default.
 | `project_slug` | `my-project` | the name of the repository: a-z, 0-9 and hyphens |
 | `project_title` | `project_slug` | the heading of `README.md` and `CONTRIBUTING.md` |
 | `project_description` | empty | the sentence under the heading of `README.md` |
-| `owner_team` | `@microconsortium/templates` | the owner in `CODEOWNERS` |
+| `owner_team` | `@microconsortium` | the owner in `CODEOWNERS` |
 | `license` | `Apache-2.0` | `LICENSE`: Apache-2.0, MIT, or none without the file |
 | `adr` | `false` | architecture decision records: `docs/adr/`, `adrs.toml`, `lint:adrs`, `adrs` MCP and the Decisions section of `AGENTS.md` |
 | `meta` | `false` | a meta-repository: `[bootstrap.repos]` in `.mise.toml`, clones in `repos/` isolated by `.miserc.toml`, their tasks as `//repos/<name>:<task>`, `repos:*` tasks and the Meta-repository section of `AGENTS.md` |

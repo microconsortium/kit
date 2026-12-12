@@ -8,59 +8,59 @@
 # Project
 
 # Managed by Kit: requires template maintainer approval.
-/.agnix.toml @microconsortium/templates
-/.claude/hooks/mise-env.sh @microconsortium/templates
-/.claude/settings.json @microconsortium/templates
-/.config/agents/forbidden @microconsortium/templates
-/.config/commitlint/kit.mjs @microconsortium/templates
-/.config/lefthook/kit.yml @microconsortium/templates
+/.agnix.toml @microconsortium
+/.claude/hooks/mise-env.sh @microconsortium
+/.claude/settings.json @microconsortium
+/.config/agents/forbidden @microconsortium
+/.config/commitlint/kit.mjs @microconsortium
+/.config/lefthook/kit.yml @microconsortium
 {%- if adr %}
-/.config/mise/conf.d/adrs.toml @microconsortium/templates
+/.config/mise/conf.d/adrs.toml @microconsortium
 {%- endif %}
 {%- if git_host == 'github' %}
-/.config/mise/conf.d/github.toml @microconsortium/templates
+/.config/mise/conf.d/github.toml @microconsortium
 {%- elif git_host == 'gitlab' %}
-/.config/mise/conf.d/gitlab.toml @microconsortium/templates
+/.config/mise/conf.d/gitlab.toml @microconsortium
 {%- endif %}
-/.config/mise/conf.d/kit.toml @microconsortium/templates
+/.config/mise/conf.d/kit.toml @microconsortium
 {%- if meta %}
-/.config/mise/conf.d/meta.toml @microconsortium/templates
+/.config/mise/conf.d/meta.toml @microconsortium
 {%- endif %}
-/.config/mise/managed.mjs @microconsortium/templates
-/.config/mise/tasks/lint/managed.mjs @microconsortium/templates
-/.config/mise/tasks/lint/mise.mjs @microconsortium/templates
-/.config/mise/tasks/lint/skills.mjs @microconsortium/templates
-/.config/mise/tasks/lint/template.mjs @microconsortium/templates
+/.config/mise/managed.mjs @microconsortium
+/.config/mise/tasks/lint/managed.mjs @microconsortium
+/.config/mise/tasks/lint/mise.mjs @microconsortium
+/.config/mise/tasks/lint/skills.mjs @microconsortium
+/.config/mise/tasks/lint/template.mjs @microconsortium
 {%- if meta %}
-/.config/mise/tasks/repos/claude-excludes.mjs @microconsortium/templates
+/.config/mise/tasks/repos/claude-excludes.mjs @microconsortium
 {%- endif %}
-/.config/oxlint/kit.json @microconsortium/templates
-/.ryl.toml @microconsortium/templates
-/.editorconfig @microconsortium/templates
-/.gitattributes @microconsortium/templates
+/.config/oxlint/kit.json @microconsortium
+/.ryl.toml @microconsortium
+/.editorconfig @microconsortium
+/.gitattributes @microconsortium
 {%- if git_host == 'github' %}
-/.github/pull_request_template.md @microconsortium/templates
+/.github/pull_request_template.md @microconsortium
 {%- elif git_host == 'gitlab' %}
-/.gitlab/merge_request_templates/Default.md @microconsortium/templates
+/.gitlab/merge_request_templates/Default.md @microconsortium
 {%- endif %}
-/.miserc.toml @microconsortium/templates
-/.oxfmtrc.json @microconsortium/templates
-/.rumdl.toml @microconsortium/templates
-/.shellcheckrc @microconsortium/templates
-/.vale.ini @microconsortium/templates
-/.vale/styles/Base/ @microconsortium/templates
-/.vale/styles/config/vocabularies/Base/accept.txt @microconsortium/templates
-/.vale/styles/config/views/*Comments.yml @microconsortium/templates
-/.yamlfmt.yml @microconsortium/templates
+/.miserc.toml @microconsortium
+/.oxfmtrc.json @microconsortium
+/.rumdl.toml @microconsortium
+/.shellcheckrc @microconsortium
+/.vale.ini @microconsortium
+/.vale/styles/Base/ @microconsortium
+/.vale/styles/config/vocabularies/Base/accept.txt @microconsortium
+/.vale/styles/config/views/*Comments.yml @microconsortium
+/.yamlfmt.yml @microconsortium
 {%- if license != 'none' %}
-/LICENSE @microconsortium/templates
+/LICENSE @microconsortium
 {%- endif %}
-/SECURITY.md @microconsortium/templates
+/SECURITY.md @microconsortium
 {%- if adr %}
-/adrs.toml @microconsortium/templates
+/adrs.toml @microconsortium
 {%- endif %}
-/lychee.toml @microconsortium/templates
+/lychee.toml @microconsortium
 {%- if meta %}
-/repos/.gitignore @microconsortium/templates
+/repos/.gitignore @microconsortium
 {%- endif %}
-/tombi.toml @microconsortium/templates
+/tombi.toml @microconsortium

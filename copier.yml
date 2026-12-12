@@ -75,9 +75,9 @@ owner_team:
   type: str
   help: >-
     Who owns the project and approves changes to it: @ and the path of the team's group on the git host,
-    or @login of one person; by default the team of this template
-  default: "@microconsortium/templates"
-  validator: "{% if not owner_team.startswith('@') %}Start with @, for example @microconsortium/templates{% endif %}"
+    or @login of one person; by default the group of this template
+  default: "@microconsortium"
+  validator: "{% if not owner_team.startswith('@') %}Start with @, for example @microconsortium{% endif %}"
 license:
   type: str
   help: License of the project, none leaves out LICENSE; by default the license of this template
