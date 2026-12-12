@@ -1,4 +1,4 @@
-# Managed by Kit: change it there.
+# Managed by kit: change it there.
 # Web links of the tracked Markdown; rumdl checks local files and anchors.
 # Links that lychee cannot check go to .lycheeignore, one regex per line.
 scheme = ["https", "http"]

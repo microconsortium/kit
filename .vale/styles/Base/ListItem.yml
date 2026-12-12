@@ -1,5 +1,5 @@
 ---
-# Managed by Kit: change it there.
+# Managed by kit: change it there.
 extends: occurrence
 message: "List item of %d words: keep it to 50 or make it a paragraph."
 level: error

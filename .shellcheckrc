@@ -1,3 +1,3 @@
-# Managed by Kit: change it there. Strict ShellCheck rules.
+# Managed by kit: change it there. Strict ShellCheck rules.
 enable=all
 external-sources=true

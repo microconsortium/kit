@@ -1,5 +1,5 @@
 ---
-# Managed by Kit: change it there.
+# Managed by kit: change it there.
 # The limit is the answer comment_block_lines of Copier.
 extends: existence
 message: "Block comment over 15 lines: shorten it or move the details to the docs."

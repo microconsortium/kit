@@ -1,4 +1,4 @@
-<!-- Managed by Kit: change it there. -->
+<!-- Managed by kit: change it there. -->
 
 # Security policy
 

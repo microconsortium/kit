@@ -2,7 +2,7 @@
 //MISE description="Lint managed files with Copier"
 //MISE timeout="5m"
 
-// Managed by Kit: change it there. Check managed files with Copier.
+// Managed by kit: change it there. Check managed files with Copier.
 
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -75,7 +75,7 @@ try {
   }
 
   if (different) {
-    console.error("lint:template: managed files differ; change them in Kit or update this project");
+    console.error("lint:template: managed files differ; change them in kit or update this project");
     process.exitCode = 1;
   }
 } catch (error) {

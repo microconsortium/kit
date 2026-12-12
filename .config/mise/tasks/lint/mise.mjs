@@ -2,7 +2,7 @@
 //MISE description="Lint the tasks and config keys of mise with mise"
 //MISE tags=["offline"]
 
-// Managed by Kit: change it there.
+// Managed by kit: change it there.
 // Lint the tasks and config keys of mise.
 
 import { isAbsolute, relative } from "node:path";
