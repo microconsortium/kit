@@ -101,6 +101,25 @@ so search a clone by its path. Keep the linked worktrees of a clone outside
 `repos/`. Do not run `mise bootstrap` alone: it also applies the global config
 of the machine.
 {%- endif %}
+{%- if git_host == 'gitlab' %}
+
+## GitLab
+
+The repository lives on GitLab. Work with its merge requests, issues and
+pipelines through `glab` of mise, as in `mise x -- glab mr create`. Write the
+title and the description of a merge request by the comment of
+`.gitlab/merge_request_templates/Default.md`, which GitLab puts into every new
+one. `glab auth login` signs in: never put a token into a file or a command.
+{%- elif git_host == 'github' %}
+
+## GitHub
+
+The repository lives on GitHub. Work with its pull requests, issues and
+workflow runs through `gh` of mise, as in `mise x -- gh pr create`. Write the
+title and the description of a pull request by the comment of
+`.github/pull_request_template.md`, which GitHub puts into every new one.
+`gh auth login` signs in: never put a token into a file or a command.
+{%- endif %}
 
 ## Project
 

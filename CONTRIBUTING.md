@@ -351,11 +351,14 @@ classes: only Copier changes it. Why the manifest:
 - `copier.yml`, `copier/`, `template/`, `pyproject.toml`, `uv.lock`,
   `.cliff.toml` and `.gitlab-ci.yml` belong to the template alone and stay
   outside the project manifest.
-- Projects get no CI config and name no git host. The template names GitLab
-  only in its release files, `.gitlab-ci.yml` and glab in `.mise.toml`
-  ([Releases](#releases)), and in its link in the project `README.md`. The
-  agnix backend `github:agent-sh/agnix` names where the tool comes from, not
-  the host of the repository.
+- Projects get no CI config. A project names its git host only by the
+  `git_host` answer: `gitlab` or `github` adds the CLI of the host in
+  `.config/mise/conf.d/`, the description template of a change request and
+  a section of `AGENTS.md` and `CONTRIBUTING.md`.
+- Otherwise the template names GitLab only in its release files,
+  `.gitlab-ci.yml` and glab in `.mise.toml` ([Releases](#releases)), and in its
+  link in the project `README.md`. The agnix backend `github:agent-sh/agnix`
+  names where the tool comes from, not the host of the repository.
 
 #### Composite files
 

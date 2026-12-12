@@ -8,10 +8,12 @@ export const MANAGED = {
   ".config/commitlint/kit.mjs": "c4a88a24378b4668ba53504837914bbf41c0c499fbfdcb8919ff9fd1719f4e90",
   ".config/lefthook/kit.yml": "c894fb47a76dbedbe15dd4086baf162b0853922d23d1cd06fcc45b5a10ca23c0",
   ".config/mise/conf.d/adrs.toml": "f0e4baae10b2bb7f706da784b7e040c5967a0ef79f34911cd29e4412657349b8",
-  ".config/mise/conf.d/kit.toml": "0fa02c1f73dcf03a3d3100462153eeba81e2a9bb2a7ffdc90fe37a9d7993cbef",
+  ".config/mise/conf.d/github.toml": "dcf2944713b110e0cc563fbb36ffd5ab8a5560c5a7fc2ed905393a12af98277d",
+  ".config/mise/conf.d/gitlab.toml": "87067bebc5d67e8a47d996f831e4828631dd4817632090f8ec98beb97c8a459c",
+  ".config/mise/conf.d/kit.toml": "f1a37397709f635e6f466ad859799e350b1451cb33eac7e846f2d92034cf4c02",
   ".config/mise/conf.d/meta.toml": "2210298816244983e6e9aacec91d2d5554c4faad0d6dc6ce94ab7c7f064a34da",
   ".config/mise/managed.mjs": null,
-  ".config/mise/tasks/lint/managed.mjs": "0e54808bf21b7213d9c98717c46c51e7fec7da19b0f777647627c3bc0474e050",
+  ".config/mise/tasks/lint/managed.mjs": "6ba2ac3f90bfee71a1faed5f8972bf864116c44d5533c4240f0ba0684e8fdc40",
   ".config/mise/tasks/lint/mise.mjs": "d5195f0cfe98b496f402c6767efe6172aadb3be8e8e8038fcd70b64f85e5bcd7",
   ".config/mise/tasks/lint/skills.mjs": "79108fdb3351d21f8f4fe1febeb46d133f4ae4f6fad7fd0e0aa673656ecb6a67",
   ".config/mise/tasks/lint/template.mjs": "f0ede3ea031f183d42194eff386e82a1c229424920119affde789c25a997d400",
@@ -20,6 +22,8 @@ export const MANAGED = {
   ".ryl.toml": "6c9e5999d5600eb639f19765623aa49f82ee6330070b9d52da0718a0fe73aef2",
   ".editorconfig": "035abb974154694b30c21d71a007bde692201313adc56fbe9e7898941ab59a7f",
   ".gitattributes": "d2fd03aace7c9c6b34cf4cf9c9bedacd9d53033449bc4c14897541a3b5d0d659",
+  ".github/pull_request_template.md": "cf8d7e1e872c7682d8d34a869fa80f2aa2d3cfe8d816b9b0204c90d831e23b05",
+  ".gitlab/merge_request_templates/Default.md": "cf8d7e1e872c7682d8d34a869fa80f2aa2d3cfe8d816b9b0204c90d831e23b05",
   ".miserc.toml": [
     "7dad7026a9ee328df19e7fdb87b0143aef3f7364e008f87b3e678fe6b5040343",
     "19ac6d1d8e4f77c1fe7d2948fcdcdae148bcaac4f229037318e38559a4541191",
@@ -51,7 +55,7 @@ export const MANAGED = {
   ".vale/styles/config/views/SlashComments.yml": "98f65077b23207ff6ce3e2ac580830debd4a87e8fbb941be82cf511c753e543e",
   ".vale/styles/Base/DocstringLines.yml": null,
   ".vale/styles/config/vocabularies/Base/accept.txt":
-    "ca0f1578c1b819f4f5e659d6f0fd8642f1dadd50561f041e84650b04219485f0",
+    "289098518d3a8787cead2a322ff1245af2434ba6cf11d05be22d0ed072972fbe",
   ".yamlfmt.yml": "e593a66bd806e11bd8855ffed3df7ffd5c83a1ae7056f805a347b7445087f53f",
   LICENSE: [
     "e76dba0796b1bf518f4d13ead84122b100fef50ff31567e96048fa90ab473c77",

@@ -17,6 +17,11 @@
 {%- if adr %}
 /.config/mise/conf.d/adrs.toml @microconsortium/templates
 {%- endif %}
+{%- if git_host == 'github' %}
+/.config/mise/conf.d/github.toml @microconsortium/templates
+{%- elif git_host == 'gitlab' %}
+/.config/mise/conf.d/gitlab.toml @microconsortium/templates
+{%- endif %}
 /.config/mise/conf.d/kit.toml @microconsortium/templates
 {%- if meta %}
 /.config/mise/conf.d/meta.toml @microconsortium/templates
@@ -33,6 +38,11 @@
 /.ryl.toml @microconsortium/templates
 /.editorconfig @microconsortium/templates
 /.gitattributes @microconsortium/templates
+{%- if git_host == 'github' %}
+/.github/pull_request_template.md @microconsortium/templates
+{%- elif git_host == 'gitlab' %}
+/.gitlab/merge_request_templates/Default.md @microconsortium/templates
+{%- endif %}
 /.miserc.toml @microconsortium/templates
 /.oxfmtrc.json @microconsortium/templates
 /.rumdl.toml @microconsortium/templates

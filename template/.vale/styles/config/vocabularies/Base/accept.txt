@@ -3,6 +3,7 @@ Argo CD
 Bun
 commitlint
 Copier
+GitLab
 Helm
 Kubernetes
 lefthook

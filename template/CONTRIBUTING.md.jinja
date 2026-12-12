@@ -5,6 +5,14 @@
 Every change goes to the default branch through a change request: a merge
 request or a pull request, whichever the git host calls it. CI must pass and
 reviewers must resolve every thread before the merge.
+{%- if git_host == 'gitlab' %}
+A new merge request starts with the rules of
+`.gitlab/merge_request_templates/Default.md`; `glab` of mise works with merge
+requests from the shell.
+{%- elif git_host == 'github' %}
+A new pull request starts with the rules of `.github/pull_request_template.md`;
+`gh` of mise works with pull requests from the shell.
+{%- endif %}
 
 ## Commit messages
 

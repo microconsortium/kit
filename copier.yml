@@ -28,6 +28,11 @@ _exclude:
   - "{% if meta is not defined or not meta %}/repos{% endif %}"
   - "{% if meta is not defined or not meta %}/.config/mise/conf.d/meta.toml{% endif %}"
   - "{% if meta is not defined or not meta %}/.config/mise/tasks/repos/claude-excludes.mjs{% endif %}"
+  # Only the files of the git host of the answer; the same guard.
+  - "{% if git_host is not defined or git_host != 'gitlab' %}/.gitlab{% endif %}"
+  - "{% if git_host is not defined or git_host != 'gitlab' %}/.config/mise/conf.d/gitlab.toml{% endif %}"
+  - "{% if git_host is not defined or git_host != 'github' %}/.github{% endif %}"
+  - "{% if git_host is not defined or git_host != 'github' %}/.config/mise/conf.d/github.toml{% endif %}"
   # Seed and migrated paths: owned by the project.
   - "{% if _copier_operation == 'update' %}/.betterleaks.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/.codex/config.toml{% endif %}"
@@ -88,6 +93,13 @@ meta:
     A meta-repository: mise clones the repositories of .mise.toml into repos/
     and runs their tasks from here
   default: false  # --defaults makes no existing project a meta-repository
+git_host:
+  type: str
+  help: >-
+    Where the repository lives: gitlab or github adds the CLI of the host, the
+    template of a change request and its rules in AGENTS.md; none names no host
+  default: none  # --defaults adds no git host to an existing project
+  choices: [none, gitlab, github]
 
 # Comment limits of Vale.
 comment_width:

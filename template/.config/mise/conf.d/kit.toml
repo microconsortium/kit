@@ -81,9 +81,9 @@ lockfile = true                                                                #
 lockfile_platforms = ["linux-arm64", "linux-x64", "macos-arm64", "macos-x64"]
 # Check downloads against their release attestations, even when locked.
 locked_verify_provenance = true
-# The only backends allowed; others, such as asdf, fail. A project that needs
-# one more sets the whole list in .mise.toml.
-enable_backends = ["core", "aqua", "github", "pypi", "packslip"]
+# The only backends allowed; others, such as asdf, fail. gitlab is for `glab`
+# of conf.d/gitlab.toml. A project that needs one more sets the whole list.
+enable_backends = ["core", "aqua", "github", "gitlab", "pypi", "packslip"]
 # [skills] of .mise.toml needs it; it turns on all experimental features.
 experimental = true
 

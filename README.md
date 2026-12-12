@@ -48,6 +48,7 @@ and gives a new question its default.
 | `license` | `Apache-2.0` | `LICENSE`: Apache-2.0, MIT, or none without the file |
 | `adr` | `false` | architecture decision records: `docs/adr/`, `adrs.toml`, `lint:adrs`, `adrs` MCP and the Decisions section of `AGENTS.md` |
 | `meta` | `false` | a meta-repository: `[bootstrap.repos]` in `.mise.toml`, clones in `repos/` isolated by `.miserc.toml`, their tasks as `//repos/<name>:<task>`, `repos:*` tasks and the Meta-repository section of `AGENTS.md` |
+| `git_host` | `none` | `gitlab` or `github`: `glab` or `gh` in `.config/mise/conf.d/`, the description template of a change request and the section of the host in `AGENTS.md` and `CONTRIBUTING.md` |
 | `comment_width` | `80` | the most characters in a comment line |
 | `comment_lines` | `4` | the most lines in a run of line comments |
 | `comment_block_lines` | `15` | the most lines in a block comment or docstring |
@@ -71,6 +72,14 @@ a new `.mise.toml`, a seed. Add the repositories to `.mise.toml` by hand:
 
 ```bash
 mise x -- copier update --defaults --trust --conflict rej --data meta=true
+```
+
+`git_host` in an update adds the files of the host and removes those of
+another one; run `mise lock` after it for the new CLI:
+
+```bash
+mise x -- copier update --defaults --trust --conflict rej --data git_host=gitlab
+mise lock
 ```
 
 The `comment_*` limits go to the Vale rules of `.vale/styles/Base/` and to
