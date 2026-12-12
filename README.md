@@ -2,9 +2,9 @@
 
 ![Kit by microconsortium](docs/brand/svg/kit-readme-banner.svg)
 
-Kit by microconsortium is a language-agnostic project foundation: lint, git
-hooks, tasks and AI agent rules that stay current through template updates. A
-project README is a seed: template updates leave it unchanged.
+AI-native project foundation by microconsortium: lint, git hooks, tasks and
+agent rules for any language, kept current by template updates. A project
+README is a seed: template updates leave it unchanged.
 
 Every project gets the files any project needs, whatever the language. They
 are editor and git settings, contribution and security rules, AI agent
