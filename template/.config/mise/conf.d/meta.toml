@@ -1,4 +1,4 @@
-# Managed by Kit: change it there. The meta-repository: mise clones
+# Managed by kit: change it there. The meta-repository: mise clones
 # the repositories of [bootstrap.repos] in .mise.toml into repos/, and their
 # tasks run from here as //repos/<name>:<task>.
 monorepo_root = true

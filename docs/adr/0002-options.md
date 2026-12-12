@@ -10,7 +10,7 @@ Accepted
 
 Projects differ in parts that every template could ship, such as a license or
 architecture decision records. A separate template for each combination would
-copy the shared files and drift apart, as tpl-project did from Kit.
+copy the shared files and drift apart, as tpl-project did from kit.
 
 ## Decision
 

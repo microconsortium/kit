@@ -21,7 +21,7 @@ as a `seed` that inherits from it. Where a tool splits rules across directories,
 the template owns a `Base` (`managed`) folder and the project owns a `Project`
 (`seed`) folder. Formats without includes use markers in a `composite` file:
 `## Project` in `AGENTS.md` and `CONTRIBUTING.md`, and `# Project` /
-`# Managed by Kit` in `CODEOWNERS`.
+`# Managed by kit` in `CODEOWNERS`.
 
 ## Consequences
 

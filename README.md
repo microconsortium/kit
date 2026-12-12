@@ -1,18 +1,18 @@
-# Kit
+# kit
 
-![Kit by microconsortium](docs/brand/svg/kit-readme-banner.svg)
+![kit by microconsortium](docs/brand/svg/kit-readme-banner.svg)
 
 AI-native project foundation by microconsortium: the harness for reliable
 coding agents, with AGENTS.md, skills, linters and git hooks for every stack.
 
-Kit is a project template. One command creates a new repository from it, with
+kit is a project template. One command creates a new repository from it, with
 everything a project needs before its first line of code, whatever the
 language. From then on, checks guard every commit, and one more command brings
-in each new version of Kit.
+in each new version of kit.
 
 ```mermaid
 flowchart LR
-    kit[Kit] -- create --> project[Your project]
+    kit[kit] -- create --> project[Your project]
     project -- commit --> checks{Checks}
     checks -- pass --> history[(Git history)]
     kit -. update .-> project
@@ -29,12 +29,12 @@ flowchart LR
   project pins, on every machine.
 - **Rules for people.** Contribution and security rules, code owners, a license
   and editor settings.
-- **Updates that keep your work.** A new version of Kit changes only what
-  belongs to Kit.
+- **Updates that keep your work.** A new version of kit changes only what
+  belongs to kit.
 
 ## Quick start
 
-Kit runs on macOS and Linux; on Windows, use WSL.
+kit runs on macOS and Linux; on Windows, use WSL.
 
 ### Install three programs
 
@@ -53,7 +53,7 @@ uvx copier copy --trust gl:microconsortium/kit my-project
 ```
 
 Copier asks the [questions](#questions) about the project: Enter keeps the
-default. `--trust` lets Kit run `git init` in the new folder.
+default. `--trust` lets kit run `git init` in the new folder.
 
 ### Install the tools
 
@@ -100,7 +100,7 @@ mise lock
 mise install
 ```
 
-Copier brings in the new versions of Kit and keeps your answers. A change that
+Copier brings in the new versions of kit and keeps your answers. A change that
 clashes with your edits goes to a `.rej` file beside its file: apply it by hand
 and delete the `.rej` file. The hooks reject a commit while one is left.
 `mise lock` and `mise install` then set up the tools of the new version. What
@@ -108,7 +108,7 @@ each version changes: [releases](https://gitlab.com/microconsortium/kit/-/releas
 
 | Files | Who changes them |
 | --- | --- |
-| with the line `Managed by Kit: change it there` or in `.config/mise/managed.mjs` | Kit only: a change goes [to Kit](CONTRIBUTING.md), and the hooks reject edits here |
+| with the line `Managed by kit: change it there` or in `.config/mise/managed.mjs` | kit only: a change goes [to kit](CONTRIBUTING.md), and the hooks reject edits here |
 | `AGENTS.md`, `CONTRIBUTING.md`, `CODEOWNERS` | both: you write only under the `Project` heading |
 | the rest, such as `README.md` and `.mise.toml` | you: an update never overwrites them |
 
@@ -150,12 +150,12 @@ mise x -- copier update --defaults --trust --conflict rej --data license=MIT
 
 ## Learn more
 
-- [CONTRIBUTING.md](CONTRIBUTING.md): how to change Kit, its checks and its
+- [CONTRIBUTING.md](CONTRIBUTING.md): how to change kit, its checks and its
   releases.
-- [Architecture decisions](docs/adr/README.md): why Kit works the way it does.
+- [Architecture decisions](docs/adr/README.md): why kit works the way it does.
 - [DEVELOPMENT.md](DEVELOPMENT.md): how to give the tools to other coding
   agents.
 - [SECURITY.md](SECURITY.md): how to report a vulnerability.
 - [Issues](https://gitlab.com/microconsortium/kit/-/issues): questions, bugs and
   ideas.
-- [Apache-2.0](LICENSE): the license of Kit.
+- [Apache-2.0](LICENSE): the license of kit.

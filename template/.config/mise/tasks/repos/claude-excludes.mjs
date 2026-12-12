@@ -2,7 +2,7 @@
 //MISE description="Exclude root CLAUDE.md and AGENTS.md from cloned repos"
 //MISE hide=true
 
-// Managed by Kit: change it there.
+// Managed by kit: change it there.
 // Keep CLAUDE.md and AGENTS.md of this meta-repository out of Claude Code in
 // its clones. Claude Code loads them from every parent folder.
 

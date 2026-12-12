@@ -1,4 +1,4 @@
-# Contributing to Kit
+# Contributing to kit
 
 ## Change requests
 
@@ -264,7 +264,7 @@ mise x -- copier update --defaults --trust --conflict rej
 tracked or staged `.rej` files and conflict markers.
 
 `AGENTS.md` and this file end with a part of the project, under the comment of
-the `Project` heading. `CODEOWNERS` has the same rule between `# Project` and `# Managed by Kit`.
+the `Project` heading. `CODEOWNERS` has the same rule between `# Project` and `# Managed by kit`.
 Project mise settings go to `.mise.toml`, lefthook jobs to `.lefthook.yml`,
 commitlint rules to `.commitlintrc.mjs`, and Vale words to the Project
 vocabulary. `README.md`, `DEVELOPMENT.md`,
@@ -280,7 +280,7 @@ them, and template changes arrive only through migrations.
 
 ### Layout
 
-Kit is a Copier template: it generates projects, and `copier update`
+kit is a Copier template: it generates projects, and `copier update`
 brings its new releases to them. Every project starts generic, whatever the
 language. The repository has two levels:
 
@@ -327,7 +327,7 @@ classes: only Copier changes it. Why the manifest:
 | `migrated` | the project owns the file after creation; later changes of the template arrive through migrations, not a full render |
 | `seed` | the template creates the file once; an update leaves it to the project |
 
-- Every managed file has the header `Managed by Kit: change it there`
+- Every managed file has the header `Managed by kit: change it there`
   where its format allows comments. `lint:template` renders the template at
   `_src_path` and `_commit` of the project and diffs every managed path. It
   needs access to that repository, belongs to `lint`, and does not run in the
@@ -349,7 +349,7 @@ classes: only Copier changes it. Why the manifest:
   and a PyPI or npm tool there its dependency locks in `.mise/locks/`, which the
   project commits too. Installs read the locks and never change them
   (`[tool_config] locked = true`); the `pre-commit` hook runs `mise lock --check`.
-- The root is a project of Kit itself, pinned in `.copier-answers.yml`.
+- The root is a project of kit itself, pinned in `.copier-answers.yml`.
   Its managed files are regular files, not symlinks, and `lint:template` checks
   them against that release. Project additions live in the composite and seed
   files like those of any other project.
@@ -763,7 +763,7 @@ When `prepare` fails, the merge request cannot be merged. CI runs only these two
 and by hand.
 
 After every release, update the root in a separate merge request titled
-`chore: update the root from Kit vX.Y.Z`:
+`chore: update the root from kit vX.Y.Z`:
 
 ```bash
 mise x -- copier update --trust --defaults --conflict rej

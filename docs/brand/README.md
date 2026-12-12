@@ -1,10 +1,10 @@
 # Brand
 
-The Kit logo: a kitten peeks out from behind three tiles. Kit means a set of tools, and a kitten. The logo follows the
+The kit logo: a kitten peeks out from behind three tiles. kit means a set of tools, and a kitten. The logo follows the
 microconsortium design system: tiles on a grid, square corners and a 45° cut.
 
-The name is "Kit" in text and "kit" in the logo. With the organization, it is "Kit by microconsortium": the titles of
-these files, their alt text and their metadata carry it.
+The name is always lowercase, "kit", like microconsortium, in text, in titles and at the start of a sentence. With the
+organization, it is "kit by microconsortium": the titles of these files, their alt text and their metadata carry it.
 
 ## Files
 
