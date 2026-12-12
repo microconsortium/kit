@@ -1,6 +1,6 @@
 # Copier and lint dependencies only; the template is not a Python package.
 [project]
-name = "templates-kit"
+name = "kit"
 version = "0"
 requires-python = ">=3.13"
 

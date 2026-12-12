@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.13"
 
 [[package]]
@@ -88,6 +88,25 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/1a/27/fa186af4b246eb869ffca8ffa42d92b05abaec08c99329e74d88b2c46ec7/jinja2-ansible-filters-1.3.2.tar.gz", hash = "sha256:07c10cf44d7073f4f01102ca12d9a2dc31b41d47e4c61ed92ef6a6d2669b356b", size = 16945, upload-time = "2022-06-30T14:08:50.775Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/72/b9/313e8f2f2e9517ae050a692ae7b3e4b3f17cc5e6dfea0db51fe14e586580/jinja2_ansible_filters-1.3.2-py3-none-any.whl", hash = "sha256:e1082f5564917649c76fed239117820610516ec10f87735d0338688800a55b34", size = 18975, upload-time = "2022-06-30T14:08:49.571Z" },
+]
+
+[[package]]
+name = "kit"
+version = "0"
+source = { virtual = "." }
+
+[package.dev-dependencies]
+dev = [
+    { name = "copier" },
+    { name = "ryl" },
+]
+
+[package.metadata]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "copier", specifier = "==9.19.1" },
+    { name = "ryl", specifier = "==0.30.0" },
 ]
 
 [[package]]
@@ -415,25 +434,6 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/6b/92/158cd4183779b00d8c95499aaac7181a57354be9f5f444b43299b23f796e/ryl-0.30.0-py3-none-musllinux_1_2_x86_64.whl", hash = "sha256:12b318ba7dece1f5d8e3bd7334aaade6bbc21dfe5bfd6d7e137f73961803abc8", size = 7442219, upload-time = "2026-11-17T05:50:46.95Z" },
     { url = "https://files.pythonhosted.org/packages/bb/ff/fbe0341c4cc8110fae4415026797557e991146bfb6f96bb504539ec12937/ryl-0.30.0-py3-none-win_amd64.whl", hash = "sha256:bf8cbe3a39f8007c6e0b0b18c4cafef443d560b399fcad6a20f0d7e465ec11ee", size = 7620203, upload-time = "2026-11-17T05:50:48.637Z" },
     { url = "https://files.pythonhosted.org/packages/99/e8/03e8fd355b6c62869bd7f5d5fc18fe7df8a8a21538b28699c52a442b3cb6/ryl-0.30.0-py3-none-win_arm64.whl", hash = "sha256:26b93896e8bb700c101b2cc31852da2273c472df46476524af7b1a6193af3425", size = 7036605, upload-time = "2026-11-17T05:50:50.362Z" },
-]
-
-[[package]]
-name = "templates-kit"
-version = "0"
-source = { virtual = "." }
-
-[package.dev-dependencies]
-dev = [
-    { name = "copier" },
-    { name = "ryl" },
-]
-
-[package.metadata]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "copier", specifier = "==9.19.1" },
-    { name = "ryl", specifier = "==0.30.0" },
 ]
 
 [[package]]
