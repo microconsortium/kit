@@ -15,6 +15,7 @@
 /.config/commitlint/kit.mjs @microconsortium/templates
 /.config/lefthook/kit.yml @microconsortium/templates
 /.config/mise/conf.d/adrs.toml @microconsortium/templates
+/.config/mise/conf.d/gitlab.toml @microconsortium/templates
 /.config/mise/conf.d/kit.toml @microconsortium/templates
 /.config/mise/managed.mjs @microconsortium/templates
 /.config/mise/tasks/lint/managed.mjs @microconsortium/templates
@@ -25,6 +26,7 @@
 /.ryl.toml @microconsortium/templates
 /.editorconfig @microconsortium/templates
 /.gitattributes @microconsortium/templates
+/.gitlab/merge_request_templates/Default.md @microconsortium/templates
 /.miserc.toml @microconsortium/templates
 /.oxfmtrc.json @microconsortium/templates
 /.rumdl.toml @microconsortium/templates

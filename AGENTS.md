@@ -79,6 +79,14 @@ files in the template repository and update with
 When to propose an ADR and how to write one:
 [docs/adr/AGENTS.md](docs/adr/AGENTS.md).
 
+## GitLab
+
+The repository lives on GitLab. Work with its merge requests, issues and
+pipelines through `glab` of mise, as in `mise x -- glab mr create`. Write the
+title and the description of a merge request by the comment of
+`.gitlab/merge_request_templates/Default.md`, which GitLab puts into every new
+one. `glab auth login` signs in: never put a token into a file or a command.
+
 ## Project
 
 <!-- Below is the project's own part: template updates never change it. -->
@@ -102,7 +110,8 @@ and `{% %}` and lose the suffix; other files are copied as they are. Foreign
 
 ### Tools
 
-Python, glab and git-cliff are project additions in `.mise.toml`; Copier
+Python and git-cliff are project additions in `.mise.toml`, glab comes with
+`git_host: gitlab`; Copier
 9.19.1 and ryl also come from `uv.lock`, commitlint from `bun.lock`. After
 a change to either mise config, run `mise lock` and commit its locks.
 

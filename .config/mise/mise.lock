@@ -481,6 +481,31 @@ url = "https://github.com/joshrotenberg/adrs/releases/download/v0.13.1/adrs-x86_
 url_api = "https://api.github.com/repos/joshrotenberg/adrs/releases/assets/830726959"
 provenance = "github-attestations"
 
+[[tools."gitlab:gitlab-org/cli"]]
+version = "1.138.0"
+backend = "gitlab:gitlab-org/cli"
+specifiers = ["1.138.0"]
+
+[tools."gitlab:gitlab-org/cli"."platforms.linux-arm64"]
+checksum = "sha256:568c4b073c3d5c3740e03652e54fdd879424108571c5d4b91313ad1ca2143f93"
+url = "https://gitlab.com/gitlab-org/cli/-/releases/v1.138.0/downloads/glab_1.138.0_linux_arm64.tar.gz"
+url_api = "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E138%2E0/glab_1%2E138%2E0_linux_arm64%2Etar%2Egz"
+
+[tools."gitlab:gitlab-org/cli"."platforms.linux-x64"]
+checksum = "sha256:e05114f037d4d93a80003c410473c271421808c2939163d490fc30d4107d9971"
+url = "https://gitlab.com/gitlab-org/cli/-/releases/v1.138.0/downloads/glab_1.138.0_linux_amd64.tar.gz"
+url_api = "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E138%2E0/glab_1%2E138%2E0_linux_amd64%2Etar%2Egz"
+
+[tools."gitlab:gitlab-org/cli"."platforms.macos-arm64"]
+checksum = "sha256:cb55e007079663a9a5ecb76dc18e546b8c516d187c2d05db500ab5cae9135c18"
+url = "https://gitlab.com/gitlab-org/cli/-/releases/v1.138.0/downloads/glab_1.138.0_darwin_arm64.tar.gz"
+url_api = "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E138%2E0/glab_1%2E138%2E0_darwin_arm64%2Etar%2Egz"
+
+[tools."gitlab:gitlab-org/cli"."platforms.macos-x64"]
+checksum = "sha256:2b24e47d386bfe955bf943f70bcca9e30f76d45d8da1d21fbc6829d20760bf2d"
+url = "https://gitlab.com/gitlab-org/cli/-/releases/v1.138.0/downloads/glab_1.138.0_darwin_amd64.tar.gz"
+url_api = "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E138%2E0/glab_1%2E138%2E0_darwin_amd64%2Etar%2Egz"
+
 [[tools."pypi:copier"]]
 version = "9.19.1"
 backend = "pypi:copier"

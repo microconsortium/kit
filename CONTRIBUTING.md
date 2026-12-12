@@ -5,6 +5,9 @@
 Every change goes to the default branch through a change request: a merge
 request or a pull request, whichever the git host calls it. CI must pass and
 reviewers must resolve every thread before the merge.
+A new merge request starts with the rules of
+`.gitlab/merge_request_templates/Default.md`; `glab` of mise works with merge
+requests from the shell.
 
 ## Commit messages
 
@@ -356,8 +359,9 @@ classes: only Copier changes it. Why the manifest:
   `.config/mise/conf.d/`, the description template of a change request and
   a section of `AGENTS.md` and `CONTRIBUTING.md`.
 - Otherwise the template names GitLab only in its release files,
-  `.gitlab-ci.yml` and glab in `.mise.toml` ([Releases](#releases)), and in its
-  link in the project `README.md`. The agnix backend `github:agent-sh/agnix`
+  `.gitlab-ci.yml` and `.cliff.toml` ([Releases](#releases)), and in its link
+  in the project `README.md`. The root answers `git_host: gitlab` for the glab
+  of its releases. The agnix backend `github:agent-sh/agnix`
   names where the tool comes from, not the host of the repository.
 
 #### Composite files

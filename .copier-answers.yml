@@ -1,5 +1,5 @@
 # Changed only by copier update.
-_commit: v0.1.0
+_commit: v0.1.1
 _src_path: git@gitlab.com:microconsortium/templates/kit.git
 adr: true
 comment_block_lines: 15
@@ -7,6 +7,7 @@ comment_lines: 4
 comment_sentence_words: 20
 comment_width: 80
 comment_words: 30
+git_host: gitlab
 license: Apache-2.0
 meta: false
 owner_team: '@microconsortium/templates'

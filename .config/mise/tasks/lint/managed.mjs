@@ -14,7 +14,11 @@ const OPTIONAL_MANAGED = new Set([
   "LICENSE",
   "adrs.toml",
   ".config/mise/conf.d/adrs.toml",
+  ".config/mise/conf.d/github.toml",
+  ".config/mise/conf.d/gitlab.toml",
   ".config/mise/conf.d/meta.toml",
+  ".github/pull_request_template.md",
+  ".gitlab/merge_request_templates/Default.md",
   ".config/mise/tasks/repos/claude-excludes.mjs",
   "repos/.gitignore",
 ]);
