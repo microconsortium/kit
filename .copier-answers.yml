@@ -1,6 +1,6 @@
 # Changed only by copier update.
 _commit: v0.1.2
-_src_path: git@gitlab.com:microconsortium/templates/kit.git
+_src_path: git@gitlab.com:microconsortium/kit.git
 adr: true
 comment_block_lines: 15
 comment_lines: 4

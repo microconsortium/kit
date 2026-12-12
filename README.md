@@ -21,7 +21,7 @@ from the locks. `--trust` lets Copier run the `git init` task:
 
 ```bash
 uvx copier@9.19.1 copy --trust \
-  https://gitlab.com/microconsortium/templates/kit.git my-project
+  https://gitlab.com/microconsortium/kit.git my-project
 cd my-project && mise trust && mise install
 ```
 
