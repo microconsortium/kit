@@ -1,7 +1,7 @@
-# Managed by Kit: change it there. Base secret rules of betterleaks.
+# Managed by kit: change it there. Base secret rules of betterleaks.
 # Project allowlists and custom rules go to .betterleaks.toml.
 
-title = "Kit betterleaks config"
+title = "kit betterleaks config"
 betterleaksMinVersion = "v1.10.1"
 
 [extend]

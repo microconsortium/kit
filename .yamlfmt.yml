@@ -1,5 +1,5 @@
 ---
-# Managed by Kit: change it there. YAML layout of yamlfmt.
+# Managed by kit: change it there. YAML layout of yamlfmt.
 # Unknown keys pass silently: check with `yamlfmt -print_conf`.
 
 # A path is a doublestar glob: run with file paths or none.

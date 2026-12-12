@@ -1,5 +1,5 @@
 ---
-# Managed by Kit: change it there.
+# Managed by kit: change it there.
 extends: occurrence
 message: "Table cell of %d words: keep it to 30 or move the text out of the table."
 level: error

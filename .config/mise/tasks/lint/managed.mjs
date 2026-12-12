@@ -2,7 +2,7 @@
 //MISE description="Lint managed files offline against manifest hashes"
 //MISE tags=["offline"]
 
-// Managed by Kit: change it there.
+// Managed by kit: change it there.
 // Verify managed files offline against managed.mjs.
 
 import { join } from "node:path";
@@ -51,7 +51,7 @@ try {
     const allowed = Array.isArray(expected) ? expected : [expected];
     if (!allowed.includes(actual)) {
       console.error(
-        `lint:managed: ${path} was modified; managed files are owned by Kit (change it there or run copier update)`,
+        `lint:managed: ${path} was modified; managed files are owned by kit (change it there or run copier update)`,
       );
       failed = true;
     }
