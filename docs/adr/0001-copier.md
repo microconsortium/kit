@@ -18,12 +18,14 @@ from code and owns them, so a project cannot change its own copy.
 
 The templates are Copier templates. Copier updates a generated project with a
 three-way merge of the old render, the new render and the project, and runs
-the migrations of the template. Copier is pinned to one version everywhere:
-`uv.lock` and `_min_copier_version` in `copier.yml`.
+the migrations of the template. `_min_copier_version` in `copier.yml` is the
+oldest Copier that renders the template; `uv.lock` and the mise lock pin the
+one the repository runs, and a new project takes any newer Copier.
 
 ## Consequences
 
 Projects update with `copier update --defaults`, so every question needs a
 default. A project edit to a template file can conflict on the next update,
 which is why the project owns separate parts and seed files. A Copier bump is
-a merge request of its own that changes both pins.
+a merge request of its own that changes the locks, and `_min_copier_version`
+when the template needs the new version.

@@ -20,8 +20,7 @@ creates the project and its git repository, `mise install` sets up the rest
 from the locks. `--trust` lets Copier run the `git init` task:
 
 ```bash
-uvx copier@9.19.1 copy --trust \
-  https://gitlab.com/microconsortium/kit.git my-project
+uvx copier copy --trust gl:microconsortium/kit my-project
 cd my-project && mise trust && mise install
 ```
 
