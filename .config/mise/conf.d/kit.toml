@@ -4,7 +4,7 @@
 
 # After a change here, run `mise lock` and commit the lock files.
 
-min_version = "2026.12.5"  # older mise refuses this file
+min_version = "2026.12.7"  # older mise refuses this file
 
 # Mask sensitive values in task output and `mise set`.
 redactions = [
@@ -200,6 +200,8 @@ depends = ["fmt:*"]                                                        # eve
 [tasks."lint:rej"]
 description = "Lint rejected hunks and conflict markers with git"
 tags = ["offline"]
+# A POSIX shell: cmd, the Windows default, cannot run the quotes.
+shell = "sh -o errexit -c"
 run = [
   "! git ls-files --cached -- '*.rej' | grep .",
   "! git grep -n -E '^(<<<<<<< |>>>>>>> )' -- .",

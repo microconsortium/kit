@@ -29,7 +29,7 @@ pre-commit:
     # The mise locks cover every tool and platform of both configs; works offline.
     - name: mise-lock
       glob: [.mise.toml, mise.lock, .config/mise/conf.d/*.toml, .config/mise/mise.lock]
-      run: mise lock --check
+      run: mise lock --check --quiet
     # The tasks and config keys of mise.
     - name: mise
       glob: [.mise.toml, mise.toml, .config/mise/conf.d/*.toml]
