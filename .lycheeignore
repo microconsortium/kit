@@ -1,0 +1,2 @@
+# GitLab answers 404 to clients that are not browsers.
+^https://gitlab\.com/microconsortium/kit/-/issues$

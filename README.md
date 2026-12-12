@@ -4,147 +4,158 @@
 
 AI-native project foundation by microconsortium: the harness for reliable
 coding agents, with AGENTS.md, skills, linters and git hooks for every stack.
-A project README is a seed: template updates leave it unchanged.
 
-Every project gets the files any project needs, whatever the language. They
-are editor and git settings, contribution and security rules, AI agent
-integration (`mise hook-env`, `mise mcp` and the skills of `packslip:` tools),
-`mise` tasks and git hooks. The lint covers Markdown, YAML, TOML, JSON, shell
-scripts, spelling, prose and comments, agent files and links. How to change the
-template: [CONTRIBUTING.md](CONTRIBUTING.md).
+Kit is a project template. One command creates a new repository from it, with
+everything a project needs before its first line of code, whatever the
+language. From then on, checks guard every commit, and one more command brings
+in each new version of Kit.
 
-## Create a project
+```mermaid
+flowchart LR
+    kit[Kit] -- create --> project[Your project]
+    project -- commit --> checks{Checks}
+    checks -- pass --> history[(Git history)]
+    kit -. update .-> project
+```
 
-A new project needs git, uv and mise; uv brings the Python of Copier. Copier
-creates the project and its git repository, `mise install` sets up the rest
-from the locks. `--trust` lets Copier run the `git init` task:
+## What you get
+
+- **Rules for coding agents.** `AGENTS.md` and skills tell Claude Code, Codex,
+  OpenCode and other agents how to work in the project, and give them its
+  tools.
+- **Checks before every commit.** Git hooks check the formatting, the spelling,
+  secrets and the commit message. A push also checks the prose and the links.
+- **The same tools for everyone.** mise installs every tool in the version the
+  project pins, on every machine.
+- **Rules for people.** Contribution and security rules, code owners, a license
+  and editor settings.
+- **Updates that keep your work.** A new version of Kit changes only what
+  belongs to Kit.
+
+## Quick start
+
+Kit runs on macOS and Linux; on Windows, use WSL.
+
+### Install three programs
+
+| Program | What it does |
+| --- | --- |
+| [git](https://git-scm.com/downloads) | keeps the history of the project |
+| [uv](https://docs.astral.sh/uv/getting-started/installation/) | runs Copier, the program that creates a project from a template |
+| [mise](https://mise.jdx.dev/getting-started.html) | installs the other tools of the project in their pinned versions |
+
+With [Homebrew](https://brew.sh): `brew install git uv mise`.
+
+### Create the project
 
 ```bash
 uvx copier copy --trust gl:microconsortium/kit my-project
-cd my-project && mise trust && mise install
 ```
+
+Copier asks the [questions](#questions) about the project: Enter keeps the
+default. `--trust` lets Kit run `git init` in the new folder.
+
+### Install the tools
+
+```bash
+cd my-project
+mise trust
+mise lock
+mise install
+```
+
+`mise trust` lets mise read the settings of the folder. `mise lock` records the
+version and the checksum of every tool: the first time, it downloads them and
+takes several minutes. `mise install` installs the tools and the git hooks. If
+`mise lock` says that a dependency graph is unavailable, run it again after
+`mise install`.
+
+### Make the first commit
+
+```bash
+git add -A
+git commit -m "chore: create the project from kit"
+```
+
+The git hooks check the commit: once it passes, the project is ready. Every
+commit message follows the [rules](CONTRIBUTING.md#commit-messages), as in
+`type: what the change does`.
+
+If a step fails, `mise doctor project` names what is missing and the command
+that fixes it.
+
+## Everyday commands
+
+| To | Run |
+| --- | --- |
+| check the whole project | `mise run lint` |
+| fix what the tools can fix by themselves | `mise run fmt` |
+| find what is missing in the setup | `mise doctor project` |
 
 ## Update a project
 
 ```bash
-cd my-project
 mise x -- copier update --defaults --trust --conflict rej
+mise lock
+mise install
 ```
 
-`--trust` runs the template migrations. With `--conflict rej`, an unaccepted
-hunk leaves the file valid and writes the hunk to `<file>.rej`. Resolve it
-before committing: the `pre-commit` hook rejects tracked or staged `.rej` files
-and conflict markers.
+Copier brings in the new versions of Kit and keeps your answers. A change that
+clashes with your edits goes to a `.rej` file beside its file: apply it by hand
+and delete the `.rej` file. The hooks reject a commit while one is left.
+`mise lock` and `mise install` then set up the tools of the new version. What
+each version changes: [releases](https://gitlab.com/microconsortium/kit/-/releases).
+
+| Files | Who changes them |
+| --- | --- |
+| with the line `Managed by Kit: change it there` or in `.config/mise/managed.mjs` | Kit only: a change goes [to Kit](CONTRIBUTING.md), and the hooks reject edits here |
+| `AGENTS.md`, `CONTRIBUTING.md`, `CODEOWNERS` | both: you write only under the `Project` heading |
+| the rest, such as `README.md` and `.mise.toml` | you: an update never overwrites them |
+
+Only Copier changes `.copier-answers.yml`. The details:
+[file ownership](CONTRIBUTING.md#file-ownership).
 
 ## Questions
-
-Every question has a default, so `--defaults` keeps the answers of a project
-and gives a new question its default.
 
 | Question | Default | Gives the project |
 | --- | --- | --- |
 | `project_slug` | `my-project` | the name of the repository: a-z, 0-9 and hyphens |
-| `project_title` | `project_slug` | the heading of `README.md` and `CONTRIBUTING.md` |
-| `project_description` | empty | the sentence under the heading of `README.md` |
-| `owner_team` | `@microconsortium` | the owner in `CODEOWNERS` |
-| `license` | `Apache-2.0` | `LICENSE`: Apache-2.0, MIT, or none without the file |
-| `adr` | `false` | architecture decision records: `docs/adr/`, `adrs.toml`, `lint:adrs`, `adrs` MCP and the Decisions section of `AGENTS.md` |
-| `meta` | `false` | a meta-repository: `[bootstrap.repos]` in `.mise.toml`, clones in `repos/` isolated by `.miserc.toml`, their tasks as `//repos/<name>:<task>`, `repos:*` tasks and the Meta-repository section of `AGENTS.md` |
-| `git_host` | `none` | `gitlab` or `github`: `glab` or `gh` in `.config/mise/conf.d/`, the description template of a change request and the section of the host in `AGENTS.md` and `CONTRIBUTING.md` |
-| `comment_width` | `80` | the most characters in a comment line |
-| `comment_lines` | `4` | the most lines in a run of line comments |
-| `comment_block_lines` | `15` | the most lines in a block comment or docstring |
-| `comment_words` | `30` | the most words in a comment paragraph |
-| `comment_sentence_words` | `20` | the most words in a comment sentence |
+| `project_title` | the slug | the title of `README.md` and `CONTRIBUTING.md` |
+| `project_description` | empty | the sentence under the title of `README.md` |
+| `owner_team` | `@microconsortium` | who approves changes: the owner in `CODEOWNERS` |
+| `license` | `Apache-2.0` | `Apache-2.0`, `MIT`, or `none` for no license file |
+| `adr` | `false` | records of architecture decisions in `docs/adr/` |
+| `meta` | `false` | a meta-repository: it clones other repositories into `repos/` and runs their tasks |
+| `git_host` | `none` | `gitlab` or `github`: the command-line tool of the host and the rules of its merge requests |
+| `comment_width` and four more `comment_*` | `80`, `4`, `15`, `30`, `20` | the limits of code comments: characters a line, lines a run, lines a block, words a paragraph, words a sentence |
 
-A recopy with `adr=true` creates the seed files of `docs/adr/`; an update does
-not create or restore seeds. `adr=false` removes the Decisions section of
-`AGENTS.md` but keeps `docs/adr/`:
+To change an answer, add `--data` to the update above:
 
 ```bash
-mise x -- copier recopy --overwrite --defaults --trust --data adr=true
-mise x -- copier update --defaults --trust --conflict rej --data adr=false
+mise x -- copier update --defaults --trust --conflict rej --data license=MIT
 ```
 
-Delete the ADRs by hand if they should go too.
+- `adr=true` needs a recopy: only it creates `docs/adr/`. A recopy overwrites
+  your files too, such as `README.md`: commit first, then `git diff` shows them
+  and `git restore <file>` brings yours back.
 
-`meta=true` in an update adds `repos/`, its mise configs and the sections of
-`AGENTS.md` and `CODEOWNERS`; the example of `[bootstrap.repos]` comes only with
-a new `.mise.toml`, a seed. Add the repositories to `.mise.toml` by hand:
+  ```bash
+  mise x -- copier recopy --overwrite --defaults --trust --data adr=true
+  ```
 
-```bash
-mise x -- copier update --defaults --trust --conflict rej --data meta=true
-```
+- `adr=false` keeps `docs/adr/`: delete it by hand if the records should go.
 
-`git_host` in an update adds the files of the host and removes those of
-another one; run `mise lock` after it for the new CLI:
+- `meta=true` needs your repositories in `[bootstrap.repos]` of `.mise.toml`,
+  added by hand.
 
-```bash
-mise x -- copier update --defaults --trust --conflict rej --data git_host=gitlab
-mise lock
-```
+## Learn more
 
-The `comment_*` limits go to the Vale rules of `.vale/styles/Base/` and to
-the Prose limits of `CONTRIBUTING.md`. Another limit comes with an update:
-
-```bash
-mise x -- copier update --defaults --trust --conflict rej --data comment_width=100
-```
-
-## Who changes what
-
-Every file of a project belongs to `managed`, `reference`, `composite`,
-`migrated` or `seed`; only Copier changes `.copier-answers.yml`. The classes and
-their owners are in [CONTRIBUTING.md](CONTRIBUTING.md#file-ownership).
-
-`.config/mise/managed.mjs` lists the `managed` files and their hashes.
-`mise run lint:managed` checks them offline, and `mise run lint:template` diffs
-them against the template version pinned in `.copier-answers.yml`.
-
-`README.md`, `DEVELOPMENT.md`, `docs/adr/**`, `.mise.toml`, `.lefthook.yml`,
-`.commitlintrc.mjs`, `.yamllint.yml`, `.oxlintrc.json`, `.mcp.json`,
-`.codex/config.toml`, `opencode.json` and the Project Vale vocabulary are seeds:
-an update neither changes them nor restores them after deletion. Deleting a
-seed is an opt-out; `copier recopy --overwrite` creates it again.
-`package.json`, `.typos.toml` and `.gitignore` are migrated: the project owns
-them after creation, and later template changes arrive through migrations.
-
-## Lint
-
-`mise` pins the tools in `.config/mise/conf.d/kit.toml` and installs them
-only from `.config/mise/mise.lock`. `mise install` sets them up with the
-packages of `package.json` and the git hooks; its first run writes `bun.lock`.
-Copier is pinned in both `.config/mise/mise.lock` and `uv.lock`; yamllint comes
-from `uv.lock`. The `pre-commit` hook
-checks that the mise locks cover the configs, rejects unfinished update hunks,
-runs the lint on a commit and fixes its typos. The `commit-msg` hook checks the
-message with typos, Vale and commitlint by the rules of `.commitlintrc.mjs`.
-The `pre-push` hook checks the Markdown and the comments of the pushed files
-with Vale and their web links with lychee.
-
-```bash
-mise run lint
-mise run fmt
-```
-
-- `lint` checks Markdown (`rumdl`), YAML (`yamlfmt`, `yamllint`), TOML
-  (`tombi`), JS (`oxlint`), JSON/JS formatting (`oxfmt`), shell scripts
-  (`shfmt`, `ShellCheck`), spelling (`typos`), prose (`Vale`), agent files
-  (`agnix`), ADRs (`adrs`, when enabled), managed files and web links
-  (`lychee`, needs the network).
-- `fmt` fixes what the formatters can fix (`rumdl`, `yamlfmt`, `tombi`,
-  `oxfmt`, `shfmt`, `typos`); remaining findings from `yamllint`, `oxlint`,
-  `ShellCheck`, `Vale`, `agnix` or `adrs` are fixed by hand.
-
-## Releases
-
-The CI jobs of `.gitlab-ci.yml` release the template: `prepare` shows
-the next version and its notes in every pipeline, `release` on `main` tags
-`vX.Y.Z` and publishes the release. git-cliff computes both from the squash
-commits by `.cliff.toml`; the rules are in
-[CONTRIBUTING.md](CONTRIBUTING.md#versioning).
-
-```bash
-mise x -- git-cliff --offline --bumped-version
-mise x -- git-cliff --offline --unreleased
-```
+- [CONTRIBUTING.md](CONTRIBUTING.md): how to change Kit, its checks and its
+  releases.
+- [Architecture decisions](docs/adr/README.md): why Kit works the way it does.
+- [DEVELOPMENT.md](DEVELOPMENT.md): how to give the tools to other coding
+  agents.
+- [SECURITY.md](SECURITY.md): how to report a vulnerability.
+- [Issues](https://gitlab.com/microconsortium/kit/-/issues): questions, bugs and
+  ideas.
+- [Apache-2.0](LICENSE): the license of Kit.
