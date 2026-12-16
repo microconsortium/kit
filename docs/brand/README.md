@@ -17,7 +17,7 @@ organization, it is "kit by microconsortium": the titles of these files, their a
 | `svg/kit-mark-20.svg`, `-24`, `-32` and their `-dark` | The mark redrawn on whole pixels for 20, 24 and 32 px |
 | `svg/kit-favicon.svg`, `favicon.ico` | The favicon on a 16 px grid; the SVG turns light in a dark browser theme |
 | `svg/kit-mark-animated.svg` and its `-dark` | The reveal; it stands still under `prefers-reduced-motion` |
-| `svg/kit-readme-banner.svg` | The README banner: a dark ground of its own, for light and dark themes |
+| `svg/kit-readme-banner.svg` | The README banner: a dark ground of its own, for light and dark themes, with the member band along its foot |
 | `svg/kit-construction.svg` | The grid of the mark |
 | `png/apple-touch-icon.png` | iOS home screen, 180 px |
 | `png/icon-192.png`, `png/icon-512.png`, `png/icon-maskable-512.png` | Web app icons, the mark on a plate |
@@ -30,7 +30,8 @@ organization, it is "kit by microconsortium": the titles of these files, their a
 - **Grid**: the tile is 20 units, the gap 0.2 of a tile. The last tile has a 45° cut of 0.3 of a tile, the only one
   in the mark. The head is two tiles and a gap wide and 1.4 tiles tall; 45° cuts make its ears.
 - **Colors**: the tokens `ink` `#141716`, `lime` `#c5f04a`, `teal` `#12a594`, `cobalt` `#2f5bff` and `bg`
-  `#fafbfa`. On a dark ground the kitten takes `bg`, with `ink` eyes. No gradient inside the mark.
+  `#fafbfa`. The tiles are three of the five equal members of the system; `ochre` and `berry` stay out of the mark.
+  On a dark ground the kitten takes `bg`, with `ink` eyes. No gradient inside the mark.
 - **Wordmark**: `kit` in Onest 650, as outlines, with a tracking of −3 %. The pair `ki` has 16 more units, and the
   dot of the `i` is a square tile. Onest is under the SIL Open Font License 1.1.
 - **Logo**: the mark is 1.2 times the font size, and the gap is 0.4 of the mark. A header never shows the wordmark
@@ -40,5 +41,9 @@ organization, it is "kit by microconsortium": the titles of these files, their a
   the square mark on an `ink` plate.
 - **Grounds**: in color the mark reads on white and on `bg`, since lime holds by hue. In grayscale and in print, use
   the one-color mark.
-- **Motion**: the tiles grow from left to right in 650 ms, then the kitten peeks out and blinks once.
+- **Motion**: the tiles grow from left to right in 600 ms, the `duration-reveal` of the system, then the kitten peeks
+  out and blinks once. The curve is `ease-out`, with no overshoot: the reveal is the one staged motion of a page.
+- **Banner and cards**: a flat dark ground, no texture. The member band, five members in hard steps from left to
+  right, runs under the command or along the foot; never a smooth gradient. Titles are in Geologica 600 with sharp
+  terminals, `SHRP` 100; the facts above them in Onest, no capitals.
 - **Never**: outline, shadow, rotate or stretch the mark, or give a tile a color outside the palette.
