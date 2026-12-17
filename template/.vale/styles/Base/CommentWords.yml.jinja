@@ -6,7 +6,7 @@ message: "Comment paragraph of %d words: keep it to {{ comment_words }} or split
 level: error
 scope: comment
 max: {{ comment_words }}
-token: "[^\\s]*\\w[^\\s]*"
+token: "[^\\s]*[\\p{L}\\p{N}_][^\\s]*"
 tests:
   - name: a long paragraph fires
     format: py
@@ -28,3 +28,11 @@ tests:
 {%- endfor %}
       x = 1
     absent: Base.CommentWords
+  - name: Cyrillic words count
+    format: py
+    input: |
+{%- for line in (['я'] * (comment_words + 1)) | batch(10) %}
+      # {{ line | join(' ') }}
+{%- endfor %}
+      x = 1
+    contains: Base.CommentWords

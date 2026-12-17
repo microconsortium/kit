@@ -1,0 +1,25 @@
+---
+# Managed by kit: change it there.
+extends: occurrence
+message: "Sentence of %d words: keep it to 30 or split it."
+level: error
+scope: sentence
+max: 30
+token: "[^\\s]*[\\p{L}\\p{N}_][^\\s]*"
+tests:
+  - name: a long sentence fires
+    input: |
+      word word word word word word word word word word word word word word word
+      word word word word word word word word word word word word word word word
+      word.
+    contains: Base.Sentence
+  - name: a sentence at the limit is clean
+    input: |
+      word word word word word word word word word word word word word word word
+      word word word word word word word word word word word word word word word.
+    absent: Base.Sentence
+  - name: Cyrillic words count
+    input: |
+      я я я я я я я я я я я я я я я я я я я я я я я я я я я я я я
+      я.
+    contains: Base.Sentence

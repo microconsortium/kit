@@ -5,7 +5,7 @@ message: "Table cell of %d words: keep it to 30 or move the text out of the tabl
 level: error
 scope: table.cell
 max: 30
-token: "[^\\s]*\\w[^\\s]*"
+token: "[^\\s]*[\\p{L}\\p{N}_][^\\s]*"
 tests:
   - name: a long cell fires
     input: |
@@ -19,3 +19,9 @@ tests:
       | --- | --- |
       | a | a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a |
     absent: Base.TableCell
+  - name: Cyrillic words count
+    input: |
+      | Key | Value |
+      | --- | --- |
+      | a | я я я я я я я я я я я я я я я я я я я я я я я я я я я я я я я |
+    contains: Base.TableCell
