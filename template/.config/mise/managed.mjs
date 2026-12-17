@@ -10,7 +10,7 @@ export const MANAGED = {
   ".config/mise/conf.d/adrs.toml": "c9c2d146f3aaa2d4d6d661825ca130f762e4eb96101dacdd51777160395e9338",
   ".config/mise/conf.d/github.toml": "1072f7e340e50511daa3c73189a7307fee6d0e0b1b9f44c393ee2cd0efd13cb2",
   ".config/mise/conf.d/gitlab.toml": "2fdd62fb1a8db425e33870320897625f5427ea2c7ac28244fe66bcdf66ecde0b",
-  ".config/mise/conf.d/kit.toml": "1ed645ea41032b7b7d14f17342273b007d62a31765f5de0ba2d0f0e49af4aec5",
+  ".config/mise/conf.d/kit.toml": "4a17c9277b5c7e0a504d10f1e5821cd1dc95bb64309c657b42fb8b5bb8cb6787",
   ".config/mise/conf.d/meta.toml": "4fa02a5a3b83155e6487e9453ea3ab3301e38e8740656bf602f1714c489b6a3d",
   ".config/mise/managed.mjs": null,
   ".config/mise/tasks/lint/managed.mjs": "08d211e0a6da25d8f3d9463b4844ec1e40fb746ce9efab3e8b3b837a2f4ae9f6",
