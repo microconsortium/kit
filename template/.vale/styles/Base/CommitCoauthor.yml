@@ -1,0 +1,23 @@
+---
+# Managed by kit: change it there.
+# No co-author trailers, also one glued to the body.
+extends: existence
+message: "No co-author trailers: '%s'."
+level: error
+scope:
+  - body
+  - trailer
+ignorecase: true
+nonword: true
+raw:
+  - "(?m)^co-authored-by:"
+tests:
+  - name: a co-author in the trailers fires
+    format: COMMIT_EDITMSG
+    view: Commit
+    input: |
+      fix: keep the fragment of a URL
+
+      Co-Authored-By: Jane Doe <jane@example.com>
+    want: |
+      3:1:Base.CommitCoauthor:No co-author trailers: 'Co-Authored-By:'.

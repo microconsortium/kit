@@ -36,20 +36,27 @@ _exclude:
   # Seed and migrated paths: owned by the project.
   - "{% if _copier_operation == 'update' %}/.betterleaks.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/.codex/config.toml{% endif %}"
-  - "{% if _copier_operation == 'update' %}/.commitlintrc.mjs{% endif %}"
   - "{% if _copier_operation == 'update' %}/.lefthook.yml{% endif %}"
   - "{% if _copier_operation == 'update' %}/.mcp.json{% endif %}"
   - "{% if _copier_operation == 'update' %}/.mise.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/.yamllint.yml{% endif %}"
   - "{% if _copier_operation == 'update' %}/opencode.json{% endif %}"
-  - "{% if _copier_operation == 'update' %}/.oxlintrc.json{% endif %}"
   - "{% if _copier_operation == 'update' %}/.vale/styles/config/vocabularies/Project/accept.txt{% endif %}"
   - "{% if _copier_operation == 'update' %}/README.md{% endif %}"
   - "{% if _copier_operation == 'update' %}/DEVELOPMENT.md{% endif %}"
   - "{% if _copier_operation == 'update' %}/docs/adr/**{% endif %}"
-  - "{% if _copier_operation == 'update' %}/package.json{% endif %}"
   - "{% if _copier_operation == 'update' %}/.typos.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/.gitignore{% endif %}"
+  # Retired in v0.2.0: the migration below removes what is left of them.
+  - "{% if _copier_operation == 'update' %}/.commitlintrc.mjs{% endif %}"
+  - "{% if _copier_operation == 'update' %}/.oxlintrc.json{% endif %}"
+  - "{% if _copier_operation == 'update' %}/package.json{% endif %}"
+# An update across a version runs its scripts from copier/migrations/ after
+# the render, on the Python of Copier.
+_migrations:
+  - version: v0.2.0
+    when: "{{ _stage == 'after' }}"
+    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/retire_commitlint.py"
 
 # A new project gets its own git repository: the hooks and the lint need one.
 # Not inside another repository. Tasks need --trust; lint:template skips them.

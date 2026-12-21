@@ -1,0 +1,42 @@
+---
+# Managed by kit: change it there.
+# A breaking change has both a '!' in the header and a `BREAKING CHANGE:`
+# footer, or neither. Read raw, as the two parts are in different scopes;
+# one token for each way to miss one.
+extends: existence
+message: "A breaking change has both '!' and 'BREAKING CHANGE:', or neither: '%s'."
+level: error
+scope: raw
+nonword: true
+tokens:
+  - (?m)\A\w+(?:\([^()]*\))?!:(?![\s\S]*^BREAKING[ -]CHANGE:[ ])
+  - (?m)(?<=\A\w+(?:\([^()]*\))?:[\s\S]*)^BREAKING[ -]CHANGE:(?=[ ])
+tests:
+  - name: a '!' without the footer fires
+    format: COMMIT_EDITMSG
+    view: Commit
+    input: |
+      feat(cli)!: drop the --old flag
+    want: |
+      1:1:Base.CommitBreaking:A breaking change has both '!' and 'BREAKING CHANGE:', or neither: 'feat(cli)!:'.
+  - name: the footer without a '!' fires
+    format: COMMIT_EDITMSG
+    view: Commit
+    input: |
+      feat(cli): drop the --old flag
+
+      Scripts pass --new now.
+
+      BREAKING CHANGE: the flag is gone.
+    want: |
+      5:1:Base.CommitBreaking:A breaking change has both '!' and 'BREAKING CHANGE:', or neither: 'BREAKING CHANGE:'.
+  - name: a '!', a body and the footer are clean
+    format: COMMIT_EDITMSG
+    view: Commit
+    input: |
+      feat(cli)!: drop the --old flag
+
+      Scripts pass --new now.
+
+      BREAKING-CHANGE: the flag is gone.
+    want: ""

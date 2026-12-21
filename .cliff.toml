@@ -43,7 +43,7 @@ commit_parsers = [
   { message = "^perf", group = "<!-- 2 -->Performance" },
   { message = "^(refactor|style|docs|test|chore|build|ops)", group = "<!-- 3 -->Other changes", skip = true },
 ]
-# A type that commitlint does not allow fails the preview instead of
+# A type that the commit-msg hook does not allow fails the preview instead of
 # releasing a patch.
 fail_on_unmatched_commit = true
 

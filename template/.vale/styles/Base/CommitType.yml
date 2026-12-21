@@ -1,0 +1,27 @@
+---
+# Managed by kit: change it there.
+# The types of CONTRIBUTING.md, in place of the list of Commitlint.Type. The
+# lookahead ignores case, so that `FIX:` is left to Commitlint.TypeCase.
+extends: existence
+message: "'%s' is not a type: build, chore, docs, feat, fix, ops, perf, refactor, style, test."
+level: error
+scope: subject
+nonword: true
+raw:
+  - ^(?!(?i:build|chore|docs|feat|fix|ops|perf|refactor|style|test)(?:[(!:]))\w+(?=(?:\([^()]*\))?!?:)
+tests:
+  - name: a type of config-conventional that CONTRIBUTING.md leaves out fires
+    format: COMMIT_EDITMSG
+    view: Commit
+    input: |
+      ci: run the lint job on tags
+    want: |
+      1:1:Base.CommitType:'ci' is not a type: build, chore, docs, feat, fix, ops, perf, refactor, style, test.
+  - name: a type of CONTRIBUTING.md with a scope and a '!' is clean
+    format: COMMIT_EDITMSG
+    view: Commit
+    input: |
+      ops(deploy)!: pin the runner image
+
+      BREAKING CHANGE: the old image is gone.
+    want: ""

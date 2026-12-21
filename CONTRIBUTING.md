@@ -344,15 +344,17 @@ data outside the classes: only Copier changes it. Why the classes:
 - An update neither changes nor restores a seed: deleting one is an opt-out.
   `copier recopy --overwrite` creates it again. Why seeds:
   [ADR 0008](docs/adr/0008-seed.md).
-- `package.json`, `.typos.toml` and `.gitignore` are migrated. After creation,
-  only the project and the migrations of the template change them. Why migrated
-  files: [ADR 0009](docs/adr/0009-migrated.md).
+- `.typos.toml` and `.gitignore` are migrated. After creation, only the
+  project and the migrations of the template change them. Why migrated files:
+  [ADR 0009](docs/adr/0009-migrated.md).
+- `.vale/styles/Project/` keeps an empty managed `.gitkeep`: Vale needs the
+  folder of the project rules.
 - No reference files exist yet. Move content to an external versioned
   artifact when it has a second consumer, such as a stack; update the version
   of its reference by hand. Why references: [ADR 0006](docs/adr/0006-reference.md).
-- `.config/mise/mise.lock`, its native dependency locks in `.config/mise/locks/`,
-  and `bun.lock` are not shipped: `mise lock` and the first `mise install` write
-  them, and the project commits them. A tool in `.mise.toml` adds `mise.lock`,
+- `.config/mise/mise.lock` and its native dependency locks in
+  `.config/mise/locks/` are not shipped: `mise lock` writes them, and the
+  project commits them. A tool in `.mise.toml` adds `mise.lock`,
   and a PyPI or npm tool there its dependency locks in `.mise/locks/`, which the
   project commits too. Installs read the locks and never change them
   (`[tool_config] locked = true`); the `pre-commit` hook runs `mise lock --check`.
@@ -400,9 +402,8 @@ applies the update and restores them afterwards.
 - Use only the Python standard library: a project has no Python packages.
 - Make every migration idempotent and tolerant of any file state. Add what is
   missing; if existing content differs, warn on stderr and do not fail.
-- Change `package.json` through `json`, keeping an indent of 2 and a final
-  newline. Change `.typos.toml` and `.gitignore` line by line, adding a line
-  only when absent; never rewrite the whole TOML file.
+- Change `.typos.toml` and `.gitignore` line by line, adding a line only when
+  absent; never rewrite the whole TOML file.
 - Exclude migrated paths under `update`, like seeds. After this transition,
   the template changes them only through a new migration.
 
@@ -709,7 +710,7 @@ the `release` job from the squash commit.
   `_min_copier_version`.
 - **Breaking**: a project needs manual work after `copier update`. Mark it with
   `!` in the title and a `BREAKING CHANGE:` footer in the description that says
-  what the projects do: commitlint requires both or neither.
+  what the projects do: the `commit-msg` hook requires both or neither.
 
 | Commit | 0.x (now) | ≥ 1.0.0 |
 | --- | --- | --- |

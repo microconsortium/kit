@@ -5,7 +5,7 @@
 .env.*
 !.env.example
 !.env.sops.*
-# Packages of `bun install`.
+# JavaScript packages.
 node_modules/
 # Local overrides of lefthook, and of mise in every config file name, such as
 # mise.local.toml and .config/mise/config.local.toml.
@@ -23,8 +23,8 @@ node_modules/
 /.claude/skills
 # The state of the skill links of mise, untracked in a linked worktree too.
 .mise-skills.json
-# Vale packages of `vale sync`; tracked are the vocabularies, the Base rules and
-# the comment views.
+# Vale packages of `vale sync`; tracked are the vocabularies, the Base and
+# Project rules and the comment views.
 /.vale/styles/*
 !/.vale/styles/config/
 /.vale/styles/config/*
@@ -34,6 +34,7 @@ node_modules/
 !/.vale/styles/config/vocabularies/Base/
 !/.vale/styles/config/vocabularies/Project/
 !/.vale/styles/Base/
+!/.vale/styles/Project/
 !/.vale/styles/config/views/
 /.vale/styles/config/views/*
 !/.vale/styles/config/views/*Comments.yml

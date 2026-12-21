@@ -1,0 +1,34 @@
+---
+# Managed by kit: change it there.
+# No links to a Claude session and no "Generated with Claude Code" lines.
+# Read raw, as the body skips links, up to the scissors of `commit -v`.
+extends: existence
+message: "No Claude attribution: '%s'."
+level: error
+scope: raw
+ignorecase: true
+nonword: true
+raw:
+  - (?m)(?<!^#\s*-+\s*>8\s*-+\s*$[\s\S]*)(?:claude\.ai/code|claude\.com/claude-code|generated with \[?claude code)
+tests:
+  - name: a generated-with line and a session link fire
+    format: COMMIT_EDITMSG
+    view: Commit
+    input: |
+      fix: keep the fragment of a URL
+
+      Generated with [Claude Code](https://claude.com/claude-code)
+      https://claude.ai/code/session_123
+    want: |
+      3:1:Base.CommitAttribution:No Claude attribution: 'Generated with [Claude Code'.
+      3:38:Base.CommitAttribution:No Claude attribution: 'claude.com/claude-code'.
+      4:9:Base.CommitAttribution:No Claude attribution: 'claude.ai/code'.
+  - name: the diff below the scissors of commit -v is clean
+    format: COMMIT_EDITMSG
+    view: Commit
+    input: |
+      docs: name the attribution rule
+
+      # ------------------------ >8 ------------------------
+      +Generated with Claude Code
+    want: ""
