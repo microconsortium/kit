@@ -108,6 +108,11 @@ and `{% %}` and lose the suffix; other files are copied as they are. Foreign
 `{% raw %}…{% endraw %}`. Who owns which file of a project:
 [CONTRIBUTING.md](CONTRIBUTING.md#file-ownership).
 
+`template/.config/mise/managed.mjs` holds the SHA-256 of every managed file,
+or `null` when the comment answers change it. After a change to a managed file,
+update its hash there: `lint:manifest` renders the template and fails on a
+stale one.
+
 ### Tools
 
 Python and git-cliff are project additions in `.mise.toml`, glab comes with

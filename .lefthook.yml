@@ -11,3 +11,7 @@ pre-commit:
     - name: oxfmt
       glob: ["*.js", "*.mjs", "*.json", .oxfmtrc.json]
       run: mise run --no-deps lint:oxfmt
+    # The hashes of template/.config/mise/managed.mjs against renders.
+    - name: manifest
+      glob: [copier.yml, template/**]
+      run: mise run --no-deps lint:manifest

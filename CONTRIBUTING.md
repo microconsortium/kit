@@ -458,6 +458,10 @@ and in the projects:
   `lint:template` uses Copier to compare managed files with the pinned template,
   needs access to its repository and is not in the `pre-commit` hook. `lint:rej`
   uses git to find unfinished update hunks and runs in `pre-commit`.
+- `lint:manifest`, a task of this repository only, is one more such exception.
+  It renders `template/` once per value of every choice and bool question and
+  checks the hashes of `template/.config/mise/managed.mjs`. The `pre-commit`
+  hook runs it when a commit touches `template/` or `copier.yml`.
 - A task on tracked files extends a task template of `kit.toml`:
   `tracked` runs `vars.cmd` on the tracked files of the `git ls-files`
   patterns in `vars.files`, and `cached` keeps the result for the files of the
