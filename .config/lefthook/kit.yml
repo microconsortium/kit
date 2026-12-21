@@ -8,6 +8,9 @@ assert_lefthook_installed: true
 # A job with a glob runs when the commit touches a matching file. Lint jobs
 # check all tracked files: a renamed heading breaks anchors elsewhere.
 
+# lefthook merges this file over .lefthook.yml, so a project cannot change a
+# glob here. A glob has every file type that a project may give its task.
+
 # The jobs run at once, so --no-deps keeps them from running [deps] in
 # parallel. The commit-msg jobs run one at a time and install what is stale.
 pre-commit:
@@ -36,7 +39,7 @@ pre-commit:
       run: mise run --no-deps lint:mise
     # The rules of .rumdl.toml.
     - name: rumdl
-      glob: ["*.md", "*.rumdl.toml"]
+      glob: ["*.{md,mdx}", "*.rumdl.toml"]
       run: mise run --no-deps lint:rumdl
     # The rules of .yamlfmt.yml and .ryl.toml: lint:ryl runs
     # lint:yamlfmt first.
@@ -49,11 +52,11 @@ pre-commit:
       run: mise run --no-deps lint:tombi
     # The rules of .oxlintrc.json.
     - name: oxlint
-      glob: [.commitlintrc.mjs, .oxlintrc.json]
+      glob: ["*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}", .oxlintrc.json]
       run: mise run --no-deps lint:oxlint
     # The rules of .oxfmtrc.json.
     - name: oxfmt
-      glob: ["*.json", .commitlintrc.mjs, .oxfmtrc.json]
+      glob: ["*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,json,jsonc}", .oxfmtrc.json]
       run: mise run --no-deps lint:oxfmt
     # The rules of .shellcheckrc and shfmt: lint:shellcheck runs lint:shfmt first.
     - name: shellcheck

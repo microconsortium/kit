@@ -4,11 +4,3 @@
 # Local overrides go to .lefthook-local.yml.
 extends:
   - .config/lefthook/kit.yml
-pre-commit:
-  jobs:
-    - name: oxlint
-      glob: ["*.js", "*.mjs", .oxlintrc.json]
-      run: mise run --no-deps lint:oxlint
-    - name: oxfmt
-      glob: ["*.js", "*.mjs", "*.json", .oxfmtrc.json]
-      run: mise run --no-deps lint:oxfmt

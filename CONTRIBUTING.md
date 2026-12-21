@@ -124,6 +124,13 @@ of a commit and fixes only typos with one correction. Project jobs go to
 `pre-commit` run at once, so a job that runs mise passes `--no-deps`: two
 `vale sync` at once break each other.
 
+lefthook merges `.config/lefthook/kit.yml` over `.lefthook.yml`, field by
+field. A job of `.lefthook.yml` named like a base job can add fields, such as
+`skip` or `exclude`, but the `glob` and `run` of the base win. Only
+`.lefthook-local.yml` overrides both. So the glob of a base job takes every
+file type of its task: to check more files, widen the task in `.mise.toml`, as
+in [Lint](#lint).
+
 ## Lint
 
 `lint` checks the tracked files, `fmt` fixes what the tools can fix by
