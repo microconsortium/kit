@@ -331,9 +331,11 @@ frameworks and platforms on top of a language are stacks: [ADR 0003](docs/adr/00
 
 ### Python
 
-`languages=[python]` gives a project Python, Ruff and ty from mise, and
-complexipy and tach as locked PyPI tools on the Python of Copier. uv comes
-from `kit.toml`. deptry reads the metadata of the packages in `.venv`, so
+`languages=[python]` gives a project Ruff and ty from mise, and complexipy
+and tach as locked PyPI tools on the Python of Copier. uv comes from
+`kit.toml`. The `python_version` answer goes to the seeds `.mise.toml` and
+`requires-python` of `pyproject.toml`: the project owns its Python and
+bumps the patch with `mise lock`. deptry reads the metadata of the packages in `.venv`, so
 `lint:deptry` runs it there with `uv run --with`, pinned in the task.
 
 The checks are as strict as the tools allow:

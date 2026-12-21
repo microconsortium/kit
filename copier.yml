@@ -135,6 +135,14 @@ languages:
   choices:
     Python: python
     JavaScript and TypeScript: typescript
+python_version:
+  type: str
+  help: >-
+    The minor version of Python for .mise.toml and requires-python of
+    pyproject.toml; mise.lock pins its patch
+  default: "3.14"  # the newest with a mature ecosystem of packages
+  choices: ["3.12", "3.13", "3.14", "3.15"]
+  when: "{{ 'python' in languages }}"  # asked only for Python
 
 # Comment limits of Vale.
 comment_width:

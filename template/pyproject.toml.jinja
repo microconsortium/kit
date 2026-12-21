@@ -5,8 +5,8 @@ name = "{{ project_slug }}"
 version = "0.1.0"
 description = {{ project_description | tojson }}
 readme = "README.md"
-# The Python of .config/mise/conf.d/python.toml; Ruff and ty check for it.
-requires-python = ">=3.14"
+# The Python of .mise.toml; Ruff and ty check for it.
+requires-python = ">={{ python_version }}"
 # `uv add` and `uv remove` change the dependencies.
 dependencies = []
 

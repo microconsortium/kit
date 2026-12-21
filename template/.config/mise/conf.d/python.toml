@@ -1,10 +1,9 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 # Managed by kit: change it there. Python of the `languages` answer: the
-# interpreter, the lint tools and their tasks. uv comes from kit.toml.
+# lint tools and their tasks. uv comes from kit.toml, Python from .mise.toml.
 
-# Exact versions; .mise.toml of the project may pin another Python.
+# Exact versions.
 [tools]
-"core:python" = "3.14.11"         # the Python of the project and of uv
 "aqua:astral-sh/ruff" = "0.17.8"  # lint and formatting
 "aqua:astral-sh/ty" = "1.5.0"     # type checks
 
@@ -17,8 +16,13 @@ python = "3.13.18"
 version = "0.35.3"  # module boundaries
 python = "3.13.18"
 
-# uv takes the Python of mise and never downloads one.
+# Only for mise run, mise x and a shell with mise. No __pycache__, task
+# output line by line, no uv warning for a cache on another disk.
 [env]
+PYTHONDONTWRITEBYTECODE = "1"
+PYTHONUNBUFFERED = "1"
+UV_LINK_MODE = "copy"
+# uv takes the Python of mise and never downloads one.
 UV_PYTHON_DOWNLOADS = "never"
 UV_PYTHON_PREFERENCE = "only-system"
 
