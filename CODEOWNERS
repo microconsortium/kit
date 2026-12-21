@@ -17,11 +17,10 @@
 /.config/mise/conf.d/adrs.toml @microconsortium
 /.config/mise/conf.d/gitlab.toml @microconsortium
 /.config/mise/conf.d/kit.toml @microconsortium
-/.config/mise/managed.mjs @microconsortium
-/.config/mise/tasks/lint/managed.mjs @microconsortium
+/.config/mise/managed.sha256 @microconsortium
 /.config/mise/tasks/lint/mise.mjs @microconsortium
 /.config/mise/tasks/lint/skills.mjs @microconsortium
-/.config/mise/tasks/lint/template.mjs @microconsortium
+/.config/mise/tasks/lint/template.sh @microconsortium
 /.config/oxlint/kit.json @microconsortium
 /.ryl.toml @microconsortium
 /.editorconfig @microconsortium

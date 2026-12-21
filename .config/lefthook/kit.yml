@@ -20,7 +20,7 @@ pre-commit:
     # markers in tracked or staged files fail this job.
     - name: rej
       run: mise run --no-deps lint:rej
-    # Offline hash check: managed files must match .config/mise/managed.mjs.
+    # Offline hash check: managed files must match .config/mise/managed.sha256.
     - name: managed
       run: mise run --no-deps lint:managed
     # Agent rules only in AGENTS.md, skills only in .agents/skills; works offline.

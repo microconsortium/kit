@@ -197,11 +197,12 @@ of a task.
   this project and `mise config explain` on its mise configs. It fails on a
   cycle, an unknown task, a broken glob, an empty script or a key that mise
   does not read, warnings included.
-- **Managed files**: `lint:managed` verifies `managed` file hashes offline in
-  `pre-commit` against `.config/mise/managed.mjs`; `lint:template` renders the
-  template pinned in `.copier-answers.yml` with Copier and diffs them.
-  `lint:template` needs access to the template repository and does not run in
-  the `pre-commit` hook.
+- **Managed files**: `lint:managed` checks the `managed` files offline in
+  `pre-commit` with `sha256sum --check` against `.config/mise/managed.sha256`,
+  which kit renders for the answers of this project. `lint:template` renders
+  the template pinned in `.copier-answers.yml` with Copier and diffs them, the
+  Vale rules without a hash included. It needs access to the template
+  repository and does not run in the `pre-commit` hook.
 
 The lasting rule changes come from the template. `.typos.toml`, `.gitignore`,
 `package.json`, the Project vocabulary and `.lycheeignore` belong to this
@@ -258,7 +259,7 @@ Vale version from its release.
 ## Template updates
 
 Copier generates this project. Only `copier update` changes
-`.copier-answers.yml`. `.config/mise/managed.mjs` lists the `managed` paths.
+`.copier-answers.yml`. `.config/mise/managed.sha256` lists the `managed` paths.
 Change managed files in the template repository, not here; `lint:managed` and
 `lint:template` catch local edits.
 
@@ -336,10 +337,8 @@ data outside the classes: only Copier changes it. Why the classes:
   their hashes for `sha256sum`; a path of only some answers stands under
   `{% if %}`. A changed managed file needs its new hash there.
 - Every managed file has the header `Managed by kit: change it there`
-  where its format allows comments. `lint:template` renders the template at
-  `_src_path` and `_commit` of the project and diffs every managed path. It
-  needs access to that repository, belongs to `lint`, and does not run in the
-  `pre-commit` hook. Why managed files: [ADR 0005](docs/adr/0005-managed.md).
+  where its format allows comments. Why managed files:
+  [ADR 0005](docs/adr/0005-managed.md).
 - Seed and migrated paths have `_exclude` entries guarded by
   `_copier_operation == 'update'`, matching the manifest.
 - An update neither changes nor restores a seed: deleting one is an opt-out.
