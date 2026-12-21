@@ -27,7 +27,7 @@ _exclude:
   # Without meta, no repos/ or meta configs; the same guard.
   - "{% if meta is not defined or not meta %}/repos{% endif %}"
   - "{% if meta is not defined or not meta %}/.config/mise/conf.d/meta.toml{% endif %}"
-  - "{% if meta is not defined or not meta %}/.config/mise/tasks/repos/claude-excludes.mjs{% endif %}"
+  - "{% if meta is not defined or not meta %}/.config/mise/tasks/repos/claude-excludes.sh{% endif %}"
   # Only the files of the git host of the answer; the same guard.
   - "{% if git_host is not defined or git_host != 'gitlab' %}/.gitlab{% endif %}"
   - "{% if git_host is not defined or git_host != 'gitlab' %}/.config/mise/conf.d/gitlab.toml{% endif %}"

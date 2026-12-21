@@ -55,7 +55,8 @@ redactions = [
 "aqua:vale-cli/vale" = "3.30.0"       # prose and comment lint
 "aqua:lycheeverse/lychee" = "0.24.2"  # web link check
 
-"core:bun" = "1.4.5"  # JavaScript runtime: runs commitlint
+"aqua:jqlang/jq" = "1.8.2"  # JSON queries of the lint tasks
+"core:bun" = "1.4.5"        # JavaScript runtime: runs commitlint
 
 # Agent file lint. No build for Intel macOS: there lint:agnix only says that it
 # skips. From 0.62.1 on, every release must carry GitHub attestations.

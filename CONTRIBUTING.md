@@ -419,7 +419,7 @@ lines starting with `<<<<<<<` or `>>>>>>>` in both the worktree and index.
 ### Template setup
 
 [mise](https://mise.jdx.dev) pins Python, uv, Bun, lefthook, glab, git-cliff,
-rumdl, yamlfmt, typos, Vale, lychee, agnix and Copier. Copier and ryl
+rumdl, yamlfmt, typos, Vale, lychee, agnix, jq and Copier. Copier and ryl
 also come from `uv.lock`; the pypi backend of mise locks Copier and its Python
 dependencies through uv. commitlint comes from `bun.lock`, and it runs on Bun:
 `bun --bun node_modules/.bin/commitlint`, without Node. Its config is `.mjs`,
