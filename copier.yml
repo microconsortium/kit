@@ -59,6 +59,9 @@ _migrations:
   - version: v0.2.0
     when: "{{ _stage == 'after' }}"
     command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/retire_commitlint.py"
+  - version: v0.2.2
+    when: "{{ _stage == 'after' }}"
+    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/own_gitignore.py"
 
 # A new project gets its own git repository: the hooks and the lint need one.
 # Not inside another repository. Tasks need --trust; lint:template skips them.
