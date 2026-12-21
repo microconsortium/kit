@@ -33,6 +33,10 @@ pre-commit:
     - name: mise-lock
       glob: [.mise.toml, mise.lock, .config/mise/conf.d/*.toml, .config/mise/mise.lock]
       run: mise lock --check --quiet
+    # Jobs of .lefthook.yml leave the base hooks of this file as they are.
+    - name: lefthook
+      glob: [.lefthook.yml, .config/lefthook/*.yml]
+      run: mise run --no-deps lint:lefthook
     # The tasks and config keys of mise.
     - name: mise
       glob: [.mise.toml, mise.toml, .config/mise/conf.d/*.toml]

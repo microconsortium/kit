@@ -191,6 +191,10 @@ of a task.
 - **Skills**: `lint:skills` fails on an own skill without its entry in
   `[skills]` of `.mise.toml`, on an entry with another path and on `[skills]`
   in another config.
+- **Git hooks**: lefthook merges a job of `.lefthook.yml` into the base job
+  of `.config/lefthook/kit.yml` with its name. `lint:lefthook` fails on such a
+  job and on a setting that changes a base hook; changes for one machine go to
+  `.lefthook-local.yml`.
 - **Shell**: shfmt formats and ShellCheck checks the tracked `*.sh` files, by
   `.shellcheckrc`.
 - **mise configs**: `lint:mise` runs `mise tasks validate` on the tasks of

@@ -1,6 +1,6 @@
 ---
 # Git hooks of this project. lefthook merges .config/lefthook/kit.yml over
-# this file, so a job here cannot change the glob or run of a base job.
+# this file; lint:lefthook rejects a job with the name of a base job here.
 # Local overrides go to .lefthook-local.yml.
 extends:
   - .config/lefthook/kit.yml
