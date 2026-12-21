@@ -1,5 +1,5 @@
 # git-cliff: versions and release notes from Conventional Commits, by the
-# Versioning rules of CONTRIBUTING.md.
+# Versioning rules of docs/releases.md.
 [changelog]
 header = ""                                                                                                                                                                                                                                                                    # the release has its own title
 # Links need CI_PROJECT_URL: CI sets it, a local preview has none.

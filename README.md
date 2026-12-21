@@ -150,8 +150,8 @@ mise x -- copier update --defaults --trust --conflict rej --data license=MIT
 
 ## Learn more
 
-- [CONTRIBUTING.md](CONTRIBUTING.md): how to change kit, its checks and its
-  releases.
+- [CONTRIBUTING.md](CONTRIBUTING.md): how to change kit and its checks.
+- [Releases](docs/releases.md): how kit numbers and publishes its versions.
 - [Architecture decisions](docs/adr/README.md): why kit works the way it does.
 - [DEVELOPMENT.md](DEVELOPMENT.md): how to give the tools to other coding
   agents.
