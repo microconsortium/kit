@@ -266,7 +266,9 @@ Change managed files in the template repository, not here; `lint:managed` and
 mise x -- copier update --defaults --trust --conflict rej
 ```
 
-`--trust` runs migrations. An unaccepted hunk leaves the file valid and writes
+`--trust` runs migrations. An update from a version before the required stop
+of the template fails before it changes a file and names the release to update
+to first. An unaccepted hunk leaves the file valid and writes
 `<file>.rej`; resolve it before committing. The `pre-commit` hook rejects
 tracked or staged `.rej` files and conflict markers.
 
@@ -406,16 +408,6 @@ of the release that introduces it; `required_stop.py` runs before every update.
 - Keep a migration until the next breaking release. It deletes the older ones,
   passes the newest of their versions to `required_stop.py` and names this stop
   in its `BREAKING CHANGE:` footer: [ADR 0010](docs/adr/0010-migration-lifetime.md).
-
-Update commands use `--trust`, since migrations are code, and `--conflict rej`,
-which keeps the file valid and leaves an unaccepted hunk in `<file>.rej`:
-
-```bash
-mise x -- copier update --defaults --trust --conflict rej
-```
-
-`lint:rej` and its `pre-commit` job reject tracked or staged `.rej` files and
-lines starting with `<<<<<<<` or `>>>>>>>` in both the worktree and index.
 
 ### Template setup
 
