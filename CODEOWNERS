@@ -12,16 +12,14 @@
 /.claude/hooks/mise-env.sh @microconsortium
 /.claude/settings.json @microconsortium
 /.config/agents/forbidden @microconsortium
-/.config/commitlint/kit.mjs @microconsortium
 /.config/lefthook/kit.yml @microconsortium
 /.config/mise/conf.d/adrs.toml @microconsortium
 /.config/mise/conf.d/gitlab.toml @microconsortium
 /.config/mise/conf.d/kit.toml @microconsortium
 /.config/mise/managed.sha256 @microconsortium
-/.config/mise/tasks/lint/mise.mjs @microconsortium
-/.config/mise/tasks/lint/skills.mjs @microconsortium
+/.config/mise/tasks/lint/mise.sh @microconsortium
+/.config/mise/tasks/lint/skills.sh @microconsortium
 /.config/mise/tasks/lint/template.sh @microconsortium
-/.config/oxlint/kit.json @microconsortium
 /.ryl.toml @microconsortium
 /.editorconfig @microconsortium
 /.gitattributes @microconsortium
@@ -32,6 +30,7 @@
 /.shellcheckrc @microconsortium
 /.vale.ini @microconsortium
 /.vale/styles/Base/ @microconsortium
+/.vale/styles/Project/.gitkeep @microconsortium
 /.vale/styles/config/vocabularies/Base/accept.txt @microconsortium
 /.vale/styles/config/views/*Comments.yml @microconsortium
 /.yamlfmt.yml @microconsortium

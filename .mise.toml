@@ -10,17 +10,3 @@ UV_LINK_MODE = "copy"                 # no hard-link warning when the uv cache i
 # Python comes from mise, not from uv.
 UV_PYTHON_DOWNLOADS = "0"
 UV_PYTHON_PREFERENCE = "only-system"
-
-# oxlint and oxfmt also check the scripts here and in template/. The base
-# command and sources stay.
-[tasks."lint:oxlint"]
-description = "Lint JS with oxlint"
-vars = { files = "'*.js' '*.mjs'" }
-
-[tasks."lint:oxfmt"]
-description = "Lint JS and JSON formatting with oxfmt"
-vars = { files = "'*.js' '*.mjs' '*.json'" }
-
-[tasks."fmt:oxfmt"]
-description = "Fix JS and JSON formatting with oxfmt"
-vars = { files = "'*.js' '*.mjs' '*.json'" }

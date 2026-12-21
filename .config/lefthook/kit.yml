@@ -50,10 +50,6 @@ pre-commit:
     - name: tombi
       glob: ["*.toml", tombi.toml]
       run: mise run --no-deps lint:tombi
-    # The rules of .oxlintrc.json.
-    - name: oxlint
-      glob: ["*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}", .oxlintrc.json]
-      run: mise run --no-deps lint:oxlint
     # The rules of .oxfmtrc.json.
     - name: oxfmt
       glob: ["*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,json,jsonc}", .oxfmtrc.json]
@@ -104,17 +100,15 @@ commit-msg:
       run: >-
         sed '/^# -\{24\} >8 -\{24\}$/,$d' {1} | git stripspace --strip-comments
         | mise x -- typos -
-    # The rules of .commitlintrc.mjs.
-    - name: commitlint
-      run: mise x -- bun --bun node_modules/.bin/commitlint --edit {1}
-    # The prose rules of .vale.ini. Messages that git writes itself pass:
-    # merges, reverts, autosquash. Skipped until `vale sync` has run.
+    # The commit rules of .vale.ini. Messages that git writes itself pass:
+    # merges, reverts, autosquash. Without the packages of `vale sync`, which
+    # needs the network once, the commit fails.
     - name: vale
       run: >-
         head -n 1 {1} | grep -qE '^(Merge|Revert|Reapply|fixup!|squash!|amend!) '
         || mise x -- vale --no-global --path=COMMIT_EDITMSG < {1}
-      skip:
-        - run: test ! -d .vale/styles/.vale-config
+        || { test -d .vale/styles/.vale-config
+        || echo 'commit-msg: Vale has no packages yet: run mise deps' >&2; exit 1; }
 
 # The files of the pushed commits.
 pre-push:

@@ -42,9 +42,8 @@ redactions = [
 "aqua:astral-sh/uv" = "0.13.13"         # runs Python tools: Copier, ryl
 "aqua:evilmartians/lefthook" = "2.3.2"  # git hooks of .lefthook.yml
 
-"aqua:rvben/rumdl" = "0.4.0"              # Markdown lint
-"aqua:tombi-toml/tombi" = "1.11.4"        # TOML lint and formatting
-"aqua:oxc-project/oxc/oxlint" = "1.97.0"  # JavaScript and TypeScript lint
+"aqua:rvben/rumdl" = "0.4.0"        # Markdown lint
+"aqua:tombi-toml/tombi" = "1.11.4"  # TOML lint and formatting
 
 "aqua:oxc-project/oxc/oxfmt" = "0.82.0"  # JSON, JS and TS formatting
 "aqua:google/yamlfmt" = "0.21.0"         # YAML formatter
@@ -55,7 +54,7 @@ redactions = [
 "aqua:vale-cli/vale" = "3.30.0"       # prose and comment lint
 "aqua:lycheeverse/lychee" = "0.24.2"  # web link check
 
-"core:bun" = "1.4.5"  # JavaScript runtime: runs commitlint
+"aqua:jqlang/jq" = "1.8.2"  # JSON queries of the lint tasks
 
 # Agent file lint. No build for Intel macOS: there lint:agnix only says that it
 # skips. From 0.62.1 on, every release must carry GitHub attestations.
@@ -112,7 +111,7 @@ locked = true
 # After `mise install`.
 [hooks]
 postinstall = [
-  # The packages and Vale styles of [deps] below; not in CI
+  # The Vale packages of [deps] below; not in CI
   '[ -n "$CI" ] || mise deps',
   # Git hooks; not in CI, and not outside a git repository
   '[ -n "$CI" ] || ! git rev-parse --git-dir >/dev/null 2>&1 || lefthook install',
@@ -120,14 +119,6 @@ postinstall = [
 
 # `mise run` and `mise x` first run each stale provider; `--no-deps` skips.
 #
-# The packages of package.json. Not the built-in bun provider: it waits for
-# bun.lock, which only the first install writes.
-[deps.packages]
-auto = true
-sources = ["package.json", "bun.lock"]
-outputs = ["node_modules"]
-run = "bun install"
-
 # The Vale packages and grammars of .vale.ini. A failed sync stops nothing:
 # the next command tries again. Parallel hook jobs pass --no-deps.
 [deps.vale]
@@ -149,11 +140,6 @@ fi
 description = "The tools of the mise configs are installed"
 run = 'test -z "$(mise ls --current --missing --no-header)"'
 hint = "run: mise install"
-
-[doctor.checks.packages]
-description = "The packages of package.json are installed and up to date"
-run = "mise deps --explain packages > /dev/null"
-hint = "run: mise deps packages"
 
 [doctor.checks.vale]
 description = "Vale has the packages and grammars of .vale.ini"
@@ -268,24 +254,17 @@ description = "Fix TOML with tombi"
 extends = "tracked"
 vars = { files = "'*.toml' ':!:.mise/locks/' ':!:.config/mise/locks/'", cmd = "tombi format" }
 
-[tasks."lint:oxlint"]
-description = "Lint commitlint config with oxlint"
-extends = "cached"
-vars.files = "'.commitlintrc.mjs'"
-vars.cmd = "oxlint --deny-warnings --report-unused-disable-directives"
-vars.sources = "**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,json,jsonc}"
-
 [tasks."lint:oxfmt"]
-description = "Lint JSON and commitlint config formatting with oxfmt"
+description = "Lint JSON formatting with oxfmt"
 extends = "cached"
-vars.files = "'*.json' '.commitlintrc.mjs'"
+vars.files = "'*.json'"
 vars.cmd = "oxfmt --check"
 vars.sources = "**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,json,jsonc}"
 
 [tasks."fmt:oxfmt"]
-description = "Fix JSON and commitlint config formatting with oxfmt"
+description = "Fix JSON formatting with oxfmt"
 extends = "tracked"
-vars = { files = "'*.json' '.commitlintrc.mjs'", cmd = "oxfmt --write" }
+vars = { files = "'*.json'", cmd = "oxfmt --write" }
 
 [tasks."lint:shfmt"]
 description = "Lint shell scripts with shfmt"

@@ -4,7 +4,7 @@
 
 `mise` pins the base tools in `.config/mise/conf.d/kit.toml`; a project
 configures its own in `.mise.toml`. First-time setup is `mise install`: it
-installs the tools, the packages of `package.json` and the git hooks;
+installs the tools, the Vale packages and the git hooks;
 `mise doctor project` checks them and names the command for what is amiss. In
 a new repository and after a change to either config, run `mise lock` and
 commit `.config/mise/mise.lock` and `.config/mise/locks/`, and `mise.lock` and
@@ -12,7 +12,7 @@ commit `.config/mise/mise.lock` and `.config/mise/locks/`, and `mise.lock` and
 
 The `pre-commit` hook checks the locks, the mise configs and rejected update
 hunks, lints the agent files with agnix and fixes the typos of a commit. The `commit-msg` hook
-checks every commit message with typos, commitlint and Vale. The `pre-push`
+checks every commit message with typos and Vale. The `pre-push`
 hook checks the Markdown and the comments of the pushed files with Vale and
 their web links with lychee.
 
@@ -116,8 +116,7 @@ managed file. After a change to a managed file, update its hash there:
 ### Tools
 
 Python and git-cliff are project additions in `.mise.toml`, glab comes with
-`git_host: gitlab`; Copier
-9.19.1 and ryl also come from `uv.lock`, commitlint from `bun.lock`. After
+`git_host: gitlab`; Copier 9.19.1 and ryl also come from `uv.lock`. After
 a change to either mise config, run `mise lock` and commit its locks.
 
 `lint` does not see what only a project gets: files ending in `.jinja`. A trial

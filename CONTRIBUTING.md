@@ -26,9 +26,10 @@ type(optional scope): description
 - **Breaking changes**: `!` before the colon, `BREAKING CHANGE:` in the footer
 - **Attribution**: no `Co-Authored-By` trailers and no Claude attribution
 
-The `commit-msg` hook checks these rules with commitlint, by
-`.config/commitlint/kit.mjs` and `.commitlintrc.mjs`, the spelling with
-typos and the style with Vale.
+The `commit-msg` hook checks these rules and the style with Vale, by
+`[COMMIT_EDITMSG]` of `.vale.ini`, and the spelling with typos. Rules of this
+project go to the Vale style `.vale/styles/Project/`. Without the Vale
+packages, which `mise deps` downloads, the hook rejects the commit.
 
 ## Setup
 
@@ -36,11 +37,10 @@ typos and the style with Vale.
 `.config/mise/conf.d/kit.toml`, which comes from the template, and installs
 them only from `.config/mise/mise.lock`. Project tools and tasks go to
 `.mise.toml`. In a new project, and after a change to either config, `mise lock`
-writes the locks. `mise install` installs the tools, the packages of
-`package.json` and the git hooks; its first run writes `bun.lock`. Commit
-`.config/mise/mise.lock`, `.config/mise/locks/`, `bun.lock` and, when `.mise.toml`
-adds tools or skills, `mise.lock`, and `.mise/locks/` for its PyPI and npm
-tools:
+writes the locks. `mise install` installs the tools, the Vale packages and
+the git hooks. Commit `.config/mise/mise.lock`, `.config/mise/locks/` and, when
+`.mise.toml` adds tools or skills, `mise.lock`, and `.mise/locks/` for its PyPI
+and npm tools:
 
 ```bash
 mise lock  # in a new project or after a change to a mise config
@@ -82,11 +82,11 @@ trusts a lock entry that records them, and an edited lock could swap the tool.
 A tool without attestations has only its checksum: in a lock diff, check where
 its URL points.
 
-`mise run` and `mise x` install the packages and the Vale styles again when
-`package.json`, `bun.lock`, `.vale.ini` or `kit.toml` change: the `[deps]`
-providers `packages` and `vale` of `kit.toml`, which `mise deps --list`
-shows. They run in CI too; a job that needs neither passes `--no-deps`. A
-failed `vale sync` stops nothing, and the next mise command tries again.
+`mise run` and `mise x` download the Vale packages again when `.vale.ini` or
+`kit.toml` change: the `[deps]` provider `vale` of `kit.toml`, which
+`mise deps --list` shows. It runs in CI too; a job that does not need it passes
+`--no-deps`. A failed `vale sync` stops nothing, and the next mise command
+tries again.
 
 A tool of the `packslip:` backend can bring agent skills; every other skill
 has its entry in `[skills]` of `.mise.toml`. `mise skills add <URL>` adds a
@@ -205,8 +205,7 @@ of a task.
   repository and does not run in the `pre-commit` hook.
 
 The lasting rule changes come from the template. `.typos.toml`, `.gitignore`,
-`package.json`, the Project vocabulary and `.lycheeignore` belong to this
-project.
+the Project vocabulary and style and `.lycheeignore` belong to this project.
 
 A project changes the files of a tool in `.mise.toml`: a block of the task
 with only `vars` keeps the command. `vars.files` holds the `git ls-files`
@@ -274,13 +273,13 @@ tracked or staged `.rej` files and conflict markers.
 `AGENTS.md` and this file end with a part of the project, under the comment of
 the `Project` heading. `CODEOWNERS` has the same rule between `# Project` and `# Managed by kit`.
 Project mise settings go to `.mise.toml`, lefthook jobs to `.lefthook.yml`,
-commitlint rules to `.commitlintrc.mjs`, and Vale words to the Project
-vocabulary. `README.md`, `DEVELOPMENT.md`,
+commit message rules to `.vale/styles/Project/`, and Vale words to the
+Project vocabulary. `README.md`, `DEVELOPMENT.md`,
 `docs/adr/**` and those project configs are seeds: updates leave them unchanged
 and do not restore them after deletion. Use `copier recopy --overwrite` to
 create a seed again.
-`package.json`, `.typos.toml` and `.gitignore` are migrated: the project owns
-them, and template changes arrive only through migrations.
+`.typos.toml` and `.gitignore` are migrated: the project owns them, and
+template changes arrive only through migrations.
 
 ## Project
 
@@ -419,12 +418,10 @@ lines starting with `<<<<<<<` or `>>>>>>>` in both the worktree and index.
 
 ### Template setup
 
-[mise](https://mise.jdx.dev) pins Python, uv, Bun, lefthook, glab, git-cliff,
+[mise](https://mise.jdx.dev) pins Python, uv, lefthook, glab, git-cliff,
 rumdl, yamlfmt, typos, Vale, lychee, agnix, jq and Copier. Copier and ryl
 also come from `uv.lock`; the pypi backend of mise locks Copier and its Python
-dependencies through uv. commitlint comes from `bun.lock`, and it runs on Bun:
-`bun --bun node_modules/.bin/commitlint`, without Node. Its config is `.mjs`,
-so `package.json` needs no `"type": "module"`.
+dependencies through uv.
 
 ```bash
 mise lock  # after a change to a mise config
@@ -432,10 +429,9 @@ mise install
 ```
 
 `mise install` installs the tools from `.config/mise/mise.lock` and
-`mise.lock`, then the packages of `bun.lock`, the Vale packages and the git
-hooks. The packages and the Vale packages come from the `[deps]` providers
-`packages` and `vale` of `kit.toml`: `mise run` and `mise x` install them
-again when their sources change. Installs never change the lock files: after
+`mise.lock`, then the Vale packages and the git hooks. The Vale packages come
+from the `[deps]` provider `vale` of `kit.toml`: `mise run` and `mise x`
+download them again when its sources change. Installs never change the lock files: after
 a version bump in `.config/mise/conf.d/kit.toml` or `.mise.toml`, run
 `mise lock`.
 `uv run` installs Copier and ryl on first use, and lefthook updates the
@@ -842,11 +838,11 @@ build: bump copier to 9.19.2
 ops(ci): pin the uv image
 ```
 
-The rules above, the list of types included, live in
-[`.commitlintrc.mjs`](.commitlintrc.mjs). They run in the `commit-msg`
-git hook of [`.lefthook.yml`](.lefthook.yml); `mise install` installs
-commitlint and the hooks, and lefthook updates the hooks itself when the file
-changes. The `pre-commit` hook there runs `lint:rej` and `lint:agnix` on every
+The rules above, the list of types included, live in `[COMMIT_EDITMSG]` of
+[`.vale.ini`](.vale.ini). They run in the `commit-msg` git hook of
+[`.config/lefthook/kit.yml`](.config/lefthook/kit.yml); `mise install` installs
+Vale, its packages and the hooks, and lefthook updates the hooks itself when
+the file changes. The `pre-commit` hook there runs `lint:rej` and `lint:agnix` on every
 commit. It runs `mise run lint:rumdl` when a commit touches Markdown or a
 `.rumdl.toml` and `mise run lint:yamllint` when it touches YAML. It fixes the
 typos of the staged files and checks with `mise lock --check` that the mise
