@@ -393,10 +393,8 @@ files: [ADR 0007](docs/adr/0007-composite.md).
 #### Migrations
 
 `_migrations` in `copier.yml` runs scripts from `copier/migrations/` with
-`{{ _copier_python }}` and the new template checkout. Every entry has the
-version of the release that introduces it. Migrations run before and after the
-merge as needed: an ownership split saves the project lines before Copier
-applies the update and restores them afterwards.
+`{{ _copier_python }}` and the new template checkout. Each one has the version
+of the release that introduces it; `required_stop.py` runs before every update.
 
 - Use only the Python standard library: a project has no Python packages.
 - Make every migration idempotent and tolerant of any file state. Add what is
@@ -405,6 +403,9 @@ applies the update and restores them afterwards.
   absent; never rewrite the whole TOML file.
 - Exclude migrated paths under `update`, like seeds. After this transition,
   the template changes them only through a new migration.
+- Keep a migration until the next breaking release. It deletes the older ones,
+  passes the newest of their versions to `required_stop.py` and names this stop
+  in its `BREAKING CHANGE:` footer: [ADR 0010](docs/adr/0010-migration-lifetime.md).
 
 Update commands use `--trust`, since migrations are code, and `--conflict rej`,
 which keeps the file valid and leaves an unaccepted hunk in `<file>.rej`:

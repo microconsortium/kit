@@ -51,9 +51,11 @@ _exclude:
   - "{% if _copier_operation == 'update' %}/.commitlintrc.mjs{% endif %}"
   - "{% if _copier_operation == 'update' %}/.oxlintrc.json{% endif %}"
   - "{% if _copier_operation == 'update' %}/package.json{% endif %}"
-# An update across a version runs its scripts from copier/migrations/ after
-# the render, on the Python of Copier.
+# An update across a version runs its scripts from copier/migrations/ on the
+# Python of Copier. A breaking release raises the required stop: ADR 0010.
 _migrations:
+  - when: "{{ _stage == 'before' }}"
+    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/required_stop.py v0.1.0"
   - version: v0.2.0
     when: "{{ _stage == 'after' }}"
     command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/retire_commitlint.py"

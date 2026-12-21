@@ -271,7 +271,9 @@ Change managed files in the template repository, not here; `lint:managed` and
 mise x -- copier update --defaults --trust --conflict rej
 ```
 
-`--trust` runs migrations. An unaccepted hunk leaves the file valid and writes
+`--trust` runs migrations. An update from a version before the required stop
+of the template fails before it changes a file and names the release to update
+to first. An unaccepted hunk leaves the file valid and writes
 `<file>.rej`; resolve it before committing. The `pre-commit` hook rejects
 tracked or staged `.rej` files and conflict markers.
 
