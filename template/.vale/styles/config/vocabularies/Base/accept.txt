@@ -2,7 +2,9 @@ agnix
 Argo CD
 Bun
 commitlint
+complexipy
 Copier
+deptry
 GitLab
 Helm
 Kubernetes
@@ -16,7 +18,9 @@ Renovate
 rumdl
 ryl
 shfmt
+tach
 tombi
+ty
 uv
 Vale
 yamlfmt

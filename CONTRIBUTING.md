@@ -294,8 +294,9 @@ template changes arrive only through migrations.
 ### Layout
 
 kit is a Copier template: it generates projects, and `copier update`
-brings its new releases to them. Every project starts generic, whatever the
-language. The repository has two levels:
+brings its new releases to them. Every project starts generic, and the
+`languages` answer adds the tools of its languages. The repository has two
+levels:
 
 | Path | Becomes |
 | --- | --- |
@@ -322,6 +323,38 @@ removed only with `!` and a migration of the answers. Text that only an option
 brings goes under `{% if %}` in the file of the template, with no blank lines
 left without it. Why questions: [ADR 0002](docs/adr/0002-options.md); a
 larger addition is a stack, a template of its own: [ADR 0003](docs/adr/0003-stacks.md).
+
+`languages` is the one question with several answers. A language brings
+`.config/mise/conf.d/<language>.toml` with its tools and lint tasks, the base
+configs of its tools and its seeds; `typescript` brings nothing yet. The
+frameworks and platforms on top of a language are stacks: [ADR 0003](docs/adr/0003-stacks.md).
+
+### Python
+
+`languages=[python]` gives a project Python, Ruff and ty from mise, and
+complexipy and tach as locked PyPI tools on the Python of Copier. uv comes
+from `kit.toml`. deptry reads the metadata of the packages in `.venv`, so
+`lint:deptry` runs it there with `uv run --with`, pinned in the task.
+
+The checks are as strict as the tools allow:
+
+| Tool | Rules | Where |
+| --- | --- | --- |
+| Ruff | every rule, the preview ones too; off only those that clash, with reasons | `template/.config/ruff/kit.toml`, managed, which the seed `.ruff.toml` extends |
+| ty | every rule as an error | the seed `ty.toml` |
+| complexipy | a cognitive complexity of 10 at most | the seed `.complexipy.toml` |
+| tach | every import declared and used, no cycles, no code outside the modules | the seed `tach.toml` |
+| deptry | its defaults: every dependency declared and used | none |
+| uv | `uv.lock` matches `pyproject.toml` | none |
+
+Each tool reads its own file, never `pyproject.toml`, which holds only the
+project and its dependencies. deptry reads its settings only from
+`pyproject.toml`, so it keeps its defaults. Ruff can extend a base config,
+so its rules belong to kit; the other tools read one file, so their rules
+go to the seeds. The `pre-commit` hook runs
+every task of them, skipped without `.config/mise/conf.d/python.toml`. A bump
+of Ruff, ty, complexipy, tach or deptry is a merge request of its own, with
+the new findings fixed in a trial project.
 
 ### File ownership
 

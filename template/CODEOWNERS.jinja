@@ -25,6 +25,9 @@
 {%- if meta %}
 /.config/mise/conf.d/meta.toml @microconsortium
 {%- endif %}
+{%- if 'python' in languages %}
+/.config/mise/conf.d/python.toml @microconsortium
+{%- endif %}
 /.config/mise/managed.sha256 @microconsortium
 /.config/mise/tasks/lint/lefthook.sh @microconsortium
 /.config/mise/tasks/lint/mise.sh @microconsortium
@@ -32,6 +35,9 @@
 /.config/mise/tasks/lint/template.sh @microconsortium
 {%- if meta %}
 /.config/mise/tasks/repos/claude-excludes.sh @microconsortium
+{%- endif %}
+{%- if 'python' in languages %}
+/.config/ruff/kit.toml @microconsortium
 {%- endif %}
 /.ryl.toml @microconsortium
 /.editorconfig @microconsortium

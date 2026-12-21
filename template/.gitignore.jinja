@@ -7,6 +7,15 @@
 !.env.sops.*
 # JavaScript packages.
 node_modules/
+{%- if 'python' in languages %}
+# Python bytecode, environments and builds; the caches of Ruff and complexipy
+# ignore themselves.
+__pycache__/
+*.py[cod]
+.venv/
+dist/
+*.egg-info/
+{%- endif %}
 # Local overrides of lefthook, and of mise in every config file name, such as
 # mise.local.toml and .config/mise/config.local.toml.
 *.local.toml

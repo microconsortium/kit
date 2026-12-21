@@ -1,0 +1,83 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# Managed by kit: change it there. Python of the `languages` answer: the
+# interpreter, the lint tools and their tasks. uv comes from kit.toml.
+
+# Exact versions; .mise.toml of the project may pin another Python.
+[tools]
+"core:python" = "3.14.11"         # the Python of the project and of uv
+"aqua:astral-sh/ruff" = "0.17.8"  # lint and formatting
+"aqua:astral-sh/ty" = "1.5.0"     # type checks
+
+# Locked PyPI tools on the Python of Copier, outside .venv of the project.
+[tools."pypi:complexipy"]
+version = "9.0.0"   # cognitive complexity of functions
+python = "3.13.18"
+
+[tools."pypi:tach"]
+version = "0.35.3"  # module boundaries
+python = "3.13.18"
+
+# uv takes the Python of mise and never downloads one.
+[env]
+UV_PYTHON_DOWNLOADS = "never"
+UV_PYTHON_PREFERENCE = "only-system"
+
+# .ruff.toml extends .config/ruff/kit.toml; requires-python of pyproject.toml
+# sets the target version of Ruff and ty.
+[tasks."lint:ruff"]
+description = "Lint Python and its formatting with Ruff"
+extends = "cached"
+vars.files = "'*.py' '*.pyi'"
+vars.sources = "{**/*.py,**/*.pyi,**/.ruff.toml,**/ruff.toml,**/pyproject.toml,.config/ruff/kit.toml}"
+run = [
+  "git ls-files -z -- {{ vars.files }} | xargs -0 -r ruff check",
+  "git ls-files -z -- {{ vars.files }} | xargs -0 -r ruff format --check",
+]
+
+# Only the fixes that keep the meaning; the rest is by hand.
+[tasks."fmt:ruff"]
+description = "Fix Python and its formatting with Ruff"
+extends = "tracked"
+vars = { files = "'*.py' '*.pyi'" }
+run = [
+  "git ls-files -z -- {{ vars.files }} | xargs -0 -r ruff check --fix-only",
+  "git ls-files -z -- {{ vars.files }} | xargs -0 -r ruff format",
+]
+
+# `uv run --locked` syncs .venv with uv.lock first: ty reads the packages
+# there. Without uv.lock it fails: run `uv lock`.
+[tasks."lint:ty"]
+description = "Lint the types of Python with ty"
+extends = "cached"
+vars.files = "'*.py' '*.pyi'"
+vars.cmd = "uv run --locked ty check"
+vars.sources = "{**/*.py,**/*.pyi,**/ty.toml,**/pyproject.toml,uv.lock}"
+
+# .complexipy.toml holds the most complexity allowed.
+[tasks."lint:complexipy"]
+description = "Lint the cognitive complexity of Python functions with complexipy"
+extends = "cached"
+vars.files = "'*.py'"
+vars.cmd = "complexipy --failed --plain --force-exclude"
+vars.sources = "{**/*.py,.complexipy.toml,complexipy.toml,pyproject.toml}"
+
+[tasks."lint:tach"]
+description = "Lint the module boundaries of Python with tach"
+extends = "cached"
+vars = { sources = "{**/*.py,tach.toml,**/tach.domain.toml}" }
+run = "tach check"
+
+# deptry reads the metadata of the packages in .venv, so uv adds it there
+# for the run. It is not a mise tool: --with pins it.
+[tasks."lint:deptry"]
+description = "Lint the Python dependencies against the imports with deptry"
+extends = "cached"
+vars = { sources = "{**/*.py,pyproject.toml,uv.lock}" }
+run = "uv run --locked --with deptry==0.25.1 deptry ."
+
+# With a current uv.lock it needs no network.
+[tasks."lint:uv"]
+description = "Lint uv.lock against pyproject.toml with uv"
+extends = "cached"
+vars = { sources = "{pyproject.toml,uv.lock}" }
+run = "uv lock --check"

@@ -122,6 +122,30 @@ title and the description of a pull request by the comment of
 `.github/pull_request_template.md`, which GitHub puts into every new one.
 `gh auth login` signs in: never put a token into a file or a command.
 {%- endif %}
+{%- if 'python' in languages %}
+
+## Python
+
+uv manages the dependencies, never pip: `uv add <package>`,
+`uv add --dev <package>` and `uv remove` write `pyproject.toml` and
+`uv.lock`; commit both. In a new project, `uv lock` writes the first
+`uv.lock`. `uv run <command>` runs a command in `.venv`, synced with
+`uv.lock`. After the first `uv add` to an empty list, `mise run fmt` lets
+tombi indent it.
+
+The lint of Python is strict: Ruff with every rule, ty with every rule as an
+error, complexipy, tach, deptry and `uv lock --check`. Fix the code, not the
+rules: never relax them in `.ruff.toml`, `ty.toml`, `.complexipy.toml`,
+`tach.toml` or `.config/ruff/kit.toml`. Each tool keeps its rules in its own
+file, not in `pyproject.toml`. A lasting exception for every project goes to
+kit.
+
+An exception for one line names its rule and, where the tool asks, its
+reason: `# noqa: <rule>` for Ruff, `# ty: ignore[<rule>]`,
+`# noqa: complexipy` on the `def` line, `# tach-ignore(<reason>) <module>`.
+A new module goes to `tach.toml` with `tach mod`, and `tach sync` writes its
+dependencies.
+{%- endif %}
 
 ## Project
 

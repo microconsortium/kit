@@ -127,6 +127,7 @@ Only Copier changes `.copier-answers.yml`. The details:
 | `adr` | `false` | records of architecture decisions in `docs/adr/` |
 | `meta` | `false` | a meta-repository: it clones other repositories into `repos/` and runs their tasks |
 | `git_host` | `none` | `gitlab` or `github`: the command-line tool of the host and the rules of its merge requests |
+| `languages` | none | `python`: Python, uv and the strict checks of Ruff, ty, complexipy, tach and deptry; `typescript`: nothing yet |
 | `comment_width` and four more `comment_*` | `80`, `4`, `15`, `30`, `20` | the limits of code comments: characters a line, lines a run, lines a block, words a paragraph, words a sentence |
 
 To change an answer, add `--data` to the update above:
@@ -147,6 +148,14 @@ mise x -- copier update --defaults --trust --conflict rej --data license=MIT
 
 - `meta=true` needs your repositories in `[bootstrap.repos]` of `.mise.toml`,
   added by hand.
+
+- `languages=[python]` needs a recopy too: only it creates `pyproject.toml`,
+  the configs `.ruff.toml`, `ty.toml`, `.complexipy.toml` and `tach.toml` and
+  the Python lines of `.gitignore`. Then `uv lock` writes the first `uv.lock`.
+
+  ```bash
+  mise x -- copier recopy --overwrite --defaults --trust --data 'languages=[python]'
+  ```
 
 ## Learn more
 

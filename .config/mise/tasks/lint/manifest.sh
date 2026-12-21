@@ -32,9 +32,9 @@ while read -r -a answers; do
     failed=1
   fi
 done << 'SETS'
-license=Apache-2.0 adr=true meta=false git_host=gitlab
-license=MIT adr=false meta=true git_host=github
-license=none adr=false meta=false git_host=none
+license=Apache-2.0 adr=true meta=false git_host=gitlab languages=[python]
+license=MIT adr=false meta=true git_host=github languages=[python,typescript]
+license=none adr=false meta=false git_host=none languages=[]
 SETS
 
 if [[ ${failed} -ne 0 ]]; then

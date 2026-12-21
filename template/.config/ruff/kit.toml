@@ -1,0 +1,42 @@
+#:schema https://www.schemastore.org/ruff.json
+# Managed by kit: change it there. Base rules of Ruff: every rule, also the
+# preview ones. .ruff.toml of the project extends this file.
+
+line-length = 120     # max_line_length of .editorconfig
+force-exclude = true  # the excludes hold for the files that a task names too
+
+[lint]
+# kit pins Ruff, so the preview rules change only with its version.
+preview = true
+select = ["ALL"]
+ignore = [
+  # Rules that clash with the formatter or with another rule.
+  "COM812",       # the formatter places the trailing commas
+  "D203",         # D211 instead: no blank line before a class docstring
+  "D213",         # D212 instead: the summary on the first docstring line
+  "D413",         # no docstring convention asks for this blank line
+
+  # Rules against the conventions of kit.
+  # spellchecker:ignore-next-line
+  "CPY001",       # LICENSE holds the license, not a notice per file
+  "FIX002",       # a to-do with its issue may stay: TD rules and Vale check it
+  "TC003",        # imports of the standard library cost nothing at run time
+]
+
+# Pytest checks with assert, its data are literal values, and the name of a
+# test says what it checks. File names: a path would start at .config/ruff/.
+[lint.per-file-ignores]
+"test_*.py" = ["S101", "PLR2004", "D1", "INP001"]
+"*_test.py" = ["S101", "PLR2004", "D1", "INP001"]
+"conftest.py" = ["S101", "PLR2004", "D1", "INP001"]
+
+[lint.flake8-tidy-imports]
+ban-relative-imports = "all"  # absolute imports only
+
+# A multi-line docstring documents every return, yield and raise.
+[lint.pydoclint]
+ignore-one-line-docstrings = true
+
+[format]
+docstring-code-format = true  # code examples in docstrings too
+line-ending = "lf"
