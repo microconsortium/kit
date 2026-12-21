@@ -6,7 +6,7 @@ message: "Comment sentence of %d words: keep it to 20."
 level: error
 scope: sentence
 max: 20
-token: "[^\\s]*\\w[^\\s]*"
+token: "[^\\s]*[\\p{L}\\p{N}_][^\\s]*"
 tests:
   - name: a long sentence fires
     format: py
@@ -20,3 +20,9 @@ tests:
       # w w w w w w w w w w w w w w w w w w w w.
       x = 1
     absent: Base.CommentSentence
+  - name: Cyrillic words count
+    format: py
+    input: |
+      # я я я я я я я я я я я я я я я я я я я я я.
+      x = 1
+    contains: Base.CommentSentence

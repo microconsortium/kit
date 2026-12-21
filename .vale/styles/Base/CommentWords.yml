@@ -6,7 +6,7 @@ message: "Comment paragraph of %d words: keep it to 30 or split it."
 level: error
 scope: comment
 max: 30
-token: "[^\\s]*\\w[^\\s]*"
+token: "[^\\s]*[\\p{L}\\p{N}_][^\\s]*"
 tests:
   - name: a long paragraph fires
     format: py
@@ -27,3 +27,12 @@ tests:
       # word word word word word
       x = 1
     absent: Base.CommentWords
+  - name: Cyrillic words count
+    format: py
+    input: |
+      # я я я я я я я я я я
+      # я я я я я я я я я я
+      # я я я я я я я я я я
+      # я
+      x = 1
+    contains: Base.CommentWords

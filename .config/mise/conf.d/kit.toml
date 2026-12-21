@@ -327,13 +327,14 @@ else
 fi
 '''
 
-# Needs the network; a server that hangs stops it after 5 minutes. Local links
-# and anchors are rumdl's.
+# Needs the network. Each request gets 2 attempts with a 1-second pause;
+# lower concurrency reduces rate limits. The task stops after 30 seconds.
+# Local links and anchors are rumdl's.
 [tasks."lint:lychee"]
 description = "Lint the web links of the Markdown with lychee"
 extends = "tracked"
-vars = { files = "'*.md' '*.mdx'", cmd = "lychee" }
-timeout = "5m"
+vars = { files = "'*.md' '*.mdx'", cmd = "lychee --timeout 5 --max-retries 1 --max-concurrency 16" }
+timeout = "30s"
 
 # The agent files that .config/agents/forbidden lists fail when tracked.
 [tasks."lint:agents"]
