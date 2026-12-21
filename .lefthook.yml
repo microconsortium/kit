@@ -1,6 +1,7 @@
 ---
-# Git hooks of this project; lefthook merges them over
-# .config/lefthook/kit.yml. Local overrides go to .lefthook-local.yml.
+# Git hooks of this project. lefthook merges .config/lefthook/kit.yml over
+# this file, so a job here cannot change the glob or run of a base job.
+# Local overrides go to .lefthook-local.yml.
 extends:
   - .config/lefthook/kit.yml
 pre-commit:

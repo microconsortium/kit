@@ -6,7 +6,7 @@ export const MANAGED = {
   ".config/agents/forbidden": "cc503f7fc3cda1aa1cc98b1c08da6107eb4ff91d21d6b72bd55a779b1a26724a",
   ".config/betterleaks/kit.toml": "59c08ec96903e38fd01f3072194b1b2ca6b03a09ede2fde23cfe5e9b5eec9a21",
   ".config/commitlint/kit.mjs": "03f5fe8f814b33b3698bee779f00de0e7ba8a4c41bd6af00f9e873e8764dc157",
-  ".config/lefthook/kit.yml": "25341a44c5387c30b5909b354882aec23fbd188364556f699a826b709fa6c8e7",
+  ".config/lefthook/kit.yml": "9ac012480c3c34f5fde5d9af78f3992b10d6449a5f19cd5004b9544acde13a48",
   ".config/mise/conf.d/adrs.toml": "c9c2d146f3aaa2d4d6d661825ca130f762e4eb96101dacdd51777160395e9338",
   ".config/mise/conf.d/github.toml": "1072f7e340e50511daa3c73189a7307fee6d0e0b1b9f44c393ee2cd0efd13cb2",
   ".config/mise/conf.d/gitlab.toml": "2fdd62fb1a8db425e33870320897625f5427ea2c7ac28244fe66bcdf66ecde0b",
