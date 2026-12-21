@@ -59,7 +59,7 @@ _migrations:
   - version: v0.2.0
     when: "{{ _stage == 'after' }}"
     command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/retire_commitlint.py"
-  - version: v0.2.2
+  - version: v0.2.4
     when: "{{ _stage == 'after' }}"
     command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/own_gitignore.py"
 
