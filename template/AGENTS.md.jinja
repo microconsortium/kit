@@ -10,8 +10,9 @@ a new repository and after a change to either config, run `mise lock` and
 commit `.config/mise/mise.lock` and `.config/mise/locks/`, and `mise.lock` and
 `.mise/locks/` if they exist.
 
-The `pre-commit` hook checks the locks, the mise configs and rejected update
-hunks, lints the agent files with agnix and fixes the typos of a commit. The `commit-msg` hook
+The `pre-commit` hook checks the locks, the mise configs, the jobs of
+`.lefthook.yml` and rejected update hunks, lints the agent files with agnix
+and fixes the typos of a commit. The `commit-msg` hook
 checks every commit message with typos and Vale. The `pre-push`
 hook checks the Markdown and the comments of the pushed files with Vale and
 their web links with lychee.
