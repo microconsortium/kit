@@ -319,11 +319,9 @@ larger addition is a stack, a template of its own: [ADR 0003](docs/adr/0003-stac
 
 ### File ownership
 
-A project is updated from the template with `copier update`.
-`template/.template-manifest.toml` assigns every rendered path exactly one of
-five classes. Its keys are project paths without `.jinja`; a key can be a glob,
-such as `docs/adr/**`. `.copier-answers.yml` is service data outside the
-classes: only Copier changes it. Why the manifest:
+A project is updated from the template with `copier update`. Every rendered
+path belongs to exactly one of five classes. `.copier-answers.yml` is service
+data outside the classes: only Copier changes it. Why the classes:
 [ADR 0004](docs/adr/0004-manifest.md).
 
 | Class | Owner and update behavior |
@@ -334,6 +332,9 @@ classes: only Copier changes it. Why the manifest:
 | `migrated` | the project owns the file after creation; later changes of the template arrive through migrations, not a full render |
 | `seed` | the template creates the file once; an update leaves it to the project |
 
+- `template/.config/mise/managed.sha256.jinja` lists the managed paths and
+  their hashes for `sha256sum`; a path of only some answers stands under
+  `{% if %}`. A changed managed file needs its new hash there.
 - Every managed file has the header `Managed by kit: change it there`
   where its format allows comments. `lint:template` renders the template at
   `_src_path` and `_commit` of the project and diffs every managed path. It
@@ -461,10 +462,13 @@ and in the projects:
   <tool>`, so `mise tasks` shows it to someone who does not know the tool.
 - `lint` and `fmt` depend on `lint:*` and `fmt:*`: a new task joins them
   without an edit, also one from `.config/mise/conf.d/`.
-- `lint:template` and `lint:rej` are exceptions named for what they check.
+- `lint:template`, `lint:rej` and `lint:manifest` are exceptions named for
+  what they check.
   `lint:template` uses Copier to compare managed files with the pinned template,
   needs access to its repository and is not in the `pre-commit` hook. `lint:rej`
   uses git to find unfinished update hunks and runs in `pre-commit`.
+- `lint:manifest`, of kit only, runs `sha256sum --check` in renders that give
+  every question each value, in `pre-commit` for `template/`.
 - A task on tracked files extends a task template of `kit.toml`:
   `tracked` runs `vars.cmd` on the tracked files of the `git ls-files`
   patterns in `vars.files`, and `cached` keeps the result for the files of the
@@ -596,7 +600,7 @@ Base rules and the views. Without the network the Vale hooks are skipped.
 
 The limits are in the project `CONTRIBUTING.md`, under Prose limits. The
 comment rules render their limits and test cases from the `comment_*` answers,
-so `managed.mjs` has no hash for them and only `lint:template` checks them.
+so `managed.sha256` has no hash for them and only `lint:template` checks them.
 Each rule of `.vale/styles/Base/` carries its test cases, and `lint:vale` runs them with
 `vale test --coverage`: every rule must fire in one. Vale reads code comments
 with its grammars. The tree-sitter view `HashComments` reads YAML, TOML and
@@ -702,7 +706,7 @@ the `release` job from the squash commit.
 
 - **Public API**: what the projects rely on - question names, types, choices
   and defaults; the answers file; `_subdirectory`, `_templates_suffix`; the
-  paths of project files and their classes in `.template-manifest.toml`;
+  paths of project files and their classes;
   `_min_copier_version`.
 - **Breaking**: a project needs manual work after `copier update`. Mark it with
   `!` in the title and a `BREAKING CHANGE:` footer in the description that says

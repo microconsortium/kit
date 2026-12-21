@@ -208,6 +208,20 @@ run = [
   "! git grep --cached -n -E '^(<<<<<<< |>>>>>>> )' -- .",
 ]
 
+# The managed files against the hashes that kit renders for the answers of
+# this project. macOS before sha256sum has only shasum.
+[tasks."lint:managed"]
+description = "Lint managed files offline against their hashes with sha256sum"
+tags = ["offline"]
+shell = "sh -o errexit -c"
+run = '''
+if command -v sha256sum > /dev/null; then sum=sha256sum; else sum="shasum -a 256"; fi
+$sum --check --quiet --strict .config/mise/managed.sha256 || {
+  echo "lint:managed: kit owns these files: change them there or run copier update" >&2
+  exit 1
+}
+'''
+
 [tasks."lint:rumdl"]
 description = "Lint Markdown with rumdl"
 extends = "cached"

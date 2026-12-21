@@ -4,3 +4,9 @@
 # Local overrides go to .lefthook-local.yml.
 extends:
   - .config/lefthook/kit.yml
+pre-commit:
+  jobs:
+    # The hashes of template/.config/mise/managed.sha256.jinja against renders.
+    - name: manifest
+      glob: [copier.yml, template/**]
+      run: mise run --no-deps lint:manifest

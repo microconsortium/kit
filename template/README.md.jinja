@@ -31,9 +31,10 @@ known vulnerabilities.
 
 ## Template updates
 
-`.config/mise/managed.mjs` lists the `managed` files and their hashes.
-`mise run lint:managed` checks them offline, and `mise run lint:template` diffs
-them against the template version in `.copier-answers.yml`.
+`.config/mise/managed.sha256` lists the `managed` files and their hashes.
+`mise run lint:managed` checks them offline with `sha256sum`, and
+`mise run lint:template` diffs them against the template version in
+`.copier-answers.yml`.
 
 `README.md`, `DEVELOPMENT.md`, `docs/adr/**`, the mise project config and the
 Project Vale vocabulary are seeds: an update neither changes them nor restores

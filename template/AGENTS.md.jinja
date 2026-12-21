@@ -66,9 +66,10 @@ to run and operate the project: `DEVELOPMENT.md`.
 ## Template files
 
 Copier generates the project from the template in `_src_path` of
-`.copier-answers.yml`. `.config/mise/managed.mjs` lists the `managed` files:
-`pre-commit` verifies their hashes offline via `mise run lint:managed` and
-`mise run lint:template` diffs them against the template repository.
+`.copier-answers.yml`. `.config/mise/managed.sha256` lists the `managed` files
+with their hashes: `pre-commit` checks them offline with `sha256sum` via
+`mise run lint:managed`, and `mise run lint:template` diffs them against the
+template repository.
 
 Do NOT edit `managed` files or `.copier-answers.yml` locally: change `managed`
 files in the template repository and update with

@@ -202,11 +202,12 @@ of a task.
   this project and `mise config explain` on its mise configs. It fails on a
   cycle, an unknown task, a broken glob, an empty script or a key that mise
   does not read, warnings included.
-- **Managed files**: `lint:managed` verifies `managed` file hashes offline in
-  `pre-commit` against `.config/mise/managed.mjs`; `lint:template` renders the
-  template pinned in `.copier-answers.yml` with Copier and diffs them.
-  `lint:template` needs access to the template repository and does not run in
-  the `pre-commit` hook.
+- **Managed files**: `lint:managed` checks the `managed` files offline in
+  `pre-commit` with `sha256sum --check` against `.config/mise/managed.sha256`,
+  which kit renders for the answers of this project. `lint:template` renders
+  the template pinned in `.copier-answers.yml` with Copier and diffs them, the
+  Vale rules without a hash included. It needs access to the template
+  repository and does not run in the `pre-commit` hook.
 
 The lasting rule changes come from the template. `.typos.toml`, `.gitignore`,
 `package.json`, the Project vocabulary and `.lycheeignore` belong to this
@@ -263,7 +264,7 @@ Vale version from its release.
 ## Template updates
 
 Copier generates this project. Only `copier update` changes
-`.copier-answers.yml`. `.config/mise/managed.mjs` lists the `managed` paths.
+`.copier-answers.yml`. `.config/mise/managed.sha256` lists the `managed` paths.
 Change managed files in the template repository, not here; `lint:managed` and
 `lint:template` catch local edits.
 

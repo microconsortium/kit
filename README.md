@@ -108,7 +108,7 @@ each version changes: [releases](https://gitlab.com/microconsortium/kit/-/releas
 
 | Files | Who changes them |
 | --- | --- |
-| with the line `Managed by kit: change it there` or in `.config/mise/managed.mjs` | kit only: a change goes [to kit](CONTRIBUTING.md), and the hooks reject edits here |
+| with the line `Managed by kit: change it there` or in `.config/mise/managed.sha256` | kit only: a change goes [to kit](CONTRIBUTING.md), and the hooks reject edits here |
 | `AGENTS.md`, `CONTRIBUTING.md`, `CODEOWNERS` | both: you write only under the `Project` heading |
 | the rest, such as `README.md` and `.mise.toml` | you: an update never overwrites them |
 
