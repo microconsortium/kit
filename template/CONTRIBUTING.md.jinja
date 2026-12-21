@@ -202,6 +202,23 @@ of a task.
   `.lefthook-local.yml`.
 - **Shell**: shfmt formats and ShellCheck checks the tracked `*.sh` files, by
   `.shellcheckrc`.
+{%- if 'python' in languages %}
+- **Python code**: Ruff formats and checks the tracked `*.py` and `*.pyi`
+  files with every rule, the preview ones too. Its rules are in
+  `.config/ruff/kit.toml` of kit, which `.ruff.toml` extends; the rules that
+  kit turns off name their reasons there.
+- **Python types**: ty, with every rule as an error by `ty.toml`. Ruff and
+  ty check for the Python of `requires-python` in `pyproject.toml`.
+  `lint:ty` first syncs `.venv` with `uv.lock` by
+  `uv run --locked`, so it fails without a current `uv.lock`.
+- **Python structure**: complexipy fails on a function above the cognitive
+  complexity of `.complexipy.toml`. tach checks the
+  module boundaries of `tach.toml`: every import declared and used, no cycles.
+- **Python dependencies**: deptry checks the dependencies of `pyproject.toml`
+  against the imports, in `.venv`, and `lint:uv` checks that `uv.lock`
+  matches `pyproject.toml`. mise pins the tools in
+  `.config/mise/conf.d/python.toml`; uv pins deptry for its run.
+{%- endif %}
 - **mise configs**: `lint:mise` runs `mise tasks validate` on the tasks of
   this project and `mise config explain` on its mise configs. It fails on a
   cycle, an unknown task, a broken glob, an empty script or a key that mise
@@ -286,7 +303,7 @@ the `Project` heading. `CODEOWNERS` has the same rule between `# Project` and `#
 Project mise settings go to `.mise.toml`, lefthook jobs to `.lefthook.yml`,
 commit message rules to `.vale/styles/Project/`, and Vale words to the
 Project vocabulary. `README.md`, `DEVELOPMENT.md`,
-`docs/adr/**` and those project configs are seeds: updates leave them unchanged
+`docs/adr/**`{% if 'python' in languages %}, `pyproject.toml`, the configs of the Python tools{% endif %} and those project configs are seeds: updates leave them unchanged
 and do not restore them after deletion. Use `copier recopy --overwrite` to
 create a seed again.
 `.typos.toml` and `.gitignore` are migrated: the project owns them, and

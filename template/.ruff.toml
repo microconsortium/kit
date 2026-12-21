@@ -1,0 +1,3 @@
+# Rules of Ruff, owned by the project. The base rules of kit come first; a
+# lasting exception goes to kit, not here.
+extend = ".config/ruff/kit.toml"

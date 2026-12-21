@@ -33,6 +33,14 @@ _exclude:
   - "{% if git_host is not defined or git_host != 'gitlab' %}/.config/mise/conf.d/gitlab.toml{% endif %}"
   - "{% if git_host is not defined or git_host != 'github' %}/.github{% endif %}"
   - "{% if git_host is not defined or git_host != 'github' %}/.config/mise/conf.d/github.toml{% endif %}"
+  # Only the files of the languages of the answer; the same guard.
+  - "{% if languages is not defined or 'python' not in languages %}/.config/mise/conf.d/python.toml{% endif %}"
+  - "{% if languages is not defined or 'python' not in languages %}/.config/ruff{% endif %}"
+  - "{% if languages is not defined or 'python' not in languages %}/pyproject.toml{% endif %}"
+  - "{% if languages is not defined or 'python' not in languages %}/.complexipy.toml{% endif %}"
+  - "{% if languages is not defined or 'python' not in languages %}/.ruff.toml{% endif %}"
+  - "{% if languages is not defined or 'python' not in languages %}/tach.toml{% endif %}"
+  - "{% if languages is not defined or 'python' not in languages %}/ty.toml{% endif %}"
   # Seed and migrated paths: owned by the project.
   - "{% if _copier_operation == 'update' %}/.betterleaks.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/.codex/config.toml{% endif %}"
@@ -47,6 +55,11 @@ _exclude:
   - "{% if _copier_operation == 'update' %}/docs/adr/**{% endif %}"
   - "{% if _copier_operation == 'update' %}/.typos.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/.gitignore{% endif %}"
+  - "{% if _copier_operation == 'update' %}/pyproject.toml{% endif %}"
+  - "{% if _copier_operation == 'update' %}/.complexipy.toml{% endif %}"
+  - "{% if _copier_operation == 'update' %}/.ruff.toml{% endif %}"
+  - "{% if _copier_operation == 'update' %}/tach.toml{% endif %}"
+  - "{% if _copier_operation == 'update' %}/ty.toml{% endif %}"
   # Retired in v0.2.0: the migration below removes what is left of them.
   - "{% if _copier_operation == 'update' %}/.commitlintrc.mjs{% endif %}"
   - "{% if _copier_operation == 'update' %}/.oxlintrc.json{% endif %}"
@@ -112,6 +125,24 @@ git_host:
     template of a change request and its rules in AGENTS.md; none names no host
   default: none  # --defaults adds no git host to an existing project
   choices: [none, gitlab, github]
+languages:
+  type: str
+  help: >-
+    The languages of the code: python adds Python, uv and their strict lint
+    tools; typescript adds nothing yet and keeps the answer for a later release
+  multiselect: true
+  default: []  # --defaults adds no language to an existing project
+  choices:
+    Python: python
+    JavaScript and TypeScript: typescript
+python_version:
+  type: str
+  help: >-
+    The minor version of Python for .mise.toml and requires-python of
+    pyproject.toml; mise.lock pins its patch
+  default: "3.14"  # the newest with a mature ecosystem of packages
+  choices: ["3.12", "3.13", "3.14", "3.15"]
+  when: "{{ 'python' in languages }}"  # asked only for Python
 
 # Comment limits of Vale.
 comment_width:

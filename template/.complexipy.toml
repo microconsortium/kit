@@ -1,0 +1,4 @@
+# Rules of complexipy, owned by the project.
+
+# The cognitive complexity of a function, at most.
+max-complexity-allowed = 10

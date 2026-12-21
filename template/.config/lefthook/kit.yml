@@ -68,6 +68,43 @@ pre-commit:
       run: mise run --no-deps lint:adrs
       skip:
         - run: test ! -f adrs.toml
+    # Python of the languages answer, skipped without it. The rules of
+    # .config/ruff/kit.toml, which .ruff.toml extends.
+    - name: ruff
+      glob: ["*.{py,pyi}", "*ruff.toml", "*pyproject.toml", .config/ruff/*.toml]
+      run: mise run --no-deps lint:ruff
+      skip:
+        - run: test ! -f .config/mise/conf.d/python.toml
+    # The types by ty.toml, in .venv: lint:ty syncs it with uv.lock first.
+    - name: ty
+      glob: ["*.{py,pyi}", "*ty.toml", "*pyproject.toml", uv.lock]
+      run: mise run --no-deps lint:ty
+      skip:
+        - run: test ! -f .config/mise/conf.d/python.toml
+    # The cognitive complexity of each function, by .complexipy.toml.
+    - name: complexipy
+      glob: ["*.py", "*complexipy.toml", pyproject.toml]
+      run: mise run --no-deps lint:complexipy
+      skip:
+        - run: test ! -f .config/mise/conf.d/python.toml
+    # The module boundaries of tach.toml.
+    - name: tach
+      glob: ["*.py", tach.toml, "*tach.domain.toml"]
+      run: mise run --no-deps lint:tach
+      skip:
+        - run: test ! -f .config/mise/conf.d/python.toml
+    # The dependencies of pyproject.toml against the imports.
+    - name: deptry
+      glob: ["*.py", pyproject.toml, uv.lock]
+      run: mise run --no-deps lint:deptry
+      skip:
+        - run: test ! -f .config/mise/conf.d/python.toml
+    # uv.lock against pyproject.toml.
+    - name: uv
+      glob: [pyproject.toml, uv.lock]
+      run: mise run --no-deps lint:uv
+      skip:
+        - run: test ! -f .config/mise/conf.d/python.toml
     # The rules of .agnix.toml on every commit: they span files, and agnix
     # takes a fraction of a second.
     - name: agnix

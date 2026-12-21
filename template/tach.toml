@@ -1,0 +1,18 @@
+# Module boundaries of tach, owned by the project. `tach mod` marks the
+# modules and their source roots; `tach sync` writes the dependencies that
+# the imports show.
+
+# Every import counts, also one for type checks, and no module imports
+# code outside the modules.
+ignore_type_checking_imports = false
+root_module = "forbid"
+
+# A dependency must be used and declared, also in layers, without cycles.
+exact = true
+forbid_circular_dependencies = true
+layers_explicit_depends_on = true
+
+# A `tach-ignore` must suppress an error and give its reason.
+[rules]
+require_ignore_directive_reasons = "error"
+unused_ignore_directives = "error"

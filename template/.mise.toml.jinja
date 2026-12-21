@@ -2,6 +2,11 @@
 # .config/mise/conf.d/kit.toml.
 # After a change, run `mise lock` and commit mise.lock.
 [tools]
+{%- if 'python' in languages %}
+# The Python of the project, as in requires-python of pyproject.toml: change
+# both together. mise.lock pins its patch.
+"core:python" = "{{ python_version }}"
+{%- endif %}
 
 [tasks]
 

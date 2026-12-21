@@ -1,0 +1,5 @@
+# Rules of ty, owned by the project.
+
+# Every rule is an error, also those that ty leaves off or as warnings.
+[rules]
+all = "error"
