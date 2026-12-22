@@ -223,14 +223,18 @@ The lasting rule changes come from the template. `.typos.toml`, `.gitignore`,
 the Project vocabulary and style and `.lycheeignore` belong to this project.
 
 A project changes the files of a tool in `.mise.toml`: a block of the task
-with only `vars` keeps the command. `vars.files` holds the `git ls-files`
-patterns of the tracked files. `vars.sources` is one glob, with braces for
-several, of what the result depends on: a file type missing there reruns
-nothing when it changes.
+without `run` and `extends` keeps the command. `vars.files` replaces the
+`git ls-files` patterns of the tracked files. `sources` adds globs to what the
+result depends on: a file type missing there reruns nothing when it changes.
+`vars.sources` has no effect here. A block with `sources` needs `outputs = []`,
+or the task fails, and `!@gitignore` at the end, which excludes only from the
+globs before it.
 
 ```toml
 [tasks."lint:rumdl"]
-vars = { files = "'*.md' '*.mdx'", sources = "{**/*.md,**/*.mdx,.rumdl.toml}" }
+vars.files = "'*.md' '*.mdx'"
+sources = ["**/*.mdx", "!@gitignore"]
+outputs = []
 ```
 
 A lint task of the project that needs no network takes `tags = ["offline"]`;
