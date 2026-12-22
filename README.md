@@ -20,9 +20,9 @@ flowchart LR
 
 ## What you get
 
-- **Rules for coding agents.** `AGENTS.md` and skills tell Claude Code, Codex,
-  OpenCode and other agents how to work in the project, and give them its
-  tools.
+- **Rules for coding agents.** `AGENTS.md` and skills tell every agent how to
+  work in the project. Claude Code, Codex and OpenCode also get a config that
+  gives them its tools: you choose which agents.
 - **Checks before every commit.** Git hooks check the formatting, the spelling,
   secrets and the commit message. A push also checks the prose and the links.
 - **The same tools for everyone.** mise installs every tool in the version the
@@ -127,6 +127,7 @@ Only Copier changes `.copier-answers.yml`. The details:
 | `adr` | `false` | records of architecture decisions in `docs/adr/` |
 | `meta` | `false` | a meta-repository: it clones other repositories into `repos/` and runs their tasks |
 | `git_host` | `none` | `gitlab` or `github`: the command-line tool of the host and the rules of its merge requests |
+| `agents` | all four | the config of each coding agent: `claude-code`, `codex` and `opencode`; `antigravity` has none and adds only the checks of its files. `AGENTS.md` and the skills come with every answer |
 | `languages` | none | strict tools: `python` with uv, Ruff, ty, complexipy, tach and deptry; `typescript` with Bun, Node.js, oxlint, tsc and knip; `css` with Bun, Node.js and Stylelint, for SCSS too |
 | `python_version` | `3.14` | asked with `python`: `3.12` to `3.15`, the Python of `.mise.toml` and `requires-python`; `mise.lock` pins its patch |
 | `line_length` | `120` | hidden: the characters in a line, `80` to `200`, for the editors, Ruff, oxfmt and the checks of Markdown, YAML, TOML and JSON |
@@ -197,6 +198,18 @@ mise x -- copier update --defaults --trust --conflict rej --data license=MIT
 
 - `meta=true` needs your repositories in `[bootstrap.repos]` of `.mise.toml`,
   added by hand.
+
+- `agents=[claude-code]` names every agent to keep. The update deletes what kit
+  owns of the others, such as `.claude/settings.json`. The rest is yours, so
+  delete it by hand: `.codex/` of Codex, `opencode.json` of OpenCode, `.mcp.json`
+  and what is left in `.claude/` of Claude Code.
+
+- An agent that you add to `agents` needs a recopy, as only it creates the files
+  that are yours, and the lines of Claude Code in `.gitignore`:
+
+  ```bash
+  mise x -- copier recopy --overwrite --defaults --trust --data 'agents=[claude-code,codex]'
+  ```
 
 - `languages=[python]` needs a recopy too, with `python_version` if not
   `3.14`: only it creates `pyproject.toml`, the Python line of `.mise.toml`,

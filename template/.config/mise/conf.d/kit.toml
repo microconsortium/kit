@@ -96,7 +96,8 @@ auto_sync = true  # the links follow install, use and upgrade
 prune = true      # links of inactive skills go away
 
 # Own skills stay in the first dir; lint:skills checks their entries.
-dirs = [".agents/skills", ".claude/skills"]
+# skills-claude.toml adds the dir of Claude Code.
+dirs = [".agents/skills"]
 
 [settings.packslip]
 exec = false  # no tool runs at install to print its skill

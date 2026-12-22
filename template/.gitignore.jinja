@@ -33,11 +33,13 @@ dist/
 # Editor and macOS files.
 .idea/
 .DS_Store
-# Local agent settings and worktrees.
+{%- if has_claude %}
+# Local settings and worktrees of Claude Code.
 .claude/settings.local.json
 .claude/worktrees/
 # The skill links of mise for Claude Code, untracked in a linked worktree too.
 /.claude/skills
+{%- endif %}
 # The state of the skill links of mise, untracked in a linked worktree too.
 .mise-skills.json
 # Vale packages of `vale sync`; tracked are the vocabularies, the Base and

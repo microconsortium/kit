@@ -9,8 +9,10 @@
 
 # Managed by kit: requires template maintainer approval.
 /.agnix.toml @microconsortium
+{%- if has_claude %}
 /.claude/hooks/mise-env.sh @microconsortium
 /.claude/settings.json @microconsortium
+{%- endif %}
 /.config/agents/forbidden @microconsortium
 /.config/lefthook/kit.yml @microconsortium
 {%- if adr %}
@@ -32,6 +34,9 @@
 {%- if has_css %}
 /.config/mise/conf.d/scss.toml @microconsortium
 {%- endif %}
+{%- if has_claude %}
+/.config/mise/conf.d/skills-claude.toml @microconsortium
+{%- endif %}
 {%- if has_typescript %}
 /.config/mise/conf.d/typescript.toml @microconsortium
 {%- endif %}
@@ -41,7 +46,7 @@
 /.config/mise/tasks/lint/mise.sh @microconsortium
 /.config/mise/tasks/lint/skills.sh @microconsortium
 /.config/mise/tasks/lint/template.sh @microconsortium
-{%- if meta %}
+{%- if meta and has_claude %}
 /.config/mise/tasks/repos/claude-excludes.sh @microconsortium
 {%- endif %}
 {%- if has_python %}
@@ -62,7 +67,9 @@
 {%- elif git_host == 'gitlab' %}
 /.gitlab/merge_request_templates/Default.md @microconsortium
 {%- endif %}
+{%- if meta or has_claude %}
 /.miserc.toml @microconsortium
+{%- endif %}
 /.oxfmtrc.json @microconsortium
 /.rumdl.toml @microconsortium
 /.shellcheckrc @microconsortium

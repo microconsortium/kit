@@ -33,7 +33,16 @@ _exclude:
   - "{% if git_host is not defined or git_host != 'gitlab' %}/.config/mise/conf.d/gitlab.toml{% endif %}"
   - "{% if git_host is not defined or git_host != 'github' %}/.github{% endif %}"
   - "{% if git_host is not defined or git_host != 'github' %}/.config/mise/conf.d/github.toml{% endif %}"
-  # Only the files of the languages of the answer; the same guard. Not
+  # Only the files of the agents of the answer. The guard is the opposite: a
+  # project from before the question has the files of every agent.
+  - "{% if agents is defined and 'claude-code' not in agents %}/.claude{% endif %}"
+  - "{% if agents is defined and 'claude-code' not in agents %}/.mcp.json{% endif %}"
+  - "{% if agents is defined and 'claude-code' not in agents %}/.config/mise/conf.d/skills-claude.toml{% endif %}"
+  - "{% if agents is defined and 'claude-code' not in agents %}/.config/mise/tasks/repos/claude-excludes.sh{% endif %}"
+  - "{% if agents is defined and 'claude-code' not in agents and not meta %}/.miserc.toml{% endif %}"
+  - "{% if agents is defined and 'codex' not in agents %}/.codex{% endif %}"
+  - "{% if agents is defined and 'opencode' not in agents %}/opencode.json{% endif %}"
+  # Only the files of the languages of the answer; the same guard as adr. Not
   # has_python: an old version may not compute it.
   - "{% if languages is not defined or 'python' not in languages %}/.config/mise/conf.d/python.toml{% endif %}"
   - "{% if languages is not defined or 'python' not in languages %}/.config/ruff{% endif %}"
@@ -161,6 +170,34 @@ git_host:
     No host: none
     GitLab, with glab and a merge request template: gitlab
     GitHub, with gh and a pull request template: github
+agents:
+  type: str
+  help: >-
+    The coding agents that work on the project: each adds its own config and the
+    checks of its files; AGENTS.md and the skills come with every answer
+  multiselect: true
+  # --defaults takes no agent from an existing project: these are the agents
+  # from before the question. A new choice stays out of the list.
+  default: [claude-code, codex, opencode, antigravity]
+  choices:  # the names of agnix, for tools of .agnix.toml
+    Claude Code: claude-code
+    Codex: codex
+    OpenCode: opencode
+    Antigravity, which has no config of its own here: antigravity
+# Computed for the conditions of the files: `when: false` never asks it and
+# keeps it out of .copier-answers.yml.
+has_claude:
+  type: bool
+  default: "{{ 'claude-code' in agents }}"
+  when: false
+has_codex:
+  type: bool
+  default: "{{ 'codex' in agents }}"
+  when: false
+has_opencode:
+  type: bool
+  default: "{{ 'opencode' in agents }}"
+  when: false
 languages:
   type: str
   help: >-
@@ -173,8 +210,7 @@ languages:
     Python: python
     JavaScript and TypeScript: typescript
     CSS and SCSS: css
-# Computed for the conditions of the files: `when: false` never asks it and
-# keeps it out of .copier-answers.yml.
+# Computed, as has_claude.
 has_python:
   type: bool
   default: "{{ 'python' in languages }}"

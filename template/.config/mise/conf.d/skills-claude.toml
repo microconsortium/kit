@@ -1,0 +1,7 @@
+# Managed by kit: change it there. The skills of Claude Code, for the answer
+# claude-code of `agents`.
+
+# mise merges these files by name and the last one wins. A claude.toml would
+# come before kit.toml and could not change its list.
+[settings.skills]
+dirs = [".agents/skills", ".claude/skills"]  # Claude Code reads the last

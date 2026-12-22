@@ -342,10 +342,17 @@ and `.gitlab-ci.yml` never reach a project. Why Copier:
 - has a default that keeps what projects had before it, so an update with
   `--defaults` changes nothing in them;
 - keeps its files in `template/`, with an `_exclude` entry for the other
-  answers, guarded by `is not defined` for the old version on an update;
+  answers, guarded by `is not defined` for the old version on an update, or by
+  `is defined` when that version had the files;
 - puts its text in shared files under `{% if %}`, with no blank lines left
   without it;
 - is renamed or removed only with `!` and a migration of the answers.
+
+An agent of `agents` brings its project config, and its name goes to `tools` of
+`.agnix.toml`. The default lists the agents from before the question, so a new
+one stays out of it. An `_exclude` entry of an agent is guarded by `is defined`:
+an old version without the question rendered the files of every agent. What
+holds for any agent, such as `.config/agents/forbidden`, has no condition.
 
 A language of `languages` brings `.config/mise/conf.d/<language>.toml`, the
 base configs of its tools and its seeds. A framework or a platform is a stack,
