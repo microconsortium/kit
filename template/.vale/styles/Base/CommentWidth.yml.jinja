@@ -7,7 +7,8 @@ level: error
 scope: raw
 nonword: true
 raw:
-  - (?m)^[ \t]*(?:#|//|;|--|\*)(?![^\n]*://)[^\n]{{ '{%d,}' % comment_width }}$
+  # A custom property of CSS, as in --name: value, is not a comment.
+  - (?m)^[ \t]*(?:#|//|;|--(?![\w-]+:)|\*)(?![^\n]*://)[^\n]{{ '{%d,}' % comment_width }}$
 tests:
   - name: a long line fires
     format: py
@@ -27,3 +28,17 @@ tests:
       # https://example.com/{{ 'x' * comment_width }}
       x = 1
     absent: Base.CommentWidth
+  - name: a long custom property is clean
+    format: css
+    input: |
+      :root {
+        --long-name: {{ 'x' * comment_width }};
+      }
+    absent: Base.CommentWidth
+  - name: a long line of a CSS comment fires
+    format: css
+    input: |
+      /*
+       * {{ 'x' * comment_width }}
+       */
+    contains: Base.CommentWidth
