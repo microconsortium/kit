@@ -20,7 +20,6 @@ if [ -z "${mise_bin}" ]; then
 fi
 
 if [ -n "${mise_bin}" ]; then
-  # Defer $(...) expansion until Claude Code sources $CLAUDE_ENV_FILE.
-  # shellcheck disable=SC2016
+  # shellcheck disable=SC2016 # Claude Code expands $(...) later
   printf 'eval "$(%s hook-env -s bash)"\n' "\"${mise_bin}\"" >> "${CLAUDE_ENV_FILE}" || true
 fi

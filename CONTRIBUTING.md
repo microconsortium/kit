@@ -501,11 +501,12 @@ and in the projects:
   <tool>`, so `mise tasks` shows it to someone who does not know the tool.
 - `lint` and `fmt` depend on `lint:*` and `fmt:*`: a new task joins them
   without an edit, also one from `.config/mise/conf.d/`.
-- `lint:template`, `lint:rej` and `lint:manifest` are exceptions named for
-  what they check.
+- `lint:template`, `lint:rej`, `lint:ignores` and `lint:manifest` are
+  exceptions named for what they check.
   `lint:template` uses Copier to compare managed files with the pinned template,
   needs access to its repository and is not in the `pre-commit` hook. `lint:rej`
   uses git to find unfinished update hunks and runs in `pre-commit`.
+- `lint:ignores` has a pattern for each linter: a new linter adds its own.
 - `lint:manifest`, of kit only, runs `sha256sum --check` in renders that give
   every question each value, and the linters that read `line_length` at both
   ends of its range. It runs in `pre-commit` for `template/`.
@@ -539,12 +540,9 @@ mise run lint:rumdl  # what the pre-commit hook runs
 mise run fmt:rumdl   # fixes what rumdl can fix by itself
 ```
 
-Both take the tracked files only. A single exception goes in a comment on the
-line before it: `<!-- rumdl-disable-next-line MD013 -->`. The pin is in
+Both take the tracked files only. The pin is in
 `.config/mise/conf.d/kit.toml`. Its findings change even in patch releases,
-so a bump is a
-merge request of its own
-with `mise run fmt` in it.
+so a bump is a merge request of its own with `mise run fmt` in it.
 
 Every rule is on, opt-in ones included, with the house style pinned: ATX
 headings, `-` lists, sentence case below the level 1 heading, `line_length`,
@@ -580,10 +578,8 @@ ryl runs `--strict`, with the rules set to match yamlfmt, except `key-ordering`
 (Copier asks the questions in file order) and `document-end` (yamlfmt removes
 `...`).
 yamlfmt ignores unknown keys silently: check a change with
-`mise x -- yamlfmt -print_conf`. A single ryl exception goes at the end of
-the line: `# ryl disable-line rule:line-length` (rules separated by spaces,
-not commas). yamlfmt comes from `mise.lock` (checksum and signature checked by
-aqua), ryl from `uv.lock` here and from `uvx` in the projects; both
+`mise x -- yamlfmt -print_conf`. yamlfmt comes from `mise.lock` (checksum and
+signature checked by aqua), ryl from `uv.lock` here and from `uvx` in the projects; both
 versions are also in the project docs, which `test_tool_versions_pinned`
 checks. A bump of either is a merge request of its own, with `mise run fmt` in
 it.
@@ -780,8 +776,8 @@ The rules above, the list of types included, live in `[COMMIT_EDITMSG]` of
 [`.vale.ini`](.vale.ini). They run in the `commit-msg` git hook of
 [`.config/lefthook/kit.yml`](.config/lefthook/kit.yml); `mise install` installs
 Vale, its packages and the hooks, and lefthook updates the hooks itself when
-the file changes. The `pre-commit` hook there runs `lint:rej` and `lint:agnix` on every
-commit. It runs `mise run lint:rumdl` when a commit touches Markdown or a
+the file changes. The `pre-commit` hook there runs `lint:rej`, `lint:ignores`
+and `lint:agnix` on every commit. It runs `mise run lint:rumdl` when a commit touches Markdown or a
 `.rumdl.toml` and `mise run lint:yamllint` when it touches YAML. It fixes the
 typos of the staged files and checks with `mise lock --check` that the mise
 locks cover the configs. The `pre-push` hook checks the Markdown and the

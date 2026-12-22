@@ -122,12 +122,12 @@ day old; commit `mise.lock` after it.
 global ones, against the known vulnerabilities in OSV.dev. It needs the
 network and fails on any advisory, also one that no version fixes yet.
 
-The `pre-commit` hook checks the mise locks and configs, rejected update hunks
-and conflict markers. It runs the checks below on the Markdown, the YAML and the
-agent files of a commit and fixes only typos with one correction. Project jobs
-go to `.lefthook.yml`; local hook overrides go to `.lefthook-local.yml`. The
-jobs of `pre-commit` run at once, so a job that runs mise passes `--no-deps`:
-two `vale sync` at once break each other.
+The `pre-commit` hook checks the mise locks and configs, rejected update hunks,
+conflict markers and the reasons of ignore comments. It runs the checks below
+on the Markdown, the YAML and the agent files of a commit and fixes only typos
+with one correction. Project jobs go to `.lefthook.yml`; local hook overrides go
+to `.lefthook-local.yml`. The jobs of `pre-commit` run at once, so a job that
+runs mise passes `--no-deps`: two `vale sync` at once break each other.
 
 lefthook merges `.config/lefthook/kit.yml` over `.lefthook.yml`, field by
 field. A job of `.lefthook.yml` named like a base job can add fields, such as
@@ -161,11 +161,11 @@ Copier. `copier update --data line_length=100` changes it in all configs at
 once; `mise run fmt` then rewraps the files, and long lines of YAML are by hand.
 
 - **Markdown**: rumdl, by the rules in `.rumdl.toml`. A single exception goes
-  in a comment on the line before it: `<!-- rumdl-disable-next-line MD013 -->`.
+  in a comment on the line before it.
 - **YAML**: yamlfmt formats and ryl checks, by the rules in `.yamlfmt.yml`
   and `.ryl.toml`. What ryl finds after `fmt` you fix by hand. A single
   exception goes in a comment at the end of the line, rules separated by
-  spaces: `# ryl disable-line rule:line-length`.
+  spaces.
 - **TOML**: tombi, by the rules in `tombi.toml` and the JSON schema of each
   file: its `#:schema` line or the SchemaStore catalog. tombi caches the
   schemas for a day; offline it uses them at any age, and a schema it never
@@ -204,6 +204,8 @@ once; `mise run fmt` then rewraps the files, and long lines of YAML are by hand.
   of `.config/lefthook/kit.yml` with its name. `lint:lefthook` fails on such a
   job and on a setting that changes a base hook; changes for one machine go to
   `.lefthook-local.yml`.
+- **Ignore comments**: `lint:ignores` fails on one without a reason, see
+  [Ignore comments](#ignore-comments).
 - **Shell**: shfmt formats and ShellCheck checks the tracked `*.sh` files, by
   `.shellcheckrc`.
 {%- if has_python %}
@@ -251,6 +253,28 @@ vars = { files = "'*.md' '*.mdx'", sources = "{**/*.md,**/*.mdx,.rumdl.toml}" }
 A lint task of the project that needs no network takes `tags = ["offline"]`;
 one that extends the `cached` template of `kit.toml` has the tag already.
 
+### Ignore comments
+
+An ignore comment turns a rule off for one place. It names the rule and gives
+the reason in the same line; `lint:ignores` fails on one without a reason. A
+reason says why the rule is wrong here, not what the rule checks:
+
+| Linter | Form |
+| --- | --- |
+| rumdl | `<!-- rumdl-disable-next-line MD013 -- <reason> -->` |
+| ryl | `# ryl disable-line rule:line-length # <reason>` |
+| tombi | `# tombi: lint.rules.<rule>.disabled = true # <reason>` |
+| ShellCheck | `# shellcheck disable=SC2016 # <reason>` |
+| betterleaks | `# betterleaks:allow <reason>` |
+{%- if has_python %}
+| Ruff | `# ruff: ignore[<rule-name>] <reason>` |
+| ty | `# ty: ignore[<rule>] <reason>` |
+| complexipy | `# complexipy: ignore <reason>` |
+| tach | `# tach-ignore(<reason>) <module>` |
+{%- endif %}
+
+An exception of typos needs no reason: it marks a word.
+
 ### Prose limits
 
 Vale reads comments as prose. It reads them in the languages it has a grammar
@@ -295,11 +319,14 @@ what fails today, once, in a commit of its own:
 mise run fmt:ruff
 mise x -- complexipy --snapshot-create .
 mise x -- uv run --locked ty check --add-ignore
-mise x -- ruff check --add-ignore
+git ls-files -z '*.py' '*.pyi' \
+  | xargs -0 perl -pi -e 's/(# ty: ignore\[[^]]*\])$/$1 from before kit/'
+mise x -- ruff check --add-ignore="from before kit"
 mise run fmt:ruff
 ```
 
-- **Ruff and ty** write an ignore comment on every line that fails. New code
+- **Ruff and ty** write an ignore comment on every line that fails. ty takes no
+  reason, so `perl` adds it. New code
   gets no such comment, so the rules hold for it. An ignore comment that
   nothing needs any more fails the lint: delete it.
 - **complexipy** writes `complexipy-snapshot.json`: commit it. A function in it

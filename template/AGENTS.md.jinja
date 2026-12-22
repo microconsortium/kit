@@ -11,11 +11,11 @@ commit `.config/mise/mise.lock` and `.config/mise/locks/`, and `mise.lock` and
 `.mise/locks/` if they exist.
 
 The `pre-commit` hook checks the locks, the mise configs, the jobs of
-`.lefthook.yml` and rejected update hunks, lints the agent files with agnix
-and fixes the typos of a commit. The `commit-msg` hook
-checks every commit message with typos and Vale. The `pre-push`
-hook checks the Markdown and the comments of the pushed files with Vale and
-their web links with lychee.
+`.lefthook.yml`, the reasons of ignore comments and rejected update hunks. It
+lints the agent files with agnix and fixes the typos of a commit. The
+`commit-msg` hook checks every commit message with typos and Vale. The
+`pre-push` hook checks the Markdown and the comments of the pushed files with
+Vale and their web links with lychee.
 
 Valid words of the project go to
 `.vale/styles/config/vocabularies/Project/accept.txt`; Base belongs to the
@@ -36,6 +36,10 @@ Vale limits the size of comments: {{ comment_width }} characters a line,
 {{ comment_words }} words a paragraph and {{ comment_sentence_words }} a sentence. Markdown has its
 limits in `CONTRIBUTING.md`. A file has no exceptions: shorten the text or move
 the details to the docs. A `TODO` names its issue, as in `TODO(#123):`.
+
+An ignore comment of a linter gives its reason in the same line, or
+`lint:ignores` fails. First try to fix the code. The forms are in
+`CONTRIBUTING.md`, under Ignore comments.
 
 In a new git worktree, run `mise trust && mise install` first. A worktree in
 `.claude/worktrees/` loads only its own mise config: `.miserc.toml` stops the
@@ -141,9 +145,10 @@ rules: never relax them in `.ruff.toml`, `ty.toml`, `.complexipy.toml`,
 file, not in `pyproject.toml`. A lasting exception for every project goes to
 kit.
 
-An exception for one line names its rule and, where the tool asks, its
-reason: `# ruff: ignore[<rule-name>]`, `# ty: ignore[<rule>]`,
-`# complexipy: ignore` on the `def` line, `# tach-ignore(<reason>) <module>`.
+An exception for one line names its rule and its reason:
+`# ruff: ignore[<rule-name>] <reason>`, `# ty: ignore[<rule>] <reason>`,
+`# complexipy: ignore <reason>` on the `def` line,
+`# tach-ignore(<reason>) <module>`.
 Ruff rejects `# noqa` and rule codes. The `--add-ignore` flags and
 `complexipy --snapshot-create` are only for code from before kit.
 A new module goes to `tach.toml` with `tach mod`, and `tach sync` writes its

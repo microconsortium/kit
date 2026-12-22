@@ -29,6 +29,9 @@ pre-commit:
     # Each own skill has its entry in [skills] of .mise.toml; works offline.
     - name: skills
       run: mise run --no-deps lint:skills
+    # Each ignore comment of a linter gives its reason; works offline.
+    - name: ignores
+      run: mise run --no-deps lint:ignores
     # The mise locks cover every tool and platform of both configs; offline.
     - name: mise-lock
       glob:
