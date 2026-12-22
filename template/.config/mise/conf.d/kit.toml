@@ -4,7 +4,7 @@
 
 # After a change here, run `mise lock` and commit the lock files.
 
-min_version = "2026.12.7"  # older mise refuses this file
+min_version = "2026.12.15"  # older mise refuses this file
 
 # Mask sensitive values in task output and `mise set`.
 redactions = [
