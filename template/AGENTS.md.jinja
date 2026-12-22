@@ -2,6 +2,11 @@
 
 ## Setup and checks
 
+Start with `mise status`: it lists the tools, the tasks, the lock files and the
+names of the `[env]` variables, and says what is missing. It only reads and
+never shows a value. What mise does here needs no other version manager,
+`.envrc` or Makefile.
+
 `mise` pins the base tools in `.config/mise/conf.d/kit.toml`; a project
 configures its own in `.mise.toml`. First-time setup is `mise install`: it
 installs the tools, the Vale packages and the git hooks;
@@ -34,7 +39,8 @@ after a failure too. It needs the network for the links; offline,
 whose files did not change replays its last pass; `--force` runs it anyway.
 Under `MISE_TASK_OUTPUT=summary`, which the project configs of Claude Code and
 Codex set, a task that passes prints one line: `mise tasks log <task>` shows
-its output.
+its output. They set `MISE_PROMPT=0` too: mise fails instead of waiting for an
+answer.
 
 Vale limits the size of comments: {{ comment_width }} characters a line,
 {{ comment_lines }} lines a line comment, {{ comment_block_lines }} lines a block comment or docstring,
@@ -58,7 +64,8 @@ other files of one agent. Each skill that no `packslip:` tool brings has its
 entry in `[skills]` of `.mise.toml`, and `lint:skills` fails on an own skill
 without one. An own skill lives in `.agents/skills/<name>`, with
 `source = "path:.agents/skills/<name>"`; `mise skills add <URL>` adds one from
-GitHub. mise links the skills into `.agents/skills` and `.claude/skills`, which
+GitHub, `mise skills add git::<URL>//<dir>` one from another git server, such as
+GitLab. mise links the skills into `.agents/skills` and `.claude/skills`, which
 Claude Code reads. Git ignores these links; in a linked worktree it may show
 them as untracked: never commit them.
 
