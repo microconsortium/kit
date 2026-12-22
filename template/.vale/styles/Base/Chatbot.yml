@@ -1,0 +1,30 @@
+---
+# Managed by kit: change it there.
+# Only what no one writes by hand: citation marks and a model's own name.
+extends: existence
+message: "Remove '%s': a chatbot left it behind."
+level: error
+ignorecase: true
+nonword: true
+tokens:
+  - "\\bas an ai(?: language model| model| assistant)?,? i\\b"
+  - \bas a large language model,? i\b
+  - :?contentReference\[oaicite
+  - \[oaicite:\d+\]
+  - \[cite_start\]
+  - \bturn\d+(?:search|view|news|image)\d+
+tests:
+  - name: the voice of a model fires
+    input: |
+      As an AI language model, I cannot open the file.
+    contains: Base.Chatbot
+  - name: a citation mark fires in a comment
+    format: py
+    input: |
+      # The limit is 80 characters :contentReference[oaicite:3]{index=3}.
+      x = 1
+    contains: Base.Chatbot
+  - name: prose about language models is clean
+    input: |
+      The task sends the text to a service such as a large language model.
+    absent: Base.Chatbot
