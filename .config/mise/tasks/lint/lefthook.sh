@@ -20,22 +20,26 @@ fail() {
 # A project without .lefthook.yml has opted out of the hooks.
 [[ -f ${config} ]] || exit 0
 
-# The configs go to a scratch repository without .lefthook-local.yml. Its
-# changes for one machine stay out of the check.
+# The configs go to a scratch folder without .lefthook-local.yml. Its changes
+# for one machine stay out of the check.
 lefthook dump --format json > "${work}/here.json"
 jq -r '.extends[]?' "${work}/here.json" > "${work}/extends"
 for file in "${config}" "${base}"; do
-  mkdir -p "${work}/repo/$(dirname "${file}")"
-  cp "${file}" "${work}/repo/${file}"
+  mkdir -p "${work}/tree/$(dirname "${file}")"
+  cp "${file}" "${work}/tree/${file}"
 done
 while IFS= read -r file; do
   [[ -f ${file} ]] || continue
-  mkdir -p "${work}/repo/$(dirname "${file}")"
-  cp "${file}" "${work}/repo/${file}"
+  mkdir -p "${work}/tree/$(dirname "${file}")"
+  cp "${file}" "${work}/tree/${file}"
 done < "${work}/extends"
-git -C "${work}/repo" init --quiet
-(cd "${work}/repo" && LEFTHOOK_CONFIG=${base} lefthook dump --format json) > "${work}/base.json"
-(cd "${work}/repo" && lefthook dump --format json) > "${work}/merged.json"
+
+# lefthook needs a repository. No git init: in a hook, GIT_DIR points it at the
+# project. The scratch folder is a work tree of the project instead.
+git_dir=$(git rev-parse --absolute-git-dir)
+export GIT_DIR=${git_dir} GIT_WORK_TREE=${work}/tree
+(cd "${work}/tree" && LEFTHOOK_CONFIG=${base} lefthook dump --format json) > "${work}/base.json"
+(cd "${work}/tree" && lefthook dump --format json) > "${work}/merged.json"
 
 if ! jq -e --arg base "${base}" '(.extends // []) | index($base)' "${work}/merged.json" > /dev/null; then
   fail "${config}: the base hooks need extends: [${base}]"
