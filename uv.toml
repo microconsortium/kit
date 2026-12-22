@@ -1,0 +1,6 @@
+# Settings of uv for the lock of kit itself; a project gets template/uv.toml.
+
+# uv takes no younger release: most malicious ones are gone by then.
+exclude-newer = "24 hours"
+# Copier 9.19.2 came in early. The date holds back every later release.
+exclude-newer-package = { copier = "2026-12-23T00:00:00Z" }

@@ -330,8 +330,8 @@ template changes arrive only through migrations.
 The root is a project of a released kit. Its managed files and the text above
 a `Project` marker change only with the update after a release
 ([Publishing](docs/releases.md#publishing)), so a new rule goes to `template/`
-alone. `copier.yml`, `copier/`, `pyproject.toml`, `uv.lock`, `.cliff.toml` and
-`.gitlab-ci.yml` never reach a project. Why Copier:
+alone. `copier.yml`, `copier/`, `pyproject.toml`, `uv.toml`, `uv.lock`, `.cliff.toml`
+and `.gitlab-ci.yml` never reach a project. Why Copier:
 [ADR 0001](docs/adr/0001-copier.md).
 
 ### Options

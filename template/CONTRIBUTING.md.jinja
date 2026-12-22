@@ -65,7 +65,8 @@ again.
 mise takes no release younger than {{ release_age_hours }} hours, by
 `.config/mise/conf.d/release-age.toml`: most malicious ones are gone by then.
 An exact version does not wait, except of a PyPI tool: there `mise lock` says
-that the graph is unavailable until the time is over. The hidden answer
+that the graph is unavailable until the time is over, and
+`mise lock --minimum-release-age 0s` skips the wait once. The hidden answer
 `release_age_hours` of Copier sets the time.
 {%- if has_python and (has_typescript or has_css) %}
 `uv.toml` and `bunfig.toml` are yours: change it there by hand.
