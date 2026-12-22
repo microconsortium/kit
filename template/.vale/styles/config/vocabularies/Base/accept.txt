@@ -19,6 +19,7 @@ Renovate
 rumdl
 ryl
 shfmt
+Stylelint
 tach
 tombi
 tsc

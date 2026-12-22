@@ -1,0 +1,13 @@
+---
+# Rules of Stylelint, owned by the project. The base rules of kit come first; a
+# lasting exception goes to kit, not here.
+extends: [./.config/stylelint/kit.yml]
+# The files that define custom properties, animations and custom media for the
+# others, such as src/styles/tokens.css. A pattern without a file fails.
+referenceFiles: []
+# Generated styles.
+ignoreFiles: []
+# The design tokens and the names of the project: CONTRIBUTING.md has examples.
+rules: {}
+# The files of a framework, such as .astro.
+overrides: []

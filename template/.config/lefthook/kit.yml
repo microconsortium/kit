@@ -144,12 +144,26 @@ pre-commit:
       run: mise run --no-deps lint:knip
       skip:
         - run: test ! -f .config/mise/conf.d/typescript.toml
-    # bun.lock against package.json.
+    # bun.lock against package.json, for TypeScript and CSS.
     - name: bun
       glob: ["*package.json", bun.lock, bunfig.toml]
       run: mise run --no-deps lint:bun
       skip:
-        - run: test ! -f .config/mise/conf.d/typescript.toml
+        - run: >-
+            test ! -f .config/mise/conf.d/typescript.toml
+            && test ! -f .config/mise/conf.d/scss.toml
+    # CSS and SCSS of the languages answer, skipped without them. The rules of
+    # .config/stylelint/kit.yml, which .stylelintrc.yml extends.
+    - name: stylelint
+      glob:
+        - "*.{css,scss,astro,vue,svelte}"
+        - "*.stylelintrc.yml"
+        - .config/stylelint/*.yml
+        - package.json
+        - bun.lock
+      run: mise run --no-deps lint:stylelint
+      skip:
+        - run: test ! -f .config/mise/conf.d/scss.toml
     # The rules of .agnix.toml on every commit: they span files, and agnix
     # takes a fraction of a second.
     - name: agnix

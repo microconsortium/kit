@@ -421,6 +421,9 @@ details. Beyond them:
   seed. The base of oxlint also decides on the rules of React, which a project
   turns on with the plugin. The `$schema` lines of oxlint and knip name their
   versions: change them in the same bump.
+- **CSS**: Stylelint cannot turn on every rule at once, so its managed base names
+  each one. A bump adds the new rules, on or off with a reason. The versions are
+  in `package.json` of the project, the only place that a plugin loads from.
 - **yamlfmt**: its options change no data, and a second run changes nothing.
   Check both before you change an option or the version.
 - **typos**: its config in `template/` ends in `.jinja`, or typos would take it

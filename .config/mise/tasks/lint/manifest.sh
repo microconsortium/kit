@@ -53,9 +53,10 @@ while read -r -a answers; do
   check '*.json*' oxfmt --check
 done << 'SETS'
 license=Apache-2.0 adr=true meta=false git_host=gitlab languages=[python] python_version=3.12 line_length=80
-license=MIT adr=false meta=true git_host=github languages=[python,typescript] python_version=3.15 line_length=80
+license=MIT adr=false meta=true git_host=github languages=[python,typescript,css] python_version=3.15 line_length=80
 license=none adr=false meta=false git_host=none languages=[] line_length=200
 license=none adr=false meta=false git_host=none languages=[typescript] line_length=200
+license=none adr=false meta=false git_host=none languages=[css] line_length=80
 SETS
 
 exit "${failed}"
