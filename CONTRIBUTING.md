@@ -501,12 +501,14 @@ and in the projects:
   <tool>`, so `mise tasks` shows it to someone who does not know the tool.
 - `lint` and `fmt` depend on `lint:*` and `fmt:*`: a new task joins them
   without an edit, also one from `.config/mise/conf.d/`.
-- `lint:template`, `lint:rej`, `lint:ignores` and `lint:manifest` are
-  exceptions named for what they check.
+- `lint:template`, `lint:rej`, `lint:commits`, `lint:ignores` and
+  `lint:manifest` are exceptions named for what they check.
   `lint:template` uses Copier to compare managed files with the pinned template,
   needs access to its repository and is not in the `pre-commit` hook. `lint:rej`
   uses git to find unfinished update hunks and runs in `pre-commit`.
-- `lint:ignores` has a pattern for each linter: a new linter adds its own.
+- `lint:commits` reads the messages again in `pre-push`: git runs no
+  `commit-msg` hook in a rebase. `lint:ignores` has a pattern for each linter:
+  a new linter adds its own.
 - `lint:manifest`, of kit only, runs `sha256sum --check` in renders that give
   every question each value, and the linters that read `line_length` at both
   ends of its range. It runs in `pre-commit` for `template/`.
@@ -780,5 +782,6 @@ the file changes. The `pre-commit` hook there runs `lint:rej`, `lint:ignores`
 and `lint:agnix` on every commit. It runs `mise run lint:rumdl` when a commit touches Markdown or a
 `.rumdl.toml` and `mise run lint:yamllint` when it touches YAML. It fixes the
 typos of the staged files and checks with `mise lock --check` that the mise
-locks cover the configs. The `pre-push` hook checks the Markdown and the
-comments of the pushed files with Vale and their web links with lychee.
+locks cover the configs. The `pre-push` hook checks the messages again, the
+Markdown and the comments of the pushed files with Vale and their web links
+with lychee.

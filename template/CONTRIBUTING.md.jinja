@@ -36,6 +36,10 @@ The `commit-msg` hook checks these rules and the style with Vale, by
 project go to the Vale style `.vale/styles/Project/`. Without the Vale
 packages, which `mise deps` downloads, the hook rejects the commit.
 
+git runs no `commit-msg` hook in a rebase, so the `pre-push` hook checks the
+messages of the pushed commits again with `lint:commits`. For old commits from
+before these rules, push once with `LEFTHOOK_EXCLUDE=commits`.
+
 ## Setup
 
 [mise](https://mise.jdx.dev) pins the base tools in
@@ -204,6 +208,9 @@ once; `mise run fmt` then rewraps the files, and long lines of YAML are by hand.
   of `.config/lefthook/kit.yml` with its name. `lint:lefthook` fails on such a
   job and on a setting that changes a base hook; changes for one machine go to
   `.lefthook-local.yml`.
+- **Commit messages**: `lint:commits` checks the messages of the commits that
+  no remote branch holds, by the rules of the `commit-msg` hook. In CI it does
+  nothing: the commits are pushed already.
 - **Ignore comments**: `lint:ignores` fails on one without a reason, see
   [Ignore comments](#ignore-comments).
 - **Shell**: shfmt formats and ShellCheck checks the tracked `*.sh` files, by
