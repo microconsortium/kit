@@ -111,9 +111,9 @@ pre-commit:
       run: mise run --no-deps lint:deptry
       skip:
         - run: test ! -f .config/mise/conf.d/python.toml
-    # uv.lock against pyproject.toml.
+    # uv.lock against pyproject.toml and uv.toml.
     - name: uv
-      glob: [pyproject.toml, uv.lock]
+      glob: [pyproject.toml, uv.toml, uv.lock]
       run: mise run --no-deps lint:uv
       skip:
         - run: test ! -f .config/mise/conf.d/python.toml

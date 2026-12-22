@@ -16,6 +16,7 @@
 /.config/mise/conf.d/adrs.toml @microconsortium
 /.config/mise/conf.d/gitlab.toml @microconsortium
 /.config/mise/conf.d/kit.toml @microconsortium
+/.config/mise/conf.d/release-age.toml @microconsortium
 /.config/mise/managed.sha256 @microconsortium
 /.config/mise/tasks/lint/commits.sh @microconsortium
 /.config/mise/tasks/lint/lefthook.sh @microconsortium

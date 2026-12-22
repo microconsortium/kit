@@ -57,6 +57,13 @@ shell. `mise lock` can write that graph only once this Python is installed:
 when it says the graph is unavailable, run `mise install` and `mise lock`
 again.
 
+mise takes no release younger than 24 hours, by
+`.config/mise/conf.d/release-age.toml`: most malicious ones are gone by then.
+An exact version does not wait, except of a PyPI tool: there `mise lock` says
+that the graph is unavailable until the time is over, and
+`mise lock --minimum-release-age 0s` skips the wait once. The hidden answer
+`release_age_hours` of Copier sets the time.
+
 `mise doctor project` checks the setup: the tools, the packages, the Vale
 styles and the git hooks. A check that fails names the command that fixes it.
 
