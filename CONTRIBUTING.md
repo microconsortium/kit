@@ -324,6 +324,9 @@ brings goes under `{% if %}` in the file of the template, with no blank lines
 left without it. Why questions: [ADR 0002](docs/adr/0002-options.md); a
 larger addition is a stack, a template of its own: [ADR 0003](docs/adr/0003-stacks.md).
 
+Which value deserves a question, and where the others go:
+[Options](docs/options.md).
+
 `languages` is the one question with several answers. A language brings
 `.config/mise/conf.d/<language>.toml` with its tools and lint tasks, the base
 configs of its tools and its seeds; `typescript` brings nothing yet. The
@@ -336,13 +339,15 @@ and tach as locked PyPI tools on the Python of Copier. uv comes from
 `kit.toml`. The `python_version` answer goes to the seeds `.mise.toml` and
 `requires-python` of `pyproject.toml`: the project owns its Python and
 bumps the patch with `mise lock`. deptry reads the metadata of the packages in `.venv`, so
-`lint:deptry` runs it there with `uv run --with`, pinned in the task.
+`lint:deptry` runs it there with `uv run --with`, pinned in the task. With a
+`src/`, it checks that folder as a second root: from the root alone, deptry
+takes the project's own package for a missing dependency.
 
 The checks are as strict as the tools allow:
 
 | Tool | Rules | Where |
 | --- | --- | --- |
-| Ruff | every rule, the preview ones too; off only those that clash, with reasons | `template/.config/ruff/kit.toml`, managed, which the seed `.ruff.toml` extends |
+| Ruff | every rule, the preview ones too; off only those that clash, with reasons | `template/.config/ruff/kit.toml.jinja`, managed, which the seed `.ruff.toml` extends |
 | ty | every rule as an error | the seed `ty.toml` |
 | complexipy | a cognitive complexity of 10 at most | the seed `.complexipy.toml` |
 | tach | every import declared and used, no cycles, no code outside the modules | the seed `tach.toml` |
@@ -375,7 +380,8 @@ data outside the classes: only Copier changes it. Why the classes:
 
 - `template/.config/mise/managed.sha256.jinja` lists the managed paths and
   their hashes for `sha256sum`; a path of only some answers stands under
-  `{% if %}`. A changed managed file needs its new hash there.
+  `{% if %}`. A changed managed file needs its new hash there; for one with an
+  answer in it, `rendered()` computes the hash.
 - Every managed file has the header `Managed by kit: change it there`
   where its format allows comments. Why managed files:
   [ADR 0005](docs/adr/0005-managed.md).
@@ -496,7 +502,8 @@ and in the projects:
   needs access to its repository and is not in the `pre-commit` hook. `lint:rej`
   uses git to find unfinished update hunks and runs in `pre-commit`.
 - `lint:manifest`, of kit only, runs `sha256sum --check` in renders that give
-  every question each value, in `pre-commit` for `template/`.
+  every question each value, and the linters that read `line_length` at both
+  ends of its range. It runs in `pre-commit` for `template/`.
 - A task on tracked files extends a task template of `kit.toml`:
   `tracked` runs `vars.cmd` on the tracked files of the `git ls-files`
   patterns in `vars.files`, and `cached` keeps the result for the files of the
@@ -519,11 +526,8 @@ with one set of rules:
 
 | Config | Applies to | Content |
 | --- | --- | --- |
-| `template/.rumdl.toml` | projects | the rules |
-| `.rumdl.toml` | this repository | extends the project config |
-
-rumdl takes the nearest config for every file, so `template/*.md` is checked
-here as the project files it becomes.
+| `template/.rumdl.toml.jinja` | projects | the rules |
+| `.rumdl.toml` | this repository | its managed copy, which checks `template/*.md` too |
 
 ```bash
 mise run lint:rumdl  # what the pre-commit hook runs
@@ -538,7 +542,7 @@ merge request of its own
 with `mise run fmt` in it.
 
 Every rule is on, opt-in ones included, with the house style pinned: ATX
-headings, `-` lists, sentence case below the level 1 heading, 120 characters,
+headings, `-` lists, sentence case below the level 1 heading, `line_length`,
 compact tables. A project does not relax a rule; a lasting exception goes
 here. rumdl comes from `mise.lock` through the aqua backend, which checks the
 checksums and the attestations of the release, and runs no code-block tools.
@@ -548,7 +552,7 @@ checksums and the attestations of the release, and runs no code-block tools.
 [yamlfmt](https://github.com/google/yamlfmt) 0.21.0 formats and
 [ryl](https://github.com/owenlamont/ryl) 0.30.0 checks the YAML here and in
 the projects, with one set of rules: `template/.yamlfmt.yml` and
-`template/.ryl.toml`. Neither tool takes the config of a parent directory,
+`template/.ryl.toml.jinja`. Neither tool takes the config of a parent directory,
 so the root has its own managed copies, like every other project.
 
 ```bash

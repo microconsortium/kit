@@ -33,7 +33,8 @@ _exclude:
   - "{% if git_host is not defined or git_host != 'gitlab' %}/.config/mise/conf.d/gitlab.toml{% endif %}"
   - "{% if git_host is not defined or git_host != 'github' %}/.github{% endif %}"
   - "{% if git_host is not defined or git_host != 'github' %}/.config/mise/conf.d/github.toml{% endif %}"
-  # Only the files of the languages of the answer; the same guard.
+  # Only the files of the languages of the answer; the same guard. Not
+  # has_python: an old version may not compute it.
   - "{% if languages is not defined or 'python' not in languages %}/.config/mise/conf.d/python.toml{% endif %}"
   - "{% if languages is not defined or 'python' not in languages %}/.config/ruff{% endif %}"
   - "{% if languages is not defined or 'python' not in languages %}/pyproject.toml{% endif %}"
@@ -82,32 +83,45 @@ _tasks:
   - command: git rev-parse --git-dir >/dev/null 2>&1 || git init --quiet
     when: "{{ _copier_operation == 'copy' }}"
 
-# The questions.
+# The questions. One with `ask: false` stays hidden: --ask shows it, --data
+# sets it. Which value is worth a question: docs/options.md.
 project_slug:
   type: str
   help: Name of the project repository
-  default: my-project
+  # The folder in the form of the validator: My_App gives my-app.
+  default: "{{ _folder_name | lower | regex_replace('[^a-z0-9]+', '-') | regex_replace('^[^a-z]+|-+$', '') }}"
   validator: "{% if not (project_slug | regex_search('^[a-z][a-z0-9-]+$')) %}Only a-z, 0-9 and hyphens{% endif %}"
 project_title:
   type: str
   help: Human-readable project name
   default: "{{ project_slug }}"
+  # It is a heading of README.md, and rumdl rejects the rest there.
+  validator: >-
+    {% if not project_title or project_title != project_title.lstrip().rstrip(' .,;:!') %}
+    Not empty, without a space around it or . , ; : ! at the end{% endif %}
 project_description:
   type: str
   help: One sentence about the project
   default: ""
+  placeholder: Collects the invoices and sends payment reminders.
 owner_team:
   type: str
   help: >-
     Who owns the project and approves changes to it: @ and the path of the team's group on the git host,
     or @login of one person; by default the group of this template
   default: "@microconsortium"
-  validator: "{% if not owner_team.startswith('@') %}Start with @, for example @microconsortium{% endif %}"
+  # Several owners have a space between them, as in CODEOWNERS.
+  validator: >-
+    {% if not (owner_team | regex_search('^@[^ ]+( @[^ ]+)*$')) %}
+    Start every owner with @, for example @microconsortium{% endif %}
 license:
   type: str
-  help: License of the project, none leaves out LICENSE; by default the license of this template
+  help: License of the project; by default the license of this template
   default: Apache-2.0
-  choices: [Apache-2.0, MIT, none]
+  choices:
+    Apache-2.0, with a patent grant: Apache-2.0
+    MIT, short and simple: MIT
+    No license file: none
 adr:
   type: bool
   help: Record architecture decisions in docs/adr/
@@ -121,10 +135,13 @@ meta:
 git_host:
   type: str
   help: >-
-    Where the repository lives: gitlab or github adds the CLI of the host, the
-    template of a change request and its rules in AGENTS.md; none names no host
+    Where the repository lives; a host also adds the rules of its change
+    requests to AGENTS.md
   default: none  # --defaults adds no git host to an existing project
-  choices: [none, gitlab, github]
+  choices:
+    No host: none
+    GitLab, with glab and a merge request template: gitlab
+    GitHub, with gh and a pull request template: github
 languages:
   type: str
   help: >-
@@ -135,6 +152,12 @@ languages:
   choices:
     Python: python
     JavaScript and TypeScript: typescript
+# Computed for the conditions of the files: `when: false` never asks it and
+# keeps it out of .copier-answers.yml.
+has_python:
+  type: bool
+  default: "{{ 'python' in languages }}"
+  when: false
 python_version:
   type: str
   help: >-
@@ -142,31 +165,48 @@ python_version:
     pyproject.toml; mise.lock pins its patch
   default: "3.14"  # the newest with a mature ecosystem of packages
   choices: ["3.12", "3.13", "3.14", "3.15"]
-  when: "{{ 'python' in languages }}"  # asked only for Python
+  when: "{{ has_python }}"  # asked only for Python
 
-# Comment limits of Vale.
+# Settings that several managed files share, hidden: the defaults suit most
+# projects. Each is an answer, as no file of the project could change it.
+line_length:
+  type: int
+  help: >-
+    Most characters in a line, for the editors, Ruff and the checks of
+    Markdown, YAML, TOML and JSON
+  default: 120
+  ask: false
+  # The files of kit fit into 80; lint:manifest checks both ends.
+  validator: "{% if not 80 <= line_length <= 200 %}From 80 to 200{% endif %}"
+
+# The comment limits of Vale, hidden for the same reason.
 comment_width:
   type: int
   help: Most characters in a comment line
   default: 80
+  ask: false
   validator: "{% if not 40 <= comment_width <= 200 %}From 40 to 200{% endif %}"
 comment_lines:
   type: int
   help: Most lines in a run of line comments
   default: 4
+  ask: false
   validator: "{% if not 1 <= comment_lines <= 100 %}From 1 to 100{% endif %}"
 comment_block_lines:
   type: int
   help: Most lines in a block comment or docstring
   default: 15
+  ask: false
   validator: "{% if not 3 <= comment_block_lines <= 200 %}From 3 to 200{% endif %}"
 comment_words:
   type: int
   help: Most words in a comment paragraph
   default: 30
+  ask: false
   validator: "{% if not 5 <= comment_words <= 500 %}From 5 to 500{% endif %}"
 comment_sentence_words:
   type: int
   help: Most words in a comment sentence
   default: 20
+  ask: false
   validator: "{% if not 5 <= comment_sentence_words <= 100 %}From 5 to 100{% endif %}"

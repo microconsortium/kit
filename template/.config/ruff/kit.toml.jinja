@@ -2,8 +2,10 @@
 # Managed by kit: change it there. Base rules of Ruff: every rule, also the
 # preview ones. .ruff.toml of the project extends this file.
 
-line-length = 120     # max_line_length of .editorconfig
-force-exclude = true  # the excludes hold for the files that a task names too
+# The answer line_length of Copier.
+line-length = {{ line_length }}
+# The excludes hold for the files that a task names too.
+force-exclude = true
 
 [lint]
 # kit pins Ruff, so the preview rules change only with its version.

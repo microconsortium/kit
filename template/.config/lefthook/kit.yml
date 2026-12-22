@@ -23,15 +23,19 @@ pre-commit:
     # Offline hash check: managed files must match .config/mise/managed.sha256.
     - name: managed
       run: mise run --no-deps lint:managed
-    # Agent rules only in AGENTS.md, skills only in .agents/skills; works offline.
+    # Agent rules only in AGENTS.md, skills only in .agents/skills; offline.
     - name: agents
       run: mise run --no-deps lint:agents
     # Each own skill has its entry in [skills] of .mise.toml; works offline.
     - name: skills
       run: mise run --no-deps lint:skills
-    # The mise locks cover every tool and platform of both configs; works offline.
+    # The mise locks cover every tool and platform of both configs; offline.
     - name: mise-lock
-      glob: [.mise.toml, mise.lock, .config/mise/conf.d/*.toml, .config/mise/mise.lock]
+      glob:
+        - .mise.toml
+        - mise.lock
+        - .config/mise/conf.d/*.toml
+        - .config/mise/mise.lock
       run: mise lock --check --quiet
     # Jobs of .lefthook.yml leave the base hooks of this file as they are.
     - name: lefthook
@@ -58,7 +62,8 @@ pre-commit:
     - name: oxfmt
       glob: ["*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,json,jsonc}", .oxfmtrc.json]
       run: mise run --no-deps lint:oxfmt
-    # The rules of .shellcheckrc and shfmt: lint:shellcheck runs lint:shfmt first.
+    # The rules of .shellcheckrc and shfmt: lint:shellcheck runs lint:shfmt
+    # first.
     - name: shellcheck
       glob: ["*.sh", .shellcheckrc]
       run: mise run --no-deps lint:shellcheck
@@ -83,7 +88,11 @@ pre-commit:
         - run: test ! -f .config/mise/conf.d/python.toml
     # The cognitive complexity of each function, by .complexipy.toml.
     - name: complexipy
-      glob: ["*.py", "*complexipy.toml", pyproject.toml]
+      glob:
+        - "*.py"
+        - "*complexipy.toml"
+        - complexipy-snapshot.json
+        - pyproject.toml
       run: mise run --no-deps lint:complexipy
       skip:
         - run: test ! -f .config/mise/conf.d/python.toml
@@ -124,7 +133,8 @@ pre-commit:
           - name: typos-fix
             run: >-
               mise x --no-deps -- typos --force-exclude
-              --write-changes --no-check-filenames {staged_files} > /dev/null || true
+              --write-changes --no-check-filenames {staged_files}
+              > /dev/null || true
             stage_fixed: true
           - name: typos
             run: mise x --no-deps -- typos --force-exclude {staged_files}
@@ -146,10 +156,12 @@ commit-msg:
     # needs the network once, the commit fails.
     - name: vale
       run: >-
-        head -n 1 {1} | grep -qE '^(Merge|Revert|Reapply|fixup!|squash!|amend!) '
+        head -n 1 {1}
+        | grep -qE '^(Merge|Revert|Reapply|fixup!|squash!|amend!) '
         || mise x -- vale --no-global --path=COMMIT_EDITMSG < {1}
         || { test -d .vale/styles/.vale-config
-        || echo 'commit-msg: Vale has no packages yet: run mise deps' >&2; exit 1; }
+        || echo 'commit-msg: Vale has no packages yet: run mise deps' >&2;
+        exit 1; }
 
 # The files of the pushed commits.
 pre-push:

@@ -7,7 +7,7 @@
 !.env.sops.*
 # JavaScript packages.
 node_modules/
-{%- if 'python' in languages %}
+{%- if has_python %}
 # Python bytecode, environments and builds; the caches of Ruff and complexipy
 # ignore themselves.
 __pycache__/
