@@ -9,6 +9,11 @@
 # and the linters that read line_length.
 set -euo pipefail
 
+# In a linked worktree, git gives hooks GIT_DIR and GIT_INDEX_FILE. With them,
+# Copier would render HEAD without the changes and detach HEAD here.
+git_vars=$(git rev-parse --local-env-vars)
+while IFS= read -r name; do unset "${name}"; done <<< "${git_vars}"
+
 manifest=template/.config/mise/managed.sha256.jinja
 if command -v sha256sum > /dev/null; then sum=(sha256sum); else sum=(shasum -a 256); fi
 renders=$(mktemp -d)
