@@ -258,12 +258,14 @@ description = "Fix TOML with tombi"
 extends = "tracked"
 vars = { files = "'*.toml' ':!:.mise/locks/' ':!:.config/mise/locks/'", cmd = "tombi format" }
 
+# typescript.toml checks more files, but mise keeps these sources. So they list
+# the code and the styles too.
 [tasks."lint:oxfmt"]
 description = "Lint JSON formatting with oxfmt"
 extends = "cached"
 vars.files = "'*.json' ':!:.mise/locks/' ':!:.config/mise/locks/'"
 vars.cmd = "oxfmt --check"
-vars.sources = "**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,json,jsonc}"
+vars.sources = "**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,json,jsonc,css,scss,less}"
 
 [tasks."fmt:oxfmt"]
 description = "Fix JSON formatting with oxfmt"

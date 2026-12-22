@@ -249,6 +249,18 @@ once; `mise run fmt` then rewraps the files, and long lines of YAML are by hand.
   `bun.lock` matches `package.json`. mise pins the tools in
   `.config/mise/conf.d/typescript.toml`.
 {%- endif %}
+{%- if has_css %}
+- **CSS and SCSS**: Stylelint checks the tracked `*.css` and `*.scss` files. Its
+  rules are in `.config/stylelint/kit.yml` of kit, which `.stylelintrc.yml`
+  extends; the rules that kit turns off name their reasons there. `package.json`
+  holds Stylelint and its plugins. See [Styles](#styles) for design tokens, BEM
+  and frameworks.
+{%- if not has_typescript %}
+- **CSS formatting**: oxfmt, by `.oxfmtrc.json`, on CSS, SCSS, Less and JSON.
+- **CSS dependencies**: `lint:bun` checks that `bun.lock` matches
+  `package.json`.
+{%- endif %}
+{%- endif %}
 - **mise configs**: `lint:mise` runs `mise tasks validate` on the tasks of
   this project and `mise config explain` on its mise configs. It fails on a
   cycle, an unknown task, a broken glob, an empty script or a key that mise
@@ -415,6 +427,100 @@ mise x --no-deps -- oxlint --format=json | mise x --no-deps -- jq '
 - **knip**: `mise x -- knip --fix` removes the unused exports and packages;
   read the diff before you commit it.
 {%- endif %}
+{%- if has_css %}
+
+### Styles
+
+The rules that depend on the project go to `.stylelintrc.yml`:
+
+- **Shared names**: a custom property, an animation or a custom media query of
+  another file is unknown until `referenceFiles` lists that file:
+
+  ```yaml
+  referenceFiles:
+    - src/styles/tokens.css
+    - files: src/styles/tokens.scss
+      customSyntax: postcss-scss
+  ```
+
+- **Functions of Sass**: Sass writes a misspelled function to the CSS without
+  an error, so an unknown name fails. A call through a namespace, as in
+  `mixins.space(2)`, passes. A file that calls its own `@function` needs the
+  name in this list:
+
+  ```yaml
+  overrides:
+    - files: ["**/*.scss"]
+      rules:
+        scss/function-no-unknown:
+          - true
+          - ignoreFunctions: [space]
+  ```
+
+- **Class names**: kit takes kebab-case and every form of BEM. Narrow the
+  pattern to the form of the project. This one starts every name with `root`, as
+  in `root__item_active`; `selector-class-pattern` does the same for CSS:
+
+  ```yaml
+  overrides:
+    - files: ["**/*.module.scss"]
+      rules:
+        scss/selector-class-pattern:
+          - ^root(__[a-z0-9]+(-[a-z0-9]+)*)?(_[a-z0-9]+(-[a-z0-9]+)*)*$
+          - resolveNestedSelectors: true
+  ```
+
+- **Design tokens**: this rule rejects a color that is no custom property. For
+  variables of Sass and for single properties, add the plugin
+  `stylelint-declaration-strict-value`:
+
+  ```yaml
+  rules:
+    value-type-custom-property-required-list: [color]
+  ```
+
+- **Frameworks**: for the styles in `.astro`, `.vue` or `.svelte` files, run
+  `bun add --dev postcss-html` and name the syntax:
+
+  ```yaml
+  overrides:
+    - files: ["**/*.astro"]
+      customSyntax: postcss-html
+      rules:
+        selector-pseudo-class-no-unknown:
+          - true
+          - ignorePseudoClasses: [global]
+  ```
+
+  This lints plain CSS: keep SCSS in files of its own. Then add the files to
+  both tasks in `.mise.toml`:
+
+  ```toml
+  [tasks."lint:stylelint"]
+  vars.files = "'*.css' '*.scss' '*.astro'"
+
+  [tasks."fmt:stylelint"]
+  vars.files = "'*.css' '*.scss' '*.astro'"
+  ```
+
+### CSS code from before kit
+
+Such code fails the strict rules at once, and Stylelint has no record of old
+findings. Fix what the tools can fix, in a commit of its own, then list the
+rules that still fail:
+
+```bash
+mise run fmt
+git ls-files -z '*.css' '*.scss' \
+  | xargs -0 mise x --no-deps -- bun run --silent stylelint -f json 2>&1 \
+  | mise x --no-deps -- jq '[.[].warnings[].rule] | group_by(.)
+    | map({(.[0]): length}) | add'
+```
+
+Turn these rules off, with `null`, in an entry of `overrides` in
+`.stylelintrc.yml`, with `files` of the old folders only. New folders keep every
+rule. Delete the rules from the list one by one.
+{%- endif %}
 
 ## Template updates
 
@@ -441,7 +547,8 @@ commit message rules to `.vale/styles/Project/`, and Vale words to the
 Project vocabulary. `README.md`, `DEVELOPMENT.md`,
 `docs/adr/**`{% if has_python %}, `pyproject.toml`,
 the configs of the Python tools{% endif %}{% if has_typescript %}, `package.json`,
-the configs of the TypeScript tools{% endif %} and those project configs are seeds:
+the configs of the TypeScript tools{% endif %}{% if has_css %},{% if not has_typescript %} `package.json`,{% endif %}
+`.stylelintrc.yml`{% endif %} and those project configs are seeds:
 updates leave them unchanged and do not restore them after deletion. Use
 `copier recopy --overwrite` to create a seed again.
 `.typos.toml` and `.gitignore` are migrated: the project owns them, and

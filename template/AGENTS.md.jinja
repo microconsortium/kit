@@ -186,6 +186,31 @@ Import from another folder by the alias `@/`, not by `../`. Take a type with
 `import type`. The code has no `enum`, no `namespace` and no parameter
 properties: use a union of strings or an object `as const`.
 {%- endif %}
+{%- if has_css %}
+
+## CSS
+{%- if not has_typescript %}
+
+Bun manages the packages, never npm, pnpm or Yarn: `bun add <package>`,
+`bun add --dev <package>` and `bun remove` write `package.json` and
+`bun.lock`; commit both. In a new project, `bun install` writes the first
+`bun.lock`. Run `mise run fmt:oxfmt` after them: it sorts `package.json`. The
+versions of Bun and Node.js are in `.mise.toml`.
+{%- endif %}
+
+The lint of CSS and SCSS is strict: Stylelint with every rule but the ones that
+kit turns off for a reason. Fix the code, not the rules: never relax them in
+`.stylelintrc.yml` or `.config/stylelint/kit.yml`. A lasting exception for every
+project goes to kit.
+
+An exception for one line names its rule and its reason, in SCSS after `//`:
+`/* stylelint-disable-next-line <rule> -- <reason> */`.
+
+Names are in kebab-case; a class may follow BEM, as in `card__title_active`.
+In SCSS, load a module with `@use` and its namespace, never with `@import`, and
+write comments with `//`. A custom property that other files use is defined in
+a file of `referenceFiles` in `.stylelintrc.yml`.
+{%- endif %}
 
 ## Project
 

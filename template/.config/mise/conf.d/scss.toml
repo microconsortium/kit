@@ -1,0 +1,52 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# Managed by kit: change it there. Lint tasks for the answer css of `languages`.
+# Bun and Node.js come from .mise.toml.
+
+# Stylelint and its plugins come from package.json: a plugin loads only from the
+# project.
+
+# mise merges these files by name and the last one wins. A css.toml would come
+# before kit.toml and could not change its oxfmt tasks.
+
+# As in typescript.toml, for a project without it.
+[deps.bun]
+auto = true
+run = "bun install --frozen-lockfile --no-summary"
+
+# As in typescript.toml. Only a check: --dry-run installs nothing.
+[tasks."lint:bun"]
+description = "Lint bun.lock against package.json with Bun"
+extends = "cached"
+vars = { sources = "{**/package.json,bun.lock,bunfig.toml}" }
+run = [
+  "test -f bun.lock || { echo \"lint:bun: no bun.lock: run bun install\" >&2; exit 1; }",
+  "bun install --frozen-lockfile --dry-run",
+]
+
+# .stylelintrc.yml extends .config/stylelint/kit.yml. A framework adds its
+# files in vars.files; vars.sources has them already.
+[tasks."lint:stylelint"]
+description = "Lint CSS and SCSS with Stylelint"
+extends = "cached"
+vars.files = "'*.css' '*.scss'"
+vars.cmd = "bun run stylelint"
+vars.sources = "{**/*.{css,scss,astro,vue,svelte},**/.stylelintrc.yml,.config/stylelint/kit.yml,package.json,bun.lock}"
+
+# What is left to fix by hand fails lint:stylelint, not this task.
+[tasks."fmt:stylelint"]
+description = "Fix CSS and SCSS with Stylelint"
+extends = "tracked"
+vars.files = "'*.css' '*.scss'"
+vars.cmd = "bun run stylelint --fix"
+run = "git ls-files -z -- {{ vars.files }} | xargs -0 -r {{ vars.cmd }} || true"
+
+# oxfmt of kit.toml takes the styles too.
+[tasks."lint:oxfmt"]
+description = "Lint the formatting of styles and JSON with oxfmt"
+vars.files = "'*.json' '*.css' '*.scss' '*.less' ':!:.mise/locks/' ':!:.config/mise/locks/'"
+
+# After the fixes of Stylelint: both write the same files.
+[tasks."fmt:oxfmt"]
+description = "Fix the formatting of styles and JSON with oxfmt"
+wait_for = ["fmt:stylelint"]
+vars.files = "'*.json' '*.css' '*.scss' '*.less' ':!:.mise/locks/' ':!:.config/mise/locks/'"

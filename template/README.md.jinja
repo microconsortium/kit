@@ -40,7 +40,9 @@ known vulnerabilities.
 {%- if has_python %},
 `pyproject.toml`, the configs of the Python tools{% endif %}
 {%- if has_typescript %},
-`package.json`, the configs of the TypeScript tools{% endif %} and the
+`package.json`, the configs of the TypeScript tools{% endif %}
+{%- if has_css %},
+{% if not has_typescript %}`package.json`, {% endif %}`.stylelintrc.yml`{% endif %} and the
 Project Vale vocabulary are seeds. An update neither changes them nor restores
 them after deletion. Deleting a seed is an opt-out;
 `copier recopy --overwrite` creates it again. `.typos.toml` and `.gitignore`

@@ -45,11 +45,15 @@ _exclude:
   - "{% if languages is not defined or 'typescript' not in languages %}/.config/mise/conf.d/typescript.toml{% endif %}"
   - "{% if languages is not defined or 'typescript' not in languages %}/.config/oxlint{% endif %}"
   - "{% if languages is not defined or 'typescript' not in languages %}/.config/typescript{% endif %}"
-  - "{% if languages is not defined or 'typescript' not in languages %}/package.json{% endif %}"
   - "{% if languages is not defined or 'typescript' not in languages %}/tsconfig.json{% endif %}"
-  - "{% if languages is not defined or 'typescript' not in languages %}/bunfig.toml{% endif %}"
   - "{% if languages is not defined or 'typescript' not in languages %}/.oxlintrc.jsonc{% endif %}"
   - "{% if languages is not defined or 'typescript' not in languages %}/.knip.jsonc{% endif %}"
+  - "{% if languages is not defined or 'css' not in languages %}/.config/mise/conf.d/scss.toml{% endif %}"
+  - "{% if languages is not defined or 'css' not in languages %}/.config/stylelint{% endif %}"
+  - "{% if languages is not defined or 'css' not in languages %}/.stylelintrc.yml{% endif %}"
+  # TypeScript and CSS share the packages of Bun.
+  - "{% if languages is not defined or not ('typescript' in languages or 'css' in languages) %}/package.json{% endif %}"
+  - "{% if languages is not defined or not ('typescript' in languages or 'css' in languages) %}/bunfig.toml{% endif %}"
   # Seed and migrated paths: owned by the project.
   - "{% if _copier_operation == 'update' %}/.betterleaks.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/.codex/config.toml{% endif %}"
@@ -74,6 +78,7 @@ _exclude:
   - "{% if _copier_operation == 'update' %}/bunfig.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/.oxlintrc.jsonc{% endif %}"
   - "{% if _copier_operation == 'update' %}/.knip.jsonc{% endif %}"
+  - "{% if _copier_operation == 'update' %}/.stylelintrc.yml{% endif %}"
   # Retired in v0.2.0: the migration below removes what is left of them.
   - "{% if _copier_operation == 'update' %}/.commitlintrc.mjs{% endif %}"
   - "{% if _copier_operation == 'update' %}/.oxlintrc.json{% endif %}"
@@ -158,12 +163,14 @@ languages:
   type: str
   help: >-
     The languages of the code: python adds Python, uv and their strict lint
-    tools; typescript adds Bun, Node.js, TypeScript and their strict lint tools
+    tools; typescript adds Bun, Node.js, TypeScript and their strict lint tools;
+    css adds Bun, Node.js and Stylelint with strict rules for CSS and SCSS
   multiselect: true
   default: []  # --defaults adds no language to an existing project
   choices:
     Python: python
     JavaScript and TypeScript: typescript
+    CSS and SCSS: css
 # Computed for the conditions of the files: `when: false` never asks it and
 # keeps it out of .copier-answers.yml.
 has_python:
@@ -173,6 +180,10 @@ has_python:
 has_typescript:
   type: bool
   default: "{{ 'typescript' in languages }}"
+  when: false
+has_css:
+  type: bool
+  default: "{{ 'css' in languages }}"
   when: false
 python_version:
   type: str

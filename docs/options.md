@@ -50,6 +50,6 @@ relaxed profile, which would double the renders to test. A project relaxes a
 rule in its own file.
 
 Code from before kit keeps the strict rules too. It records what fails today
-and fixes it over time, as `Python code from before kit` and
-`TypeScript code from before kit` of
+and fixes it over time, as `Python code from before kit`,
+`TypeScript code from before kit` and `CSS code from before kit` of
 [the template](../template/CONTRIBUTING.md.jinja) show.

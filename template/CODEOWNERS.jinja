@@ -28,6 +28,9 @@
 {%- if has_python %}
 /.config/mise/conf.d/python.toml @microconsortium
 {%- endif %}
+{%- if has_css %}
+/.config/mise/conf.d/scss.toml @microconsortium
+{%- endif %}
 {%- if has_typescript %}
 /.config/mise/conf.d/typescript.toml @microconsortium
 {%- endif %}
@@ -46,6 +49,9 @@
 {%- if has_typescript %}
 /.config/oxlint/kit.jsonc @microconsortium
 /.config/typescript/kit.json @microconsortium
+{%- endif %}
+{%- if has_css %}
+/.config/stylelint/kit.yml @microconsortium
 {%- endif %}
 /.ryl.toml @microconsortium
 /.editorconfig @microconsortium

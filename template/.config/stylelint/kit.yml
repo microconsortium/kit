@@ -1,0 +1,390 @@
+---
+# Managed by kit: change it there. Base rules of Stylelint, which
+# .stylelintrc.yml extends. No option turns on all rules, so each one stands
+# here, on or off with its reason.
+
+# A disable comment names its rules, gives a reason and hides a real finding.
+reportDescriptionlessDisables: true
+reportInvalidScopeDisables: true
+reportNeedlessDisables: true
+reportUnscopedDisables: true
+
+rules:
+  # Errors: invalid, unknown, deprecated or without effect.
+  annotation-no-unknown: true
+  at-charset-rule-no-invalid: true
+  at-rule-descriptor-no-unknown: true
+  at-rule-descriptor-value-no-unknown: true
+  at-rule-no-deprecated: true
+  at-rule-no-unknown: true
+  at-rule-prelude-no-invalid:
+    - true
+    - ignoreAtRules: [media]  # media-query-no-invalid
+  block-no-empty: true
+  comment-no-empty: true
+  custom-property-no-missing-var-function: true
+  declaration-block-no-duplicate-custom-properties: true
+  declaration-block-no-duplicate-properties:
+    - true
+    # A fallback for older browsers.
+    - ignore: [consecutive-duplicates-with-different-syntaxes]
+  declaration-block-no-shorthand-property-overrides: true
+  declaration-property-value-keyword-no-deprecated: true
+  declaration-property-value-no-unknown: true
+  font-family-no-duplicate-names: true
+  font-family-no-missing-generic-family-keyword: true
+  function-calc-no-unspaced-operator: true
+  keyframe-block-no-duplicate-selectors: true
+  keyframe-declaration-no-important: true
+  media-feature-name-no-unknown: true
+  media-feature-name-value-no-unknown: true
+  media-query-no-invalid: true
+  media-type-no-deprecated: true
+  named-grid-areas-no-invalid: true
+  nesting-selector-no-missing-scoping-root: true
+  no-descending-specificity: true
+  no-duplicate-at-import-rules: true
+  no-duplicate-selectors: true
+  no-empty-source: true
+  no-invalid-double-slash-comments: true
+  no-invalid-position-at-import-rule: true
+  no-invalid-position-declaration: true
+  no-irregular-whitespace: true
+  property-no-deprecated: true
+  property-no-unknown: true
+  selector-anb-no-unmatchable: true
+  selector-no-deprecated: true
+  selector-no-invalid: true
+  selector-no-unmatchable: true
+  selector-pseudo-class-no-unknown: true
+  selector-pseudo-element-no-unknown: true
+  selector-type-no-unknown:
+    - true
+    - ignore: [custom-elements]
+  string-no-newline: true
+  syntax-string-no-invalid: true
+  value-no-invalid: true
+  # They know the names of the file itself and of referenceFiles, which the
+  # project sets.
+  no-unknown-animations: true
+  no-unknown-custom-media: true
+  no-unknown-custom-properties: true
+  # declaration-property-value-no-unknown finds the same in plain CSS.
+  color-no-invalid-hex: null
+  function-linear-gradient-no-nonstandard-direction: null
+  function-no-unknown: null
+  unit-no-unknown: null
+
+  # What the code may not use.
+  at-rule-no-vendor-prefix: true
+  at-rule-property-required-list:
+    font-face: [font-display, font-family, src]  # text shows at once
+    property: [inherits, syntax]  # browsers ignore the rule without them
+  color-hex-alpha: never  # a percentage is easier to read
+  color-named: never
+  declaration-no-important: true
+  declaration-property-value-disallowed-list:
+    /^transition(-property)?$/: [/\ball\b/]  # name what changes
+    outline: ["0", none]  # the keyboard focus needs it
+  function-url-no-scheme-relative: true
+  function-url-scheme-disallowed-list: [http]
+  media-feature-name-no-vendor-prefix: true
+  property-no-vendor-prefix: true
+  selector-no-qualifying-type: true
+  selector-no-vendor-prefix: true
+  value-no-vendor-prefix:
+    - true
+    - ignoreValues: [box, inline-box]  # -webkit-line-clamp needs them
+  color-no-hex: null  # hex is a notation as good as the functions
+  # Vale checks the comments.
+  comment-pattern: null
+  comment-word-disallowed-list: null
+  # Lists that only the project knows, such as its design tokens.
+  at-rule-allowed-list: null
+  at-rule-disallowed-list: null
+  declaration-property-custom-property-allowed-list: null
+  declaration-property-max-values: null
+  declaration-property-unit-allowed-list: null
+  declaration-property-unit-disallowed-list: null
+  declaration-property-value-allowed-list: null
+  function-allowed-list: null
+  function-disallowed-list: null
+  function-url-scheme-allowed-list: null
+  media-feature-name-allowed-list: null
+  media-feature-name-disallowed-list: null
+  media-feature-name-unit-allowed-list: null
+  media-feature-name-value-allowed-list: null
+  property-allowed-list: null
+  property-disallowed-list: null
+  rule-nesting-at-rule-required-list: null
+  rule-selector-property-disallowed-list: null
+  selector-attribute-name-disallowed-list: null
+  selector-attribute-operator-allowed-list: null
+  selector-attribute-operator-disallowed-list: null
+  selector-combinator-allowed-list: null
+  selector-combinator-disallowed-list: null
+  selector-disallowed-list: null
+  selector-nested-pattern: null
+  selector-pseudo-class-allowed-list: null
+  selector-pseudo-class-disallowed-list: null
+  selector-pseudo-element-allowed-list: null
+  selector-pseudo-element-disallowed-list: null
+  unit-allowed-list: null
+  unit-disallowed-list: null
+  value-type-custom-property-required-list: null
+
+  # Limits, at most.
+  max-nesting-depth: 3
+  number-max-precision: 4
+  selector-max-attribute: 2
+  selector-max-class: 3
+  selector-max-combinators: 2
+  selector-max-compound-selectors: null  # selector-max-combinators
+  selector-max-id: 0
+  selector-max-pseudo-class: 3
+  selector-max-specificity: 0,4,1
+  selector-max-type: 2
+  selector-max-universal: 1
+  time-min-milliseconds: 100  # nobody sees a shorter animation
+
+  # One notation for one thing.
+  alpha-value-notation:
+    - percentage
+    # Their number is a share of the whole element.
+    - exceptProperties:
+        - opacity
+        - fill-opacity
+        - flood-opacity
+        - stop-opacity
+        - stroke-opacity
+  block-no-redundant-nested-style-rules: true
+  color-function-alias-notation: without-alpha
+  color-function-notation: modern
+  color-hex-length: short
+  comment-whitespace-inside: always
+  declaration-block-no-redundant-longhand-properties: true
+  display-notation: short
+  font-family-name-quotes: always-unless-keyword
+  font-weight-notation: numeric
+  function-name-case: lower
+  function-url-quotes: always
+  hue-degree-notation: angle
+  import-notation: string
+  keyframe-selector-notation: percentage-unless-within-keyword-only-block
+  length-zero-no-unit:
+    - true
+    - ignore: [custom-properties]  # calc() needs the unit
+  lightness-notation: percentage
+  media-feature-range-notation: context
+  # The fix of `implicit` turns `& &.a` into `&.a`, another selector.
+  relative-selector-nesting-notation: explicit
+  selector-attribute-quotes: always
+  selector-not-notation: complex
+  selector-pseudo-element-colon-notation: double
+  selector-type-case: lower
+  shorthand-property-no-redundant-values: true
+  value-keyword-case: lower
+  # Only a project in several writing modes needs one of them.
+  property-layout-mappings: null
+  unit-layout-mappings: null
+  value-keyword-layout-mappings: null
+
+  # Names in kebab-case; `_` starts a private custom property. A class may
+  # follow BEM too: a project narrows the pattern to its own form.
+  container-name-pattern: ^[a-z][a-z0-9]*(-[a-z0-9]+)*$
+  custom-media-pattern: ^[a-z][a-z0-9]*(-[a-z0-9]+)*$
+  custom-property-pattern: ^_?[a-z][a-z0-9]*(-[a-z0-9]+)*$
+  keyframes-name-pattern: ^[a-z][a-z0-9]*(-[a-z0-9]+)*$
+  layer-name-pattern: ^[a-z][a-z0-9]*([.-][a-z0-9]+)*$
+  selector-class-pattern: ^[a-z][a-z0-9]*((-|--|_|__)[a-z0-9]+)*$
+  selector-id-pattern: ^[a-z][a-z0-9]*(-[a-z0-9]+)*$
+
+  # Empty lines, which oxfmt leaves as they are.
+  at-rule-empty-line-before:
+    - always
+    - except: [blockless-after-same-name-blockless, first-nested]
+      ignore: [after-comment]
+  comment-empty-line-before:
+    - always
+    - except: [first-nested]
+      ignore: [stylelint-commands]
+  custom-property-empty-line-before:
+    - always
+    - except: [after-custom-property, first-nested]
+      ignore: [after-comment]
+  declaration-empty-line-before:
+    - always
+    - except: [after-declaration, first-nested]
+      ignore: [after-comment]
+  rule-empty-line-before:
+    - always
+    - except: [first-nested]
+      ignore: [after-comment]
+
+overrides:
+  # stylelint-scss knows Sass; postcss-scss reads it.
+  - files: ["**/*.scss"]
+    customSyntax: postcss-scss
+    plugins: [stylelint-scss]
+    rules:
+      # Rules of plain CSS: Stylelint warns that they misread Sass.
+      at-charset-rule-no-invalid: null
+      at-rule-descriptor-no-unknown: null
+      at-rule-descriptor-value-no-unknown: null
+      at-rule-prelude-no-invalid: null
+      media-feature-name-value-no-unknown: null
+      media-query-no-invalid: null
+      no-descending-specificity: null
+      no-duplicate-selectors: null
+      selector-max-specificity: null
+      selector-no-invalid: null
+      selector-no-qualifying-type: null
+      selector-no-unmatchable: null
+      value-no-invalid: null
+      # The rules of stylelint-scss below replace them.
+      annotation-no-unknown: null  # at-rule-no-unknown: !default, !global
+      at-rule-no-unknown: null
+      comment-no-empty: null
+      declaration-property-value-no-unknown: null
+      property-no-unknown: null
+      relative-selector-nesting-notation: null
+      selector-class-pattern: null
+
+      # The rules of CSS that Sass needs or reads another way.
+      at-rule-disallowed-list: [debug, import]  # @use replaces @import
+      at-rule-empty-line-before:
+        - always
+        - except: [blockless-after-blockless, first-nested]
+          ignore: [after-comment]
+          ignoreAtRules: [else]
+      color-no-invalid-hex: true
+      function-linear-gradient-no-nonstandard-direction: true
+      length-zero-no-unit:
+        - true
+        - ignore: [custom-properties]
+          ignorePreludeOfAtRules: [function, mixin]
+      # A mixin takes its place from the rule that includes it.
+      nesting-selector-no-missing-scoping-root:
+        - true
+        - ignoreAtRules: [mixin]
+      no-invalid-position-declaration:
+        - true
+        - ignoreAtRules: [mixin]
+      unit-no-unknown: true
+
+      scss/at-each-key-value-single-line: true
+      scss/at-extend-no-missing-placeholder: true
+      scss/at-if-no-null: true
+      scss/at-mixin-argumentless-call-parentheses: never
+      scss/at-mixin-no-risky-nesting-selector: true
+      scss/at-root-no-redundant: true
+      scss/at-rule-conditional-no-parentheses: true
+      scss/at-rule-no-unknown: true
+      scss/at-use-no-redundant-alias: true
+      scss/at-use-no-unnamespaced: true
+      scss/comment-no-empty: true
+      scss/comment-no-loud: true
+      scss/declaration-nested-properties: never
+      scss/declaration-property-value-no-unknown: true
+      scss/dimension-no-non-numeric-values: true
+      scss/dollar-variable-empty-line-before:
+        - always
+        - except: [after-dollar-variable, first-nested]
+          ignore: [after-comment]
+      scss/dollar-variable-first-in-block:
+        - true
+        - ignore: [comments, imports]
+      scss/dollar-variable-no-missing-interpolation: true
+      scss/dollar-variable-no-namespaced-assignment: true
+      scss/double-slash-comment-empty-line-before:
+        - always
+        - except: [first-nested]
+          ignore: [between-comments, stylelint-commands]
+      scss/double-slash-comment-whitespace-inside: always
+      scss/function-calculation-no-interpolation: true
+      scss/function-color-channel: true
+      scss/function-color-relative: true
+      # Sass writes a misspelled function to the CSS as it is. The rule sees no
+      # function of the same file: the project names them in ignoreFunctions.
+      scss/function-no-unknown: true
+      scss/function-quote-no-quoted-strings-inside: true
+      scss/function-unquote-no-unquoted-strings-inside: true
+      scss/load-no-partial-leading-underscore: true
+      scss/load-partial-extension: never
+      scss/map-keys-quotes: always
+      scss/no-duplicate-dollar-variables:
+        - true
+        - ignoreInsideAtRules: [each, else, for, if, while]  # they reassign
+      scss/no-duplicate-load-rules: true
+      scss/no-duplicate-mixins: true
+      scss/no-global-function-names: true
+      scss/no-unused-private-members: true
+      scss/operator-no-newline-after: true
+      scss/operator-no-newline-before: true
+      scss/operator-no-unspaced: true
+      scss/property-no-unknown: true
+      scss/selector-no-redundant-nesting-selector: true
+
+      # Names in kebab-case; `-` or `_` starts a private one.
+      scss/at-function-pattern: ^[_-]?[a-z][a-z0-9]*(-[a-z0-9]+)*$
+      scss/at-mixin-pattern: ^[_-]?[a-z][a-z0-9]*(-[a-z0-9]+)*$
+      scss/dollar-variable-pattern: ^[_-]?[a-z][a-z0-9]*(-[a-z0-9]+)*$
+      scss/percent-placeholder-pattern: ^[_-]?[a-z][a-z0-9]*(-[a-z0-9]+)*$
+      # As selector-class-pattern, with the names that `&` builds.
+      scss/selector-class-pattern:
+        - ^[a-z][a-z0-9]*((-|--|_|__)[a-z0-9]+)*$
+        - resolveNestedSelectors: true
+
+      # oxfmt formats this whitespace.
+      scss/at-else-closing-brace-newline-after: null
+      scss/at-else-closing-brace-space-after: null
+      scss/at-else-empty-line-before: null
+      scss/at-else-if-parentheses-space-before: null
+      scss/at-function-parentheses-space-before: null
+      scss/at-if-closing-brace-newline-after: null
+      scss/at-if-closing-brace-space-after: null
+      scss/at-mixin-parentheses-space-before: null
+      scss/dollar-variable-colon-newline-after: null
+      scss/dollar-variable-colon-space-after: null
+      scss/dollar-variable-colon-space-before: null
+      # at-rule-disallowed-list rejects every @import.
+      scss/at-import-partial-extension-allowed-list: null
+      scss/at-import-partial-extension-disallowed-list: null
+      scss/partial-no-import: null
+      # The arguments of `$list...` have no names.
+      scss/at-function-named-arguments: null
+      scss/at-mixin-named-arguments: null
+      # BEM builds the names of its elements with `&` in the block.
+      scss/block-no-redundant-nesting: null
+      scss/selector-nest-combinators: null
+      scss/selector-no-union-class-name: null
+      # Another rule finds the same.
+      scss/declaration-nested-properties-no-divided-groups: null
+      scss/dollar-variable-empty-line-after: null
+      # The rest.
+      scss/dollar-variable-default: null  # only a library needs !default
+      scss/double-slash-comment-inline: null  # a short reason ends its line
+      scss/function-disallowed-list: null  # only the project knows it
+      scss/media-feature-value-dollar-variable: null  # it misses ranges
+      scss/no-dollar-variables: null  # they are what Sass is for
+
+  # CSS Modules: the names that only their bundler knows.
+  - files: ["**/*.module.{css,scss}"]
+    rules:
+      selector-pseudo-class-no-unknown:
+        - true
+        - ignorePseudoClasses: [export, global, local]
+  - files: ["**/*.module.css"]
+    rules:
+      property-no-unknown:
+        - true
+        - ignoreProperties: [composes]
+          ignoreSelectors:
+            - :export
+  - files: ["**/*.module.scss"]
+    rules:
+      scss/property-no-unknown:
+        - true
+        - ignoreProperties: [composes]
+          ignoreSelectors:
+            - :export

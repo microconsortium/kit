@@ -4,11 +4,22 @@
   "private": true,
   "description": {{ project_description | tojson }},
   "type": "module",
+{%- if has_typescript %}
   "scripts": {
     "test": "bun test"
   },
+{%- endif %}
   "devDependencies": {
+{%- if has_typescript %}
     "@types/bun": "1.4.4",
+{%- endif %}
+{%- if has_css %}
+    "postcss-scss": "4.0.9",
+    "stylelint": "18.2.0",
+    "stylelint-scss": "7.5.0"{% if has_typescript %},{% endif %}
+{%- endif %}
+{%- if has_typescript %}
     "typescript": "7.1.2"
+{%- endif %}
   }
 }

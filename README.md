@@ -127,7 +127,7 @@ Only Copier changes `.copier-answers.yml`. The details:
 | `adr` | `false` | records of architecture decisions in `docs/adr/` |
 | `meta` | `false` | a meta-repository: it clones other repositories into `repos/` and runs their tasks |
 | `git_host` | `none` | `gitlab` or `github`: the command-line tool of the host and the rules of its merge requests |
-| `languages` | none | `python`: Python, uv and the strict checks of Ruff, ty, complexipy, tach and deptry; `typescript`: Bun, Node.js, TypeScript and the strict checks of oxlint, tsc and knip |
+| `languages` | none | strict tools: `python` with uv, Ruff, ty, complexipy, tach and deptry; `typescript` with Bun, Node.js, oxlint, tsc and knip; `css` with Bun, Node.js and Stylelint, for SCSS too |
 | `python_version` | `3.14` | asked with `python`: `3.12` to `3.15`, the Python of `.mise.toml` and `requires-python`; `mise.lock` pins its patch |
 | `line_length` | `120` | hidden: the characters in a line, `80` to `200`, for the editors, Ruff, oxfmt and the checks of Markdown, YAML, TOML and JSON |
 | `comment_width` and four more `comment_*` | `80`, `4`, `15`, `30`, `20` | hidden: the limits of code comments: characters a line, lines a run, lines a block, words a paragraph, words a sentence |
@@ -207,6 +207,15 @@ mise x -- copier update --defaults --trust --conflict rej --data license=MIT
   packages and options back from `git diff`. Then `mise lock` and `bun install`
   write the locks. For the code you already have, follow
   `TypeScript code from before kit` in `CONTRIBUTING.md` of the project.
+
+- `languages=[css]` needs a recopy too: only it creates `.stylelintrc.yml` and,
+  without `typescript`, `package.json`, `bunfig.toml` and the Bun and Node.js
+  lines of `.mise.toml`. In a project that has them, take yours back from
+  `git diff` and run
+  `bun add --dev postcss-scss stylelint stylelint-scss`. Then `mise lock` and
+  `bun install` write the locks. For the styles you already have, follow
+  `CSS code from before kit` in `CONTRIBUTING.md` of the project. Name every
+  language in the answer: `languages=[typescript,css]`.
 
 ## Learn more
 
