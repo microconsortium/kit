@@ -7,14 +7,17 @@
 "aqua:astral-sh/ruff" = "0.17.8"  # lint and formatting
 "aqua:astral-sh/ty" = "1.5.0"     # type checks
 
-# Locked PyPI tools on the Python of Copier, outside .venv of the project.
+# Locked PyPI tools on the Python of Copier, outside .venv of the project. They
+# have their own age for the reason in kit.toml.
 [tools."pypi:complexipy"]
-version = "9.0.0"   # cognitive complexity of functions
+version = "9.0.0"            # cognitive complexity of functions
 python = "3.13.18"
+minimum_release_age = "24h"
 
 [tools."pypi:tach"]
-version = "0.35.3"  # module boundaries
+version = "0.35.3"           # module boundaries
 python = "3.13.18"
+minimum_release_age = "24h"
 
 # Only for mise run, mise x and a shell with mise. No __pycache__, task
 # output line by line, no uv warning for a cache on another disk.
@@ -74,15 +77,17 @@ run = "tach check"
 
 # deptry reads the packages in .venv, so uv adds it there, pinned by --with.
 # With src as a second root, it knows the package of the project.
+#
+# A longer age of uv.toml would refuse a fresh deptry, so it has its own.
 [tasks."lint:deptry"]
 description = "Lint the Python dependencies against the imports with deptry"
 extends = "cached"
 vars = { sources = "{**/*.py,pyproject.toml,uv.lock}" }
-run = "uv run --locked --with deptry==0.25.1 deptry . $(test ! -d src || echo src)"
+run = "uv run --locked --exclude-newer-package deptry=24h --with deptry==0.25.1 deptry . $(test ! -d src || echo src)"
 
 # With a current uv.lock it needs no network.
 [tasks."lint:uv"]
-description = "Lint uv.lock against pyproject.toml with uv"
+description = "Lint uv.lock against pyproject.toml and uv.toml with uv"
 extends = "cached"
-vars = { sources = "{pyproject.toml,uv.lock}" }
+vars = { sources = "{pyproject.toml,uv.toml,uv.lock}" }
 run = "uv lock --check"

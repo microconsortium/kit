@@ -29,7 +29,7 @@ check() {
 
 index=0
 # The answer sets give every choice and bool question each value.
-# line_length has both ends of its range.
+# line_length and release_age_hours have both ends of their ranges.
 while read -r -a answers; do
   index=$((index + 1))
   data=()
@@ -52,8 +52,8 @@ while read -r -a answers; do
   check '*.toml' tombi format --check
   check '*.json*' oxfmt --check
 done << 'SETS'
-license=Apache-2.0 adr=true meta=false git_host=gitlab languages=[python] python_version=3.12 line_length=80
-license=MIT adr=false meta=true git_host=github languages=[python,typescript,css] python_version=3.15 line_length=80
+license=Apache-2.0 adr=true meta=false git_host=gitlab languages=[python] python_version=3.12 line_length=80 release_age_hours=0
+license=MIT adr=false meta=true git_host=github languages=[python,typescript,css] python_version=3.15 line_length=80 release_age_hours=168
 license=none adr=false meta=false git_host=none languages=[] line_length=200
 license=none adr=false meta=false git_host=none languages=[typescript] line_length=200
 license=none adr=false meta=false git_host=none languages=[css] line_length=80

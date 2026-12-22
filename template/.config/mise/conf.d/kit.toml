@@ -73,6 +73,8 @@ attestations_since = "1.2.0"
 [tools."pypi:copier"]
 version = "9.19.2"
 python = "3.13.18"
+# With a longer one of release-age.toml, `mise lock` refuses a fresh version.
+minimum_release_age = "24h"
 
 [settings]
 lockfile = true                                                                # versions and checksums go to the lock file

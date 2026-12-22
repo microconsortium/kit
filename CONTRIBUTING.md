@@ -406,7 +406,8 @@ check a change in a [trial project](AGENTS.md#tools) too.
 - **Hooks**: a job has the name of its tool. In `pre-commit` the jobs run at
   once, so they call `mise run --no-deps`.
 - **Renders**: `lint:manifest`, of kit only, gives every question each value
-  and checks the hashes and both ends of `line_length`.
+  and checks the hashes and both ends of `line_length` and
+  `release_age_hours`.
 
 ### Linters
 
