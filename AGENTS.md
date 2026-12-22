@@ -129,7 +129,7 @@ checks it.
 ### Tools
 
 Python and git-cliff are project additions in `.mise.toml`, glab comes with
-`git_host: gitlab`; Copier 9.19.1 and ryl also come from `uv.lock`. After
+`git_host: gitlab`; Copier 9.19.2 and ryl also come from `uv.lock`. After
 a change to either mise config, run `mise lock` and commit its locks.
 
 `lint` does not see what only a project gets: files ending in `.jinja`. A trial

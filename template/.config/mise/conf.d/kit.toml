@@ -71,7 +71,7 @@ attestations_since = "1.2.0"
 # Renders the template for lint:template. A locked PyPI tool needs a Python of
 # mise: this one is its own and stays out of the shell.
 [tools."pypi:copier"]
-version = "9.19.1"
+version = "9.19.2"
 python = "3.13.18"
 
 [settings]

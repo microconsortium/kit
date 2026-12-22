@@ -7,7 +7,7 @@ requires-python = ">=3.13"
 # Locked in uv.lock; `uv run --locked` installs them.
 [dependency-groups]
 dev = [
-  "copier==9.19.1",  # the version of _min_copier_version
+  "copier==9.19.2",  # as in kit.toml of template/
   # YAML lint; here, since mise cannot lock a pypi tool without a uv graph
   "ryl==0.30.0",
 ]
