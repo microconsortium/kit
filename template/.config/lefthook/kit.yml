@@ -83,7 +83,7 @@ pre-commit:
         - run: test ! -f .config/mise/conf.d/python.toml
     # The cognitive complexity of each function, by .complexipy.toml.
     - name: complexipy
-      glob: ["*.py", "*complexipy.toml", pyproject.toml]
+      glob: ["*.py", "*complexipy.toml", complexipy-snapshot.json, pyproject.toml]
       run: mise run --no-deps lint:complexipy
       skip:
         - run: test ! -f .config/mise/conf.d/python.toml

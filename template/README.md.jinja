@@ -37,7 +37,8 @@ known vulnerabilities.
 `.copier-answers.yml`.
 
 `README.md`, `DEVELOPMENT.md`, `docs/adr/**`, the mise project config
-{%- if 'python' in languages %}, `pyproject.toml`, the configs of the Python tools{% endif %} and the
+{%- if 'python' in languages %}, `pyproject.toml`,
+the configs of the Python tools{% endif %} and the
 Project Vale vocabulary are seeds: an update neither changes them nor restores
 them after deletion. Deleting a seed is an opt-out;
 `copier recopy --overwrite` creates it again. `.typos.toml` and `.gitignore`

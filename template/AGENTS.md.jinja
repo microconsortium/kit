@@ -142,8 +142,10 @@ file, not in `pyproject.toml`. A lasting exception for every project goes to
 kit.
 
 An exception for one line names its rule and, where the tool asks, its
-reason: `# noqa: <rule>` for Ruff, `# ty: ignore[<rule>]`,
-`# noqa: complexipy` on the `def` line, `# tach-ignore(<reason>) <module>`.
+reason: `# ruff: ignore[<rule-name>]`, `# ty: ignore[<rule>]`,
+`# complexipy: ignore` on the `def` line, `# tach-ignore(<reason>) <module>`.
+Ruff rejects `# noqa` and rule codes. The `--add-ignore` flags and
+`complexipy --snapshot-create` are only for code from before kit.
 A new module goes to `tach.toml` with `tach mod`, and `tach sync` writes its
 dependencies.
 {%- endif %}

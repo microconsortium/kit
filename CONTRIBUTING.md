@@ -324,6 +324,9 @@ brings goes under `{% if %}` in the file of the template, with no blank lines
 left without it. Why questions: [ADR 0002](docs/adr/0002-options.md); a
 larger addition is a stack, a template of its own: [ADR 0003](docs/adr/0003-stacks.md).
 
+Which value deserves a question, and where the others go:
+[Options](docs/options.md).
+
 `languages` is the one question with several answers. A language brings
 `.config/mise/conf.d/<language>.toml` with its tools and lint tasks, the base
 configs of its tools and its seeds; `typescript` brings nothing yet. The
@@ -336,7 +339,9 @@ and tach as locked PyPI tools on the Python of Copier. uv comes from
 `kit.toml`. The `python_version` answer goes to the seeds `.mise.toml` and
 `requires-python` of `pyproject.toml`: the project owns its Python and
 bumps the patch with `mise lock`. deptry reads the metadata of the packages in `.venv`, so
-`lint:deptry` runs it there with `uv run --with`, pinned in the task.
+`lint:deptry` runs it there with `uv run --with`, pinned in the task. With a
+`src/`, it checks that folder as a second root: from the root alone, deptry
+takes the project's own package for a missing dependency.
 
 The checks are as strict as the tools allow:
 

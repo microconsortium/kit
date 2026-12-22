@@ -280,6 +280,32 @@ text or move the details to the docs. The comment limits are the `comment_*`
 answers of Copier: `copier update --data comment_width=100` changes one, for
 the whole project. The first `vale sync` downloads the code grammars of this
 Vale version from its release.
+{%- if 'python' in languages %}
+
+### Python code from before kit
+
+Such code fails the strict rules at once. Keep the rules and record
+what fails today, once, in a commit of its own:
+
+```bash
+mise run fmt:ruff
+mise x -- complexipy --snapshot-create .
+mise x -- uv run --locked ty check --add-ignore
+mise x -- ruff check --add-ignore
+mise run fmt:ruff
+```
+
+- **Ruff and ty** write an ignore comment on every line that fails. New code
+  gets no such comment, so the rules hold for it. An ignore comment that
+  nothing needs any more fails the lint: delete it.
+- **complexipy** writes `complexipy-snapshot.json`: commit it. A function in it
+  passes until it grows more complex. When you simplify one, the lint lowers
+  its limit in the file: commit that too.
+- **tach** checks only the modules of `tach.toml`: add them one by one with
+  `tach mod`.
+- **deptry** has no such record: declare the missing dependencies with `uv add`
+  and drop the unused ones with `uv remove`.
+{%- endif %}
 
 ## Template updates
 
@@ -303,7 +329,8 @@ the `Project` heading. `CODEOWNERS` has the same rule between `# Project` and `#
 Project mise settings go to `.mise.toml`, lefthook jobs to `.lefthook.yml`,
 commit message rules to `.vale/styles/Project/`, and Vale words to the
 Project vocabulary. `README.md`, `DEVELOPMENT.md`,
-`docs/adr/**`{% if 'python' in languages %}, `pyproject.toml`, the configs of the Python tools{% endif %} and those project configs are seeds: updates leave them unchanged
+`docs/adr/**`{% if 'python' in languages %}, `pyproject.toml`,
+the configs of the Python tools{% endif %} and those project configs are seeds: updates leave them unchanged
 and do not restore them after deletion. Use `copier recopy --overwrite` to
 create a seed again.
 `.typos.toml` and `.gitignore` are migrated: the project owns them, and

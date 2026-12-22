@@ -20,7 +20,7 @@ while read -r -a answers; do
   index=$((index + 1))
   data=()
   for answer in "${answers[@]}"; do data+=(--data "${answer}"); done
-  dir=${renders}/${index}
+  dir=${renders}/project-${index} # the default of project_slug takes this name
   # --vcs-ref HEAD takes uncommitted changes too; Copier warns about them.
   if ! copier copy --quiet --defaults --skip-tasks --vcs-ref HEAD "${data[@]}" . "${dir}" 2> "${renders}/log"; then
     cat "${renders}/log" >&2

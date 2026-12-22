@@ -57,13 +57,14 @@ vars.files = "'*.py' '*.pyi'"
 vars.cmd = "uv run --locked ty check"
 vars.sources = "{**/*.py,**/*.pyi,**/ty.toml,**/pyproject.toml,uv.lock}"
 
-# .complexipy.toml holds the most complexity allowed.
+# .complexipy.toml holds the most complexity allowed. The functions of
+# complexipy-snapshot.json, if it exists, may stay above it but not grow.
 [tasks."lint:complexipy"]
 description = "Lint the cognitive complexity of Python functions with complexipy"
 extends = "cached"
 vars.files = "'*.py'"
 vars.cmd = "complexipy --failed --plain --force-exclude"
-vars.sources = "{**/*.py,.complexipy.toml,complexipy.toml,pyproject.toml}"
+vars.sources = "{**/*.py,.complexipy.toml,complexipy.toml,complexipy-snapshot.json,pyproject.toml}"
 
 [tasks."lint:tach"]
 description = "Lint the module boundaries of Python with tach"
@@ -71,13 +72,13 @@ extends = "cached"
 vars = { sources = "{**/*.py,tach.toml,**/tach.domain.toml}" }
 run = "tach check"
 
-# deptry reads the metadata of the packages in .venv, so uv adds it there
-# for the run. It is not a mise tool: --with pins it.
+# deptry reads the packages in .venv, so uv adds it there, pinned by --with.
+# With src as a second root, it knows the package of the project.
 [tasks."lint:deptry"]
 description = "Lint the Python dependencies against the imports with deptry"
 extends = "cached"
 vars = { sources = "{**/*.py,pyproject.toml,uv.lock}" }
-run = "uv run --locked --with deptry==0.25.1 deptry ."
+run = "uv run --locked --with deptry==0.25.1 deptry . $(test ! -d src || echo src)"
 
 # With a current uv.lock it needs no network.
 [tasks."lint:uv"]

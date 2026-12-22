@@ -119,7 +119,7 @@ Only Copier changes `.copier-answers.yml`. The details:
 
 | Question | Default | Gives the project |
 | --- | --- | --- |
-| `project_slug` | `my-project` | the name of the repository: a-z, 0-9 and hyphens |
+| `project_slug` | the name of the folder | the name of the repository: a-z, 0-9 and hyphens |
 | `project_title` | the slug | the title of `README.md` and `CONTRIBUTING.md` |
 | `project_description` | empty | the sentence under the title of `README.md` |
 | `owner_team` | `@microconsortium` | who approves changes: the owner in `CODEOWNERS` |
@@ -129,9 +129,42 @@ Only Copier changes `.copier-answers.yml`. The details:
 | `git_host` | `none` | `gitlab` or `github`: the command-line tool of the host and the rules of its merge requests |
 | `languages` | none | `python`: Python, uv and the strict checks of Ruff, ty, complexipy, tach and deptry; `typescript`: nothing yet |
 | `python_version` | `3.14` | asked with `python`: `3.12` to `3.15`, the Python of `.mise.toml` and `requires-python`; `mise.lock` pins its patch |
-| `comment_width` and four more `comment_*` | `80`, `4`, `15`, `30`, `20` | the limits of code comments: characters a line, lines a run, lines a block, words a paragraph, words a sentence |
+| `comment_width` and four more `comment_*` | `80`, `4`, `15`, `30`, `20` | hidden: the limits of code comments: characters a line, lines a run, lines a block, words a paragraph, words a sentence |
 
-To change an answer, add `--data` to the update above:
+Copier does not ask the hidden questions and takes their defaults. `--data`
+sets one, and `--ask 'comment_*'` brings all five back.
+
+Everything else comes with a strict value already set. The configs that belong
+to you, such as `.ruff.toml`, can override a rule; the rest changes only in kit.
+
+### Create without questions
+
+`--defaults` asks nothing, for scripts and coding agents; `--data` gives the
+answers that differ:
+
+```bash
+uvx copier copy --trust --defaults --data 'languages=[python]' gl:microconsortium/kit my-project
+```
+
+### Keep your own defaults
+
+Answers that repeat in your projects go to the
+[settings of Copier](https://copier.readthedocs.io/en/stable/settings/):
+`~/.config/copier/settings.yml` on Linux,
+`~/Library/Application Support/copier/settings.yml` on macOS.
+
+```yaml
+defaults:
+  owner_team: "@my-team"
+  git_host: gitlab
+```
+
+They replace the defaults of kit in new projects. An update keeps the answers
+a project already has.
+
+### Change an answer
+
+Add `--data` to the [update](#update-a-project):
 
 ```bash
 mise x -- copier update --defaults --trust --conflict rej --data license=MIT
@@ -154,6 +187,8 @@ mise x -- copier update --defaults --trust --conflict rej --data license=MIT
   `3.14`: only it creates `pyproject.toml`, the Python line of `.mise.toml`,
   the configs `.ruff.toml`, `ty.toml`, `.complexipy.toml` and `tach.toml` and
   the Python lines of `.gitignore`. Then `uv lock` writes the first `uv.lock`.
+  For the code you already have, follow `Python code from before kit` in
+  `CONTRIBUTING.md` of the project.
 
   ```bash
   mise x -- copier recopy --overwrite --defaults --trust --data 'languages=[python]'
