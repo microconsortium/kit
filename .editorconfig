@@ -10,7 +10,7 @@ insert_final_newline = true
 trim_trailing_whitespace = true
 indent_style = space
 indent_size = 2
-# The line length of rumdl and yamllint.
+# The answer line_length of Copier, as in the configs of the linters.
 max_line_length = 120
 
 # PEP 8.

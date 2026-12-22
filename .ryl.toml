@@ -66,8 +66,14 @@ spaces = 2
 [lint.rules.key-duplicates]
 forbid-duplicated-merge-keys = true
 
+# The answer line_length of Copier. The Vale rules of kit stay out: a regex and
+# an expected message take one line.
 [lint.rules.line-length]
 allow-non-breakable-inline-mappings = true
+ignore = [
+  ".vale/styles/Base/",
+  ".vale/styles/config/views/",
+]
 max = 120
 
 [lint.rules.quoted-strings]

@@ -4,5 +4,6 @@
   "tabWidth": 2,
   "printWidth": 120,
   "endOfLine": "lf",
-  "sortImports": true
+  "sortImports": true,
+  "ignorePatterns": ["complexipy-snapshot.json"]
 }

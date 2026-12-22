@@ -4,6 +4,7 @@
 [global]
 # Every rule, opt-in ones too: a rumdl update can add findings.
 enable = ["ALL"]
+# The answer line_length of Copier.
 line-length = 120
 
 # Headings: `# Title`, not underlined.

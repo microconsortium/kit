@@ -9,6 +9,7 @@ indent-width = 2
 key-value-equals-sign-alignment = false
 key-value-equals-sign-space-width = 1
 line-ending = "lf"
+# The answer line_length of Copier.
 line-width = 120
 string-quote-style = "double"
 trailing-comment-alignment = true

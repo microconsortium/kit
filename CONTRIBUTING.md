@@ -118,11 +118,11 @@ global ones, against the known vulnerabilities in OSV.dev. It needs the
 network and fails on any advisory, also one that no version fixes yet.
 
 The `pre-commit` hook checks the mise locks and configs, rejected update hunks
-and conflict markers. It runs the checks below on the Markdown, the YAML and the agent files
-of a commit and fixes only typos with one correction. Project jobs go to
-`.lefthook.yml`; local hook overrides go to `.lefthook-local.yml`. The jobs of
-`pre-commit` run at once, so a job that runs mise passes `--no-deps`: two
-`vale sync` at once break each other.
+and conflict markers. It runs the checks below on the Markdown, the YAML and the
+agent files of a commit and fixes only typos with one correction. Project jobs
+go to `.lefthook.yml`; local hook overrides go to `.lefthook-local.yml`. The
+jobs of `pre-commit` run at once, so a job that runs mise passes `--no-deps`:
+two `vale sync` at once break each other.
 
 lefthook merges `.config/lefthook/kit.yml` over `.lefthook.yml`, field by
 field. A job of `.lefthook.yml` named like a base job can add fields, such as
@@ -150,6 +150,10 @@ after a failure. Every lint task that needs no network has the tag `offline`:
 `mise run --tag offline` runs all but `lint:lychee` and `lint:template`, which
 stop after 5 minutes. `mise tasks log <task>` shows the output of the last run
 of a task.
+
+A line has at most 120 characters in every tool, by the `line_length` answer of
+Copier. `copier update --data line_length=100` changes it in all configs at
+once; `mise run fmt` then rewraps the files, and long lines of YAML are by hand.
 
 - **Markdown**: rumdl, by the rules in `.rumdl.toml`. A single exception goes
   in a comment on the line before it: `<!-- rumdl-disable-next-line MD013 -->`.
@@ -277,13 +281,14 @@ to first. An unaccepted hunk leaves the file valid and writes
 tracked or staged `.rej` files and conflict markers.
 
 `AGENTS.md` and this file end with a part of the project, under the comment of
-the `Project` heading. `CODEOWNERS` has the same rule between `# Project` and `# Managed by kit`.
+the `Project` heading. `CODEOWNERS` has the same rule between `# Project` and
+`# Managed by kit`.
 Project mise settings go to `.mise.toml`, lefthook jobs to `.lefthook.yml`,
 commit message rules to `.vale/styles/Project/`, and Vale words to the
 Project vocabulary. `README.md`, `DEVELOPMENT.md`,
-`docs/adr/**` and those project configs are seeds: updates leave them unchanged
-and do not restore them after deletion. Use `copier recopy --overwrite` to
-create a seed again.
+`docs/adr/**` and those project configs are seeds:
+updates leave them unchanged and do not restore them after deletion. Use
+`copier recopy --overwrite` to create a seed again.
 `.typos.toml` and `.gitignore` are migrated: the project owns them, and
 template changes arrive only through migrations.
 
