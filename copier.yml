@@ -42,6 +42,14 @@ _exclude:
   - "{% if languages is not defined or 'python' not in languages %}/.ruff.toml{% endif %}"
   - "{% if languages is not defined or 'python' not in languages %}/tach.toml{% endif %}"
   - "{% if languages is not defined or 'python' not in languages %}/ty.toml{% endif %}"
+  - "{% if languages is not defined or 'typescript' not in languages %}/.config/mise/conf.d/typescript.toml{% endif %}"
+  - "{% if languages is not defined or 'typescript' not in languages %}/.config/oxlint{% endif %}"
+  - "{% if languages is not defined or 'typescript' not in languages %}/.config/typescript{% endif %}"
+  - "{% if languages is not defined or 'typescript' not in languages %}/package.json{% endif %}"
+  - "{% if languages is not defined or 'typescript' not in languages %}/tsconfig.json{% endif %}"
+  - "{% if languages is not defined or 'typescript' not in languages %}/bunfig.toml{% endif %}"
+  - "{% if languages is not defined or 'typescript' not in languages %}/.oxlintrc.jsonc{% endif %}"
+  - "{% if languages is not defined or 'typescript' not in languages %}/.knip.jsonc{% endif %}"
   # Seed and migrated paths: owned by the project.
   - "{% if _copier_operation == 'update' %}/.betterleaks.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/.codex/config.toml{% endif %}"
@@ -61,10 +69,14 @@ _exclude:
   - "{% if _copier_operation == 'update' %}/.ruff.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/tach.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/ty.toml{% endif %}"
+  - "{% if _copier_operation == 'update' %}/package.json{% endif %}"
+  - "{% if _copier_operation == 'update' %}/tsconfig.json{% endif %}"
+  - "{% if _copier_operation == 'update' %}/bunfig.toml{% endif %}"
+  - "{% if _copier_operation == 'update' %}/.oxlintrc.jsonc{% endif %}"
+  - "{% if _copier_operation == 'update' %}/.knip.jsonc{% endif %}"
   # Retired in v0.2.0: the migration below removes what is left of them.
   - "{% if _copier_operation == 'update' %}/.commitlintrc.mjs{% endif %}"
   - "{% if _copier_operation == 'update' %}/.oxlintrc.json{% endif %}"
-  - "{% if _copier_operation == 'update' %}/package.json{% endif %}"
 # An update across a version runs its scripts from copier/migrations/ on the
 # Python of Copier. A breaking release raises the required stop: ADR 0010.
 _migrations:
@@ -146,7 +158,7 @@ languages:
   type: str
   help: >-
     The languages of the code: python adds Python, uv and their strict lint
-    tools; typescript adds nothing yet and keeps the answer for a later release
+    tools; typescript adds Bun, Node.js, TypeScript and their strict lint tools
   multiselect: true
   default: []  # --defaults adds no language to an existing project
   choices:
@@ -157,6 +169,10 @@ languages:
 has_python:
   type: bool
   default: "{{ 'python' in languages }}"
+  when: false
+has_typescript:
+  type: bool
+  default: "{{ 'typescript' in languages }}"
   when: false
 python_version:
   type: str
@@ -172,7 +188,7 @@ python_version:
 line_length:
   type: int
   help: >-
-    Most characters in a line, for the editors, Ruff and the checks of
+    Most characters in a line, for the editors, Ruff, oxfmt and the checks of
     Markdown, YAML, TOML and JSON
   default: 120
   ask: false

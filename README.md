@@ -127,9 +127,9 @@ Only Copier changes `.copier-answers.yml`. The details:
 | `adr` | `false` | records of architecture decisions in `docs/adr/` |
 | `meta` | `false` | a meta-repository: it clones other repositories into `repos/` and runs their tasks |
 | `git_host` | `none` | `gitlab` or `github`: the command-line tool of the host and the rules of its merge requests |
-| `languages` | none | `python`: Python, uv and the strict checks of Ruff, ty, complexipy, tach and deptry; `typescript`: nothing yet |
+| `languages` | none | `python`: Python, uv and the strict checks of Ruff, ty, complexipy, tach and deptry; `typescript`: Bun, Node.js, TypeScript and the strict checks of oxlint, tsc and knip |
 | `python_version` | `3.14` | asked with `python`: `3.12` to `3.15`, the Python of `.mise.toml` and `requires-python`; `mise.lock` pins its patch |
-| `line_length` | `120` | hidden: the characters in a line, `80` to `200`, for the editors, Ruff and the checks of Markdown, YAML, TOML and JSON |
+| `line_length` | `120` | hidden: the characters in a line, `80` to `200`, for the editors, Ruff, oxfmt and the checks of Markdown, YAML, TOML and JSON |
 | `comment_width` and four more `comment_*` | `80`, `4`, `15`, `30`, `20` | hidden: the limits of code comments: characters a line, lines a run, lines a block, words a paragraph, words a sentence |
 
 Copier does not ask the hidden questions and takes their defaults. `--data`
@@ -137,7 +137,7 @@ sets one, as in `--data line_length=100`. `--ask` brings them back:
 `--ask line_length` or `--ask 'comment_*'` for all five.
 
 Everything else comes with a strict value already set. The configs that belong
-to you, such as `.ruff.toml`, can override a rule; the rest changes only in kit.
+to you, such as `.ruff.toml` or `.oxlintrc.jsonc`, can override a rule; the rest changes only in kit.
 
 ### Create without questions
 
@@ -200,6 +200,13 @@ mise x -- copier update --defaults --trust --conflict rej --data license=MIT
   ```bash
   mise x -- copier recopy --overwrite --defaults --trust --data 'languages=[python]'
   ```
+
+- `languages=[typescript]` needs a recopy too: only it creates `package.json`,
+  `tsconfig.json`, `bunfig.toml`, `.oxlintrc.jsonc`, `.knip.jsonc` and the Bun
+  and Node.js lines of `.mise.toml`. It overwrites the ones you have: take your
+  packages and options back from `git diff`. Then `mise lock` and `bun install`
+  write the locks. For the code you already have, follow
+  `TypeScript code from before kit` in `CONTRIBUTING.md` of the project.
 
 ## Learn more
 

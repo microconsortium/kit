@@ -223,10 +223,11 @@ description = "Fix Markdown with rumdl"
 extends = "tracked"
 vars = { files = "'*.md'", cmd = "rumdl fmt --deny-config-warnings --preflight --no-cache" }
 
+# YAML, TOML and JSON without the dependency locks: mise writes them.
 [tasks."lint:yamlfmt"]
 description = "Lint the YAML layout with yamlfmt"
 extends = "cached"
-vars = { files = "'*.yml' '*.yaml'", cmd = "yamlfmt -lint", sources = "**/*.{yml,yaml}" }
+vars = { files = "'*.yml' '*.yaml' ':!:.mise/locks/' ':!:.config/mise/locks/'", cmd = "yamlfmt -lint", sources = "**/*.{yml,yaml}" }
 
 # After yamlfmt: ryl then reports only what a formatter cannot fix.
 # ryl is not a mise tool: uvx pins it.
@@ -234,15 +235,13 @@ vars = { files = "'*.yml' '*.yaml'", cmd = "yamlfmt -lint", sources = "**/*.{yml
 description = "Lint YAML with ryl"
 extends = "cached"
 depends = ["lint:yamlfmt"]
-vars = { files = "'*.yml' '*.yaml'", cmd = "uvx ryl@0.30.0 check --strict", sources = "**/*.{yml,yaml}" }
+vars = { files = "'*.yml' '*.yaml' ':!:.mise/locks/' ':!:.config/mise/locks/'", cmd = "uvx ryl@0.30.0 check --strict", sources = "**/*.{yml,yaml}" }
 
 [tasks."fmt:yamlfmt"]
 description = "Fix the YAML layout with yamlfmt"
 extends = "tracked"
-vars = { files = "'*.yml' '*.yaml'", cmd = "yamlfmt" }
+vars = { files = "'*.yml' '*.yaml' ':!:.mise/locks/' ':!:.config/mise/locks/'", cmd = "yamlfmt" }
 
-# Not the dependency locks: mise writes them.
-#
 # tombi fetches a schema that is missing or a day old. Offline it uses the
 # cache, and a schema it never fetched fails: --offline would pass it.
 [tasks."lint:tombi"]
@@ -262,14 +261,14 @@ vars = { files = "'*.toml' ':!:.mise/locks/' ':!:.config/mise/locks/'", cmd = "t
 [tasks."lint:oxfmt"]
 description = "Lint JSON formatting with oxfmt"
 extends = "cached"
-vars.files = "'*.json'"
+vars.files = "'*.json' ':!:.mise/locks/' ':!:.config/mise/locks/'"
 vars.cmd = "oxfmt --check"
 vars.sources = "**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,json,jsonc}"
 
 [tasks."fmt:oxfmt"]
 description = "Fix JSON formatting with oxfmt"
 extends = "tracked"
-vars = { files = "'*.json'", cmd = "oxfmt --write" }
+vars = { files = "'*.json' ':!:.mise/locks/' ':!:.config/mise/locks/'", cmd = "oxfmt --write" }
 
 [tasks."lint:shfmt"]
 description = "Lint shell scripts with shfmt"

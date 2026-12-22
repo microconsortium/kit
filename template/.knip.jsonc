@@ -1,0 +1,10 @@
+// Rules of knip, owned by the project. Every kind of issue is an error.
+{
+  "$schema": "https://unpkg.com/knip@6.57.0/schema-jsonc.json",
+  // A private package: nothing outside imports its entry files. A library that
+  // publishes them turns this off.
+  "includeEntryExports": true,
+  // A setting here that knip does not need fails.
+  "treatConfigHintsAsErrors": true,
+  "treatTagHintsAsErrors": true,
+}

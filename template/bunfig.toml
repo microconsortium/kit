@@ -1,0 +1,9 @@
+# Settings of Bun, owned by the project.
+
+[install]
+# Exact versions in package.json; bun.lock pins the rest.
+exact = true
+# A package sees only the dependencies that it declares.
+linker = "isolated"
+# No release of the last day, in seconds: most malicious ones are gone by then.
+minimumReleaseAge = 86400

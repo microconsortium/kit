@@ -28,6 +28,9 @@
 {%- if has_python %}
 /.config/mise/conf.d/python.toml @microconsortium
 {%- endif %}
+{%- if has_typescript %}
+/.config/mise/conf.d/typescript.toml @microconsortium
+{%- endif %}
 /.config/mise/managed.sha256 @microconsortium
 /.config/mise/tasks/lint/commits.sh @microconsortium
 /.config/mise/tasks/lint/lefthook.sh @microconsortium
@@ -39,6 +42,10 @@
 {%- endif %}
 {%- if has_python %}
 /.config/ruff/kit.toml @microconsortium
+{%- endif %}
+{%- if has_typescript %}
+/.config/oxlint/kit.jsonc @microconsortium
+/.config/typescript/kit.json @microconsortium
 {%- endif %}
 /.ryl.toml @microconsortium
 /.editorconfig @microconsortium

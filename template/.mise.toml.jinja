@@ -7,6 +7,12 @@
 # both together. mise.lock pins its patch.
 "core:python" = "{{ python_version }}"
 {%- endif %}
+{%- if has_typescript %}
+# Bun installs the packages and runs the scripts and tests. Node.js runs the
+# lint tools and the frameworks that need it. mise.lock pins the patches.
+"core:bun" = "1.4"
+"core:node" = "26"
+{%- endif %}
 
 [tasks]
 

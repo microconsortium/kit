@@ -344,8 +344,8 @@ alone. `copier.yml`, `copier/`, `pyproject.toml`, `uv.lock`, `.cliff.toml` and
 - is renamed or removed only with `!` and a migration of the answers.
 
 A language of `languages` brings `.config/mise/conf.d/<language>.toml`, the
-base configs of its tools and its seeds; `typescript` brings nothing yet. A
-framework or a platform is a stack, a template of its own. Why:
+base configs of its tools and its seeds. A framework or a platform is a stack,
+a template of its own. Why:
 [ADR 0002](docs/adr/0002-options.md), [ADR 0003](docs/adr/0003-stacks.md).
 
 ### File ownership
@@ -417,6 +417,10 @@ details. Beyond them:
   file, a seed, so a change of their rules reaches only new projects. deptry
   reads only `pyproject.toml`, which holds no tool settings, and keeps its
   defaults.
+- **TypeScript**: oxlint and tsc extend managed bases. knip reads one file, a
+  seed. The base of oxlint also decides on the rules of React, which a project
+  turns on with the plugin. The `$schema` lines of oxlint and knip name their
+  versions: change them in the same bump.
 - **yamlfmt**: its options change no data, and a second run changes nothing.
   Check both before you change an option or the version.
 - **typos**: its config in `template/` ends in `.jinja`, or typos would take it

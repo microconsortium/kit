@@ -1,0 +1,14 @@
+// Options of TypeScript, owned by the project. The strict base of kit comes
+// first; never relax it here.
+{
+  "$schema": "https://www.schemastore.org/tsconfig.json",
+  "extends": "./.config/typescript/kit.json",
+  "compilerOptions": {
+    // Imports of the project: the lint rejects `../`.
+    "paths": { "@/*": ["./src/*"] },
+    // The globals of the packages in node_modules/@types.
+    "types": ["bun"]
+  },
+  "include": ["**/*"],
+  "exclude": ["dist", "node_modules"{% if meta %}, "repos"{% endif %}]
+}

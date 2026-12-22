@@ -1,0 +1,45 @@
+// Managed by kit: change it there. Base options of TypeScript: every strict
+// check. tsconfig.json of the project extends this file.
+{
+  "$schema": "https://www.schemastore.org/tsconfig.json",
+  "compilerOptions": {
+    // Every strict check of the types. noPropertyAccessFromIndexSignature stays
+    // off: Next.js and CSS modules need the dot, and the check below adds
+    // undefined to such a value anyway.
+    "strict": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "noUncheckedSideEffectImports": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "allowUnreachableCode": false,
+    "allowUnusedLabels": false,
+
+    // JavaScript files too.
+    "allowJs": true,
+    "checkJs": true,
+
+    // Each file is a module that Bun, Node.js or a bundler can run alone: they
+    // only remove the types, so no enum, namespace or parameter property.
+    "erasableSyntaxOnly": true,
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "verbatimModuleSyntax": true,
+
+    // A bundler or Bun resolves the modules and emits the code.
+    "allowImportingTsExtensions": true,
+    "jsx": "react-jsx",
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "module": "Preserve",
+    "moduleResolution": "Bundler",
+    "noEmit": true,
+    "resolveJsonModule": true,
+    "target": "ESNext",
+
+    // The declarations of the packages are not the code of the project.
+    "skipLibCheck": true
+  }
+}

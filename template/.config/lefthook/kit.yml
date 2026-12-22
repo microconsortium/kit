@@ -60,7 +60,10 @@ pre-commit:
       run: mise run --no-deps lint:tombi
     # The rules of .oxfmtrc.json.
     - name: oxfmt
-      glob: ["*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,json,jsonc}", .oxfmtrc.json]
+      glob:
+        - "*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,json,jsonc}"
+        - "*.{css,scss,less,astro,vue,svelte}"
+        - .oxfmtrc.json
       run: mise run --no-deps lint:oxfmt
     # The rules of .shellcheckrc and shfmt: lint:shellcheck runs lint:shfmt
     # first.
@@ -114,6 +117,39 @@ pre-commit:
       run: mise run --no-deps lint:uv
       skip:
         - run: test ! -f .config/mise/conf.d/python.toml
+    # TypeScript of the languages answer, skipped without it. The rules of
+    # .config/oxlint/kit.jsonc, which .oxlintrc.jsonc extends.
+    - name: oxlint
+      glob:
+        - "*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,astro,vue,svelte}"
+        - "*.oxlintrc.jsonc"
+        - .config/oxlint/*.jsonc
+        - "*tsconfig*.json"
+        - bun.lock
+      run: mise run --no-deps lint:oxlint
+      skip:
+        - run: test ! -f .config/mise/conf.d/typescript.toml
+    # The types by tsconfig.json, with the packages in node_modules.
+    - name: tsc
+      glob:
+        - "*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,astro,vue,svelte}"
+        - "*.json"
+        - bun.lock
+      run: mise run --no-deps lint:tsc
+      skip:
+        - run: test ! -f .config/mise/conf.d/typescript.toml
+    # Unused code and dependencies on every commit: a deleted import or
+    # config leaves them too.
+    - name: knip
+      run: mise run --no-deps lint:knip
+      skip:
+        - run: test ! -f .config/mise/conf.d/typescript.toml
+    # bun.lock against package.json.
+    - name: bun
+      glob: ["*package.json", bun.lock, bunfig.toml]
+      run: mise run --no-deps lint:bun
+      skip:
+        - run: test ! -f .config/mise/conf.d/typescript.toml
     # The rules of .agnix.toml on every commit: they span files, and agnix
     # takes a fraction of a second.
     - name: agnix

@@ -159,6 +159,33 @@ Ruff rejects `# noqa` and rule codes. The `--add-ignore` flags and
 A new module goes to `tach.toml` with `tach mod`, and `tach sync` writes its
 dependencies.
 {%- endif %}
+{%- if has_typescript %}
+
+## TypeScript
+
+Bun manages the packages, never npm, pnpm or Yarn: `bun add <package>`,
+`bun add --dev <package>` and `bun remove` write `package.json` and
+`bun.lock`; commit both. In a new project, `bun install` writes the first
+`bun.lock`. Run `mise run fmt:oxfmt` after them: it sorts `package.json`.
+`bun run <script>` runs a script, `bun test` the tests. The versions of Bun
+and Node.js are in `.mise.toml`, the one of TypeScript in `package.json`.
+
+The lint of TypeScript is strict: oxlint with every rule but the ones that kit
+turns off for a reason, tsc with its strict options, knip and a frozen
+`bun.lock`. Fix the code, not the rules: never relax them in
+`.oxlintrc.jsonc`, `tsconfig.json`, `.knip.jsonc`, `.config/oxlint/kit.jsonc`
+or `.config/typescript/kit.json`. A lasting exception for every project goes
+to kit.
+
+An exception for one line names its rule and its reason:
+`// oxlint-disable-next-line <plugin>/<rule> -- <reason>`. For a type it is
+`// @ts-expect-error <reason>`, never `@ts-ignore`. knip takes `@public` in
+the JSDoc of an export that only code outside the project uses.
+
+Import from another folder by the alias `@/`, not by `../`. Take a type with
+`import type`. The code has no `enum`, no `namespace` and no parameter
+properties: use a union of strings or an object `as const`.
+{%- endif %}
 
 ## Project
 

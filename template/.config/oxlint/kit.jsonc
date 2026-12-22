@@ -1,0 +1,245 @@
+// Managed by kit: change it there. Base rules of oxlint: every rule, also the
+// nursery ones. .oxlintrc.jsonc of the project extends this file.
+{
+  "$schema": "https://raw.githubusercontent.com/oxc-project/oxc/refs/tags/oxlint_v1.98.0/npm/oxlint/configuration_schema.json",
+  // A framework adds its plugins in .oxlintrc.jsonc: both lists hold.
+  "plugins": [
+    // The rules of the languages, for any project.
+    "eslint",
+    "typescript",
+    "unicorn",
+    "oxc",
+    "import",
+    "promise",
+    "node",
+    "jsdoc",
+  ],
+  // kit pins oxlint, so the nursery rules change only with its version.
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "pedantic": "error",
+    "perf": "error",
+    "style": "error",
+    "restriction": "error",
+    "nursery": "error",
+  },
+  "options": {
+    // tsrs reads the types; lint:tsc reports the errors of the types.
+    "typeAware": true,
+    "reportUnusedDisableDirectives": "error",
+  },
+  "rules": {
+    // Rules that clash with the formatter.
+    "eslint/sort-imports": "off", // oxfmt sorts the imports
+    "unicorn/number-literal-case": "off", // oxfmt writes 0xff in lowercase
+
+    // Rules that clash with another rule or repeat it.
+    "eslint/default-case": "off", // typescript/switch-exhaustiveness-check
+    "eslint/init-declarations": "off", // eslint/no-useless-assignment
+    "eslint/no-continue": "off", // max-depth: continue keeps a loop flat
+    "eslint/no-duplicate-imports": "off", // import/no-duplicates
+    "eslint/no-ternary": "off", // unicorn/prefer-ternary
+    "eslint/no-throw-literal": "off", // typescript/only-throw-error
+    "eslint/prefer-promise-reject-errors": "off", // the one of typescript
+    "eslint/require-await": "off", // typescript/promise-function-async
+    "import/no-named-export": "off", // import/no-default-export
+    "import/prefer-default-export": "off", // import/no-default-export
+    "node/no-top-level-await": "off", // unicorn/prefer-top-level-await
+    "typescript/non-nullable-type-assertion-style": "off", // it asks for `!`
+    "typescript/require-await": "off", // typescript/promise-function-async
+    "unicorn/no-negated-condition": "off", // eslint/no-negated-condition
+    "unicorn/no-nested-ternary": "off", // eslint/no-nested-ternary
+
+    // TypeScript checks the names, the modules and the types.
+    "eslint/no-undef": "off",
+    "import/default": "off",
+    "import/export": "off",
+    "import/named": "off",
+    "import/namespace": "off",
+    "import/unambiguous": "off", // moduleDetection: every file is a module
+    "jsdoc/require-param-type": "off",
+    "jsdoc/require-returns-type": "off",
+    "jsdoc/require-throws-type": "off",
+    "jsdoc/require-yields-type": "off",
+    // noImplicitReturns of tsc: it knows a switch over every case, and it asks
+    // for `return undefined` between other returns.
+    "typescript/consistent-return": "off",
+    "unicorn/no-useless-undefined": "off",
+
+    // Rules against the conventions of kit: a comment says only what the code
+    // cannot, and Vale checks it.
+    "eslint/capitalized-comments": "off", // a name in lowercase may start it
+    "eslint/no-inline-comments": "off", // a short reason ends its line
+    "eslint/no-warning-comments": "off", // a to-do with its issue may stay
+    "jsdoc/require-param": "off",
+    "jsdoc/require-returns": "off",
+
+    // Rules against the language of today.
+    "eslint/no-undefined": "off", // optional values hold it
+    "eslint/no-underscore-dangle": "off", // `_` marks an unused name
+    "eslint/sort-keys": "off", // the order of keys has a meaning
+    "import/exports-last": "off", // an export stands at its declaration
+    "import/group-exports": "off", // the same
+    "import/no-nodejs-modules": "off", // Bun and Node.js have them
+    "oxc/no-async-await": "off", // for engines without the syntax
+    "oxc/no-optional-chaining": "off", // the same
+    "oxc/no-rest-spread-properties": "off", // the same
+    "typescript/prefer-readonly-parameter-types": "off", // few libraries do
+    "unicorn/no-null": "off", // JSON, the DOM and React use null
+
+    // The size of a function and a module, at most.
+    "eslint/complexity": ["error", 10],
+    "eslint/max-depth": ["error", 3],
+    "eslint/max-lines": [
+      "error",
+      // Of code only.
+      { "max": 300, "skipBlankLines": true, "skipComments": true },
+    ],
+    "eslint/max-lines-per-function": [
+      "error",
+      // Of code only.
+      { "max": 100, "skipBlankLines": true, "skipComments": true },
+    ],
+    "eslint/max-nested-callbacks": ["error", 3],
+    "eslint/max-params": ["error", 4],
+    "eslint/max-statements": ["error", 20],
+    "import/max-dependencies": [
+      "error",
+      // A type import costs nothing at run time.
+      { "ignoreTypeImports": true, "max": 20 },
+    ],
+
+    // Options that make a rule fit the others or stricter.
+    "eslint/func-style": [
+      "error",
+      "declaration",
+      // For callbacks and components.
+      { "allowArrowFunctions": true },
+    ],
+    "eslint/id-length": [
+      "error",
+      {
+        // The names of indexes, coordinates, comparisons and type parameters.
+        "exceptions": [
+          // An unused value.
+          "_",
+          "a",
+          "b",
+          "i",
+          "j",
+          "x",
+          "y",
+          "K",
+          "T",
+          "V",
+        ],
+        "properties": "never",
+      },
+    ],
+    "eslint/no-magic-numbers": [
+      "error",
+      {
+        "enforceConst": true,
+        "ignore": [-1, 0, 1, 2],
+        "ignoreArrayIndexes": true,
+        "ignoreEnums": true,
+        "ignoreNumericLiteralTypes": true,
+        "ignoreReadonlyClassProperties": true,
+        "ignoreTypeIndexes": true,
+      },
+    ],
+    "eslint/no-plusplus": ["error", { "allowForLoopAfterthoughts": true }],
+    "eslint/no-unused-vars": [
+      "error",
+      {
+        "args": "all",
+        "argsIgnorePattern": "^_",
+        "caughtErrorsIgnorePattern": "^_",
+        "destructuredArrayIgnorePattern": "^_",
+        "reportUsedIgnorePattern": true,
+        "varsIgnorePattern": "^_",
+      },
+    ],
+    // `void` marks a promise that nothing waits for.
+    "eslint/no-void": ["error", { "allowAsStatement": true }],
+    "eslint/one-var": ["error", "never"],
+    "import/no-namespace": ["error", { "ignore": ["react"] }],
+    "import/no-unassigned-import": [
+      "error",
+      // A bundler takes the styles from such an import.
+      { "allow": ["**/*.css", "**/*.scss"] },
+    ],
+    "typescript/consistent-type-definitions": ["error", "type"],
+    "typescript/explicit-function-return-type": [
+      "error",
+      // The type of a callback comes from its context.
+      { "allowExpressions": true },
+    ],
+    "typescript/explicit-member-accessibility": [
+      "error",
+      // `public` is the default.
+      { "accessibility": "no-public" },
+    ],
+    "typescript/switch-exhaustiveness-check": [
+      "error",
+      {
+        // No list of cases covers every string or number.
+        "requireDefaultForNonUnion": true,
+      },
+    ],
+    "unicorn/filename-case": [
+      "error",
+      {
+        "cases": {
+          "camelCase": true,
+          "kebabCase": true,
+          "pascalCase": true,
+        },
+      },
+    ],
+
+    // React, once .oxlintrc.jsonc has the plugin.
+    "react/forbid-component-props": "off", // className passes the styles
+    "react/jsx-no-literals": "off", // a text needs no translation
+    "react/jsx-props-no-spreading": "off", // a wrapper passes the props on
+    "react/only-export-components": "off", // only for some bundlers
+    "react/react-in-jsx-scope": "off", // the JSX transform imports it
+    "react/function-component-definition": [
+      "error",
+      // As eslint/func-style.
+      { "namedComponents": ["arrow-function", "function-declaration"] },
+    ],
+    "react/jsx-filename-extension": ["error", { "extensions": [".tsx"] }],
+    "react/jsx-max-depth": ["error", { "max": 5 }],
+  },
+  "overrides": [
+    // Tests: their data are literal values, and a suite is one long function.
+    {
+      "files": ["**/*.{test,spec}.{js,mjs,cjs,jsx,ts,mts,cts,tsx}"],
+      "rules": {
+        "eslint/max-lines-per-function": "off",
+        "eslint/max-statements": "off",
+        "eslint/no-magic-numbers": "off",
+      },
+    },
+    // Configs: a tool reads their default export, and they hold the numbers.
+    {
+      "files": ["**/*.config.{js,mjs,cjs,ts,mts,cts}"],
+      "rules": {
+        "eslint/no-magic-numbers": "off",
+        "import/no-anonymous-default-export": "off",
+        "import/no-default-export": "off",
+        "node/no-process-env": "off",
+        "unicorn/no-anonymous-default-export": "off",
+      },
+    },
+    // Declarations: only an interface merges with one of a package.
+    {
+      "files": ["**/*.d.{ts,mts,cts}"],
+      "rules": {
+        "typescript/consistent-type-definitions": "off",
+      },
+    },
+  ],
+}

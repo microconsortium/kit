@@ -1,0 +1,92 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# Managed by kit: change it there. Lint tools and tasks for TypeScript of the
+# `languages` answer. Bun and Node.js come from .mise.toml, TypeScript from
+# package.json: the frameworks limit its version.
+
+# The list of kit.toml and npm. A project that sets its own list keeps npm.
+[settings]
+enable_backends = [
+  "core",
+  "aqua",
+  "github",
+  "gitlab",
+  "pypi",
+  "packslip",
+  "npm",
+]
+
+# Exact versions. The npm tools run on Node.js, outside node_modules.
+[tools]
+"aqua:oxc-project/oxc/oxlint" = "1.98.0"  # lint; oxfmt of kit.toml formats
+"npm:tsrs" = "7.1.0"                      # the types for oxlint
+"npm:knip" = "6.57.0"                     # unused code and dependencies
+
+# node_modules follows bun.lock before a task: tsc, oxlint and knip read the
+# packages there. Without bun.lock it does nothing: run `bun install`.
+[deps.bun]
+auto = true
+run = "bun install --frozen-lockfile --no-summary"
+
+# Only a check: --dry-run installs nothing. Bun passes without bun.lock.
+[tasks."lint:bun"]
+description = "Lint bun.lock against package.json with Bun"
+extends = "cached"
+vars = { sources = "{**/package.json,bun.lock,bunfig.toml}" }
+run = [
+  "test -f bun.lock || { echo \"lint:bun: no bun.lock: run bun install\" >&2; exit 1; }",
+  "bun install --frozen-lockfile --dry-run",
+]
+
+# .oxlintrc.jsonc extends .config/oxlint/kit.jsonc. The path keeps oxlint from
+# a type checker of another version in node_modules.
+[tasks."lint:oxlint"]
+description = "Lint TypeScript and JavaScript with oxlint"
+extends = "cached"
+vars.files = "'*.js' '*.mjs' '*.cjs' '*.jsx' '*.ts' '*.mts' '*.cts' '*.tsx' '*.astro' '*.vue' '*.svelte'"
+vars.cmd = "oxlint --no-error-on-unmatched-pattern"
+vars.sources = "{**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,astro,vue,svelte},**/.oxlintrc.jsonc,.config/oxlint/kit.jsonc,**/tsconfig*.json,.config/typescript/kit.json,**/package.json,bun.lock}"
+run = '''
+export OXLINT_TSGOLINT_PATH="$(mise which tsrs-lint)"
+git ls-files -z -- {{ vars.files }} | xargs -0 -r {{ vars.cmd }}
+'''
+
+# Only the fixes that keep the meaning; the rest is by hand.
+[tasks."fmt:oxlint"]
+description = "Fix TypeScript and JavaScript with oxlint"
+extends = "tracked"
+vars.files = "'*.js' '*.mjs' '*.cjs' '*.jsx' '*.ts' '*.mts' '*.cts' '*.tsx' '*.astro' '*.vue' '*.svelte'"
+vars.cmd = "oxlint --no-error-on-unmatched-pattern --fix --silent"
+# What is left fails lint:oxlint, not the fix. --silent still shows an error of
+# the config.
+run = '''
+export OXLINT_TSGOLINT_PATH="$(mise which tsrs-lint)"
+git ls-files -z -- {{ vars.files }} | xargs -0 -r {{ vars.cmd }} || true
+'''
+
+# oxfmt of kit.toml takes the code and the styles too.
+[tasks."lint:oxfmt"]
+description = "Lint the formatting of code, styles and JSON with oxfmt"
+vars.files = "'*.js' '*.mjs' '*.cjs' '*.jsx' '*.ts' '*.mts' '*.cts' '*.tsx' '*.json' '*.jsonc' '*.css' '*.scss' '*.less' ':!:.mise/locks/' ':!:.config/mise/locks/'"
+
+# After the fixes of oxlint: both write the same files.
+[tasks."fmt:oxfmt"]
+description = "Fix the formatting of code, styles and JSON with oxfmt"
+wait_for = ["fmt:oxlint"]
+vars.files = "'*.js' '*.mjs' '*.cjs' '*.jsx' '*.ts' '*.mts' '*.cts' '*.tsx' '*.json' '*.jsonc' '*.css' '*.scss' '*.less' ':!:.mise/locks/' ':!:.config/mise/locks/'"
+
+# tsc of package.json, by tsconfig.json; without a file it would fail. A
+# framework with its own check sets it in vars.cmd, as `bun run astro check`.
+[tasks."lint:tsc"]
+description = "Lint the types of TypeScript and JavaScript with tsc"
+extends = "cached"
+vars.files = "'*.js' '*.mjs' '*.cjs' '*.jsx' '*.ts' '*.mts' '*.cts' '*.tsx'"
+vars.cmd = "bun run tsc --noEmit"
+vars.sources = "{**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,astro,vue,svelte,json},bun.lock}"
+run = "test -z \"$(git ls-files -- {{ vars.files }})\" || { {{ vars.cmd }}; }"
+
+# .knip.jsonc has the rules. knip reads the configs of many tools.
+[tasks."lint:knip"]
+description = "Lint unused files, exports and dependencies with knip"
+extends = "cached"
+vars = { sources = "**" }
+run = "knip --no-progress"
