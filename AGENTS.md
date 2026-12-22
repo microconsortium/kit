@@ -14,8 +14,13 @@ The `pre-commit` hook checks the locks, the mise configs, the jobs of
 `.lefthook.yml` and rejected update hunks, lints the agent files with agnix
 and fixes the typos of a commit. The `commit-msg` hook
 checks every commit message with typos and Vale. The `pre-push`
-hook checks the Markdown and the comments of the pushed files with Vale and
-their web links with lychee.
+hook checks the messages again, the Markdown and the comments of the pushed
+files with Vale and their web links with lychee.
+
+The hooks may be the only check of a commit: the template brings no CI. When
+one fails, fix the cause. Never bypass a hook with `--no-verify`,
+`git commit -n` or `LEFTHOOK=0`. Stage your files by path, never with
+`git add -A`, `git add .` or `git commit -a`: they take the files of others too.
 
 Valid words of the project go to
 `.vale/styles/config/vocabularies/Project/accept.txt`; Base belongs to the
@@ -36,6 +41,11 @@ Vale limits the size of comments: 80 characters a line,
 30 words a paragraph and 20 a sentence. Markdown has its
 limits in `CONTRIBUTING.md`. A file has no exceptions: shorten the text or move
 the details to the docs. A `TODO` names its issue, as in `TODO(#123):`.
+
+A comment says only what the code cannot: a reason, a constraint from outside,
+a trap. It describes the current code, never an earlier version, the task or
+the review. When a change makes a comment false, fix or delete it in the same
+change.
 
 In a new git worktree, run `mise trust && mise install` first. A worktree in
 `.claude/worktrees/` loads only its own mise config: `.miserc.toml` stops the

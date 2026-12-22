@@ -31,6 +31,10 @@ The `commit-msg` hook checks these rules and the style with Vale, by
 project go to the Vale style `.vale/styles/Project/`. Without the Vale
 packages, which `mise deps` downloads, the hook rejects the commit.
 
+git runs no `commit-msg` hook in a rebase, so the `pre-push` hook checks the
+messages of the pushed commits again with `lint:commits`. For old commits from
+before these rules, push once with `LEFTHOOK_EXCLUDE=commits`.
+
 ## Setup
 
 [mise](https://mise.jdx.dev) pins the base tools in
@@ -199,6 +203,9 @@ once; `mise run fmt` then rewraps the files, and long lines of YAML are by hand.
   of `.config/lefthook/kit.yml` with its name. `lint:lefthook` fails on such a
   job and on a setting that changes a base hook; changes for one machine go to
   `.lefthook-local.yml`.
+- **Commit messages**: `lint:commits` checks the messages of the commits that
+  no remote branch holds, by the rules of the `commit-msg` hook. In CI it does
+  nothing: the commits are pushed already.
 - **Shell**: shfmt formats and ShellCheck checks the tracked `*.sh` files, by
   `.shellcheckrc`.
 - **mise configs**: `lint:mise` runs `mise tasks validate` on the tasks of
@@ -229,6 +236,18 @@ vars = { files = "'*.md' '*.mdx'", sources = "{**/*.md,**/*.mdx,.rumdl.toml}" }
 A lint task of the project that needs no network takes `tags = ["offline"]`;
 one that extends the `cached` template of `kit.toml` has the tag already.
 
+### Comments
+
+People and coding agents take a comment as a fact about the code, so a false
+comment costs more than a missing one.
+
+- **Only what the code cannot say**: a reason, a constraint from outside or a
+  trap in an obvious simplification. Delete a comment that repeats the code.
+- **Only the current code**: no earlier version ("no longer", "now uses") and
+  no trace of the task or the review. This history goes to the commit message.
+- **Fixed in the same change**: a change that makes a comment false fixes or
+  deletes it.
+
 ### Prose limits
 
 Vale reads comments as prose. It reads them in the languages it has a grammar
@@ -253,8 +272,9 @@ a grammar go unchecked.
 
 A `TODO` names its issue: `TODO(#123):`, `TODO(group/project#123):` or
 `TODO(KEY-123):`. `FIXME`, `XXX`, `HACK` and `KLUDGE` fail, as do wordy phrases
-such as `in order to` and filler such as `note that`. Commented-out code and
-banner lines only warn.
+such as `in order to` and filler such as `note that`. Text that a chatbot left
+behind fails too, such as `:contentReference[oaicite:0]`. Commented-out code
+and banner lines only warn.
 
 Comments at the ends of adjacent lines, aligned in one column, read as one
 comment; a blank line splits them. A file has no exceptions: shorten the

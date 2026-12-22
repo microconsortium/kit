@@ -139,7 +139,8 @@ pre-commit:
           - name: typos
             run: mise x --no-deps -- typos --force-exclude {staged_files}
 
-# The commit message; not while git merges or rebases.
+# The commit message; not while git merges or rebases: pre-push reads the
+# messages again.
 commit-msg:
   skip:
     - merge
@@ -163,9 +164,17 @@ commit-msg:
         || echo 'commit-msg: Vale has no packages yet: run mise deps' >&2;
         exit 1; }
 
-# The files of the pushed commits.
+# The messages and the files of the pushed commits.
 pre-push:
   jobs:
+    # The messages of the refs on stdin; a deleted ref has a commit of zeros.
+    # {files} keeps lefthook from skipping a push that changes no file.
+    - name: commits
+      use_stdin: true
+      files: echo .config/lefthook/kit.yml
+      run: >-
+        : {files};
+        awk '$2 !~ /^0+$/ { print $2 }' | xargs -r mise run lint:commits
     # Vale errors in Markdown and comments; `mise run lint:vale` shows the
     # rest. Symlinks stay out: Vale would read their targets. Skipped until
     # `vale sync` has run.
