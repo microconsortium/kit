@@ -21,8 +21,10 @@ mise run repos:sync
 Trusting this repository trusts the mise configs of the clones too.
 `.miserc.toml` stops mise at `repos/`, so a clone gets none of the tools,
 settings and `[env]` of this repository, `mise.local.toml` included.
+{%- if has_claude %}
 `repos:sync` also keeps `CLAUDE.md` and `AGENTS.md` of this repository out of
-Claude Code sessions in the clones, in their `.claude/settings.local.json`. Run
+Claude Code sessions in the clones, in their `.claude/settings.local.json`.
+{%- endif %} Run
 a task of a clone from here with `mise run //repos/<name>:<task>`, or the lint
 of all of them with `mise run repos:lint`; `-c` goes on after a clone that
 fails. `mise run repos:audit` checks the tools here and in every clone for

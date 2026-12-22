@@ -15,7 +15,7 @@ does. Take the first place that fits:
    as `has_python`. `_exclude` cannot use it: an update applies the list to the
    old version too, which may not compute it.
 2. **Ask** when it describes the project or decides which files it gets, such
-   as `license` or `languages`.
+   as `license`, `agents` or `languages`.
 3. **Set it in a managed base** when the tool can extend a config, as Ruff
    does. The project overrides it in its own file.
 4. **Set it in a seed** when the tool reads only one file, as ty does. The

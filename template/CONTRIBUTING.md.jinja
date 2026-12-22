@@ -121,7 +121,7 @@ another config. Read a skill before you declare it: agents act on its
 instructions.
 
 `mise install` links the skills into each dir of `skills.dirs`:
-`.agents/skills` and `.claude/skills`, which Claude Code reads. The links hold
+`.agents/skills`{% if has_claude %} and `.claude/skills`, which Claude Code reads{% endif %}. The links hold
 absolute paths and stay local: git ignores them, never commit them. After a
 move of the project, `mise skills sync` links them again. A file of one agent
 goes to git only when no open standard covers it.

@@ -1,12 +1,12 @@
 # Managed by kit: change it there.
 # Rules of agnix for the agent files. It runs with --strict: warnings fail.
-# The other agents are off.
+# An empty list of tools stands for every agent.
 tools = [
-  "claude-code",
-  "codex",
-  "opencode",
-  "antigravity",
-]
+{%- for agent in agents %}
+  "{{ agent }}",
+{%- endfor %}
+{%- if agents %}
+{% endif %}]
 severity = "Info"  # show all; Info does not fail
 
 # agnix walks git-ignored files too. These stay out: its defaults, local
