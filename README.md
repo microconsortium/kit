@@ -130,6 +130,7 @@ Only Copier changes `.copier-answers.yml`. The details:
 | `languages` | none | strict tools: `python` with uv, Ruff, ty, complexipy, tach and deptry; `typescript` with Bun, Node.js, oxlint, tsc and knip; `css` with Bun, Node.js and Stylelint, for SCSS too |
 | `python_version` | `3.14` | asked with `python`: `3.12` to `3.15`, the Python of `.mise.toml` and `requires-python`; `mise.lock` pins its patch |
 | `line_length` | `120` | hidden: the characters in a line, `80` to `200`, for the editors, Ruff, oxfmt and the checks of Markdown, YAML, TOML and JSON |
+| `release_age_hours` | `24` | hidden: the hours, `0` to `168`, before mise, uv and Bun take a new release: most malicious ones are gone by then |
 | `comment_width` and four more `comment_*` | `80`, `4`, `15`, `30`, `20` | hidden: the limits of code comments: characters a line, lines a run, lines a block, words a paragraph, words a sentence |
 
 Copier does not ask the hidden questions and takes their defaults. `--data`
@@ -187,13 +188,20 @@ mise x -- copier update --defaults --trust --conflict rej --data license=MIT
 - After a new `line_length`, `mise run fmt` rewraps your files; long lines of
   YAML are by hand.
 
+- A new `release_age_hours` reaches only mise by itself. `uv.toml` and
+  `bunfig.toml` are yours: change the time there by hand, then run `uv lock`. A
+  Python project from before `uv.toml` creates it with one line,
+  `exclude-newer = "24 hours"`. With more than 24 hours, the first
+  `bun install` can refuse a fresh package of kit: run it once with
+  `--minimum-release-age 86400`, and `bun.lock` keeps the version.
+
 - `meta=true` needs your repositories in `[bootstrap.repos]` of `.mise.toml`,
   added by hand.
 
 - `languages=[python]` needs a recopy too, with `python_version` if not
   `3.14`: only it creates `pyproject.toml`, the Python line of `.mise.toml`,
-  the configs `.ruff.toml`, `ty.toml`, `.complexipy.toml` and `tach.toml` and
-  the Python lines of `.gitignore`. Then `uv lock` writes the first `uv.lock`.
+  the configs `.ruff.toml`, `ty.toml`, `uv.toml`, `.complexipy.toml` and
+  `tach.toml` and the Python lines of `.gitignore`. Then `uv lock` writes the first `uv.lock`.
   For the code you already have, follow `Python code from before kit` in
   `CONTRIBUTING.md` of the project.
 

@@ -42,6 +42,7 @@ _exclude:
   - "{% if languages is not defined or 'python' not in languages %}/.ruff.toml{% endif %}"
   - "{% if languages is not defined or 'python' not in languages %}/tach.toml{% endif %}"
   - "{% if languages is not defined or 'python' not in languages %}/ty.toml{% endif %}"
+  - "{% if languages is not defined or 'python' not in languages %}/uv.toml{% endif %}"
   - "{% if languages is not defined or 'typescript' not in languages %}/.config/mise/conf.d/typescript.toml{% endif %}"
   - "{% if languages is not defined or 'typescript' not in languages %}/.config/oxlint{% endif %}"
   - "{% if languages is not defined or 'typescript' not in languages %}/.config/typescript{% endif %}"
@@ -73,6 +74,7 @@ _exclude:
   - "{% if _copier_operation == 'update' %}/.ruff.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/tach.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/ty.toml{% endif %}"
+  - "{% if _copier_operation == 'update' %}/uv.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/package.json{% endif %}"
   - "{% if _copier_operation == 'update' %}/tsconfig.json{% endif %}"
   - "{% if _copier_operation == 'update' %}/bunfig.toml{% endif %}"
@@ -205,6 +207,15 @@ line_length:
   ask: false
   # The files of kit fit into 80; lint:manifest checks both ends.
   validator: "{% if not 80 <= line_length <= 200 %}From 80 to 200{% endif %}"
+release_age_hours:
+  type: int
+  help: >-
+    Hours before mise, uv and Bun take a new release: most malicious ones are
+    gone by then; 0 is no wait
+  default: 24
+  ask: false
+  # At most a week: Bun holds back the fresh packages of kit for as long.
+  validator: "{% if not 0 <= release_age_hours <= 168 %}From 0 to 168{% endif %}"
 
 # The comment limits of Vale, hidden for the same reason.
 comment_width:

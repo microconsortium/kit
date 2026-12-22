@@ -330,8 +330,8 @@ template changes arrive only through migrations.
 The root is a project of a released kit. Its managed files and the text above
 a `Project` marker change only with the update after a release
 ([Publishing](docs/releases.md#publishing)), so a new rule goes to `template/`
-alone. `copier.yml`, `copier/`, `pyproject.toml`, `uv.lock`, `.cliff.toml` and
-`.gitlab-ci.yml` never reach a project. Why Copier:
+alone. `copier.yml`, `copier/`, `pyproject.toml`, `uv.toml`, `uv.lock`, `.cliff.toml`
+and `.gitlab-ci.yml` never reach a project. Why Copier:
 [ADR 0001](docs/adr/0001-copier.md).
 
 ### Options
@@ -406,7 +406,8 @@ check a change in a [trial project](AGENTS.md#tools) too.
 - **Hooks**: a job has the name of its tool. In `pre-commit` the jobs run at
   once, so they call `mise run --no-deps`.
 - **Renders**: `lint:manifest`, of kit only, gives every question each value
-  and checks the hashes and both ends of `line_length`.
+  and checks the hashes and both ends of `line_length` and
+  `release_age_hours`.
 
 ### Linters
 

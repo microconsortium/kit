@@ -1,0 +1,12 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+# Managed by kit: change it there. The answer release_age_hours of Copier.
+
+# mise takes no younger release: most malicious ones are gone by then. Of the
+# exact versions, only those of PyPI tools wait.
+[settings]
+minimum_release_age = "{{ release_age_hours }}h"
+
+# The PyPI tools that kit pins wait a day at most. With a longer age,
+# `mise lock` would refuse a fresh version after an update.
+[vars]
+kit_release_age = "{{ [release_age_hours, 24] | min }}h"

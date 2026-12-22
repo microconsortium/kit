@@ -62,6 +62,20 @@ shell. `mise lock` can write that graph only once this Python is installed:
 when it says the graph is unavailable, run `mise install` and `mise lock`
 again.
 
+mise takes no release younger than {{ release_age_hours }} hours, by
+`.config/mise/conf.d/release-age.toml`: most malicious ones are gone by then.
+An exact version does not wait, except of a PyPI tool: there `mise lock` says
+that the graph is unavailable until the time is over, and
+`mise lock --minimum-release-age 0s` skips the wait once. The hidden answer
+`release_age_hours` of Copier sets the time.
+{%- if has_python and (has_typescript or has_css) %}
+`uv.toml` and `bunfig.toml` are yours: change it there by hand.
+{%- elif has_python %}
+`uv.toml` is yours: change it there by hand.
+{%- elif has_typescript or has_css %}
+`bunfig.toml` is yours: change it there by hand.
+{%- endif %}
+
 `mise doctor project` checks the setup: the tools, the packages, the Vale
 styles and the git hooks. A check that fails names the command that fixes it.
 
@@ -227,7 +241,7 @@ once; `mise run fmt` then rewraps the files, and long lines of YAML are by hand.
   module boundaries of `tach.toml`: every import declared and used, no cycles.
 - **Python dependencies**: deptry checks the dependencies of `pyproject.toml`
   against the imports, in `.venv`, and `lint:uv` checks that `uv.lock`
-  matches `pyproject.toml`. mise pins the tools in
+  matches `pyproject.toml` and `uv.toml`. mise pins the tools in
   `.config/mise/conf.d/python.toml`; uv pins deptry for its run.
 {%- endif %}
 {%- if has_typescript %}
