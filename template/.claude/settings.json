@@ -3,7 +3,19 @@
     "MISE_TASK_OUTPUT": "summary"
   },
   "permissions": {
-    "deny": ["Read(.env)", "Read(.env.*)", "Read(*.local.toml)"]
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(*.local.toml)",
+      "Bash(git commit *--no-verify*)",
+      "Bash(git * commit *--no-verify*)",
+      "Bash(git commit -n *)",
+      "Bash(git commit * -n)",
+      "Bash(git commit * -n *)",
+      "Bash(git push *--no-verify*)",
+      "Bash(git * push *--no-verify*)",
+      "Bash(LEFTHOOK=0 *)"
+    ]
   },
   "hooks": {
     "SessionStart": [

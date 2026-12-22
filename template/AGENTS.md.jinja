@@ -17,6 +17,11 @@ checks every commit message with typos and Vale. The `pre-push`
 hook checks the messages again, the Markdown and the comments of the pushed
 files with Vale and their web links with lychee.
 
+The hooks may be the only check of a commit: the template brings no CI. When
+one fails, fix the cause. Never bypass a hook with `--no-verify`,
+`git commit -n` or `LEFTHOOK=0`. Stage your files by path, never with
+`git add -A`, `git add .` or `git commit -a`: they take the files of others too.
+
 Valid words of the project go to
 `.vale/styles/config/vocabularies/Project/accept.txt`; Base belongs to the
 template. Valid words that typos flags go to `.typos.toml`, links that lychee
