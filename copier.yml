@@ -146,8 +146,19 @@ python_version:
   choices: ["3.12", "3.13", "3.14", "3.15"]
   when: "{{ 'python' in languages }}"  # asked only for Python
 
-# Comment limits of Vale, hidden: the defaults suit most projects. Several
-# managed files share each limit, so it is an answer and not a file.
+# Settings that several managed files share, hidden: the defaults suit most
+# projects. Each is an answer, as no file of the project could change it.
+line_length:
+  type: int
+  help: >-
+    Most characters in a line, for the editors, Ruff and the checks of
+    Markdown, YAML, TOML and JSON
+  default: 120
+  ask: false
+  # The files of kit fit into 80; lint:manifest checks both ends.
+  validator: "{% if not 80 <= line_length <= 200 %}From 80 to 200{% endif %}"
+
+# The comment limits of Vale, hidden for the same reason.
 comment_width:
   type: int
   help: Most characters in a comment line

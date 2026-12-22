@@ -1,7 +1,13 @@
 # Managed by kit: change it there.
 # Rules of agnix for the agent files. It runs with --strict: warnings fail.
-tools = ["claude-code", "codex", "opencode", "antigravity"]  # the other agents are off
-severity = "Info"                                            # show all; Info does not fail
+# The other agents are off.
+tools = [
+  "claude-code",
+  "codex",
+  "opencode",
+  "antigravity",
+]
+severity = "Info"  # show all; Info does not fail
 
 # agnix walks git-ignored files too. These stay out: its defaults, local
 # settings and worktrees of Claude Code, meta clones and Python environments.

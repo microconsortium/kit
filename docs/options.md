@@ -18,7 +18,26 @@ does. Take the first place that fits:
 4. **Set it in a seed** when the tool reads only one file, as ty does. The
    project owns the value from then on.
 5. **Hide the question** with `ask: false` when managed files need the value
-   and no file of the project can override it, as with `comment_*`.
+   and no file of the project can override it, as with `line_length`.
+
+## Share a value between tools
+
+The configs of several tools repeat these settings. An answer sets the ones
+that a project may change, so that the tools cannot disagree:
+
+| Setting | Where | Set by |
+| --- | --- | --- |
+| line length | `.editorconfig`, Ruff, rumdl, ryl, tombi, oxfmt | `line_length` |
+| comment limits | the Vale rules, `AGENTS.md`, `CONTRIBUTING.md` | `comment_*` |
+| Python version | `.mise.toml`, `pyproject.toml`; from there Ruff, ty and uv | `python_version` |
+| indent of 2 spaces | `.editorconfig`, ryl, yamlfmt, tombi, oxfmt, shfmt | kit, fixed |
+| double quotes | ryl, tombi, Ruff, oxfmt | kit, fixed |
+| LF line ends | `.editorconfig`, `.gitattributes`, yamlfmt, tombi, oxfmt, Ruff | kit, fixed |
+
+Such a value becomes a question only when the files of kit pass the lint with
+each value that the validator allows. `lint:manifest` checks both ends of
+`line_length`. The fixed ones fail this: with an indent of 4, single quotes or
+CRLF, the lint of a new project fails on the YAML and TOML of kit itself.
 
 ## Choose the value
 

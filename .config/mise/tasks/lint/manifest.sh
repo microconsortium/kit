@@ -1,21 +1,35 @@
 #!/usr/bin/env bash
-#MISE description="Lint the managed hashes of template/ with sha256sum"
+#MISE description="Lint the hashes and line length of renders"
 #MISE tags=["offline"]
 #MISE sources=["copier.yml", "template/**"]
 #MISE outputs=[]
 #MISE cache={ enabled = true }
 
-# A task of kit only: each render of the working tree must pass lint:managed.
-# The answer sets give every choice and bool question each of its values.
+# A task of kit only: each render of the working tree must pass lint:managed
+# and the linters that read line_length.
 set -euo pipefail
 
 manifest=template/.config/mise/managed.sha256.jinja
 if command -v sha256sum > /dev/null; then sum=(sha256sum); else sum=(shasum -a 256); fi
 renders=$(mktemp -d)
 trap 'rm -rf "${renders}"' EXIT
-
+root=${PWD}
 failed=0
+
+# Runs a linter with its options on the files of the render that find picks.
+check() {
+  local name=$1
+  shift
+  if ! (cd "${dir}" && find . -name "${name}" -type f -print0 | xargs -0 "$@") > "${renders}/log" 2>&1; then
+    cat "${renders}/log" >&2
+    echo "lint:manifest: ${name} fails with ${answers[*]}: change the lines above" >&2
+    failed=1
+  fi
+}
+
 index=0
+# The answer sets give every choice and bool question each value.
+# line_length has both ends of its range.
 while read -r -a answers; do
   index=$((index + 1))
   data=()
@@ -28,16 +42,19 @@ while read -r -a answers; do
     exit 1
   fi
   if ! (cd "${dir}" && "${sum[@]}" --check --quiet --strict .config/mise/managed.sha256); then
-    echo "lint:manifest: the hashes above fail with ${answers[*]}" >&2
+    echo "lint:manifest: update the hashes above in ${manifest}: they fail with ${answers[*]}" >&2
     failed=1
   fi
+  # The linters that read line_length, by the configs of the render. Ruff
+  # stays out: kit renders no Python file.
+  check '*.md' rumdl check --deny-config-warnings --no-cache --fail-on any
+  check '*.y*ml' uv run --quiet --locked --project "${root}" ryl check --strict
+  check '*.toml' tombi format --check
+  check '*.json' oxfmt --check
 done << 'SETS'
-license=Apache-2.0 adr=true meta=false git_host=gitlab languages=[python] python_version=3.12
-license=MIT adr=false meta=true git_host=github languages=[python,typescript] python_version=3.15
-license=none adr=false meta=false git_host=none languages=[]
+license=Apache-2.0 adr=true meta=false git_host=gitlab languages=[python] python_version=3.12 line_length=80
+license=MIT adr=false meta=true git_host=github languages=[python,typescript] python_version=3.15 line_length=80
+license=none adr=false meta=false git_host=none languages=[] line_length=200
 SETS
 
-if [[ ${failed} -ne 0 ]]; then
-  echo "lint:manifest: update the hashes in ${manifest}" >&2
-  exit 1
-fi
+exit "${failed}"

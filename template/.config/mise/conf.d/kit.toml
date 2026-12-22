@@ -168,7 +168,12 @@ run = "git ls-files -z -- {{ vars.files }} | xargs -0 -r {{ vars.cmd }}"
 [task_templates.cached]
 tags = ["offline"]
 run = "git ls-files -z -- {{ vars.files }} | xargs -0 -r {{ vars.cmd }}"
-sources = ["{{ vars.sources }}", "!@gitignore", "!**/node_modules/**", "!.claude/worktrees/**"]
+sources = [
+  "{{ vars.sources }}",
+  "!@gitignore",
+  "!**/node_modules/**",
+  "!.claude/worktrees/**",
+]
 outputs = []
 cache = { enabled = true }
 
