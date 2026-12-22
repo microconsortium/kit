@@ -1,5 +1,5 @@
 # Changed only by copier update.
-_commit: v0.2.9
+_commit: v0.2.10
 _src_path: git@gitlab.com:microconsortium/kit.git
 adr: true
 comment_block_lines: 15

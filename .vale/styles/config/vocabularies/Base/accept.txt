@@ -7,6 +7,7 @@ Copier
 deptry
 GitLab
 Helm
+knip
 Kubernetes
 lefthook
 lychee
@@ -20,6 +21,8 @@ ryl
 shfmt
 tach
 tombi
+tsc
+tsrs
 ty
 uv
 Vale
