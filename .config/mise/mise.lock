@@ -457,10 +457,10 @@ url = "https://gitlab.com/gitlab-org/cli/-/releases/v1.138.0/downloads/glab_1.13
 url_api = "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E138%2E0/glab_1%2E138%2E0_darwin_amd64%2Etar%2Egz"
 
 [[tools."pypi:copier"]]
-version = "9.19.1"
+version = "9.19.2"
 backend = "pypi:copier"
-specifiers = ["9.19.1"]
-uv = { path = "locks/pypi-copier/9.19.1~e781de9e", digest = "sha256:ab8258d295aa7434a599a000b8bf016187100d64d6a7d183fc175e7dcd5ff32c" }
+specifiers = ["9.19.2"]
+uv = { path = "locks/pypi-copier/9.19.2~e781de9e", digest = "sha256:811d7fd035d3a310a442a9111d9efc245ff6ab477c3bb45ae3824e05a8270dd6" }
 
 [tools."pypi:copier".options]
 python = "3.13.18"

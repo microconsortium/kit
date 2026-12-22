@@ -57,6 +57,13 @@ shell. `mise lock` can write that graph only once this Python is installed:
 when it says the graph is unavailable, run `mise install` and `mise lock`
 again.
 
+mise takes no release younger than 24 hours, by
+`.config/mise/conf.d/release-age.toml`: most malicious ones are gone by then.
+An exact version does not wait, except of a PyPI tool: there `mise lock` says
+that the graph is unavailable until the time is over, and
+`mise lock --minimum-release-age 0s` skips the wait once. The hidden answer
+`release_age_hours` of Copier sets the time.
+
 `mise doctor project` checks the setup: the tools, the packages, the Vale
 styles and the git hooks. A check that fails names the command that fixes it.
 
@@ -101,6 +108,16 @@ skill without its entry, on an entry with another path and on `[skills]` in
 another config. Read a skill before you declare it: agents act on its
 instructions.
 
+A skill from another git server, such as GitLab, has a `git::` source, and git
+fetches it with your own access. The directory of the skill follows `//`:
+
+```bash
+mise skills add 'git::ssh://git@gitlab.com/group/skills.git//skills/review'
+```
+
+`mise skills add` takes no commit younger than 24 hours. For
+a fresh skill that you trust, pass `--minimum-release-age 0s`.
+
 `mise install` links the skills into each dir of `skills.dirs`:
 `.agents/skills` and `.claude/skills`, which Claude Code reads. The links hold
 absolute paths and stay local: git ignores them, never commit them. After a
@@ -108,14 +125,15 @@ move of the project, `mise skills sync` links them again. A file of one agent
 goes to git only when no open standard covers it.
 
 `mise lock` pins a
-declared skill from GitHub to a commit in `mise.lock`; when it says that the
+declared skill from git to a commit in `mise.lock`; when it says that the
 lockfile cannot record skills, run `mise lock --upgrade` once. The new format
 locks every dependency of a PyPI tool, and only a wheel can be locked: a tool
 released only as source no longer installs. A skill with `ref` follows its
 branch or tag; with `version`, such as `"latest"` or `"2"`, it follows the
-GitHub releases. `mise outdated` lists the skills an upgrade would move, and
-`mise skills upgrade` moves them, by default to a release or commit that is a
-day old; commit `mise.lock` after it.
+GitHub releases, so a `git::` source takes only `ref`. `mise outdated` lists the
+skills an upgrade would move, and `mise skills upgrade` moves them, by default
+to a release or commit older than 24 hours; commit
+`mise.lock` after it.
 
 `mise audit --no-global` checks the tools of the configs here, without your
 global ones, against the known vulnerabilities in OSV.dev. It needs the

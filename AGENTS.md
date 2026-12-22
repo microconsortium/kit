@@ -2,6 +2,11 @@
 
 ## Setup and checks
 
+Start with `mise status`: it lists the tools, the tasks, the lock files and the
+names of the `[env]` variables, and says what is missing. It only reads and
+never shows a value. What mise does here needs no other version manager,
+`.envrc` or Makefile.
+
 `mise` pins the base tools in `.config/mise/conf.d/kit.toml`; a project
 configures its own in `.mise.toml`. First-time setup is `mise install`: it
 installs the tools, the Vale packages and the git hooks;
@@ -32,9 +37,9 @@ Run `mise run -c lint` before you hand over a change: `-c` runs every task
 after a failure too. It needs the network for the links; offline,
 `mise run -c --tag offline` leaves out them and the template diff. A lint task
 whose files did not change replays its last pass; `--force` runs it anyway.
-Under `MISE_TASK_OUTPUT=summary`, which the project configs of Claude Code and
-Codex set, a task that passes prints one line: `mise tasks log <task>` shows
-its output.
+Under `MISE_TASK_OUTPUT=summary`, a task that passes prints one line:
+`mise tasks log <task>` shows its output. Under `MISE_PROMPT=0`, mise fails
+instead of waiting for an answer.
 
 Vale limits the size of comments: 80 characters a line,
 4 lines a line comment, 15 lines a block comment or docstring,
@@ -49,8 +54,9 @@ change.
 
 In a new git worktree, run `mise trust && mise install` first. A worktree in
 `.claude/worktrees/` loads only its own mise config: `.miserc.toml` stops the
-search there. If your shell has no `mise hook-env`, run tools via `mise run`
-or `mise x --`; the project also configures `mise mcp` for AI assistants.
+search there.
+If your shell has no `mise hook-env`, run tools via `mise run` or `mise x --`;
+the project also configures `mise mcp` for AI assistants.
 
 Git holds only the agent files of open standards: `AGENTS.md` and the skills
 in `.agents/skills`; `lint:agents` fails on `CLAUDE.md`, `GEMINI.md` and the
@@ -58,9 +64,11 @@ other files of one agent. Each skill that no `packslip:` tool brings has its
 entry in `[skills]` of `.mise.toml`, and `lint:skills` fails on an own skill
 without one. An own skill lives in `.agents/skills/<name>`, with
 `source = "path:.agents/skills/<name>"`; `mise skills add <URL>` adds one from
-GitHub. mise links the skills into `.agents/skills` and `.claude/skills`, which
-Claude Code reads. Git ignores these links; in a linked worktree it may show
-them as untracked: never commit them.
+GitHub, `mise skills add git::<URL>//<dir>` one from another git server, such as
+GitLab. mise links the skills into `.agents/skills` and `.claude/skills`, which
+Claude Code reads.
+Git ignores these links; in a linked worktree it may show them as
+untracked: never commit them.
 
 ## Secrets
 

@@ -1,5 +1,6 @@
 {
   "env": {
+    "MISE_PROMPT": "0",
     "MISE_TASK_OUTPUT": "summary"
   },
   "permissions": {
