@@ -127,11 +127,12 @@ Only Copier changes `.copier-answers.yml`. The details:
 | `adr` | `false` | records of architecture decisions in `docs/adr/` |
 | `meta` | `false` | a meta-repository: it clones other repositories into `repos/` and runs their tasks |
 | `git_host` | `none` | `gitlab` or `github`: the command-line tool of the host and the rules of its merge requests |
+| `renovate` | `false` | asked with `gitlab`: a bot that opens merge requests with new versions every night, in this repository and, with `meta`, in those of `[bootstrap.repos]` |
 | `agents` | all four | the config of each coding agent: `claude-code`, `codex` and `opencode`; `antigravity` has none and adds only the checks of its files. `AGENTS.md` and the skills come with every answer |
 | `languages` | none | strict tools: `python` with uv, Ruff, ty, complexipy, tach and deptry; `typescript` with Bun, Node.js, oxlint, tsc and knip; `css` with Bun, Node.js and Stylelint, for SCSS too |
 | `python_version` | `3.14` | asked with `python`: `3.12` to `3.15`, the Python of `.mise.toml` and `requires-python`; `mise.lock` pins its patch |
 | `line_length` | `120` | hidden: the characters in a line, `80` to `200`, for the editors, Ruff, oxfmt and the checks of Markdown, YAML, TOML and JSON |
-| `release_age_hours` | `24` | hidden: the hours, `0` to `168`, before mise, uv and Bun take a new release: most malicious ones are gone by then |
+| `release_age_hours` | `24` | hidden: the hours, `0` to `168`, before mise, uv, Bun and Renovate take a new release: most malicious ones are gone by then |
 | `comment_width` and four more `comment_*` | `80`, `4`, `15`, `30`, `20` | hidden: the limits of code comments: characters a line, lines a run, lines a block, words a paragraph, words a sentence |
 
 Copier does not ask the hidden questions and takes their defaults. `--data`
@@ -198,6 +199,16 @@ mise x -- copier update --defaults --trust --conflict rej --data license=MIT
 
 - `meta=true` needs your repositories in `[bootstrap.repos]` of `.mise.toml`,
   added by hand.
+
+- `renovate=true` needs `.config/gitlab/kit.yml` in the `include` of your
+  `.gitlab-ci.yml`, then the accounts and the schedule of `Update bot` in
+  `CONTRIBUTING.md` of the project. Where to turn it on:
+
+  | You want | Turn it on in |
+  | --- | --- |
+  | a bot for one repository | that repository |
+  | one bot for a group | the meta-repository, with `meta=true` |
+  | one bot, apart from the public repositories | a private meta-repository |
 
 - `agents=[claude-code]` names every agent to keep. The update deletes what kit
   owns of the others, such as `.claude/settings.json`. The rest is yours, so

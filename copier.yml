@@ -32,10 +32,12 @@ _exclude:
   - "{% if git_host is not defined or git_host != 'gitlab' %}/.gitlab{% endif %}"
   - "{% if git_host is not defined or git_host != 'gitlab' %}/.gitlab-ci.yml{% endif %}"
   - "{% if git_host is not defined or git_host != 'gitlab' %}/.config/gitlab{% endif %}"
-  - "{% if git_host is not defined or git_host != 'gitlab' %}/.renovaterc.json5{% endif %}"
   - "{% if git_host is not defined or git_host != 'gitlab' %}/.config/mise/conf.d/gitlab.toml{% endif %}"
   - "{% if git_host is not defined or git_host != 'github' %}/.github{% endif %}"
   - "{% if git_host is not defined or git_host != 'github' %}/.config/mise/conf.d/github.toml{% endif %}"
+  # Without renovate, no rules of the bot; the same guard. The other jobs of
+  # .config/gitlab/kit.yml stay.
+  - "{% if renovate is not defined or not renovate or git_host != 'gitlab' %}/.config/renovate{% endif %}"
   # Only the files of the agents of the answer. The guard is the opposite: a
   # project from before the question has the files of every agent.
   - "{% if agents is defined and 'claude-code' not in agents %}/.claude{% endif %}"
@@ -174,6 +176,13 @@ git_host:
     No host: none
     GitLab, with glab and a merge request template: gitlab
     GitHub, with gh and a pull request template: github
+renovate:
+  type: bool
+  help: >-
+    Renovate opens merge requests with new versions every night: in this
+    repository, and with meta also in those of [bootstrap.repos]
+  default: false  # --defaults turns on no bot in an existing project
+  when: "{{ git_host == 'gitlab' }}"  # its job is for GitLab CI
 agents:
   type: str
   help: >-

@@ -73,8 +73,8 @@ rules in [Versioning](#versioning) and `.cliff.toml`, and writes its notes:
   and a GitLab Release with the notes. There is no `CHANGELOG.md`.
 
 `Release-As: X.Y.Z` in the message sets the version; a pre-release adds its stage, as in [Pre-releases](#pre-releases).
-When `prepare` fails, the merge request cannot be merged. CI runs only these two jobs: the lint runs in the git hooks
-and by hand.
+When `prepare` fails, the merge request cannot be merged. CI runs only these two jobs and, after a change of the
+rules of Renovate, `renovate-config`: the lint runs in the git hooks and by hand.
 
 After every release, Renovate opens a separate merge request titled
 `chore: update the root from kit vX.Y.Z`, with fresh locks. The same by hand:

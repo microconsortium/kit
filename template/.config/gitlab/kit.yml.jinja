@@ -1,0 +1,67 @@
+---
+# Managed by kit: change it there. .gitlab-ci.yml includes this lint job.
+# Commits of a bot or of the web editor run no git hooks: only it checks them.
+lint:
+  stage: test
+  # The mise of min_version in kit.toml; the image has git and no entrypoint.
+  image: ghcr.io/jdx/mise:2026.12.15-debian
+  interruptible: true  # a newer pipeline may cancel it
+  variables:
+    GIT_DEPTH: "0"  # betterleaks scans the whole history
+    # lint:template clones kit: over HTTPS, as a job has no SSH key.
+    GIT_CONFIG_COUNT: "1"
+    GIT_CONFIG_KEY_0: url.https://gitlab.com/.insteadOf
+    GIT_CONFIG_VALUE_0: "git@gitlab.com:"
+  script:
+    - mise install --locked
+    - mise run -c lint
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+{%- if renovate %}
+
+# The update bot: a pipeline schedule with the description Renovate starts it.
+# CONTRIBUTING.md has the setup.
+renovate:
+  stage: test
+  # The tag names the version, the digest pins the image.
+  image: ghcr.io/renovatebot/renovate:45.44.5@sha256:cd8c4b60e1fd612ad9d571919d31b55c8c628c1535fb3bd3801a8a105cf25d51
+  interruptible: false  # a stop halfway leaves branches without requests
+  resource_group: renovate  # one run at a time
+  variables:
+    RENOVATE_CONFIG_FILE: .config/renovate/kit.json5
+    RENOVATE_ENDPOINT: $CI_API_V4_URL
+    RENOVATE_CACHE_DIR: $CI_PROJECT_DIR/.renovate-cache
+    RENOVATE_MINIMUM_RELEASE_AGE: {{ release_age_hours }} hours
+{%- if not meta %}
+    RENOVATE_REPOSITORIES: $CI_PROJECT_PATH
+{%- endif %}
+    # The job log of a public project is public, and the bot may see private
+    # ones. The details go to an artifact for Developers.
+    LOG_LEVEL: fatal
+    LOG_FILE: renovate-log.ndjson
+    LOG_FILE_LEVEL: debug
+  script:
+{%- if meta %}
+    # This repository and those of [bootstrap.repos] on the same GitLab.
+    - install-tool mise 2026.12.15
+    - |
+      RENOVATE_REPOSITORIES=$(mise bootstrap repos status --json | jq --raw-output '
+        [env.CI_PROJECT_PATH] + [.repos[].url
+          | capture("^([a-z+]+://)?([^@/]+@)?(?<host>[^:/]+)(:[0-9]+)?[:/]/?(?<path>.+?)([.]git)?/?$")
+          | select(.host == env.CI_SERVER_HOST).path]
+        | unique | join(",")')
+    - export RENOVATE_REPOSITORIES
+{%- endif %}
+    - echo "The log is in the artifact ${LOG_FILE}"
+    - renovate
+  cache:
+    key: renovate
+    paths: [.renovate-cache/renovate/repository/]
+  artifacts:
+    when: always
+    access: developer
+    expire_in: 1 week
+    paths: [renovate-log.ndjson]
+  rules:
+    - if: $CI_PIPELINE_SCHEDULE_DESCRIPTION == "Renovate"
+{%- endif %}

@@ -1,0 +1,151 @@
+// The rules of Renovate for kit alone: the versions in template/. The bot and
+// its rules for every repository are in template/.config/renovate/kit.json5.
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  customManagers: [
+    {
+      // Bun in the mise config of new projects.
+      customType: "regex",
+      managerFilePatterns: ["/^template/\\.mise\\.toml\\.jinja$/"],
+      matchStrings: ['"core:(?<depName>bun)" = "(?<currentValue>[^"]+)"'],
+      datasourceTemplate: "github-releases",
+      packageNameTemplate: "oven-sh/bun",
+      extractVersionTemplate: "^bun-v(?<version>.+)$",
+      versioningTemplate: "npm",
+    },
+    {
+      // Node.js there.
+      customType: "regex",
+      managerFilePatterns: ["/^template/\\.mise\\.toml\\.jinja$/"],
+      matchStrings: ['"core:(?<depName>node)" = "(?<currentValue>[^"]+)"'],
+      datasourceTemplate: "node-version",
+      versioningTemplate: "node",
+    },
+    {
+      // npm packages of new projects.
+      customType: "regex",
+      managerFilePatterns: ["/^template/package\\.json\\.jinja$/"],
+      matchStringsStrategy: "recursive",
+      matchStrings: ['"devDependencies": \\{[\\s\\S]+', '"(?<depName>[^"]+)": "(?<currentValue>\\d+\\.\\d+\\.\\d+)"'],
+      datasourceTemplate: "npm",
+    },
+    {
+      // Vale packages.
+      customType: "regex",
+      managerFilePatterns: ["/^template/\\.vale\\.ini$/"],
+      matchStrings: ["https://github\\.com/(?<depName>[^/]+/[^/]+)/releases/download/(?<currentValue>v[^/]+)/"],
+      datasourceTemplate: "github-releases",
+    },
+    {
+      // The oldest mise that reads the config, and the mise of CI with it.
+      customType: "regex",
+      managerFilePatterns: [
+        "/^template/\\.config/mise/conf\\.d/kit\\.toml$/",
+        "/^template/\\.config/gitlab/kit\\.yml\\.jinja$/",
+        "/^\\.gitlab-ci\\.yml$/",
+      ],
+      matchStrings: [
+        '(?:^|\\n)min_version = "(?<currentValue>[^"]+)"',
+        "ghcr\\.io/jdx/mise:(?<currentValue>[\\d.]+)-debian",
+        "install-tool mise (?<currentValue>[\\d.]+)",
+      ],
+      depNameTemplate: "mise",
+      packageNameTemplate: "jdx/mise",
+      datasourceTemplate: "github-releases",
+      extractVersionTemplate: "^v(?<version>.+)$",
+    },
+    {
+      // The image of the bot. Docker Hub has the same one and, unlike ghcr.io,
+      // the date of each tag, which the release age needs.
+      customType: "regex",
+      managerFilePatterns: ["/^template/\\.config/gitlab/kit\\.yml\\.jinja$/", "/^\\.gitlab-ci\\.yml$/"],
+      matchStrings: [
+        "ghcr\\.io/renovatebot/renovate:(?<currentValue>[\\d.]+)@(?<currentDigest>sha256:[a-f0-9]+)",
+      ],
+      depNameTemplate: "renovate",
+      packageNameTemplate: "renovate/renovate",
+      datasourceTemplate: "docker",
+    },
+    {
+      // Versions that the configs of the tools repeat.
+      customType: "regex",
+      managerFilePatterns: ["/^template/\\.config/lefthook/kit\\.yml$/"],
+      matchStrings: ["(?:^|\\n)min_version: (?<currentValue>\\S+)"],
+      depNameTemplate: "aqua:evilmartians/lefthook",
+      packageNameTemplate: "evilmartians/lefthook",
+      datasourceTemplate: "github-tags",
+      extractVersionTemplate: "^v(?<version>.+)$",
+    },
+    {
+      customType: "regex",
+      managerFilePatterns: ["/^template/\\.config/betterleaks/kit\\.toml$/"],
+      matchStrings: ['betterleaksMinVersion = "(?<currentValue>[^"]+)"'],
+      depNameTemplate: "github:betterleaks/betterleaks",
+      packageNameTemplate: "betterleaks/betterleaks",
+      datasourceTemplate: "github-releases",
+    },
+    {
+      // JSON schemas.
+      customType: "regex",
+      managerFilePatterns: [
+        "/^template/\\.oxfmtrc\\.json\\.jinja$/",
+        "/^template/\\.oxlintrc\\.jsonc$/",
+        "/^template/\\.config/oxlint/kit\\.jsonc$/",
+      ],
+      matchStrings: ["oxc-project/oxc/refs/tags/(?<depName>oxfmt|oxlint)_v(?<currentValue>[^/]+)/"],
+      packageNameTemplate: "oxc-project/oxc",
+      datasourceTemplate: "github-tags",
+      extractVersionTemplate: "^{{{depName}}}_v(?<version>.+)$",
+    },
+    {
+      customType: "regex",
+      managerFilePatterns: ["/^template/\\.knip\\.jsonc$/"],
+      matchStrings: ["unpkg\\.com/(?<depName>knip)@(?<currentValue>[^/]+)/"],
+      datasourceTemplate: "npm",
+    },
+  ],
+  packageRules: [
+    {
+      // One request for all the tools of the template, one for their majors.
+      matchFileNames: ["template/**", "pyproject.toml"],
+      groupName: "tools of the template",
+      postUpgradeTasks: {
+        commands: ["mise run --no-deps fmt:tombi", "mise run --no-deps fmt:manifest"],
+        fileFilters: ["template/**"],
+        executionMode: "branch",
+        installTools: { mise: {} },
+      },
+    },
+    {
+      // A new tool makes a release. Lock files never reach a project.
+      matchFileNames: ["template/**"],
+      matchUpdateTypes: ["!lockFileMaintenance"],
+      semanticCommitType: "fix",
+    },
+    {
+      // The tools of kit itself make no release.
+      matchFileNames: ["pyproject.toml"],
+      semanticCommitType: "chore",
+    },
+    {
+      // The regex managers above change these images in every file at once.
+      matchManagers: ["gitlabci"],
+      matchPackageNames: ["ghcr.io/jdx/mise", "ghcr.io/renovatebot/renovate"],
+      enabled: false,
+    },
+    {
+      // Both release every few days, and min_version makes everyone update:
+      // once a month is enough. The major of mise is the year.
+      matchPackageNames: ["jdx/mise", "renovate/renovate"],
+      groupName: "{{depName}}",
+      separateMajorMinor: false,
+      schedule: ["* * 1-3 * *"],
+      semanticCommitType: "fix",
+    },
+    {
+      // The title that docs/releases.md sets for the root.
+      matchManagers: ["copier"],
+      commitMessageAction: "update the root",
+    },
+  ],
+}

@@ -1,5 +1,6 @@
 ---
-# Releases only: the checks run in the git hooks and by hand.
+# Releases, and the config of the update bot. The other checks run in the git
+# hooks and by hand.
 stages: [prepare, release]
 
 variables:
@@ -10,6 +11,18 @@ workflow:
   rules:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# The rules of the bot reach every project: a mistake in them shows here first.
+renovate-config:
+  stage: prepare
+  image: ghcr.io/renovatebot/renovate:45.44.5@sha256:cd8c4b60e1fd612ad9d571919d31b55c8c628c1535fb3bd3801a8a105cf25d51
+  interruptible: true
+  script:
+    - renovate-config-validator --strict template/.config/renovate/kit.json5
+    - renovate-config-validator --strict --no-global .renovaterc.json5
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes: [template/.config/renovate/kit.json5, .renovaterc.json5, .gitlab-ci.yml]
 
 # Base of the jobs: mise with the tools of mise.lock. The -debian image has git
 # and no entrypoint; keep its version equal to the mise that wrote mise.lock.

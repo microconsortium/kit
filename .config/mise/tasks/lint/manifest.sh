@@ -57,10 +57,11 @@ while read -r -a answers; do
   check '*.toml' tombi format --check
   check '*.json*' oxfmt --check
 done << 'SETS'
-license=Apache-2.0 adr=true meta=false git_host=gitlab agents=[claude-code,codex,opencode,antigravity] languages=[python] python_version=3.12 line_length=80 release_age_hours=0
+license=Apache-2.0 adr=true meta=false git_host=gitlab renovate=true agents=[claude-code,codex,opencode,antigravity] languages=[python] python_version=3.12 line_length=80 release_age_hours=0
 license=MIT adr=false meta=true git_host=github agents=[codex,antigravity] languages=[python,typescript,css] python_version=3.15 line_length=80 release_age_hours=168
 license=none adr=false meta=false git_host=none agents=[] languages=[] line_length=200
-license=none adr=false meta=false git_host=none agents=[opencode] languages=[typescript] line_length=200
+license=none adr=false meta=false git_host=gitlab renovate=false agents=[opencode] languages=[typescript] line_length=200
+license=none adr=false meta=true git_host=gitlab renovate=true agents=[] languages=[] line_length=200
 license=none adr=false meta=true git_host=none agents=[claude-code] languages=[css] line_length=80
 SETS
 

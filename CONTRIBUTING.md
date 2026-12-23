@@ -397,10 +397,9 @@ one class ([ADR 0004](docs/adr/0004-manifest.md)):
   managed `.config/<tool>/kit.*` and the root config a seed. Template text next
   to a marker can conflict with the part of the project.
 - **Locks**: kit ships none; `mise lock` writes them in the project.
-- **CI**: a project on GitLab gets the `lint` job, a managed
-  `.config/gitlab/kit.yml`, and `.gitlab-ci.yml`, a seed that includes it.
-  Other hosts get no CI config. What belongs to one git host comes only with
-  its `git_host` answer.
+- **CI**: a project on GitLab gets the `lint` job, a managed `.config/gitlab/kit.yml`, and `.gitlab-ci.yml`, a seed that
+  includes it. With `renovate`, the same file has the job of the bot. Other hosts get no CI config. What belongs to one
+  git host comes only with its `git_host` answer.
 
 ### Migrations
 
@@ -445,6 +444,10 @@ details. Beyond them:
 - **Bumps**: Renovate opens one merge request for all the tools and one for
   their majors. New versions bring new findings: add `mise run fmt` and the
   fixes to its branch. `pyproject.toml` pins Copier and ryl a second time.
+- **Rules of Renovate**: those of every project are in
+  `template/.config/renovate/kit.json5`. Those of kit alone, for the versions
+  in `template/`, are in `.renovaterc.json5`. The bot runs in the
+  meta-repository, so a new rule for all works there after its update.
 - **Bumps by hand**: Renovate does not see the Python of Copier in `kit.toml`.
 - **Python**: Ruff extends a managed base. ty, complexipy and tach read one
   file, a seed, so a change of their rules reaches only new projects. deptry

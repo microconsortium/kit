@@ -62,6 +62,9 @@
 {%- if has_css %}
 /.config/stylelint/kit.yml @microconsortium
 {%- endif %}
+{%- if git_host == 'gitlab' and renovate %}
+/.config/renovate/kit.json5 @microconsortium
+{%- endif %}
 /.ryl.toml @microconsortium
 /.editorconfig @microconsortium
 /.gitattributes @microconsortium
@@ -69,7 +72,6 @@
 /.github/pull_request_template.md @microconsortium
 {%- elif git_host == 'gitlab' %}
 /.gitlab/merge_request_templates/Default.md @microconsortium
-/.renovaterc.json5 @microconsortium
 {%- endif %}
 {%- if meta or has_claude %}
 /.miserc.toml @microconsortium

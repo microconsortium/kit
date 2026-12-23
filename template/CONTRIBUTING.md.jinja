@@ -554,16 +554,13 @@ rule. Delete the rules from the list one by one.
 ## Template updates
 {%- if git_host == 'gitlab' %}
 
-Renovate opens a merge request for each release of kit, with the locks
-refreshed, and for new versions of the project's own dependencies. It takes no
-release younger than {{ release_age_hours }} hours. `.renovaterc.json5` turns
-it on, and its rules are in the repository `microconsortium/renovate`. Conflict
-markers in its request fail `lint:rej`: resolve them in its branch.
-
 The `lint` job of `.config/gitlab/kit.yml` runs `mise run -c lint` in every
 merge request. `.gitlab-ci.yml` includes it and belongs to the project.
+{%- if renovate %}
 
-The same update by hand:
+Renovate opens a merge request for each release of kit, with fresh locks: see
+[Update bot](#update-bot). The same update by hand:
+{%- endif %}
 {%- endif %}
 
 Copier generates this project. Only `copier update` changes
@@ -595,6 +592,45 @@ updates leave them unchanged and do not restore them after deletion. Use
 `copier recopy --overwrite` to create a seed again.
 `.typos.toml` and `.gitignore` are migrated: the project owns them, and
 template changes arrive only through migrations.
+{%- if git_host == 'gitlab' and renovate %}
+
+### Update bot
+
+[Renovate](https://docs.renovatebot.com) runs in the pipelines of this
+repository every night. It opens merge requests with new releases of kit and
+new versions of the dependencies{% if meta %}, here and in the repositories of
+`[bootstrap.repos]` on the same GitLab{% endif %}. A person merges them.
+
+- It takes no version younger than {{ release_age_hours }} hours. A release of
+  kit does not wait.
+- Its rules are in `.config/renovate/kit.json5`, a managed file. A repository
+  adds its own `packageRules` in `.renovaterc.json5`.
+- Conflict markers in its request fail `lint:rej`: resolve them in its branch.
+{%- if meta %}
+- The repositories of `[bootstrap.repos]` keep the answer `renovate=false`: with
+  a bot of their own, two would work there.
+{%- endif %}
+
+{% if meta %}An Owner of the group{% else %}A Maintainer{% endif %} sets it up once:
+
+1. In Settings → Service accounts of the {% if meta %}group{% else %}project{% endif %}, create a service account. Give
+   it the role Developer in {% if meta %}the group{% else %}the project{% endif %}.
+2. Create its access token with the scopes `api`, `read_user` and
+   `write_repository`. It lives for a year at most.
+3. Create a token of github.com without any scope: Renovate reads the releases
+   of the tools there.
+4. In Settings → CI/CD → Variables of this repository, add `RENOVATE_TOKEN` and
+   `RENOVATE_GITHUB_COM_TOKEN`, both masked and protected.
+5. In Build → Pipeline schedules, add one for the default branch with the
+   description `Renovate`, such as `0 1 * * *`. The job looks for this name.
+
+The play button of the schedule starts a run at once. The schedule also starts
+your own jobs without `rules`.
+
+The job log has only fatal errors, as anyone reads it in a public project. The
+rest is in the artifact `renovate-log.ndjson`, for Developers. When the token
+of the bot expires, the run fails: repeat steps 2 and 4.
+{%- endif %}
 
 ## Project
 

@@ -1,0 +1,113 @@
+// Managed by kit: change it there. The update bot and its rules for every
+// repository. A repository adds its own rules in .renovaterc.json5.
+{
+  $schema: "https://docs.renovatebot.com/renovate-global-schema.json",
+
+  // The bot. The job names the repositories: none needs a config of its own.
+  platform: "gitlab",
+  onboarding: false,
+  requireConfig: "optional",
+  repositoryCache: "enabled", // the job keeps it between the runs
+  // Copier runs the migrations of kit only with --trust.
+  allowScripts: true,
+  // The safe mode of mise ignores [vars], which the config of kit needs.
+  allowedUnsafeExecutions: ["mise"],
+  allowedCommands: [
+    // The locks after a release of kit.
+    "^mise lock( aqua:astral-sh/uv)?$",
+    "^mise install aqua:astral-sh/uv$",
+    // The formatters that a repository names in its postUpgradeTasks.
+    "^mise run --no-deps fmt:[a-z]+$",
+  ],
+
+  // The rules. The preset waits 3 days for npm alone: the job sets
+  // release_age_hours for everything.
+  globalExtends: ["config:best-practices"],
+  ignorePresets: ["security:minimumReleaseAgeNpm"],
+  semanticCommits: "enabled",
+  commitMessageTopic: "{{depName}}",
+  commitBody: "The new versions are older than the release age of kit.",
+  prHourlyLimit: 0, // one run a night opens everything at once
+  ignorePaths: [
+    "**/node_modules/**",
+    // Lock files.
+    "**/.mise/locks/**",
+    "**/.config/mise/locks/**",
+  ],
+  packageRules: [
+    {
+      // Only a release of kit changes these files. ignorePaths is too weak:
+      // Renovate follows the include of .gitlab-ci.yml.
+      matchFileNames: [".config/gitlab/kit.yml", ".config/mise/conf.d/**"],
+      enabled: false,
+    },
+    {
+      // These backends of mise take a version without the v of the tag.
+      matchManagers: ["mise"],
+      matchDepNames: ["/^(github|gitlab):/"],
+      extractVersion: "^v?(?<version>.+)$",
+    },
+    {
+      // Tags with the name of the tool.
+      matchPackageNames: ["jqlang/jq"],
+      extractVersion: "^jq-(?<version>.+)$",
+    },
+    {
+      matchPackageNames: ["lycheeverse/lychee"],
+      extractVersion: "^lychee-v(?<version>.+)$",
+    },
+    {
+      // oxfmt and oxlint share a repository, each with tags of its own.
+      matchPackageNames: ["oxc-project/oxc/oxfmt"],
+      overridePackageName: "oxc-project/oxc",
+      extractVersion: "^oxfmt_v(?<version>.+)$",
+    },
+    {
+      matchPackageNames: ["oxc-project/oxc/oxlint"],
+      overridePackageName: "oxc-project/oxc",
+      extractVersion: "^oxlint_v(?<version>.+)$",
+    },
+    {
+      // The runtime, its image and its types move together.
+      matchPackageNames: ["bun", "oven-sh/bun", "oven/bun", "@types/bun"],
+      groupName: "bun",
+    },
+    {
+      // Renovate cannot read the short address of Copier.
+      matchManagers: ["copier"],
+      matchDepNames: ["gl:microconsortium/kit"],
+      overridePackageName: "https://gitlab.com/microconsortium/kit.git",
+    },
+    {
+      // A release of kit, with fresh locks: uv first, as mise lock needs it
+      // for the PyPI tools. Git tags have no date to wait for.
+      matchManagers: ["copier"],
+      matchDepNames: ["/[/:]microconsortium/kit(\\.git)?$/"],
+      minimumReleaseAge: null,
+      separateMajorMinor: false,
+      branchTopic: "kit",
+      semanticCommitType: "chore",
+      semanticCommitScope: null,
+      commitMessageAction: "update",
+      commitMessageTopic: "from kit",
+      commitMessageExtra: "{{newValue}}",
+      commitBody: "The template has a new release.",
+      postUpgradeTasks: {
+        commands: [
+          "mise lock aqua:astral-sh/uv",
+          "mise install aqua:astral-sh/uv",
+          "mise lock", // every tool, on every platform
+        ],
+        fileFilters: [
+          ".config/mise/mise.lock",
+          ".config/mise/locks/**",
+          // The tools of the project.
+          "mise.lock",
+          ".mise/locks/**",
+        ],
+        executionMode: "branch",
+        installTools: { mise: {} },
+      },
+    },
+  ],
+}

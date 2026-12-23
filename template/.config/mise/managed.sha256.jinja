@@ -91,10 +91,12 @@ f135da28771f07793f175c0cd79bda3ed9130df4e6a36de1bbf53cdb849bc480  repos/.gitigno
 995d9336c5fec981efe7303eeeec14f480276e429875404ed0dcb10353f46cba  .config/stylelint/kit.yml
 {%- endif %}
 {%- if git_host == 'gitlab' %}
-cbdd46a0df66781f6ad41eaf5653de625e0608d8ae94f412796eeb01c77b214a  .config/gitlab/kit.yml
+{{ rendered('.config/gitlab/kit.yml') }}
 2fdd62fb1a8db425e33870320897625f5427ea2c7ac28244fe66bcdf66ecde0b  .config/mise/conf.d/gitlab.toml
 ca590ab0ca4af507347951b739b8d391e466801a8cf83a7753e38edc88cbe4a9  .gitlab/merge_request_templates/Default.md
-{{ rendered('.renovaterc.json5') }}
+{%- if renovate %}
+a4f42494ab6406a8f0f15eb56e307ec5c208d2bb92501e840281fc6c515f65ff  .config/renovate/kit.json5
+{%- endif %}
 {%- elif git_host == 'github' %}
 1072f7e340e50511daa3c73189a7307fee6d0e0b1b9f44c393ee2cd0efd13cb2  .config/mise/conf.d/github.toml
 ca590ab0ca4af507347951b739b8d391e466801a8cf83a7753e38edc88cbe4a9  .github/pull_request_template.md
