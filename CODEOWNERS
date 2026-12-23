@@ -20,6 +20,7 @@
 /.config/mise/conf.d/release-age.toml @microconsortium
 /.config/mise/conf.d/skills-claude.toml @microconsortium
 /.config/mise/managed.sha256 @microconsortium
+/.config/mise/tasks/lint/betterleaks.sh @microconsortium
 /.config/mise/tasks/lint/commits.sh @microconsortium
 /.config/mise/tasks/lint/lefthook.sh @microconsortium
 /.config/mise/tasks/lint/mise.sh @microconsortium
