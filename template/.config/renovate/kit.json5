@@ -8,7 +8,7 @@
   onboarding: false,
   requireConfig: "optional",
   repositoryCache: "enabled", // the job keeps it between the runs
-  // Copier runs the migrations of kit only with --trust.
+  // Scripts stay off, as ignoreScripts is on: only the rule of kit runs them.
   allowScripts: true,
   // The safe mode of mise ignores [vars], which the config of kit needs.
   allowedUnsafeExecutions: ["mise"],
@@ -84,6 +84,7 @@
       matchManagers: ["copier"],
       matchDepNames: ["/[/:]microconsortium/kit(\\.git)?$/"],
       minimumReleaseAge: null,
+      ignoreScripts: false, // --trust: Copier refuses the migrations without it
       separateMajorMinor: false,
       branchTopic: "kit",
       semanticCommitType: "chore",
