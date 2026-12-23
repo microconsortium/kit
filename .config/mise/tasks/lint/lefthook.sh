@@ -46,6 +46,12 @@ if ! jq -e --arg base "${base}" '(.extends // []) | index($base)' "${work}/merge
   exit 1
 fi
 
+# lefthook ignores this key in an extended file, so the base cannot set it.
+command='mise exec -- lefthook'
+if ! jq -e --arg command "${command}" '.lefthook == $command' "${work}/merged.json" > /dev/null; then
+  fail "${config}: a hook needs the lefthook of mise: add lefthook: ${command}"
+fi
+
 # Each base hook keeps its settings and each base job stays as it is.
 jq -r --slurpfile base "${work}/base.json" '
   . as $merged

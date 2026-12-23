@@ -1,5 +1,5 @@
 # Changed only by copier update.
-_commit: v0.2.21
+_commit: v0.2.24
 _src_path: git@gitlab.com:microconsortium/kit.git
 adr: true
 agents:

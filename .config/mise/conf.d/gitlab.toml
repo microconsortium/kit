@@ -1,3 +1,3 @@
 # Managed by kit: change it there. The CLI of GitLab.
 [tools]
-"gitlab:gitlab-org/cli" = "1.138.0"  # `glab`: merge requests, issues, pipelines
+"gitlab:gitlab-org/cli" = "1.140.0"  # `glab`: merge requests, issues, pipelines

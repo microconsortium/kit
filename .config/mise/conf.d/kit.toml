@@ -39,13 +39,13 @@ redactions = [
 
 # Exact versions; the prefix names the mise backend that installs the tool.
 [tools]
-"aqua:astral-sh/uv" = "0.13.13"         # runs Python tools: Copier, ryl
-"aqua:evilmartians/lefthook" = "2.3.2"  # git hooks of .lefthook.yml
+"aqua:astral-sh/uv" = "0.14.0"          # runs Python tools: Copier, ryl
+"aqua:evilmartians/lefthook" = "2.3.3"  # git hooks of .lefthook.yml
 
-"aqua:rvben/rumdl" = "0.4.0"        # Markdown lint
-"aqua:tombi-toml/tombi" = "1.11.4"  # TOML lint and formatting
+"aqua:rvben/rumdl" = "0.4.3"        # Markdown lint
+"aqua:tombi-toml/tombi" = "1.12.1"  # TOML lint and formatting
 
-"aqua:oxc-project/oxc/oxfmt" = "0.82.0"  # JSON, JS and TS formatting
+"aqua:oxc-project/oxc/oxfmt" = "0.84.0"  # JSON, JS and TS formatting
 "aqua:google/yamlfmt" = "0.21.0"         # YAML formatter
 "aqua:mvdan/sh" = "3.15.0"               # shell script formatter
 "aqua:koalaman/shellcheck" = "0.12.0"    # shell script lint
@@ -59,7 +59,7 @@ redactions = [
 # Agent file lint. No build for Intel macOS: there lint:agnix only says that it
 # skips. From 0.62.1 on, every release must carry GitHub attestations.
 [tools."github:agent-sh/agnix"]
-version = "0.65.1"
+version = "0.66.2"
 os = ["linux", "macos/arm64"]
 attestations_since = "0.62.1"
 

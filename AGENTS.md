@@ -56,7 +56,7 @@ change.
 In a new git worktree, run `mise trust && mise install` first. A worktree in
 `.claude/worktrees/` loads only its own mise config: `.miserc.toml` stops the
 search there.
-If your shell has no `mise hook-env`, run tools via `mise run` or `mise x --`;
+If your shell does not activate mise, run tools via `mise run` or `mise x --`;
 the project also configures `mise mcp` for AI assistants.
 
 Git holds only the agent files of open standards: `AGENTS.md` and the skills
