@@ -84,6 +84,10 @@
       matchManagers: ["copier"],
       matchDepNames: ["/[/:]microconsortium/kit(\\.git)?$/"],
       minimumReleaseAge: null,
+      // Last: an error of Copier on a fresh release ends the run. Without a
+      // limit: the open requests of the dependencies do not hold kit back.
+      prPriority: -1,
+      prConcurrentLimit: 0,
       ignoreScripts: false, // --trust: Copier refuses the migrations without it
       separateMajorMinor: false,
       branchTopic: "kit",
