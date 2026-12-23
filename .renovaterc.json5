@@ -79,7 +79,7 @@
     {
       customType: "regex",
       managerFilePatterns: ["/^template/\\.config/betterleaks/kit\\.toml$/"],
-      matchStrings: ['betterleaksMinVersion = "(?<currentValue>[^"]+)"'],
+      matchStrings: ['minVersion = "(?<currentValue>[^"]+)"'],
       depNameTemplate: "github:betterleaks/betterleaks",
       packageNameTemplate: "betterleaks/betterleaks",
       datasourceTemplate: "github-releases",
