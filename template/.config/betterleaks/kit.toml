@@ -2,7 +2,7 @@
 # Project allowlists and custom rules go to .betterleaks.toml.
 
 title = "kit betterleaks config"
-betterleaksMinVersion = "v1.10.1"
+betterleaksMinVersion = "v2.0.3"
 
 [extend]
 useDefault = true
