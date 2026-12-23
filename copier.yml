@@ -186,6 +186,18 @@ renovate:
     repository, and with meta also in those of [bootstrap.repos]
   default: false  # --defaults turns on no bot in an existing project
   when: "{{ git_host == 'gitlab' }}"  # its job is for GitLab CI
+renovate_updates:
+  type: str
+  help: >-
+    What Renovate updates; without the template, the tools of kit and the bot
+    itself stay as they are until you run copier update
+  multiselect: true
+  default: [template, dependencies]  # --defaults keeps both for a running bot
+  choices:
+    The template, by the releases of kit: template
+    The dependencies of the project: dependencies
+  when: "{{ git_host == 'gitlab' and renovate }}"
+  validator: "{% if not renovate_updates %}At least one, or no Renovate{% endif %}"
 agents:
   type: str
   help: >-

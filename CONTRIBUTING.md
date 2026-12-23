@@ -453,9 +453,11 @@ details. Beyond them:
   their majors. New versions bring new findings: add `mise run fmt` and the
   fixes to its branch. `pyproject.toml` pins Copier and ryl a second time.
 - **Rules of Renovate**: those of every project are in
-  `template/.config/renovate/kit.json5`. Those of kit alone, for the versions
-  in `template/`, are in `.renovaterc.json5`. The bot runs in the
-  meta-repository, so a new rule for all works there after its update.
+  `template/.config/renovate/kit.json5.jinja`, by the answer
+  `renovate_updates`; `renovate-config` of GitLab CI validates each render.
+  Those of kit alone, for the versions in `template/`, are in
+  `.renovaterc.json5`. The bot runs in the meta-repository, so a new rule for
+  all works there after its update.
 - **Bumps by hand**: Renovate does not see the Python of Copier in `kit.toml`.
 - **Python**: Ruff extends a managed base. ty, complexipy and tach read one
   file, a seed, so a change of their rules reaches only new projects. deptry

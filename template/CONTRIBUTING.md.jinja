@@ -560,7 +560,7 @@ rule. Delete the rules from the list one by one.
 
 The `lint` job of `.config/gitlab/kit.yml` runs `mise run -c lint` in every
 merge request. `.gitlab-ci.yml` includes it and belongs to the project.
-{%- if renovate %}
+{%- if renovate and 'template' in renovate_updates %}
 
 Renovate opens a merge request for each release of kit, with fresh locks: see
 [Update bot](#update-bot). The same update by hand:
@@ -601,15 +601,42 @@ them, and template changes arrive only through migrations.
 ### Update bot
 
 [Renovate](https://docs.renovatebot.com) runs in the pipelines of this
-repository every night. It opens merge requests with new releases of kit and
-new versions of the dependencies{% if meta %}, here and in the repositories of
+repository every night. It opens merge requests with
+{%- if renovate_updates | length == 2 %} new releases of kit and
+new versions of the dependencies
+{%- elif 'template' in renovate_updates %}
+new releases of kit
+{%- else %}
+new versions of the dependencies
+{%- endif %}{% if meta %}, here and in the repositories of
 `[bootstrap.repos]` on the same GitLab{% endif %}. A person merges them.
 
-- It takes no version younger than {{ release_age_hours }} hours. A release of
-  kit does not wait.
 - Its rules are in `.config/renovate/kit.json5`, a managed file. A repository
   adds its own `packageRules` in `.renovaterc.json5`.
+{%- if 'dependencies' in renovate_updates %}
+- It takes no version younger than {{ release_age_hours }} hours.
+{%- if 'template' in renovate_updates %} A release of
+  kit does not wait.
+{%- endif %}
+{%- endif %}
+{%- if renovate_updates | length == 2 %}
+- The answer `renovate_updates` of Copier turns off one of the two.
+{%- if meta %} It holds
+  for every repository. A single one sets it in its `.renovaterc.json5`:
+  `enabledManagers: ["copier"]` keeps only the releases of kit,
+  `copier: { enabled: false }` only the dependencies.
+{%- endif %}
+{%- elif 'template' in renovate_updates %}
+- It leaves the dependencies alone, by the answer `renovate_updates` of Copier:
+  update them yourself.
+{%- else %}
+- It leaves the releases of kit alone, by the answer `renovate_updates` of
+  Copier. They also bring the versions of the lint tools, of mise in CI and of
+  Renovate itself: run the [update by hand](#template-updates) regularly.
+{%- endif %}
+{%- if 'template' in renovate_updates %}
 - Conflict markers in its request fail `lint:rej`: resolve them in its branch.
+{%- endif %}
 {%- if meta %}
 - The repositories of `[bootstrap.repos]` keep the answer `renovate=false`: with
   a bot of their own, two would work there.

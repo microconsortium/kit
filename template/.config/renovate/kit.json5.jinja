@@ -8,24 +8,41 @@
   onboarding: false,
   requireConfig: "optional",
   repositoryCache: "enabled", // the job keeps it between the runs
+{%- if 'template' in renovate_updates %}
   // Scripts stay off, as ignoreScripts is on: only the rule of kit runs them.
   allowScripts: true,
+{%- endif %}
+{%- if 'dependencies' in renovate_updates %}
   // The safe mode of mise ignores [vars], which the config of kit needs.
   allowedUnsafeExecutions: ["mise"],
+{%- endif %}
   allowedCommands: [
+{%- if 'template' in renovate_updates %}
     // The locks after a release of kit.
     "^mise lock( aqua:astral-sh/uv)?$",
     "^mise install aqua:astral-sh/uv$",
+{%- endif %}
+{%- if 'dependencies' in renovate_updates %}
     // The formatters that a repository names in its postUpgradeTasks.
     "^mise run --no-deps fmt:[a-z]+$",
+{%- endif %}
   ],
+{%- if 'template' not in renovate_updates %}
+
+  // The answer renovate_updates of Copier: no releases of kit.
+  copier: { enabled: false },
+{%- elif 'dependencies' not in renovate_updates %}
+
+  // The answer renovate_updates of Copier: only releases of kit.
+  enabledManagers: ["copier"],
+{%- endif %}
 
   // The rules. The preset waits 3 days for npm alone: the job sets
   // release_age_hours for everything.
   globalExtends: ["config:best-practices"],
   ignorePresets: ["security:minimumReleaseAgeNpm"],
   semanticCommits: "enabled",
-  commitMessageTopic: "{{depName}}",
+  commitMessageTopic: "{% raw %}{{depName}}{% endraw %}",
   commitBody: "The new versions are older than the release age of kit.",
   prHourlyLimit: 0, // one run a night opens everything at once
   ignorePaths: [
@@ -72,6 +89,7 @@
       matchPackageNames: ["bun", "oven-sh/bun", "oven/bun", "@types/bun"],
       groupName: "bun",
     },
+{%- if 'template' in renovate_updates %}
     {
       // Renovate cannot read the short address of Copier.
       matchManagers: ["copier"],
@@ -84,6 +102,10 @@
       matchManagers: ["copier"],
       matchDepNames: ["/[/:]microconsortium/kit(\\.git)?$/"],
       minimumReleaseAge: null,
+      // Last: an error of Copier on a fresh release ends the run. Without a
+      // limit: the open requests of the dependencies do not hold kit back.
+      prPriority: -1,
+      prConcurrentLimit: 0,
       ignoreScripts: false, // --trust: Copier refuses the migrations without it
       separateMajorMinor: false,
       branchTopic: "kit",
@@ -91,7 +113,7 @@
       semanticCommitScope: null,
       commitMessageAction: "update",
       commitMessageTopic: "from kit",
-      commitMessageExtra: "{{newValue}}",
+      commitMessageExtra: "{% raw %}{{newValue}}{% endraw %}",
       commitBody: "The template has a new release.",
       postUpgradeTasks: {
         commands: [
@@ -110,5 +132,6 @@
         installTools: { mise: {} },
       },
     },
+{%- endif %}
   ],
 }
