@@ -55,7 +55,12 @@
     {
       // Only a release of kit changes these files. ignorePaths is too weak:
       // Renovate follows the include of .gitlab-ci.yml.
-      matchFileNames: [".config/gitlab/kit.yml", ".config/mise/conf.d/**"],
+      matchFileNames: [
+        ".config/gitlab/kit.yml",
+        ".config/mise/conf.d/**",
+        // It stays the same, but .config/mise/mise.lock gets the new patches.
+        "!.config/mise/conf.d/python-version.toml",
+      ],
       enabled: false,
     },
     {
@@ -83,6 +88,19 @@
       matchPackageNames: ["oxc-project/oxc/oxlint"],
       overridePackageName: "oxc-project/oxc",
       extractVersion: "^oxlint_v(?<version>.+)$",
+    },
+    {
+      // Python in mise, requires-python and the images. Without the split, a
+      // new minor version hides the patches of an image like python:3.14.2.
+      matchPackageNames: ["/(^|/)c?python$/"],
+      separateMinorPatch: true,
+    },
+    {
+      // The answer python_version of Copier sets the minor version: a person
+      // raises it in every file at once.
+      matchPackageNames: ["/(^|/)c?python$/"],
+      matchUpdateTypes: ["major", "minor"],
+      enabled: false,
     },
     {
       // The runtime, its image and its types move together.

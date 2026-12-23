@@ -131,7 +131,7 @@ Only Copier changes `.copier-answers.yml`. The details:
 | `renovate_updates` | both | asked with `renovate`, what the bot updates: `template` by the releases of kit, `dependencies` of the project |
 | `agents` | all four | the config of each coding agent: `claude-code`, `codex` and `opencode`; `antigravity` has none and adds only the checks of its files. `AGENTS.md` and the skills come with every answer |
 | `languages` | none | strict tools: `python` with uv, Ruff, ty, complexipy, tach and deptry; `typescript` with Bun, Node.js, oxlint, tsc and knip; `css` with Bun, Node.js and Stylelint, for SCSS too |
-| `python_version` | `3.14` | asked with `python`: `3.12` to `3.15`, the Python of `.mise.toml` and `requires-python`; `mise.lock` pins its patch |
+| `python_version` | `3.14` | asked with `python`: `3.12` to `3.15`, the Python of mise, whose lock pins the patch, and the first `requires-python` |
 | `line_length` | `120` | hidden: the characters in a line, `80` to `200`, for the editors, Ruff, oxfmt and the checks of Markdown, YAML, TOML and JSON |
 | `release_age_hours` | `24` | hidden: the hours, `0` to `168`, before mise, uv, Bun and Renovate take a new release: most malicious ones are gone by then |
 | `comment_width` and four more `comment_*` | `80`, `4`, `15`, `30`, `20` | hidden: the limits of code comments: characters a line, lines a run, lines a block, words a paragraph, words a sentence |
@@ -228,10 +228,13 @@ mise x -- copier update --defaults --trust --conflict rej --data license=MIT
   mise x -- copier recopy --overwrite --defaults --trust --data 'agents=[claude-code,codex]'
   ```
 
+- `python_version=3.15` reaches only mise by itself. `requires-python` and the
+  images are yours: follow `Python version` in `CONTRIBUTING.md` of the project.
+
 - `languages=[python]` needs a recopy too, with `python_version` if not
-  `3.14`: only it creates `pyproject.toml`, the Python line of `.mise.toml`,
-  the configs `.ruff.toml`, `ty.toml`, `uv.toml`, `.complexipy.toml` and
-  `tach.toml` and the Python lines of `.gitignore`. Then `uv lock` writes the first `uv.lock`.
+  `3.14`: only it creates `pyproject.toml`, the configs `.ruff.toml`, `ty.toml`,
+  `uv.toml`, `.complexipy.toml` and `tach.toml` and the Python lines of
+  `.gitignore`. Then `uv lock` writes the first `uv.lock`.
   For the code you already have, follow `Python code from before kit` in
   `CONTRIBUTING.md` of the project.
 

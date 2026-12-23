@@ -38,7 +38,7 @@ known vulnerabilities.
 `mise run lint:template` diffs them against the template version in
 `.copier-answers.yml`.
 
-`README.md`, `DEVELOPMENT.md`, `docs/adr/**`, the mise project config
+`README.md`, `DEVELOPMENT.md`, `docs/adr/**`
 {%- if has_python %},
 `pyproject.toml`, the configs of the Python tools{% endif %}
 {%- if has_typescript %},
@@ -47,6 +47,6 @@ known vulnerabilities.
 {% if not has_typescript %}`package.json`, {% endif %}`.stylelintrc.yml`{% endif %} and the
 Project Vale vocabulary are seeds. An update neither changes them nor restores
 them after deletion. Deleting a seed is an opt-out;
-`copier recopy --overwrite` creates it again. `.typos.toml`, `.gitignore` and
-`.lefthook.yml` are migrated: the project owns them and template changes arrive
-through migrations.
+`copier recopy --overwrite` creates it again. `.mise.toml`, `.typos.toml`,
+`.gitignore` and `.lefthook.yml` are migrated: the project owns them and
+template changes arrive through migrations.

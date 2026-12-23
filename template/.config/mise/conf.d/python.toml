@@ -1,6 +1,7 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 # Managed by kit: change it there. Python of the `languages` answer: the
-# lint tools and their tasks. uv comes from kit.toml, Python from .mise.toml.
+# lint tools and their tasks. uv comes from kit.toml, Python from
+# python-version.toml.
 
 # Exact versions.
 [tools]

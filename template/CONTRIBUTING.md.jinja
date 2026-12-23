@@ -594,8 +594,47 @@ the configs of the TypeScript tools{% endif %}{% if has_css %},{% if not has_typ
 `.stylelintrc.yml`{% endif %} and those project configs are seeds:
 updates leave them unchanged and do not restore them after deletion. Use
 `copier recopy --overwrite` to create a seed again.
-`.typos.toml`, `.gitignore` and `.lefthook.yml` are migrated: the project owns
-them, and template changes arrive only through migrations.
+`.mise.toml`, `.typos.toml`, `.gitignore` and `.lefthook.yml` are migrated: the
+project owns them, and template changes arrive only through migrations.
+{%- if has_python %}
+
+### Python version
+
+The answer `python_version` of Copier sets the minor version of Python in
+`.config/mise/conf.d/python-version.toml`, and `.config/mise/mise.lock` pins its
+patch.
+{%- if git_host == 'gitlab' and renovate and 'dependencies' in renovate_updates %}
+Renovate brings new patches, but never a new minor version.
+{%- else %}
+`mise lock --bump core:python` takes the newest patch.
+{%- endif %}
+A new minor version goes to every file in one change request:
+
+1. Set the answer. It takes the versions that this release of kit knows; for a
+   newer one, update from kit first:
+
+   ```bash
+   mise x -- copier update --vcs-ref :current: --defaults --trust \
+     --conflict rej --data python_version=3.15
+   ```
+
+2. By hand, raise `requires-python` in every `pyproject.toml`, the Python images
+   of Dockerfiles and CI, and `.python-version` if there is one.
+
+3. Write the locks, mise first: uv takes the Python of mise.
+
+   ```bash
+   mise lock
+   mise install
+   mise x -- uv lock
+   ```
+
+4. Run `mise run fmt`, `mise run -c lint` and the tests: Ruff and ty now check
+   for the new version.
+
+A `core:python` line in `.mise.toml` wins over the answer: delete it, unless the
+project needs a version of its own.
+{%- endif %}
 {%- if git_host == 'gitlab' and renovate %}
 
 ### Update bot
@@ -618,6 +657,11 @@ new versions of the dependencies
 {%- if 'template' in renovate_updates %} A release of
   kit does not wait.
 {%- endif %}
+- It raises no minor version of Python
+{%- if has_python %}:
+  see [Python version](#python-version)
+{%- else %}: a person does it in every file at once
+{%- endif %}.
 {%- endif %}
 {%- if renovate_updates | length == 2 %}
 - The answer `renovate_updates` of Copier turns off one of the two.

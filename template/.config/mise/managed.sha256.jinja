@@ -79,7 +79,8 @@ b59aa132ab9e6790fe50755be3e19d91fd29eec35060b6c9804585c9b47dd177  .claude/settin
 f135da28771f07793f175c0cd79bda3ed9130df4e6a36de1bbf53cdb849bc480  repos/.gitignore
 {%- endif %}
 {%- if has_python %}
-0722d61e85f007726fbe58b0e20ac4082b8a651a1db6c48d6b8a653524db8b01  .config/mise/conf.d/python.toml
+1cf2d891d51b04b8a41a208086a411edfdd85dd784e043a2883aa49c6d458627  .config/mise/conf.d/python.toml
+{{ rendered('.config/mise/conf.d/python-version.toml') }}
 {{ rendered('.config/ruff/kit.toml') }}
 {%- endif %}
 {%- if has_typescript %}

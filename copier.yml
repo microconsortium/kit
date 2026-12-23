@@ -50,6 +50,7 @@ _exclude:
   # Only the files of the languages of the answer; the same guard as adr. Not
   # has_python: an old version may not compute it.
   - "{% if languages is not defined or 'python' not in languages %}/.config/mise/conf.d/python.toml{% endif %}"
+  - "{% if languages is not defined or 'python' not in languages %}/.config/mise/conf.d/python-version.toml{% endif %}"
   - "{% if languages is not defined or 'python' not in languages %}/.config/ruff{% endif %}"
   - "{% if languages is not defined or 'python' not in languages %}/pyproject.toml{% endif %}"
   - "{% if languages is not defined or 'python' not in languages %}/.complexipy.toml{% endif %}"
@@ -113,6 +114,9 @@ _migrations:
   - version: v0.2.24
     when: "{{ _stage == 'after' }}"
     command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/lefthook_of_mise.py"
+  - version: v0.2.27
+    when: "{{ _stage == 'before' }}"
+    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/python_of_answer.py"
 
 # A new project gets its own git repository: the hooks and the lint need one.
 # Not inside another repository. Tasks need --trust; lint:template skips them.
@@ -254,8 +258,8 @@ has_css:
 python_version:
   type: str
   help: >-
-    The minor version of Python for .mise.toml and requires-python of
-    pyproject.toml; mise.lock pins its patch
+    The minor version of Python for mise, whose lock pins the patch, and for
+    requires-python of a new pyproject.toml
   default: "3.14"  # the newest with a mature ecosystem of packages
   choices: ["3.12", "3.13", "3.14", "3.15"]
   when: "{{ has_python }}"  # asked only for Python

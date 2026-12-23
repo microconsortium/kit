@@ -161,8 +161,8 @@ uv manages the dependencies, never pip: `uv add <package>`,
 `uv.lock`; commit both. In a new project, `uv lock` writes the first
 `uv.lock`. `uv run <command>` runs a command in `.venv`, synced with
 `uv.lock`. After the first `uv add` to an empty list, `mise run fmt` lets
-tombi indent it. The Python version is in `.mise.toml` and in
-`requires-python` of `pyproject.toml`: change both together.
+tombi indent it. The answer `python_version` of Copier sets the Python of
+mise: raise it only by `Python version` in `CONTRIBUTING.md`.
 
 The lint of Python is strict: Ruff with every rule, ty with every rule as an
 error, complexipy, tach, deptry and `uv lock --check`. Fix the code, not the
