@@ -10,8 +10,8 @@
 {{ rendered('.agnix.toml') }}
 cc503f7fc3cda1aa1cc98b1c08da6107eb4ff91d21d6b72bd55a779b1a26724a  .config/agents/forbidden
 59c08ec96903e38fd01f3072194b1b2ca6b03a09ede2fde23cfe5e9b5eec9a21  .config/betterleaks/kit.toml
-828e48393854fa83f02d1c4eca68748447376c5eebbc442b1b26790d93ec0a60  .config/lefthook/kit.yml
-6d904d8d242c664cba554bc7b552acd5347f1eec90002f0f53595704d4eb8bff  .config/mise/conf.d/kit.toml
+b28bbcf18349d03293add0b5f421bb7ce67cea983a2821ded8ed6513e308b87e  .config/lefthook/kit.yml
+e74a6f69b51dc6987ab63d8d032cc79223f7b929bc2bc9e413e74ffc8478d939  .config/mise/conf.d/kit.toml
 {{ rendered('.config/mise/conf.d/release-age.toml') }}
 8a8b6c6194f1a5bc6aeb5c4c041258fbadd9f21439b3b43d9ed1dfa579e9f554  .config/mise/tasks/lint/commits.sh
 33affb65fb28efda2778d99d1cfccf71244d1b43a2928c8d1aa3aebfcebcfae7  .config/mise/tasks/lint/lefthook.sh
@@ -24,7 +24,7 @@ f18eabcf0954affb748d66ff176585eac72e1d06c0832c3b59672d6332f0c840  .config/mise/t
 {{ rendered('.rumdl.toml') }}
 {{ rendered('.ryl.toml') }}
 b90930f3ae8007335e65cb7ffd6ad92993719f9363b2f52a6286d74e1ebe83f8  .shellcheckrc
-a9087e9b4a29c4ea2359ac8d1f46aac902fd45fd87023595d089d4213db24369  .vale.ini
+2782ce6f92cbd8c579c29f850ea8d2573e139a3270da105659f2ca7011728ab3  .vale.ini
 befc3ed86e3fe899bafa33238983a219340c77d2029710bfd71ee2989da5d5fc  .vale/styles/Base/Banner.yml
 29223ea36e4d8e210078be6e9e6b225baaca2555483ebbd801d4e1f9377113c5  .vale/styles/Base/Chatbot.yml
 9a9f950c923f20a1f74bd1bdcee77df8539bdb04c260f21600d0c6306ce04820  .vale/styles/Base/CommentedCode.yml
@@ -59,7 +59,7 @@ cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  LICENSE
 4981462251b94ce521a11f93fbece7dd609562aaa03bb58d08bc82056efd50c1  LICENSE
 {%- endif %}
 {%- if adr %}
-c9c2d146f3aaa2d4d6d661825ca130f762e4eb96101dacdd51777160395e9338  .config/mise/conf.d/adrs.toml
+2d9b9a817298ed07aaedf4332014976bd78e3d0fd0df18473c82cd4c756e64d5  .config/mise/conf.d/adrs.toml
 7ca6a8495308e6660559ac1abd60fe2f25607e8ccf76a3b62ca612eb2cdcf17e  adrs.toml
 {%- endif %}
 {%- if has_claude %}
@@ -82,8 +82,8 @@ f135da28771f07793f175c0cd79bda3ed9130df4e6a36de1bbf53cdb849bc480  repos/.gitigno
 {{ rendered('.config/ruff/kit.toml') }}
 {%- endif %}
 {%- if has_typescript %}
-044b992bff8437fc53b1353873e88872eccabaa31f3e240e2347e18352587c0d  .config/mise/conf.d/typescript.toml
-6a3499af09ddbd5d1a45f0823ae0792a3b23d0cb38304a6d4eda2985109c3bdf  .config/oxlint/kit.jsonc
+e4c3ca12eaa6b47eda11c2e240684e0a8412ea1a899f34dcc14df33c4944ae28  .config/mise/conf.d/typescript.toml
+844f4878789f5f2b06e48b9eb3454e069f38edff5ad7d006eadcbd54948d8043  .config/oxlint/kit.jsonc
 1e55e9e8ac38863d0473d16684f79ff693208f235b8d755b1874068ab883dc9a  .config/typescript/kit.json
 {%- endif %}
 {%- if has_css %}
@@ -92,12 +92,12 @@ f135da28771f07793f175c0cd79bda3ed9130df4e6a36de1bbf53cdb849bc480  repos/.gitigno
 {%- endif %}
 {%- if git_host == 'gitlab' %}
 {{ rendered('.config/gitlab/kit.yml') }}
-2fdd62fb1a8db425e33870320897625f5427ea2c7ac28244fe66bcdf66ecde0b  .config/mise/conf.d/gitlab.toml
+2d7d4e0fb40b01e4ce82b0a0f21751e494d54e737582a0be82e174e974b522b6  .config/mise/conf.d/gitlab.toml
 ca590ab0ca4af507347951b739b8d391e466801a8cf83a7753e38edc88cbe4a9  .gitlab/merge_request_templates/Default.md
 {%- if renovate %}
 a4f42494ab6406a8f0f15eb56e307ec5c208d2bb92501e840281fc6c515f65ff  .config/renovate/kit.json5
 {%- endif %}
 {%- elif git_host == 'github' %}
-1072f7e340e50511daa3c73189a7307fee6d0e0b1b9f44c393ee2cd0efd13cb2  .config/mise/conf.d/github.toml
+9f201db76feae2b4e96711a069ce130e5bbb64d09020eeb7d467d3b1fa4d75a7  .config/mise/conf.d/github.toml
 ca590ab0ca4af507347951b739b8d391e466801a8cf83a7753e38edc88cbe4a9  .github/pull_request_template.md
 {%- endif %}

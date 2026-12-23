@@ -9,7 +9,7 @@ requires-python = ">=3.13"
 dev = [
   "copier==9.19.2",  # as in kit.toml of template/
   # YAML lint; here, since mise cannot lock a pypi tool without a uv graph
-  "ryl==0.30.0",
+  "ryl==0.30.1",
 ]
 
 [tool.uv]

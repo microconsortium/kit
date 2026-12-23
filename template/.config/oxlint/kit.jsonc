@@ -1,7 +1,7 @@
 // Managed by kit: change it there. Base rules of oxlint: every rule, also the
 // nursery ones. .oxlintrc.jsonc of the project extends this file.
 {
-  "$schema": "https://raw.githubusercontent.com/oxc-project/oxc/refs/tags/oxlint_v1.98.0/npm/oxlint/configuration_schema.json",
+  "$schema": "https://raw.githubusercontent.com/oxc-project/oxc/refs/tags/oxlint_v1.99.0/npm/oxlint/configuration_schema.json",
   // A framework adds its plugins in .oxlintrc.jsonc: both lists hold.
   "plugins": [
     // The rules of the languages, for any project.
