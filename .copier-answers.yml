@@ -1,5 +1,5 @@
 # Changed only by copier update.
-_commit: v0.2.19
+_commit: v0.2.21
 _src_path: git@gitlab.com:microconsortium/kit.git
 adr: true
 agents:
@@ -22,3 +22,4 @@ project_description: ''
 project_slug: kit
 project_title: Kit
 release_age_hours: 24
+renovate: false

@@ -12,6 +12,7 @@
 /.claude/hooks/mise-env.sh @microconsortium
 /.claude/settings.json @microconsortium
 /.config/agents/forbidden @microconsortium
+/.config/gitlab/kit.yml @microconsortium
 /.config/lefthook/kit.yml @microconsortium
 /.config/mise/conf.d/adrs.toml @microconsortium
 /.config/mise/conf.d/gitlab.toml @microconsortium

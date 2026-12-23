@@ -51,5 +51,6 @@ a71fb4faffddf20f3453cbee83a3c07706d9de8dfe1ea97268a3965df68a8ae9  .claude/hooks/
 b59aa132ab9e6790fe50755be3e19d91fd29eec35060b6c9804585c9b47dd177  .claude/settings.json
 3acb0977a955324506f9f2ca2c0dc03b18ca2fe727df950ec2784334765b1449  .config/mise/conf.d/skills-claude.toml
 05c926fe9a3e8ee193fc0914c6152b17a27f88f5be02c5a316b786fd500a7494  .miserc.toml
+cbdd46a0df66781f6ad41eaf5653de625e0608d8ae94f412796eeb01c77b214a  .config/gitlab/kit.yml
 2fdd62fb1a8db425e33870320897625f5427ea2c7ac28244fe66bcdf66ecde0b  .config/mise/conf.d/gitlab.toml
 ca590ab0ca4af507347951b739b8d391e466801a8cf83a7753e38edc88cbe4a9  .gitlab/merge_request_templates/Default.md

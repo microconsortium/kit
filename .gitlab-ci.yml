@@ -1,7 +1,10 @@
 ---
-# Releases, and the config of the update bot. The other checks run in the git
-# hooks and by hand.
-stages: [prepare, release]
+# Releases, the config of the update bot, and the lint job of kit in merge
+# requests.
+stages: [prepare, test, release]
+
+include:
+  - local: .config/gitlab/kit.yml
 
 variables:
   GIT_DEPTH: "0"  # a full clone: git-cliff reads the whole history and the tags

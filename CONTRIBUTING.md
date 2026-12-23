@@ -307,6 +307,9 @@ Vale version from its release.
 
 ## Template updates
 
+The `lint` job of `.config/gitlab/kit.yml` runs `mise run -c lint` in every
+merge request. `.gitlab-ci.yml` includes it and belongs to the project.
+
 Copier generates this project. Only `copier update` changes
 `.copier-answers.yml`. `.config/mise/managed.sha256` lists the `managed` paths.
 Change managed files in the template repository, not here; `lint:managed` and

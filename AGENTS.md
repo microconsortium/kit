@@ -22,8 +22,9 @@ checks every commit message with typos and Vale. The `pre-push`
 hook checks the messages again, the Markdown and the comments of the pushed
 files with Vale and their web links with lychee.
 
-The hooks may be the only check of a commit: the template brings no CI. When
-one fails, fix the cause. Never bypass a hook with `--no-verify`,
+The `lint` job of GitLab CI checks every merge request again: commits of a bot
+or of the web editor run no hooks. When a check fails, fix the cause. Never
+bypass a hook with `--no-verify`,
 `git commit -n` or `LEFTHOOK=0`. Stage your files by path, never with
 `git add -A`, `git add .` or `git commit -a`: they take the files of others too.
 
