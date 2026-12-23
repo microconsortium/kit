@@ -158,6 +158,10 @@ go to `.lefthook.yml`; local hook overrides go to `.lefthook-local.yml`. The
 jobs of `pre-commit` run at once, so a job that runs mise passes `--no-deps`:
 two `vale sync` at once break each other.
 
+git runs a hook with the `PATH` of its caller, such as an editor or an agent of
+another folder. So `lefthook: mise exec -- lefthook` in `.lefthook.yml` picks
+the lefthook of this checkout. lefthook reads this key from no extended file.
+
 lefthook merges `.config/lefthook/kit.yml` over `.lefthook.yml`, field by
 field. A job of `.lefthook.yml` named like a base job can add fields, such as
 `skip` or `exclude`, but the `glob` and `run` of the base win. Only
@@ -231,8 +235,8 @@ once; `mise run fmt` then rewraps the files, and long lines of YAML are by hand.
   in another config.
 - **Git hooks**: lefthook merges a job of `.lefthook.yml` into the base job
   of `.config/lefthook/kit.yml` with its name. `lint:lefthook` fails on such a
-  job and on a setting that changes a base hook; changes for one machine go to
-  `.lefthook-local.yml`.
+  job, on a setting that changes a base hook and without the key that runs the
+  lefthook of mise; changes for one machine go to `.lefthook-local.yml`.
 - **Commit messages**: `lint:commits` checks the messages of the commits that
   no remote branch holds, by the rules of the `commit-msg` hook. In CI it does
   nothing: the commits are pushed already.
@@ -590,8 +594,8 @@ the configs of the TypeScript tools{% endif %}{% if has_css %},{% if not has_typ
 `.stylelintrc.yml`{% endif %} and those project configs are seeds:
 updates leave them unchanged and do not restore them after deletion. Use
 `copier recopy --overwrite` to create a seed again.
-`.typos.toml` and `.gitignore` are migrated: the project owns them, and
-template changes arrive only through migrations.
+`.typos.toml`, `.gitignore` and `.lefthook.yml` are migrated: the project owns
+them, and template changes arrive only through migrations.
 {%- if git_host == 'gitlab' and renovate %}
 
 ### Update bot

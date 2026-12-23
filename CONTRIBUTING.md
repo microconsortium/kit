@@ -390,7 +390,7 @@ one class ([ADR 0004](docs/adr/0004-manifest.md)):
 | [managed](docs/adr/0005-managed.md) | the template, on every update | a hash in `managed.sha256.jinja`, a line in `CODEOWNERS.jinja`, the header `Managed by kit: change it there` |
 | [composite](docs/adr/0007-composite.md) | the template above the `Project` marker, the project below | `AGENTS.md`, `CONTRIBUTING.md`, `CODEOWNERS` |
 | [seed](docs/adr/0008-seed.md) | the project; the template creates it once | an `_exclude` entry for `_copier_operation == 'update'` |
-| [migrated](docs/adr/0009-migrated.md) | the project, and the template by migrations | the same entry: `.typos.toml`, `.gitignore` |
+| [migrated](docs/adr/0009-migrated.md) | the project, and the template by migrations | the same entry: `.typos.toml`, `.gitignore`, `.lefthook.yml` |
 | [reference](docs/adr/0006-reference.md) | an external artifact with its own versions | none yet |
 
 - **Hashes**: `mise run fmt:manifest` writes them. A path of only some answers
@@ -413,7 +413,8 @@ one class ([ADR 0004](docs/adr/0004-manifest.md)):
 - uses only the Python standard library;
 - takes any state of the files and runs twice without harm: it adds what is
   missing, and where the content differs, it warns on stderr and passes;
-- changes `.typos.toml` and `.gitignore` line by line, never as a whole;
+- changes `.typos.toml`, `.gitignore` and `.lefthook.yml` line by line, never
+  as a whole;
 - lives until the next breaking release. That release deletes it, passes the
   newest deleted version to `required_stop.py` and names this stop in its
   `BREAKING CHANGE:` footer ([ADR 0010](docs/adr/0010-migration-lifetime.md)).

@@ -4,3 +4,5 @@
 # Local overrides go to .lefthook-local.yml.
 extends:
   - .config/lefthook/kit.yml
+# git runs a hook with any PATH, so mise picks the lefthook of this checkout.
+lefthook: mise exec -- lefthook

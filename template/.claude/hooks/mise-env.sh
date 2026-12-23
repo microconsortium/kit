@@ -3,7 +3,7 @@
 # Expose mise tools and [env] to Claude Code non-interactive Bash commands.
 
 [ -n "${CLAUDE_ENV_FILE}" ] || exit 0
-grep -qF 'hook-env -s bash' "${CLAUDE_ENV_FILE}" 2> /dev/null && exit 0
+grep -qF '" activate ' "${CLAUDE_ENV_FILE}" 2> /dev/null && exit 0
 
 mise_bin=$(command -v mise 2> /dev/null || true)
 if [ -z "${mise_bin}" ]; then
@@ -20,7 +20,8 @@ if [ -z "${mise_bin}" ]; then
 fi
 
 if [ -n "${mise_bin}" ]; then
-  # Defer $(...) expansion until Claude Code sources $CLAUDE_ENV_FILE.
+  # Claude Code sources the file before each command, in zsh or bash. activate
+  # follows a cd inside the command; hook-env keeps the tools of the first folder.
   # shellcheck disable=SC2016
-  printf 'eval "$(%s hook-env -s bash)"\n' "\"${mise_bin}\"" >> "${CLAUDE_ENV_FILE}" || true
+  printf 'eval "$(%s activate ${ZSH_VERSION:+zsh}${BASH_VERSION:+bash})"\n' "\"${mise_bin}\"" >> "${CLAUDE_ENV_FILE}" || true
 fi

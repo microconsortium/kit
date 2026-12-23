@@ -63,7 +63,7 @@ In a new git worktree, run `mise trust && mise install` first.
 `.claude/worktrees/` loads only its own mise config: `.miserc.toml` stops the
 search there.
 {%- endif %}
-If your shell has no `mise hook-env`, run tools via `mise run` or `mise x --`
+If your shell does not activate mise, run tools via `mise run` or `mise x --`
 {%- if has_claude or has_codex or has_opencode %};
 the project also configures `mise mcp` for AI assistants
 {%- endif %}.
