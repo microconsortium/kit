@@ -1,5 +1,6 @@
 // The rules of Renovate for kit alone: the versions in template/. The bot and
-// its rules for every repository are in template/.config/renovate/kit.json5.
+// its rules for every repository are in kit.json5.jinja of
+// template/.config/renovate/.
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   customManagers: [

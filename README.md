@@ -128,6 +128,7 @@ Only Copier changes `.copier-answers.yml`. The details:
 | `meta` | `false` | a meta-repository: it clones other repositories into `repos/` and runs their tasks |
 | `git_host` | `none` | `gitlab` or `github`: the command-line tool of the host and the rules of its merge requests |
 | `renovate` | `false` | asked with `gitlab`: a bot that opens merge requests with new versions every night, in this repository and, with `meta`, in those of `[bootstrap.repos]` |
+| `renovate_updates` | both | asked with `renovate`, what the bot updates: `template` by the releases of kit, `dependencies` of the project |
 | `agents` | all four | the config of each coding agent: `claude-code`, `codex` and `opencode`; `antigravity` has none and adds only the checks of its files. `AGENTS.md` and the skills come with every answer |
 | `languages` | none | strict tools: `python` with uv, Ruff, ty, complexipy, tach and deptry; `typescript` with Bun, Node.js, oxlint, tsc and knip; `css` with Bun, Node.js and Stylelint, for SCSS too |
 | `python_version` | `3.14` | asked with `python`: `3.12` to `3.15`, the Python of `.mise.toml` and `requires-python`; `mise.lock` pins its patch |
@@ -209,6 +210,11 @@ mise x -- copier update --defaults --trust --conflict rej --data license=MIT
   | a bot for one repository | that repository |
   | one bot for a group | the meta-repository, with `meta=true` |
   | one bot, apart from the public repositories | a private meta-repository |
+
+- `renovate_updates=[dependencies]` stops the releases of kit, and so new
+  versions of the lint tools and of the bot: update by hand. `[template]` stops
+  the rest. The next run closes the untouched merge requests of what you turned
+  off. With `meta=true`, this holds for every repository of the bot.
 
 - `agents=[claude-code]` names every agent to keep. The update deletes what kit
   owns of the others, such as `.claude/settings.json`. The rest is yours, so

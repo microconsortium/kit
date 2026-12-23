@@ -96,7 +96,7 @@ e4c3ca12eaa6b47eda11c2e240684e0a8412ea1a899f34dcc14df33c4944ae28  .config/mise/c
 2d7d4e0fb40b01e4ce82b0a0f21751e494d54e737582a0be82e174e974b522b6  .config/mise/conf.d/gitlab.toml
 ca590ab0ca4af507347951b739b8d391e466801a8cf83a7753e38edc88cbe4a9  .gitlab/merge_request_templates/Default.md
 {%- if renovate %}
-d7cfdc5b9889bfbc68768f68bfb286845a46a70a46cad5d0c3e3dd28a6b1f4d9  .config/renovate/kit.json5
+{{ rendered('.config/renovate/kit.json5') }}
 {%- endif %}
 {%- elif git_host == 'github' %}
 9f201db76feae2b4e96711a069ce130e5bbb64d09020eeb7d467d3b1fa4d75a7  .config/mise/conf.d/github.toml
