@@ -390,15 +390,17 @@ one class ([ADR 0004](docs/adr/0004-manifest.md)):
 | [migrated](docs/adr/0009-migrated.md) | the project, and the template by migrations | the same entry: `.typos.toml`, `.gitignore` |
 | [reference](docs/adr/0006-reference.md) | an external artifact with its own versions | none yet |
 
-- **Hashes**: a path of only some answers stands under `{% if %}`, and
-  `rendered()` hashes a file with an answer in it. The Vale rules with a
+- **Hashes**: `mise run fmt:manifest` writes them. A path of only some answers
+  stands under `{% if %}`, and `rendered()` hashes a file with an answer in it. The Vale rules with a
   `comment_*` answer have no hash: only `lint:template` checks them.
 - **Includes before markers**: when a tool can extend a config, the base is a
   managed `.config/<tool>/kit.*` and the root config a seed. Template text next
   to a marker can conflict with the part of the project.
 - **Locks**: kit ships none; `mise lock` writes them in the project.
-- **CI**: projects get no CI config. What belongs to one git host comes only
-  with its `git_host` answer.
+- **CI**: a project on GitLab gets the `lint` job, a managed
+  `.config/gitlab/kit.yml`, and `.gitlab-ci.yml`, a seed that includes it.
+  Other hosts get no CI config. What belongs to one git host comes only with
+  its `git_host` answer.
 
 ### Migrations
 
@@ -440,17 +442,18 @@ Every rule is on, as strict as the tool allows; one goes off only with its
 reason in the config. The comments of the configs in `template/` have the
 details. Beyond them:
 
-- **Bumps**: a new version brings new findings, so it is a merge request of its
-  own, with `mise run fmt` and the fixes in it. `pyproject.toml` pins Copier
-  and ryl a second time.
+- **Bumps**: Renovate opens one merge request for all the tools and one for
+  their majors. New versions bring new findings: add `mise run fmt` and the
+  fixes to its branch. `pyproject.toml` pins Copier and ryl a second time.
+- **Bumps by hand**: Renovate does not see the Python of Copier in `kit.toml`.
 - **Python**: Ruff extends a managed base. ty, complexipy and tach read one
   file, a seed, so a change of their rules reaches only new projects. deptry
   reads only `pyproject.toml`, which holds no tool settings, and keeps its
   defaults.
 - **TypeScript**: oxlint and tsc extend managed bases. knip reads one file, a
   seed. The base of oxlint also decides on the rules of React, which a project
-  turns on with the plugin. The `$schema` lines of oxlint and knip name their
-  versions: change them in the same bump.
+  turns on with the plugin. The `$schema` lines of oxfmt, oxlint and knip name
+  their versions: Renovate changes them in the same bump.
 - **CSS**: Stylelint cannot turn on every rule at once, so its managed base names
   each one. A bump adds the new rules, on or off with a reason. The versions are
   in `package.json` of the project, the only place that a plugin loads from.

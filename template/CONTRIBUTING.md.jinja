@@ -552,6 +552,19 @@ rule. Delete the rules from the list one by one.
 {%- endif %}
 
 ## Template updates
+{%- if git_host == 'gitlab' %}
+
+Renovate opens a merge request for each release of kit, with the locks
+refreshed, and for new versions of the project's own dependencies. It takes no
+release younger than {{ release_age_hours }} hours. `.renovaterc.json5` turns
+it on, and its rules are in the repository `microconsortium/renovate`. Conflict
+markers in its request fail `lint:rej`: resolve them in its branch.
+
+The `lint` job of `.config/gitlab/kit.yml` runs `mise run -c lint` in every
+merge request. `.gitlab-ci.yml` includes it and belongs to the project.
+
+The same update by hand:
+{%- endif %}
 
 Copier generates this project. Only `copier update` changes
 `.copier-answers.yml`. `.config/mise/managed.sha256` lists the `managed` paths.

@@ -129,7 +129,7 @@ and `{% %}` and lose the suffix; other files are copied as they are. Foreign
 [CONTRIBUTING.md](CONTRIBUTING.md#file-ownership).
 
 `template/.config/mise/managed.sha256.jinja` holds the SHA-256 of every
-managed file. After a change to a managed file, update its hash there:
+managed file. After a change to a managed file, run `mise run fmt:manifest`:
 `lint:manifest` renders the template and fails on a stale one. A line of a file
 in `template/` has at most 80 characters, the least `line_length`, where a tool
 checks it.

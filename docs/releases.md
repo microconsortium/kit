@@ -76,14 +76,14 @@ rules in [Versioning](#versioning) and `.cliff.toml`, and writes its notes:
 When `prepare` fails, the merge request cannot be merged. CI runs only these two jobs: the lint runs in the git hooks
 and by hand.
 
-After every release, update the root in a separate merge request titled
-`chore: update the root from kit vX.Y.Z`:
+After every release, Renovate opens a separate merge request titled
+`chore: update the root from kit vX.Y.Z`, with fresh locks. The same by hand:
 
 ```bash
 mise x -- copier update --trust --defaults --conflict rej
 ```
 
-Resolve any rejected hunks and run `mise lock` and the lint.
+By hand, resolve any rejected hunks and run `mise lock` and the lint.
 `.cliff.toml` skips `chore`, and `prepare` shows that this merge request
 releases no version.
 

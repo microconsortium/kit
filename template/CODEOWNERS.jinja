@@ -14,6 +14,9 @@
 /.claude/settings.json @microconsortium
 {%- endif %}
 /.config/agents/forbidden @microconsortium
+{%- if git_host == 'gitlab' %}
+/.config/gitlab/kit.yml @microconsortium
+{%- endif %}
 /.config/lefthook/kit.yml @microconsortium
 {%- if adr %}
 /.config/mise/conf.d/adrs.toml @microconsortium
@@ -66,6 +69,7 @@
 /.github/pull_request_template.md @microconsortium
 {%- elif git_host == 'gitlab' %}
 /.gitlab/merge_request_templates/Default.md @microconsortium
+/.renovaterc.json5 @microconsortium
 {%- endif %}
 {%- if meta or has_claude %}
 /.miserc.toml @microconsortium

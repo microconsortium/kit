@@ -30,6 +30,9 @@ _exclude:
   - "{% if meta is not defined or not meta %}/.config/mise/tasks/repos/claude-excludes.sh{% endif %}"
   # Only the files of the git host of the answer; the same guard.
   - "{% if git_host is not defined or git_host != 'gitlab' %}/.gitlab{% endif %}"
+  - "{% if git_host is not defined or git_host != 'gitlab' %}/.gitlab-ci.yml{% endif %}"
+  - "{% if git_host is not defined or git_host != 'gitlab' %}/.config/gitlab{% endif %}"
+  - "{% if git_host is not defined or git_host != 'gitlab' %}/.renovaterc.json5{% endif %}"
   - "{% if git_host is not defined or git_host != 'gitlab' %}/.config/mise/conf.d/gitlab.toml{% endif %}"
   - "{% if git_host is not defined or git_host != 'github' %}/.github{% endif %}"
   - "{% if git_host is not defined or git_host != 'github' %}/.config/mise/conf.d/github.toml{% endif %}"
@@ -67,6 +70,7 @@ _exclude:
   # Seed and migrated paths: owned by the project.
   - "{% if _copier_operation == 'update' %}/.betterleaks.toml{% endif %}"
   - "{% if _copier_operation == 'update' %}/.codex/config.toml{% endif %}"
+  - "{% if _copier_operation == 'update' %}/.gitlab-ci.yml{% endif %}"
   - "{% if _copier_operation == 'update' %}/.lefthook.yml{% endif %}"
   - "{% if _copier_operation == 'update' %}/.mcp.json{% endif %}"
   - "{% if _copier_operation == 'update' %}/.mise.toml{% endif %}"
@@ -246,8 +250,8 @@ line_length:
 release_age_hours:
   type: int
   help: >-
-    Hours before mise, uv and Bun take a new release: most malicious ones are
-    gone by then; 0 is no wait
+    Hours before mise, uv, Bun and Renovate take a new release: most malicious
+    ones are gone by then; 0 is no wait
   default: 24
   ask: false
   # At most a week: Bun holds back the fresh packages of kit for as long.
