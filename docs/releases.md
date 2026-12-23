@@ -74,8 +74,8 @@ rules in [Versioning](#versioning) and `.cliff.toml`, and writes its notes:
 
 `Release-As: X.Y.Z` in the message sets the version; a pre-release adds its stage, as in [Pre-releases](#pre-releases).
 When `prepare` fails, the merge request cannot be merged. Merge requests also run the `lint` job of
-`.config/gitlab/kit.yml`, as a bot commits without the git hooks, and `renovate-config` after a change of the rules of
-Renovate.
+`.config/gitlab/kit.yml`, as a bot commits without the git hooks. After a change to the template, `project` creates a
+project and runs its hooks and tasks; after a change of the rules of Renovate, `renovate-config` checks them.
 
 After every release, Renovate opens a separate merge request titled
 `chore: update the root from kit vX.Y.Z`, with fresh locks. The same by hand:

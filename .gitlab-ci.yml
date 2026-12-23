@@ -1,6 +1,6 @@
 ---
-# Releases, the config of the update bot, and the lint job of kit in merge
-# requests.
+# Releases, the config of the update bot, a trial project and the lint job of
+# kit in merge requests.
 stages: [prepare, test, release]
 
 include:
@@ -35,6 +35,25 @@ renovate-config:
   before_script:
     # In CI, mise trusts the config without a prompt.
     - mise install --locked aqua:orhun/git-cliff gitlab:gitlab-org/cli
+
+# A new project at work. Only this job runs the hooks and tasks of template/,
+# so it finds a tool that no longer fits them.
+project:
+  extends: .mise
+  stage: test
+  interruptible: true
+  needs: []  # at once, and without the artifact of prepare in the checkout
+  before_script:
+    - mise install --locked
+  script:
+    - mise run test:project
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes:
+        - template/**/*
+        - copier.yml
+        - .config/mise/tasks/test/project.sh
+        - .gitlab-ci.yml
 
 # The next version and its notes, for a merge request as the commit it lands
 # as. Release-As: sets the version; on 0.0.z a break releases 0.1.0.

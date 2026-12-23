@@ -426,7 +426,7 @@ one class ([ADR 0004](docs/adr/0004-manifest.md)):
 ### Lint tasks
 
 The lint here does not see what only a project gets, such as `.jinja` files:
-check a change in a [trial project](AGENTS.md#tools) too.
+`mise run test:project` checks a change in a [trial project](AGENTS.md#tools).
 
 - **Names**: `lint:<tool>` checks and `fmt:<tool>` fixes, by the command of the
   tool. A task of no single tool is named for what it checks, as `lint:rej`.
