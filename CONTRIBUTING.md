@@ -284,7 +284,7 @@ a grammar go unchecked.
 
 | Text | Limit |
 | --- | --- |
-| Comment line | 80 characters; a line with a link passes |
+| Comment line | 80 characters; a link, `# syntax=` and `# check=` pass |
 | Run of line comments | 4 lines |
 | Block comment or docstring | 15 lines |
 | Comment paragraph | 30 words |
@@ -338,8 +338,8 @@ Project vocabulary. `README.md`, `DEVELOPMENT.md`,
 `docs/adr/**` and those project configs are seeds:
 updates leave them unchanged and do not restore them after deletion. Use
 `copier recopy --overwrite` to create a seed again.
-`.typos.toml`, `.gitignore` and `.lefthook.yml` are migrated: the project owns
-them, and template changes arrive only through migrations.
+`.mise.toml`, `.typos.toml`, `.gitignore` and `.lefthook.yml` are migrated: the
+project owns them, and template changes arrive only through migrations.
 
 ## Project
 
