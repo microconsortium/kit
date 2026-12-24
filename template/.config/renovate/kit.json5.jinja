@@ -194,10 +194,12 @@
       // A person reads every release of kit: it may bring a migration.
       automerge: false,
       dependencyDashboardApproval: false,
-      // Last: an error of Copier on a fresh release ends the run. Without a
-      // limit: the open requests of the dependencies do not hold kit back.
+      // Last: an error of Copier on a fresh release ends the run. Without
+      // limits, also those of a repository: other requests do not hold kit back.
       prPriority: -1,
       prConcurrentLimit: 0,
+      branchConcurrentLimit: 0,
+      prHourlyLimit: 0,
       ignoreScripts: false, // --trust: Copier refuses the migrations without it
       separateMajorMinor: false,
       branchTopic: "kit",
