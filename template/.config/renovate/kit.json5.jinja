@@ -37,14 +37,58 @@
   enabledManagers: ["copier"],
 {%- endif %}
 
-  // The rules. The preset waits 3 days for npm alone: the job sets
-  // release_age_hours for everything.
+  // The settings stand here even at their default: an update of Renovate changes
+  // none unseen. The preset brings the rest: monorepos, renamed packages, exact
+  // devDependencies and digests.
   globalExtends: ["config:best-practices"],
-  ignorePresets: ["security:minimumReleaseAgeNpm"],
+  ignorePresets: ["security:minimumReleaseAgeNpm"], // 3 days, for npm alone
+
+  // The versions: the newest stable one older than release_age_hours of Copier.
+  // One without a date waits for a person.
+  minimumReleaseAge: "{{ release_age_hours }} hours",
+  minimumReleaseAgeBehaviour: "timestamp-required",
+  internalChecksFilter: "strict",
+  ignoreUnstable: true,
+  respectLatest: true,
+  rangeStrategy: "auto", // a range stays while the new version fits it
+  updatePinnedDependencies: true,
+  rollbackPrs: false,
+  separateMajorMinor: true,
+  separateMultipleMajor: false, // straight to the newest major version
+  separateMinorPatch: {{ (renovate_automerge == 'patch') | tojson }},{% if renovate_automerge == 'patch' %} // a minor version would hide the patch{% endif %}
+{%- if 'dependencies' in renovate_updates %}
+  lockFileMaintenance: {
+    enabled: true,
+    schedule: ["* * * * 1"], // on Monday, at any hour of the pipeline schedule
+  },
+  // Fixes of known vulnerabilities, outside the limit and the schedules. They
+  // wait too: uv and Bun would refuse a younger version.
+  osvVulnerabilityAlerts: true,
+  vulnerabilityAlerts: { minimumReleaseAge: "{{ release_age_hours }} hours" },
+{%- endif %}
+
+  // The merge requests.
+  schedule: ["at any time"], // the pipeline schedule sets the time
+  updateNotScheduled: true,
+  prCreation: "immediate", // CI checks merge requests, not branches
+  draftPR: false,
+  prHourlyLimit: 0, // one run a night opens everything at once
+  prConcurrentLimit: 10,
+  recreateWhen: "auto", // a version that a person declined stays declined
+  rebaseWhen: "auto", // when GitLab or automerge needs it, or on a conflict
+  pruneStaleBranches: true,
+  dependencyDashboard: { enabled: true },
+  configMigration: true,
+  // The rules below turn it on. GitLab merges once the pipeline passes.
+  automerge: false,
+  automergeType: "pr",
+  automergeStrategy: "auto", // the merge method of the project
+  automergeSchedule: ["at any time"],
+  platformAutomerge: true,
+
   semanticCommits: "enabled",
   commitMessageTopic: "{% raw %}{{depName}}{% endraw %}",
   commitBody: "The new versions are older than the release age of kit.",
-  prHourlyLimit: 0, // one run a night opens everything at once
   ignorePaths: [
     "**/node_modules/**",
     // Lock files.
@@ -52,6 +96,33 @@
     "**/.config/mise/locks/**",
   ],
   packageRules: [
+{%- if renovate_automerge != 'none' %}
+    {
+      // The answer renovate_automerge of Copier. A new digest is a rebuild of
+      // the same version, a pin keeps the version.
+      matchUpdateTypes: ["patch", "pin", "pinDigest", "digest"],
+      automerge: true,
+    },
+{%- endif %}
+{%- if renovate_automerge == 'minor' %}
+    {
+      // Before 1.0, a minor version may break.
+      matchUpdateTypes: ["minor"],
+      matchCurrentVersion: "!/^v?0\\./",
+      automerge: true,
+    },
+    {
+      matchUpdateTypes: ["lockFileMaintenance"],
+      automerge: true,
+    },
+{%- endif %}
+{%- if not renovate_major %}
+    {
+      // The answer renovate_major of Copier: a tick in the dashboard opens it.
+      matchUpdateTypes: ["major"],
+      dependencyDashboardApproval: true,
+    },
+{%- endif %}
     {
       // Only a release of kit changes these files. ignorePaths is too weak:
       // Renovate follows the include of .gitlab-ci.yml.
@@ -120,6 +191,9 @@
       matchManagers: ["copier"],
       matchDepNames: ["/[/:]microconsortium/kit(\\.git)?$/"],
       minimumReleaseAge: null,
+      // A person reads every release of kit: it may bring a migration.
+      automerge: false,
+      dependencyDashboardApproval: false,
       // Last: an error of Copier on a fresh release ends the run. Without a
       // limit: the open requests of the dependencies do not hold kit back.
       prPriority: -1,

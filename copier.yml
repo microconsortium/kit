@@ -202,6 +202,24 @@ renovate_updates:
     The dependencies of the project: dependencies
   when: "{{ git_host == 'gitlab' and renovate }}"
   validator: "{% if not renovate_updates %}At least one, or no Renovate{% endif %}"
+renovate_automerge:
+  type: str
+  help: >-
+    New versions of the dependencies that merge by themselves once CI passes;
+    major versions, minor ones before 1.0 and releases of kit always wait for you
+  default: none  # --defaults merges nothing in a project with a bot
+  choices:
+    None, a person merges everything: none
+    Patches, with new digests of images: patch
+    Patches and minor versions, with the weekly lock files: minor
+  when: "{{ git_host == 'gitlab' and renovate and 'dependencies' in renovate_updates }}"
+renovate_major:
+  type: bool
+  help: >-
+    Open merge requests for major versions of the dependencies; without them,
+    each waits for a tick in the issue Dependency Dashboard
+  default: true  # --defaults keeps them for a running bot
+  when: "{{ git_host == 'gitlab' and renovate and 'dependencies' in renovate_updates }}"
 agents:
   type: str
   help: >-

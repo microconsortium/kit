@@ -118,10 +118,12 @@
       },
     },
     {
-      // A new tool makes a release. Lock files never reach a project.
+      // A new tool makes a release, which a Maintainer publishes by the merge.
+      // Lock files never reach a project.
       matchFileNames: ["template/**"],
       matchUpdateTypes: ["!lockFileMaintenance"],
       semanticCommitType: "fix",
+      automerge: false,
     },
     {
       // The tools of kit itself make no release.
@@ -140,6 +142,8 @@
       matchPackageNames: ["jdx/mise", "renovate/renovate"],
       groupName: "{{depName}}",
       separateMajorMinor: false,
+      dependencyDashboardApproval: false,
+      automerge: false,
       schedule: ["* * 1-3 * *"],
       semanticCommitType: "fix",
     },

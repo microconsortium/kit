@@ -648,7 +648,11 @@ new releases of kit
 {%- else %}
 new versions of the dependencies
 {%- endif %}{% if meta %}, here and in the repositories of
-`[bootstrap.repos]` on the same GitLab{% endif %}. A person merges them.
+`[bootstrap.repos]` on the same GitLab{% endif %}.
+{%- if renovate_automerge == 'none' %} A person merges them.
+{%- else %} A person merges
+what it leaves open.
+{%- endif %}
 
 - Its rules are in `.config/renovate/kit.json5`, a managed file. A repository
   adds its own `packageRules` in `.renovaterc.json5`.
@@ -662,6 +666,23 @@ new versions of the dependencies
   see [Python version](#python-version)
 {%- else %}: a person does it in every file at once
 {%- endif %}.
+- A fix of a known vulnerability has `[SECURITY]` in its title. It waits for no
+  schedule and no limit of open requests.
+{%- if renovate_automerge != 'none' %}
+- By the answer `renovate_automerge` of Copier, it merges by itself once the
+  pipeline passes: patches and new digests of images
+{%- if renovate_automerge == 'minor' %}, minor versions
+  from 1.0 on and the weekly lock files
+{%- endif %}.
+- Such a merge needs tests in the pipeline: the lint does not see a version
+  that breaks the project. `automerge: false` in the `packageRules` of a
+  repository leaves a package to a person.
+{%- endif %}
+{%- if not renovate_major %}
+- By the answer `renovate_major` of Copier, a major version waits in the issue
+  Dependency Dashboard: a tick there opens its merge request. A fix of a
+  vulnerability opens without it.
+{%- endif %}
 {%- endif %}
 {%- if renovate_updates | length == 2 %}
 - The answer `renovate_updates` of Copier turns off one of the two.
@@ -698,6 +719,14 @@ new versions of the dependencies
    `RENOVATE_GITHUB_COM_TOKEN`, both masked and protected.
 5. In Build → Pipeline schedules, add one for the default branch with the
    description `Renovate`, such as `0 1 * * *`. The job looks for this name.
+{%- if renovate_automerge != 'none' %}
+6. In Settings → Repository → Protected branches
+{%- if meta %} of every repository
+{%- endif %}, let
+   Developers merge into the default branch: the bot is one.
+7. In Settings → Merge requests there, turn on `Pipelines must succeed`. Without
+   it, GitLab may merge before the pipeline starts.
+{%- endif %}
 
 The play button of the schedule starts a run at once. The schedule also starts
 your own jobs without `rules`.

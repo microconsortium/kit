@@ -129,6 +129,8 @@ Only Copier changes `.copier-answers.yml`. The details:
 | `git_host` | `none` | `gitlab` or `github`: the command-line tool of the host and the rules of its merge requests |
 | `renovate` | `false` | asked with `gitlab`: a bot that opens merge requests with new versions every night, in this repository and, with `meta`, in those of `[bootstrap.repos]` |
 | `renovate_updates` | both | asked with `renovate`, what the bot updates: `template` by the releases of kit, `dependencies` of the project |
+| `renovate_automerge` | `none` | asked when the bot updates the dependencies, what it merges by itself once CI passes: `patch`, or `minor` with the patches and the weekly lock files |
+| `renovate_major` | `true` | asked with it: merge requests for major versions; `false` keeps each in the Dependency Dashboard until a tick there |
 | `agents` | all four | the config of each coding agent: `claude-code`, `codex` and `opencode`; `antigravity` has none and adds only the checks of its files. `AGENTS.md` and the skills come with every answer |
 | `languages` | none | strict tools: `python` with uv, Ruff, ty, complexipy, tach and deptry; `typescript` with Bun, Node.js, oxlint, tsc and knip; `css` with Bun, Node.js and Stylelint, for SCSS too |
 | `python_version` | `3.14` | asked with `python`: `3.12` to `3.15`, the Python of mise, whose lock pins the patch, and the first `requires-python` |
@@ -215,6 +217,11 @@ mise x -- copier update --defaults --trust --conflict rej --data license=MIT
   versions of the lint tools and of the bot: update by hand. `[template]` stops
   the rest. The next run closes the untouched merge requests of what you turned
   off. With `meta=true`, this holds for every repository of the bot.
+
+- `renovate_automerge=patch` or `minor` needs tests in the pipeline and two
+  settings of GitLab in every repository of the bot: see `Update bot` in
+  `CONTRIBUTING.md` of the project. A release of kit, a major version and a
+  minor one before 1.0 always wait for a person.
 
 - `agents=[claude-code]` names every agent to keep. The update deletes what kit
   owns of the others, such as `.claude/settings.json`. The rest is yours, so

@@ -15,7 +15,7 @@ workflow:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 
-# The config of the bot for each answer of renovate_updates. The image of
+# The config of the bot for each value of the renovate_* answers. The image of
 # Renovate has no Copier, so this job renders them for renovate-config.
 renovate-render:
   extends: .mise
@@ -27,12 +27,18 @@ renovate-render:
     - |
       work=$(mktemp -d)
       mkdir renovate
-      for updates in template dependencies template,dependencies; do
+      render() {
+        name=$1
+        shift
         mise x --no-deps -- copier copy --quiet --defaults --skip-tasks --vcs-ref HEAD \
-          --data git_host=gitlab --data renovate=true \
-          --data "renovate_updates=[$updates]" . "$work/$updates"
-        cp "$work/$updates/.config/renovate/kit.json5" "renovate/$updates.json5"
-      done
+          --data git_host=gitlab --data renovate=true "$@" . "$work/$name"
+        cp "$work/$name/.config/renovate/kit.json5" "renovate/$name.json5"
+      }
+      render defaults
+      render template --data 'renovate_updates=[template]'
+      render patch --data 'renovate_updates=[dependencies]' \
+        --data renovate_automerge=patch --data renovate_major=false
+      render minor --data renovate_automerge=minor
   artifacts:
     expire_in: 1 day
     paths: [renovate/]

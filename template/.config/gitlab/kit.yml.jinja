@@ -31,7 +31,6 @@ renovate:
     RENOVATE_CONFIG_FILE: .config/renovate/kit.json5
     RENOVATE_ENDPOINT: $CI_API_V4_URL
     RENOVATE_CACHE_DIR: $CI_PROJECT_DIR/.renovate-cache
-    RENOVATE_MINIMUM_RELEASE_AGE: {{ release_age_hours }} hours
 {%- if not meta %}
     RENOVATE_REPOSITORIES: $CI_PROJECT_PATH
 {%- endif %}
