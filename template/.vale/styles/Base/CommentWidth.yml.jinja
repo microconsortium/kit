@@ -7,8 +7,9 @@ level: error
 scope: raw
 nonword: true
 raw:
-  # A custom property of CSS, as in --name: value, is not a comment.
-  - (?m)^[ \t]*(?:#|//|;|--(?![\w-]+:)|\*)(?![^\n]*://)[^\n]{{ '{%d,}' % comment_width }}$
+  # A custom property of CSS, as in --name: value, is not a comment. BuildKit
+  # reads # syntax= and # check= of a Dockerfile only from one line.
+  - (?m)^[ \t]*(?:#(?![ \t]*(?:syntax|check)=)|//|;|--(?![\w-]+:)|\*)(?![^\n]*://)[^\n]{{ '{%d,}' % comment_width }}$
 tests:
   - name: a long line fires
     format: py
@@ -26,6 +27,13 @@ tests:
     format: py
     input: |
       # https://example.com/{{ 'x' * comment_width }}
+      x = 1
+    absent: Base.CommentWidth
+  - name: a long directive of a Dockerfile is clean
+    format: py
+    input: |
+      # syntax=docker/dockerfile:{{ 'x' * comment_width }}
+      # check=skip={{ 'x' * comment_width }}
       x = 1
     absent: Base.CommentWidth
   - name: a long custom property is clean

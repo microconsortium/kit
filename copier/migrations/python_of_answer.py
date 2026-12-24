@@ -27,6 +27,23 @@ def old_answer() -> str | None:
     return found.group(1) if found else None
 
 
+def close_gap(lines: list[str], at: int) -> None:
+    """Drop the blank line that is one too many where the block was.
+
+    tombi takes one between two blocks, none below a header or at the end.
+    """
+    before, after = lines[:at], lines[at:]
+    if after and after[0]:
+        return
+    if before[-1:] == [""]:
+        del lines[at - 1]
+    elif after and before and before[-1].startswith("["):
+        # A comment right above the next table belongs to that table.
+        rest = [line for line in after[1:] if not line.startswith("#")]
+        if not "".join(rest[:1]).startswith("["):
+            del lines[at]
+
+
 def main() -> None:
     path = Path(".mise.toml")
     version = old_answer()
@@ -48,6 +65,7 @@ def main() -> None:
     if start < 0 or lines[start:end] != COMMENT:
         start = end
     del lines[start : end + 1]
+    close_gap(lines, start)
     path.write_text("".join(f"{line}\n" for line in lines), encoding="utf-8")
 
 
