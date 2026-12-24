@@ -43,7 +43,7 @@ redactions = [
 "aqua:evilmartians/lefthook" = "2.3.3"  # git hooks of .lefthook.yml
 
 "aqua:rvben/rumdl" = "0.4.3"        # Markdown lint
-"aqua:tombi-toml/tombi" = "1.12.1"  # TOML lint and formatting
+"aqua:tombi-toml/tombi" = "1.12.2"  # TOML lint and formatting
 
 "aqua:oxc-project/oxc/oxfmt" = "0.84.0"  # JSON, JS and TS formatting
 "aqua:google/yamlfmt" = "0.21.0"         # YAML formatter
@@ -51,7 +51,7 @@ redactions = [
 "aqua:koalaman/shellcheck" = "0.12.0"    # shell script lint
 
 "aqua:crate-ci/typos" = "1.53.0"      # spelling check
-"aqua:vale-cli/vale" = "3.32.0"       # prose and comment lint
+"aqua:vale-cli/vale" = "3.33.1"       # prose and comment lint
 "aqua:lycheeverse/lychee" = "0.24.2"  # web link check
 
 "aqua:jqlang/jq" = "1.8.2"  # JSON queries of the lint tasks
