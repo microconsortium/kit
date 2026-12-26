@@ -303,7 +303,12 @@ release_age_hours:
   # At most a week: Bun holds back the fresh packages of kit for as long.
   validator: "{% if not 0 <= release_age_hours <= 168 %}From 0 to 168{% endif %}"
 
-# The comment limits of Vale, hidden for the same reason.
+# The limits of Vale, hidden for the same reason.
+strict_prose:
+  type: bool
+  help: Shorter sentences, paragraphs and documents in the Markdown of the project
+  default: false
+  ask: false
 comment_width:
   type: int
   help: Most characters in a comment line

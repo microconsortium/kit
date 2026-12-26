@@ -137,6 +137,7 @@ Only Copier changes `.copier-answers.yml`. The details:
 | `line_length` | `120` | hidden: the characters in a line, `80` to `200`, for the editors, Ruff, oxfmt and the checks of Markdown, YAML, TOML and JSON |
 | `release_age_hours` | `24` | hidden: the hours, `0` to `168`, before mise, uv, Bun and Renovate take a new release: most malicious ones are gone by then |
 | `comment_width` and four more `comment_*` | `80`, `4`, `15`, `30`, `20` | hidden: the limits of code comments: characters a line, lines a run, lines a block, words a paragraph, words a sentence |
+| `strict_prose` | `false` | hidden: at most 15 words a sentence, 40 a paragraph and 800 a document in the Markdown of the project |
 
 Copier does not ask the hidden questions and takes their defaults. `--data`
 sets one, as in `--data line_length=100`. `--ask` brings them back:

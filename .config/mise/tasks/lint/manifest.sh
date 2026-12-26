@@ -63,7 +63,7 @@ license=none adr=false meta=false git_host=none agents=[] languages=[] line_leng
 license=none adr=false meta=false git_host=gitlab renovate=false agents=[opencode] languages=[typescript] line_length=200
 license=none adr=false meta=true git_host=gitlab renovate=true renovate_updates=[template] agents=[] languages=[] line_length=200
 license=none adr=false meta=true git_host=gitlab renovate=true renovate_automerge=minor renovate_major=true agents=[] languages=[] line_length=200
-license=none adr=false meta=true git_host=none agents=[claude-code] languages=[css] line_length=80
+license=none adr=false meta=true git_host=none agents=[claude-code] languages=[css] line_length=80 strict_prose=true
 SETS
 
 exit "${failed}"

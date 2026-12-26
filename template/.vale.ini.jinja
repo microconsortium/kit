@@ -54,6 +54,15 @@ Base.Heading = YES
 Base.ListItem = YES
 Base.TableCell = YES
 Base.DocumentWords = YES
+{%- if strict_prose %}
+# The answer strict_prose: half of these limits or less.
+Base.StrictSentence = YES
+Base.StrictParagraph = YES
+Base.StrictHeading = YES
+Base.StrictListItem = YES
+Base.StrictTableCell = YES
+Base.StrictDocumentWords = YES
+{%- endif %}
 Base.Todo = YES
 Base.Markers = YES
 Base.Wordy = YES
@@ -114,6 +123,17 @@ View = SlashComments
 # Whole lines that start with --, and /* */ blocks.
 [*.sql]
 View = DashComments
+{%- if strict_prose %}
+
+# The text of the template: only the limits of Base.
+[{AGENTS.md,CONTRIBUTING.md,SECURITY.md,docs/adr/AGENTS.md,docs/adr/README.md}]
+Base.StrictSentence = NO
+Base.StrictParagraph = NO
+Base.StrictListItem = NO
+Base.StrictTableCell = NO
+Base.StrictHeading = NO
+Base.StrictDocumentWords = NO
+{%- endif %}
 
 # Commit messages, read with --path=COMMIT_EDITMSG. Commits, Conventional and
 # Commitlint check them by CONTRIBUTING.md; Project holds the project's rules.

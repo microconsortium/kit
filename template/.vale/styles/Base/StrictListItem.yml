@@ -1,0 +1,27 @@
+---
+# Managed by kit: change it there.
+extends: occurrence
+message: "List item of %d words: keep it to 25 or make it a paragraph."
+level: error
+scope: list
+max: 25
+token: "[^\\s]*[\\p{L}\\p{N}_][^\\s]*"
+tests:
+  - name: a text over the limit fires
+    input: |
+      - word word word word word word word word word word
+        word word word word word word word word word word
+        word word word word word word
+    contains: Base.StrictListItem
+  - name: a text at the limit is clean
+    input: |
+      - word word word word word word word word word word
+        word word word word word word word word word word
+        word word word word word
+    absent: Base.StrictListItem
+  - name: Cyrillic words count
+    input: |
+      - я я я я я я я я я я
+        я я я я я я я я я я
+        я я я я я я
+    contains: Base.StrictListItem

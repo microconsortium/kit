@@ -1,0 +1,24 @@
+---
+# Managed by kit: change it there.
+extends: occurrence
+message: "Sentence of %d words: keep it to 15 or split it."
+level: error
+scope: sentence
+max: 15
+token: "[^\\s]*[\\p{L}\\p{N}_][^\\s]*"
+tests:
+  - name: a text over the limit fires
+    input: |
+      word word word word word word word word word word
+      word word word word word word.
+    contains: Base.StrictSentence
+  - name: a text at the limit is clean
+    input: |
+      word word word word word word word word word word
+      word word word word word.
+    absent: Base.StrictSentence
+  - name: Cyrillic words count
+    input: |
+      я я я я я я я я я я
+      я я я я я я.
+    contains: Base.StrictSentence

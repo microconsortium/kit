@@ -18,17 +18,18 @@ mise trust && mise install
 mise run repos:sync
 ```
 
-Trusting this repository trusts the mise configs of the clones too.
-`.miserc.toml` stops mise at `repos/`, so a clone gets none of the tools,
-settings and `[env]` of this repository, `mise.local.toml` included.
+Trusting this repository trusts the mise configs of the clones too. A clone gets
+none of the tools, settings and `[env]` of this repository: `.miserc.toml`
+stops mise at `repos/`.
 {%- if has_claude %}
+
 `repos:sync` also keeps `CLAUDE.md` and `AGENTS.md` of this repository out of
-Claude Code sessions in the clones, in their `.claude/settings.local.json`.
-{%- endif %} Run
-a task of a clone from here with `mise run //repos/<name>:<task>`, or the lint
-of all of them with `mise run repos:lint`; `-c` goes on after a clone that
-fails. `mise run repos:audit` checks the tools here and in every clone for
-known vulnerabilities.
+Claude Code in the clones.
+{%- endif %}
+
+- `mise run //repos/<name>:<task>` runs a task of a clone from here.
+- `mise run repos:lint` lints all of them; `-c` goes on after a failure.
+- `mise run repos:audit` checks the tools everywhere for known vulnerabilities.
 {%- endif %}
 
 ## Template updates
@@ -38,15 +39,16 @@ known vulnerabilities.
 `mise run lint:template` diffs them against the template version in
 `.copier-answers.yml`.
 
-`README.md`, `DEVELOPMENT.md`, `docs/adr/**`
-{%- if has_python %},
-`pyproject.toml`, the configs of the Python tools{% endif %}
-{%- if has_typescript %},
-`package.json`, the configs of the TypeScript tools{% endif %}
-{%- if has_css %},
-{% if not has_typescript %}`package.json`, {% endif %}`.stylelintrc.yml`{% endif %} and the
-Project Vale vocabulary are seeds. An update neither changes them nor restores
-them after deletion. Deleting a seed is an opt-out;
-`copier recopy --overwrite` creates it again. `.mise.toml`, `.typos.toml`,
-`.gitignore` and `.lefthook.yml` are migrated: the project owns them and
-template changes arrive through migrations.
+`README.md`, `DEVELOPMENT.md`, `docs/adr/**` and the Project Vale vocabulary are
+seeds.
+{%- if languages %}
+So are the configs of the languages, with
+{%- if has_python %} `pyproject.toml`{% endif %}
+{%- if has_python and (has_typescript or has_css) %} and{% endif %}
+{%- if has_typescript or has_css %} `package.json`{% endif %}.
+{%- endif %}
+An update neither changes nor restores them. `copier recopy --overwrite` creates
+a deleted seed again.
+
+`.mise.toml`, `.typos.toml`, `.gitignore` and `.lefthook.yml` are migrated. The
+project owns them, and template changes arrive through migrations.

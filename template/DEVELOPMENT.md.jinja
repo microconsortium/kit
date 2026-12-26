@@ -1,14 +1,13 @@
 # Development
 
-How to run, test and operate this project: what a developer needs beyond the
-rules of `CONTRIBUTING.md`. The template created this file once; it belongs to
-the project, and `copier update` never changes it.
+How to run, test and operate this project. The rules are in `CONTRIBUTING.md`.
+This file belongs to the project: `copier update` never changes it.
 
 ## Coding agents
 
 {% if has_claude %}Claude Code loads `mise` automatically via `.claude/settings.json` and
-`.claude/hooks/mise-env.sh`. Other agents{% else %}Agents{% endif %} can use `mise mcp`, or you can
-enable `mise` tools in their non-interactive shells on your machine:
+`.claude/hooks/mise-env.sh`. Other agents{% else %}Agents{% endif %} can use `mise mcp`.
+Or enable the `mise` tools in their non-interactive shells on your machine:
 
 - **`zsh` (`~/.zshenv`) or `bash` (`BASH_ENV`):** activate mise when an agent
   sets its environment marker; for `bash`, write `activate bash`:
@@ -19,24 +18,27 @@ enable `mise` tools in their non-interactive shells on your machine:
   fi
   ```
 
-  If `mise` is not on `PATH` there (for example, at `~/.local/bin/mise`), write
-  its full path in place of `mise`. `mise hook-env` is not enough: after a `cd`
-  inside a command it keeps the tools of the first folder.
+  If `mise` is not on `PATH` there, write its full path, such as
+  `~/.local/bin/mise`. `mise hook-env` is not enough: a `cd` inside a command
+  keeps the tools of the first folder.
 
 - **Login shells{% if has_codex %} (such as Codex){% endif %}:** add `"$HOME/.local/share/mise/shims"` to
-  `PATH` in `~/.zprofile` or `~/.bash_profile`. Shims pass `[env]` only to
-  launched tools (not the shell itself) and fail outside trusted project
-  directories.
+  `PATH` in `~/.zprofile` or `~/.bash_profile`. Shims pass `[env]` only to the
+  tools, not to the shell. They fail outside trusted projects.
 
 See [mise coding agents](https://mise.jdx.dev/agents.html) for details.
 
-A tool of the `packslip:` backend can bring agent skills for its version, and
-`[skills]` in `.mise.toml` declares the others, the own ones too.
-`mise install` links them into `.agents/skills`{% if has_claude %} and `.claude/skills`{% endif %} and keeps
-the links out of git; after a move of the project, `mise skills sync` links
-them again. `mise skills ls` lists them;
-`mise skills sync -g` links the skills of your global tools into your home
-directory. `MISE_SKILLS_AUTO_SYNC=0` turns the links off on your machine. See
+A `packslip:` tool can bring agent skills for its version. `[skills]` in
+`.mise.toml` declares the others. `mise install` links them into
+`.agents/skills`{% if has_claude %} and `.claude/skills`{% endif %}
+and keeps the links out of git.
+
+- `mise skills ls` lists the skills.
+- `mise skills sync` links them again after a move of the project.
+- `mise skills sync -g` links the skills of your global tools.
+- `MISE_SKILLS_AUTO_SYNC=0` turns the links off on your machine.
+
+See
 [mise skills](https://mise.jdx.dev/dev-tools/packslip-resources.html#skills).
 
 ## Tasks

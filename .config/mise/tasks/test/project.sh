@@ -26,7 +26,8 @@ git -C "${work}/kit" tag v99.0.0
 
 copier copy --quiet --defaults --trust \
   --data adr=true --data meta=true --data git_host=gitlab --data renovate=true \
-  --data 'languages=[python,typescript,css]' "${work}/kit" "${project}"
+  --data strict_prose=true --data 'languages=[python,typescript,css]' \
+  "${work}/kit" "${project}"
 # Only what differs from the locks of kit is resolved anew.
 cp .config/mise/mise.lock "${project}/.config/mise/"
 cp -R .config/mise/locks "${project}/.config/mise/"
