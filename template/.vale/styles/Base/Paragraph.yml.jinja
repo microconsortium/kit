@@ -1,0 +1,28 @@
+---
+# Managed by kit: change it there.
+# The limit is the answer markdown_paragraph_words of Copier.
+extends: occurrence
+message: "Paragraph of %d words: keep it to {{ markdown_paragraph_words }} or split it."
+level: error
+scope: paragraph
+max: {{ markdown_paragraph_words }}
+token: "[^\\s]*[\\p{L}\\p{N}_][^\\s]*"
+tests:
+  - name: a text over the limit fires
+    input: |
+{%- for line in (['word'] * (markdown_paragraph_words + 1)) | batch(10) %}
+      {{ line | join(' ') }}
+{%- endfor %}
+    contains: Base.Paragraph
+  - name: a text at the limit is clean
+    input: |
+{%- for line in (['word'] * (markdown_paragraph_words)) | batch(10) %}
+      {{ line | join(' ') }}
+{%- endfor %}
+    absent: Base.Paragraph
+  - name: Cyrillic words count
+    input: |
+{%- for line in (['я'] * (markdown_paragraph_words + 1)) | batch(10) %}
+      {{ line | join(' ') }}
+{%- endfor %}
+    contains: Base.Paragraph

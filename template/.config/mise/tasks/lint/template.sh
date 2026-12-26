@@ -14,8 +14,8 @@ cp .copier-answers.yml "${render}/"
 # recopy reads _src_path, and with :current: the _commit, from the answers.
 copier recopy --quiet --defaults --overwrite --skip-tasks --vcs-ref :current: "${render}"
 
-# The paths of the hash list, the list itself and the Vale rules. The
-# comment answers render some of these rules, so they have no hash.
+# The paths of the hash list, the list itself and the Vale rules. Rules with an
+# answer have no hash.
 manifest=.config/mise/managed.sha256
 {
   cut -c67- "${render}/${manifest}"

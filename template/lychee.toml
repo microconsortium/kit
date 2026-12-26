@@ -1,11 +1,11 @@
 # Managed by kit: change it there.
-# Web links of the tracked Markdown; rumdl checks local files and anchors.
-# Links that lychee cannot check go to .lycheeignore, one regex per line.
+# Web links of the tracked Markdown; rumdl checks the local ones. Links that
+# lychee cannot check go to .lycheeignore.
 scheme = ["https", "http"]
 # localhost and private networks are reachable from some machines only.
 exclude_all_private = true
-# 403 and 429 pass: bot protection, a sign-in page in front of a private
-# repository, a rate limit. Neither says that the page is gone.
+# 403 and 429 pass: bot protection, a private repository or a rate limit.
+# Neither says that the page is gone.
 accept = ["100..=103", "200..=299", "403", "429"]
 # .lycheecache keeps the passes for a day; lychee never caches errors.
 cache = true

@@ -94,8 +94,8 @@ shortcut-syntax = true
 [MD055]
 style = "leading_and_trailing"
 
-# Relative links lead to existing files; warn on `/path`, reject redundant
-# `..` and self-links, and check front matter and HTML comments.
+# Links lead to existing files, also in front matter and HTML comments. A
+# `/path` only warns; a redundant `..` and a link to itself fail.
 [MD057]
 absolute-links = "warn"
 compact-paths = true

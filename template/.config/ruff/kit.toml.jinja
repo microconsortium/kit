@@ -25,8 +25,8 @@ ignore = [
   "TC003",        # imports of the standard library cost nothing at run time
 ]
 
-# Pytest checks with assert, its data are literal values, and the name of a
-# test says what it checks. File names: a path would start at .config/ruff/.
+# Tests use assert and literal values, and their names say what they check.
+# File names only: a path would start at .config/ruff/.
 [lint.per-file-ignores]
 "test_*.py" = ["S101", "PLR2004", "D1", "INP001"]
 "*_test.py" = ["S101", "PLR2004", "D1", "INP001"]

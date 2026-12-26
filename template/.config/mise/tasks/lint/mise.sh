@@ -11,8 +11,8 @@ trap 'rm -rf "${work}"' EXIT
 root=$(pwd -P)/
 failed=0
 
-# mise_json <out> <args>: mise prints JSON, also when it exits 1 for the
-# errors it reports. Its own messages show only when there is no JSON.
+# mise_json <out> <args>: mise prints JSON even when it exits 1 for errors. Its
+# own messages show only without JSON.
 mise_json() {
   local out=$1 status=0
   shift
@@ -24,8 +24,8 @@ mise_json() {
   fi
 }
 
-# ours <in> <out>: the absolute paths of <in> inside this repository and not
-# git-ignored, such as mise.local.toml, as relative paths.
+# ours <in> <out>: the paths of <in> in this repository, made relative, without
+# git-ignored ones.
 ours() {
   awk -v root="${root}" 'index($0, root) == 1 { print substr($0, length(root) + 1) }' "$1" > "${work}/inside"
   git check-ignore --stdin --non-matching --verbose < "${work}/inside" > "${work}/checked" || [[ $? -eq 1 ]]

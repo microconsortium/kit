@@ -1,0 +1,28 @@
+---
+# Managed by kit: change it there.
+# The limit is the answer markdown_cell_words of Copier.
+extends: occurrence
+message: "Table cell of %d words: keep it to {{ markdown_cell_words }} or move the text out of the table."
+level: error
+scope: table.cell
+max: {{ markdown_cell_words }}
+token: "[^\\s]*[\\p{L}\\p{N}_][^\\s]*"
+tests:
+  - name: a text over the limit fires
+    input: |
+      | Key | Value |
+      | --- | --- |
+      | a | {{ (['a'] * (markdown_cell_words + 1)) | join(' ') }} |
+    contains: Base.TableCell
+  - name: a text at the limit is clean
+    input: |
+      | Key | Value |
+      | --- | --- |
+      | a | {{ (['a'] * (markdown_cell_words)) | join(' ') }} |
+    absent: Base.TableCell
+  - name: Cyrillic words count
+    input: |
+      | Key | Value |
+      | --- | --- |
+      | a | {{ (['я'] * (markdown_cell_words + 1)) | join(' ') }} |
+    contains: Base.TableCell

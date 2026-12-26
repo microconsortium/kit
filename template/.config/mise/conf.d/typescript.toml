@@ -1,7 +1,6 @@
 #:schema https://mise.jdx.dev/schema/mise.json
-# Managed by kit: change it there. Lint tools and tasks for TypeScript of the
-# `languages` answer. Bun and Node.js come from .mise.toml, TypeScript from
-# package.json: the frameworks limit its version.
+# Managed by kit: change it there. Lint tools and tasks for TypeScript. Its
+# version is in package.json: the frameworks limit it.
 
 # The list of kit.toml and npm. A project that sets its own list keeps npm.
 [settings]
@@ -75,7 +74,7 @@ wait_for = ["fmt:oxlint"]
 vars.files = "'*.js' '*.mjs' '*.cjs' '*.jsx' '*.ts' '*.mts' '*.cts' '*.tsx' '*.json' '*.jsonc' '*.css' '*.scss' '*.less' ':!:.mise/locks/' ':!:.config/mise/locks/'"
 
 # tsc of package.json, by tsconfig.json; without a file it would fail. A
-# framework with its own check sets it in vars.cmd, as `bun run astro check`.
+# framework sets its own check in vars.cmd, as `bun run astro check`.
 [tasks."lint:tsc"]
 description = "Lint the types of TypeScript and JavaScript with tsc"
 extends = "cached"

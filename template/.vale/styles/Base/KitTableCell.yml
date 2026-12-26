@@ -1,5 +1,6 @@
 ---
 # Managed by kit: change it there.
+# For the files with text of kit, such as AGENTS.md: a fixed limit.
 extends: occurrence
 message: "Table cell of %d words: keep it to 30 or move the text out of the table."
 level: error
@@ -12,16 +13,16 @@ tests:
       | Key | Value |
       | --- | --- |
       | a | a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a |
-    contains: Base.TableCell
+    contains: Base.KitTableCell
   - name: short cells are clean
     input: |
       | Key | Value |
       | --- | --- |
       | a | a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a |
-    absent: Base.TableCell
+    absent: Base.KitTableCell
   - name: Cyrillic words count
     input: |
       | Key | Value |
       | --- | --- |
       | a | я я я я я я я я я я я я я я я я я я я я я я я я я я я я я я я |
-    contains: Base.TableCell
+    contains: Base.KitTableCell

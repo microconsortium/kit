@@ -1,6 +1,5 @@
-# Managed by kit: change it there. The meta-repository: mise clones
-# the repositories of [bootstrap.repos] in .mise.toml into repos/, and their
-# tasks run from here as //repos/<name>:<task>.
+# Managed by kit: change it there. The clones of [bootstrap.repos] are in
+# repos/; their tasks run from here, as //repos/<name>:<task>.
 monorepo_root = true
 
 [monorepo]
@@ -11,8 +10,8 @@ lockfile = false            # each clone keeps the lock files of its own reposit
 description = "Show the repositories that differ from [bootstrap.repos]"
 run = "mise bootstrap repos status --missing"
 
-# A clone with local changes stays as it is; a branch missing on origin stops
-# the update. `mise install` in each clone sets up only that clone.
+# A clone with local changes stays as is. A branch missing on origin stops the
+# update. Each clone runs its own `mise install`.
 [tasks."repos:sync"]
 description = "Clone or fast-forward the repositories and install their tools"
 run = [
@@ -23,8 +22,8 @@ run = [
   "mise bootstrap repos exec --continue-on-error -- mise install",
 ]
 
-# One task graph with the lint tasks of the clones, so -c and -j work across
-# them. Without a clone, it runs nothing.
+# One task graph of all clones, so -c and -j work across them. Without a clone,
+# it runs nothing.
 [tasks."repos:lint"]
 description = "Run the lint task of every clone"
 depends = [{ task = "//repos/...:lint", optional = true }]

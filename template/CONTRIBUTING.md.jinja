@@ -349,18 +349,15 @@ a grammar go unchecked.
 | Block comment or docstring | {{ comment_block_lines }} lines |
 | Comment paragraph | {{ comment_words }} words |
 | Comment sentence | {{ comment_sentence_words }} words |
-| Markdown paragraph | {{ 40 if strict_prose else 100 }} words |
-| Markdown sentence | {{ 15 if strict_prose else 30 }} words |
-| List item | {{ 25 if strict_prose else 50 }} words |
-| Table cell | {{ 12 if strict_prose else 30 }} words |
-| Heading | {{ 40 if strict_prose else 60 }} characters |
-| Document | {{ 800 if strict_prose else 5000 }} words |
-{%- if strict_prose %}
+| Markdown paragraph | {{ markdown_paragraph_words }} words |
+| Markdown sentence | {{ markdown_sentence_words }} words |
+| List item | {{ markdown_item_words }} words |
+| Table cell | {{ markdown_cell_words }} words |
+| Heading | {{ markdown_heading_width }} characters |
+| Document | {{ markdown_document_words }} words |
 
-These Markdown limits come with `strict_prose`. The files with text of the
-template, such as this one and `AGENTS.md`, keep the default ones: 100, 30, 50,
-30, 60 and 5000.
-{%- endif %}
+The files with text of the template, such as this one and `AGENTS.md`, have
+fixed Markdown limits: 100, 30, 50, 30, 60 and 5000.
 
 A `TODO` names its issue: `TODO(#123):`, `TODO(group/project#123):` or
 `TODO(KEY-123):`. `FIXME`, `XXX`, `HACK` and `KLUDGE` fail, as do wordy phrases
@@ -370,11 +367,10 @@ and banner lines only warn.
 
 Comments at the ends of adjacent lines, aligned in one column, read as one
 comment; a blank line splits them. A file has no exceptions: shorten the
-text or move the details to the docs. The comment limits are the `comment_*`
-answers of Copier: `copier update --data comment_width=100` changes one, for
-the whole project. `--data strict_prose=true` sets the strict limits of
-Markdown. The first `vale sync` downloads the code grammars of this
-Vale version from its release.
+text or move the details to the docs. The limits are the `comment_*` and
+`markdown_*` answers of Copier: `copier update --data comment_width=100`
+changes one, for the whole project. The first `vale sync` downloads the code
+grammars of this Vale version from its release.
 {%- if has_python %}
 
 ### Python code from before kit

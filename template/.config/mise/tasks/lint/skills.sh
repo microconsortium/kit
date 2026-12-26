@@ -24,8 +24,8 @@ entries() {
   jq -r '.[] | select(.path[0] == "skills" and (.path | length) == 2) | .path[1]' "${work}/keys.json" > "$2"
 }
 
-# The mise configs of this repository: not the global config and not
-# git-ignored ones, such as mise.local.toml.
+# The mise configs of this repository: no global and no git-ignored ones, such
+# as mise.local.toml.
 mise config ls --json < /dev/null | jq -r '.[].path' > "${work}/paths"
 awk -v root="${root}" 'index($0, root) == 1 { print substr($0, length(root) + 1) }' "${work}/paths" > "${work}/inside"
 git check-ignore --stdin --non-matching --verbose < "${work}/inside" > "${work}/checked" || [[ $? -eq 1 ]]

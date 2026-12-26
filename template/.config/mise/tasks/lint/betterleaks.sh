@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-#MISE description="Lint git history and changes for secrets with betterleaks"
+#MISE description="Lint git for secrets with betterleaks"
 #MISE tags=["offline"]
-#USAGE flag "--staged" help="Only the staged changes"
+#USAGE flag "--staged" help="Staged changes only"
 
 # Managed by kit: change it there. Never add -v: it sends the secrets it finds
 # to their providers.

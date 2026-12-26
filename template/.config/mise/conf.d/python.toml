@@ -19,8 +19,8 @@ version = "0.35.3"
 python = "3.13.18"
 minimum_release_age = "{{ vars.kit_release_age }}"
 
-# Only for mise run, mise x and a shell with mise. No __pycache__, task
-# output line by line, no uv warning for a cache on another disk.
+# For mise run, mise x and a shell with mise. No __pycache__, output line by
+# line, no uv warning about a cache on another disk.
 [env]
 PYTHONDONTWRITEBYTECODE = "1"
 PYTHONUNBUFFERED = "1"
@@ -76,7 +76,7 @@ vars = { sources = "{**/*.py,tach.toml,**/tach.domain.toml}" }
 run = "tach check"
 
 # deptry reads the packages in .venv, so uv adds it there, pinned by --with.
-# With src as a second root, it knows the package of the project.
+# With src as a second root, it finds the project.
 [tasks."lint:deptry"]
 description = "Lint the Python dependencies against the imports with deptry"
 extends = "cached"

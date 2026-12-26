@@ -1,0 +1,28 @@
+---
+# Managed by kit: change it there.
+# The limit is the answer markdown_item_words of Copier.
+extends: occurrence
+message: "List item of %d words: keep it to {{ markdown_item_words }} or make it a paragraph."
+level: error
+scope: list
+max: {{ markdown_item_words }}
+token: "[^\\s]*[\\p{L}\\p{N}_][^\\s]*"
+tests:
+  - name: a text over the limit fires
+    input: |
+{%- for line in (['word'] * (markdown_item_words + 1)) | batch(10) %}
+      {{ '- ' if loop.first else '  ' }}{{ line | join(' ') }}
+{%- endfor %}
+    contains: Base.ListItem
+  - name: a text at the limit is clean
+    input: |
+{%- for line in (['word'] * (markdown_item_words)) | batch(10) %}
+      {{ '- ' if loop.first else '  ' }}{{ line | join(' ') }}
+{%- endfor %}
+    absent: Base.ListItem
+  - name: Cyrillic words count
+    input: |
+{%- for line in (['я'] * (markdown_item_words + 1)) | batch(10) %}
+      {{ '- ' if loop.first else '  ' }}{{ line | join(' ') }}
+{%- endfor %}
+    contains: Base.ListItem

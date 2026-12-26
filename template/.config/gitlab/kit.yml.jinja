@@ -1,6 +1,6 @@
 ---
 # Managed by kit: change it there. .gitlab-ci.yml includes this lint job.
-# Commits of a bot or of the web editor run no git hooks: only it checks them.
+# Only it checks commits of bots and the web editor: they run no hooks.
 lint:
   stage: test
   # The mise of min_version in kit.toml; the image has git and no entrypoint.
@@ -34,7 +34,7 @@ renovate:
 {%- if not meta %}
     RENOVATE_REPOSITORIES: $CI_PROJECT_PATH
 {%- endif %}
-    # The job log of a public project is public, and the bot may see private
+    # A public project has a public job log, and the bot may see private
     # ones. The details go to an artifact for Developers.
     LOG_LEVEL: fatal
     LOG_FILE: renovate-log.ndjson

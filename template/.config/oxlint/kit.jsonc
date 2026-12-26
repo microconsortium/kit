@@ -62,13 +62,13 @@
     "jsdoc/require-returns-type": "off",
     "jsdoc/require-throws-type": "off",
     "jsdoc/require-yields-type": "off",
-    // noImplicitReturns of tsc: it knows a switch over every case, and it asks
-    // for `return undefined` between other returns.
+    // noImplicitReturns of tsc knows an exhaustive switch and asks for `return
+    // undefined` between other returns.
     "typescript/consistent-return": "off",
     "unicorn/no-useless-undefined": "off",
 
-    // Rules against the conventions of kit: a comment says only what the code
-    // cannot, and Vale checks it.
+    // Rules against the conventions of kit: comments say only what the code
+    // cannot.
     "eslint/capitalized-comments": "off", // a name in lowercase may start it
     "eslint/no-inline-comments": "off", // a short reason ends its line
     "eslint/no-warning-comments": "off", // a to-do with its issue may stay

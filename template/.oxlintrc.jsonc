@@ -3,8 +3,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/oxc-project/oxc/refs/tags/oxlint_v1.99.0/npm/oxlint/configuration_schema.json",
   "extends": ["./.config/oxlint/kit.jsonc"],
-  // The plugins of a framework join those of kit: react, react-perf, jsx-a11y,
-  // nextjs, vue, vitest or jest.
+  // Plugins of a framework join those of kit, such as react, jsx-a11y or vue.
   "plugins": [],
   // Generated code.
   "ignorePatterns": [],

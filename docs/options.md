@@ -32,7 +32,7 @@ that a project may change, so that the tools cannot disagree:
 | --- | --- | --- |
 | line length | `.editorconfig`, Ruff, rumdl, ryl, tombi, oxfmt | `line_length` |
 | comment limits | the Vale rules, `AGENTS.md`, `CONTRIBUTING.md` | `comment_*` |
-| strict Markdown limits | `.vale.ini`, `CONTRIBUTING.md` | `strict_prose` |
+| Markdown limits | the Vale rules, `CONTRIBUTING.md` | `markdown_*` |
 | age of a new release | `release-age.toml` of mise, `uv.toml`, `bunfig.toml`, `kit.json5` of Renovate | `release_age_hours` |
 | Python version | `python-version.toml` of mise, `pyproject.toml`; from there Ruff, ty and uv | `python_version` |
 | indent of 2 spaces | `.editorconfig`, ryl, yamlfmt, tombi, oxfmt, shfmt | kit, fixed |
@@ -41,7 +41,8 @@ that a project may change, so that the tools cannot disagree:
 
 Such a value becomes a question only when the files of kit pass the lint with
 each value that the validator allows. `lint:manifest` checks both ends of
-`line_length` and `release_age_hours`. The fixed ones fail this: with an indent of 4, single quotes or
+`line_length` and `release_age_hours`; `test:project` runs Vale at the least
+limits, which are the defaults. The fixed ones fail this: with an indent of 4, single quotes or
 CRLF, the lint of a new project fails on the YAML and TOML of kit itself.
 
 ## Choose the value

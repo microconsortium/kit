@@ -1,6 +1,6 @@
 # The paths that git ignores, from kit; the project owns this file.
 # Local secrets; .env.example is the committed sample.
-# SOPS-encrypted files use .env.sops.* (for example .env.sops.yaml).
+# SOPS-encrypted files use .env.sops.*, as .env.sops.yaml.
 .env
 .env.*
 !.env.example
@@ -24,8 +24,7 @@ coverage/
 # Builds.
 dist/
 {%- endif %}
-# Local overrides of lefthook, and of mise in every config file name, such as
-# mise.local.toml and .config/mise/config.local.toml.
+# Local overrides of lefthook and of mise, such as mise.local.toml.
 *.local.toml
 .lefthook-local.yml
 # The links that lychee saw pass.
@@ -42,8 +41,8 @@ dist/
 {%- endif %}
 # The state of the skill links of mise, untracked in a linked worktree too.
 .mise-skills.json
-# Vale packages of `vale sync`; tracked are the vocabularies, the Base and
-# Project rules and the comment views.
+# Vale packages of `vale sync`; the vocabularies, own rules and views are
+# tracked.
 /.vale/styles/*
 !/.vale/styles/config/
 /.vale/styles/config/*

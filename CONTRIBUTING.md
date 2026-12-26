@@ -365,7 +365,7 @@ and `.gitlab-ci.yml` never reach a project. Why Copier:
 `copier.yml`. A question:
 
 - has a default that keeps what projects had before it, so an update with
-  `--defaults` changes nothing in them;
+  `--defaults` changes nothing in them; another default needs `!`;
 - keeps its files in `template/`, with an `_exclude` entry for the other
   answers, guarded by `is not defined` for the old version on an update, or by
   `is defined` when that version had the files;
@@ -399,7 +399,7 @@ one class ([ADR 0004](docs/adr/0004-manifest.md)):
 
 - **Hashes**: `mise run fmt:manifest` writes them. A path of only some answers
   stands under `{% if %}`, and `rendered()` hashes a file with an answer in it. The Vale rules with a
-  `comment_*` answer have no hash: only `lint:template` checks them.
+  `comment_*` or `markdown_*` answer have no hash: only `lint:template` checks them.
 - **Includes before markers**: when a tool can extend a config, the base is a
   managed `.config/<tool>/kit.*` and the root config a seed. Template text next
   to a marker can conflict with the part of the project.
@@ -477,6 +477,8 @@ details. Beyond them:
 - **Vale**: each rule of `Base/` has test cases, and `lint:vale` fails on a
   rule that fires in none. A new file type goes to the comment section of
   `.vale.ini` and to a view: without a view, Vale reads every line as prose.
+- **Text of kit**: a Markdown file with it goes to the section of the `Kit*`
+  rules, whose limits no answer changes.
 
 ### Merge requests
 

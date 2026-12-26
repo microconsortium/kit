@@ -1,9 +1,8 @@
 # Module boundaries of tach, owned by the project. `tach mod` marks the
-# modules and their source roots; `tach sync` writes the dependencies that
-# the imports show.
+# modules and source roots; `tach sync` writes their dependencies.
 
-# Every import counts, also one for type checks, and no module imports
-# code outside the modules.
+# Imports for type checks count too, and no module imports code outside the
+# modules.
 ignore_type_checking_imports = false
 root_module = "forbid"
 

@@ -1,0 +1,19 @@
+---
+# Managed by kit: change it there.
+# The limit is the answer markdown_heading_width of Copier.
+extends: existence
+message: "Heading over {{ markdown_heading_width }} characters: shorten it."
+level: error
+scope: heading
+nonword: true
+raw:
+  - ^[^\n]{{ '{%d,}' % (markdown_heading_width + 1) }}$
+tests:
+  - name: a heading over the limit fires
+    input: |
+      # {{ 'x' * (markdown_heading_width + 1) }}
+    contains: Base.Heading
+  - name: a heading at the limit is clean
+    input: |
+      # {{ 'x' * markdown_heading_width }}
+    absent: Base.Heading

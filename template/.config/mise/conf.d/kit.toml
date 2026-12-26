@@ -69,7 +69,7 @@ version = "2.0.3"
 attestations_since = "1.2.0"
 
 # Renders the template for lint:template. A locked PyPI tool needs a Python of
-# mise: this one is its own and stays out of the shell.
+# mise: its own, out of the shell.
 [tools."pypi:copier"]
 version = "9.19.2"
 python = "3.13.18"
@@ -81,15 +81,14 @@ lockfile = true                                                                #
 lockfile_platforms = ["linux-arm64", "linux-x64", "macos-arm64", "macos-x64"]
 # Check downloads against their release attestations, even when locked.
 locked_verify_provenance = true
-# The only backends allowed; others, such as asdf, fail. gitlab is for `glab`
-# of conf.d/gitlab.toml. A project that needs one more sets the whole list.
+# Other backends, such as asdf, fail; conf.d/gitlab.toml needs gitlab for
+# `glab`. A project that needs one more sets the whole list.
 enable_backends = ["core", "aqua", "github", "gitlab", "pypi", "packslip"]
 # [skills] of .mise.toml needs it; it turns on all experimental features.
 experimental = true
 
-# Agent skills of `packslip:` tools and [skills]: `mise install` links them
-# into each dir of `dirs`, outside git. Another agent dir: set the whole list
-# in .mise.toml.
+# `mise install` links the agent skills of `packslip:` tools and [skills] into
+# `dirs`, outside git. For another dir, set the whole list in .mise.toml.
 [settings.skills]
 fetch = true      # `mise install` fetches the skills
 auto_sync = true  # the links follow install, use and upgrade
@@ -119,10 +118,8 @@ postinstall = [
   '[ -n "$CI" ] || ! git rev-parse --git-dir >/dev/null 2>&1 || lefthook install',
 ]
 
-# `mise run` and `mise x` first run each stale provider; `--no-deps` skips.
-#
-# The Vale packages and grammars of .vale.ini. A failed sync stops nothing:
-# the next command tries again. Parallel hook jobs pass --no-deps.
+# `mise run` and `mise x` first sync stale packages of .vale.ini; `--no-deps`
+# skips it. A failed sync stops nothing: the next command tries again.
 [deps.vale]
 auto = true
 sources = [".vale.ini", ".config/mise/conf.d/kit.toml"]
@@ -136,8 +133,8 @@ else
 fi
 '''
 
-# `mise doctor project` checks the setup here and prints what to run for a check
-# that fails. Nothing else runs the checks.
+# `mise doctor project` runs these checks, and nothing else does. A check that
+# fails prints what to run.
 [doctor.checks.tools]
 description = "The tools of the mise configs are installed"
 run = 'test -z "$(mise ls --current --missing --no-header)"'
@@ -153,8 +150,8 @@ description = "The git hooks of lefthook are installed"
 run = "lefthook check-install"
 hint = "run: mise x -- lefthook install"
 
-# Local files that hide AGENTS.md: Claude Code skips it next to CLAUDE.local.md,
-# and Codex reads AGENTS.override.md instead.
+# Local files hide AGENTS.md: CLAUDE.local.md from Claude Code, and
+# AGENTS.override.md from Codex.
 [doctor.checks.agents]
 description = "No local file hides AGENTS.md from an agent"
 run = 'test -z "$(git ls-files --others --ignored -x CLAUDE.local.md -x AGENTS.override.md)"'
@@ -189,7 +186,7 @@ description = "Fix what the tools can fix in Markdown, YAML and spelling"
 depends = ["fmt:*"]                                                        # every fmt:<tool> task, a new one included
 
 # Each command fails on what it finds, by its `!`. Only the first and the last
-# conflict marker: a line of = is also a Markdown heading.
+# conflict marker: a line of = may be a heading.
 [tasks."lint:rej"]
 description = "Lint rejected hunks and conflict markers with git"
 tags = ["offline"]
@@ -303,8 +300,8 @@ run = "git ls-files | typos --force-exclude --file-list -"
 description = "Fix spelling with typos where the fix is certain"
 run = "git ls-files | typos --force-exclude --write-changes --no-check-filenames --file-list -"
 
-# Vale gets the tracked files, and .vale.ini picks among them; a walk would
-# read ignored files too. Then the test cases of the Base rules.
+# .vale.ini picks among the tracked files; a walk would read ignored ones too.
+# Then the test cases of the Base rules.
 [tasks."lint:vale"]
 description = "Lint prose and comments with Vale"
 extends = "cached"
@@ -328,9 +325,8 @@ else
 fi
 '''
 
-# Needs the network. Each request gets 2 attempts with a 1-second pause;
-# lower concurrency reduces rate limits. The task stops after 30 seconds.
-# Local links and anchors are rumdl's.
+# Needs the network. Each request gets 2 attempts with a 1-second pause; low
+# concurrency avoids rate limits. Local links and anchors are for rumdl.
 [tasks."lint:lychee"]
 description = "Lint the web links of the Markdown with lychee"
 extends = "tracked"

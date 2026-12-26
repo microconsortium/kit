@@ -38,8 +38,8 @@
 {%- endif %}
 
   // The settings stand here even at their default: an update of Renovate changes
-  // none unseen. The preset brings the rest: monorepos, renamed packages, exact
-  // devDependencies and digests.
+  // none unseen. The preset brings the rest, such as monorepos and
+  // digests.
   globalExtends: ["config:best-practices"],
   ignorePresets: ["security:minimumReleaseAgeNpm"], // 3 days, for npm alone
 
@@ -167,8 +167,8 @@
       separateMinorPatch: true,
     },
     {
-      // The answer python_version of Copier sets the minor version: a person
-      // raises it in every file at once.
+      // The answer python_version of Copier raises the minor version in every
+      // file at once.
       matchPackageNames: ["/(^|/)c?python$/"],
       matchUpdateTypes: ["major", "minor"],
       enabled: false,
@@ -186,16 +186,16 @@
       overridePackageName: "https://gitlab.com/microconsortium/kit.git",
     },
     {
-      // A release of kit, with fresh locks: uv first, as mise lock needs it
-      // for the PyPI tools. Git tags have no date to wait for.
+      // A release of kit with fresh locks: mise lock needs uv for the PyPI
+      // tools. Git tags have no date to wait for.
       matchManagers: ["copier"],
       matchDepNames: ["/[/:]microconsortium/kit(\\.git)?$/"],
       minimumReleaseAge: null,
       // A person reads every release of kit: it may bring a migration.
       automerge: false,
       dependencyDashboardApproval: false,
-      // Last: an error of Copier on a fresh release ends the run. Without
-      // limits, also those of a repository: other requests do not hold kit back.
+      // Last: an error of Copier on a fresh release ends the run. No
+      // limits, also of a repository: other requests do not hold kit back.
       prPriority: -1,
       prConcurrentLimit: 0,
       branchConcurrentLimit: 0,

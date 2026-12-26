@@ -1,0 +1,21 @@
+---
+# Managed by kit: change it there.
+# The limit is the answer markdown_document_words of Copier.
+extends: metric
+message: "Document of %s words: keep it to {{ markdown_document_words }} or split it."
+level: error
+formula: words
+condition: "> {{ markdown_document_words }}"
+tests:
+  - name: a document over the limit fires
+    input: |
+{%- for line in (['word'] * (markdown_document_words + 1)) | batch(10) %}
+      {{ line | join(' ') }}
+{%- endfor %}
+    contains: Base.DocumentWords
+  - name: a document at the limit is clean
+    input: |
+{%- for line in (['word'] * markdown_document_words) | batch(10) %}
+      {{ line | join(' ') }}
+{%- endfor %}
+    absent: Base.DocumentWords

@@ -1,0 +1,28 @@
+---
+# Managed by kit: change it there.
+# The limit is the answer markdown_sentence_words of Copier.
+extends: occurrence
+message: "Sentence of %d words: keep it to {{ markdown_sentence_words }} or split it."
+level: error
+scope: sentence
+max: {{ markdown_sentence_words }}
+token: "[^\\s]*[\\p{L}\\p{N}_][^\\s]*"
+tests:
+  - name: a text over the limit fires
+    input: |
+{%- for line in (['word'] * (markdown_sentence_words + 1)) | batch(10) %}
+      {{ line | join(' ') }}
+{%- endfor %}
+    contains: Base.Sentence
+  - name: a text at the limit is clean
+    input: |
+{%- for line in (['word'] * (markdown_sentence_words)) | batch(10) %}
+      {{ line | join(' ') }}
+{%- endfor %}
+    absent: Base.Sentence
+  - name: Cyrillic words count
+    input: |
+{%- for line in (['я'] * (markdown_sentence_words + 1)) | batch(10) %}
+      {{ line | join(' ') }}
+{%- endfor %}
+    contains: Base.Sentence

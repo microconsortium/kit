@@ -1,7 +1,6 @@
 ---
-# Managed by kit: change it there. Base rules of Stylelint, which
-# .stylelintrc.yml extends. No option turns on all rules, so each one stands
-# here, on or off with its reason.
+# Managed by kit: change it there. The rules of Stylelint. No option turns on
+# all rules, so each stands here, off only with its reason.
 
 # A disable comment names its rules, gives a reason and hides a real finding.
 reportDescriptionlessDisables: true
@@ -304,8 +303,8 @@ overrides:
       scss/function-calculation-no-interpolation: true
       scss/function-color-channel: true
       scss/function-color-relative: true
-      # Sass writes a misspelled function to the CSS as it is. The rule sees no
-      # function of the same file: the project names them in ignoreFunctions.
+      # Sass writes a misspelled function to the CSS as is. The project names
+      # the functions of its files in ignoreFunctions.
       scss/function-no-unknown: true
       scss/function-quote-no-quoted-strings-inside: true
       scss/function-unquote-no-unquoted-strings-inside: true

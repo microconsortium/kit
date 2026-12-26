@@ -10,22 +10,22 @@
 {{ rendered('.agnix.toml') }}
 cc503f7fc3cda1aa1cc98b1c08da6107eb4ff91d21d6b72bd55a779b1a26724a  .config/agents/forbidden
 4c5791a9d1792ccb3bb28dcf0ce641e42c734855afc1bc21669b4c102b296401  .config/betterleaks/kit.toml
-e322bda2e994d7c47d0bbc3aabe0d2be1812394f9e915fb85c688c30e16b6be4  .config/lefthook/kit.yml
-8f3a64cdea502400b22108a860d899f33d3bb84dbc7c313a40716ea2d884a954  .config/mise/conf.d/kit.toml
+8d834407ceae5dd6831d357c7dd1d9ae37e0c96a41d3328ebb8c22b51d01c983  .config/lefthook/kit.yml
+741c2ab8dc67b58a29d764d7e5f8e0bdbb0e6b0109b84a30935a1e9c3a086ee1  .config/mise/conf.d/kit.toml
 {{ rendered('.config/mise/conf.d/release-age.toml') }}
-91e42901c6eb4cf6ce6eb4d326af3aef0cc0a9f4b32b201116ec58c58188da3e  .config/mise/tasks/lint/betterleaks.sh
-8a8b6c6194f1a5bc6aeb5c4c041258fbadd9f21439b3b43d9ed1dfa579e9f554  .config/mise/tasks/lint/commits.sh
-1c5d8a704206f1db590d5e6f6c9c0e4294406e911672e494a63e7e200d5417c4  .config/mise/tasks/lint/lefthook.sh
-f18eabcf0954affb748d66ff176585eac72e1d06c0832c3b59672d6332f0c840  .config/mise/tasks/lint/mise.sh
-90570113f81460e53115666cd79cf53c5263684cad4c2acdf1717b838d20540f  .config/mise/tasks/lint/skills.sh
-1f0c1ecf40fff56f93b205847f03090386d03d6f0aa9d1d077e033178fd9f593  .config/mise/tasks/lint/template.sh
+909bb850f85fd3af048815abda7b2171c133e41ab256cb7a151588f649408a8d  .config/mise/tasks/lint/betterleaks.sh
+64421140b0ceec8b798c449390f6dca31baea5c73a2ba4ce90b3fa372336f92d  .config/mise/tasks/lint/commits.sh
+a39cda85d1389c2360fcf8f81a43e878e3c9430dc029fd82d2c3a84e9acd7b14  .config/mise/tasks/lint/lefthook.sh
+b244c7ea41d9ab015fad8b22a14b51d70c2f60182d2bfe234fd973e363479204  .config/mise/tasks/lint/mise.sh
+fc9e9b81e123a3170ed64d19fd9755272bf0b01e8a1f5317aebe64c5e1243a8e  .config/mise/tasks/lint/skills.sh
+5cbb50f35d0293ab5a850977f3fe7364d99b3d906865b5492caa20bc2d224dc5  .config/mise/tasks/lint/template.sh
 {{ rendered('.editorconfig') }}
 1d50307a9a20cb8102f04f6e48c161a1f81d97acdb9df9ad0c9995e91108be66  .gitattributes
 {{ rendered('.oxfmtrc.json') }}
 {{ rendered('.rumdl.toml') }}
 {{ rendered('.ryl.toml') }}
 b90930f3ae8007335e65cb7ffd6ad92993719f9363b2f52a6286d74e1ebe83f8  .shellcheckrc
-{{ rendered('.vale.ini') }}
+b6b0543d1afabc450a2d54b075622baf5abdddd2edf2c5ca33e5efcc7227c742  .vale.ini
 befc3ed86e3fe899bafa33238983a219340c77d2029710bfd71ee2989da5d5fc  .vale/styles/Base/Banner.yml
 29223ea36e4d8e210078be6e9e6b225baaca2555483ebbd801d4e1f9377113c5  .vale/styles/Base/Chatbot.yml
 9a9f950c923f20a1f74bd1bdcee77df8539bdb04c260f21600d0c6306ce04820  .vale/styles/Base/CommentedCode.yml
@@ -33,20 +33,14 @@ befc3ed86e3fe899bafa33238983a219340c77d2029710bfd71ee2989da5d5fc  .vale/styles/B
 bd8c67d96b4ce509bb1cf9047ec52ceb5cc221c4e1ab115d8ef980d5e8b0c201  .vale/styles/Base/CommitBreaking.yml
 e507ac197b3db744277ca3b5e6e3eba62f1455de314757774f067c0233018140  .vale/styles/Base/CommitCoauthor.yml
 8ed20e4d859b2dbdb7edf454b459bd721907d701e8a53f4c123f8bccddc46a16  .vale/styles/Base/CommitType.yml
-4a7649af04400447a31539f156de31887dbb5e13144be1829ee60be00e49e95d  .vale/styles/Base/DocumentWords.yml
 6e891ac5ec6b4f9e80c0dadbca6d0daabf71feeb18af866e2ea72bfaeecacdf5  .vale/styles/Base/Filler.yml
-b559650b097eb15cf019e8693418cc212811725eb4867ece06bd541cd4d0da76  .vale/styles/Base/Heading.yml
-3ad96ca9b191603a9b9c3e168ec60a447da68db2440d6425228bdb1846d44d6c  .vale/styles/Base/ListItem.yml
+7da48bb13bc02d51cdd293daaae3a85bdb0de277dad0165b5e26e1c052dc57d1  .vale/styles/Base/KitDocumentWords.yml
+350f073dd8b7362ef227c8e3a24349dc0ff42acc3b14a7dec42c656685665b13  .vale/styles/Base/KitHeading.yml
+aabffdcd51153d2080b1c54341fbc79f8372d78fe758c626e9323ff06dbc2363  .vale/styles/Base/KitListItem.yml
+28b34a40dc4d9802ff7f46d093b572cb6e14672391d3107d73817823a3dadcc4  .vale/styles/Base/KitParagraph.yml
+a5c804788f3602924d4b61b80dab84391099a0ecff7bc3aa3d213a2a948acddc  .vale/styles/Base/KitSentence.yml
+cc16e987e9b4e00df6f01ea14031e019d8ebf1e5ce79e3a8f89740acb7c02fdd  .vale/styles/Base/KitTableCell.yml
 d7fc49e6f8aef205d93f2fe53389ec040bf96ac4259d9de2bbc362b0fb719532  .vale/styles/Base/Markers.yml
-74a51237f27446246bd9b5d6175bb1212abd65d4610ff35eb71e2b84f1dd7390  .vale/styles/Base/Paragraph.yml
-4d6ce58d5564407be882134a9821321ca457dfe60fb494064c6dede99b65bb10  .vale/styles/Base/Sentence.yml
-3b9da484724d51c2d38280063ebf217e03486c9029d3d4020c250088aa18abab  .vale/styles/Base/StrictDocumentWords.yml
-ab71af754ab5c887620c03f37c6381a9ea89c78c2095469a8514799ca8779dbc  .vale/styles/Base/StrictHeading.yml
-2e6e5f2592e789ea35889b1f7a4c84b04c223feb6fe4762b3b7a1a4b77169959  .vale/styles/Base/StrictListItem.yml
-f6207ff7ee231c6886bdcf19192b1d3a97083f2db9914d6dbe2e2e839f8abe54  .vale/styles/Base/StrictParagraph.yml
-43f75c67157ee72cec3423bf21025b24b40eafced8a4ad18a8b70ff91588fc05  .vale/styles/Base/StrictSentence.yml
-492d706c5f91c9b0cddbe96089be56b431c99786b414c637770ace3dbd5b8444  .vale/styles/Base/StrictTableCell.yml
-a4628b47a8cc2d685a131024b996303fb285f7942f5e4207742a2f7fc8d21c60  .vale/styles/Base/TableCell.yml
 845aab9644ff093184a6e6958e3f38682ff680e0b140906c6c8d8a19ecd09a7d  .vale/styles/Base/Todo.yml
 5225ea63d663ff129a5b7d4f3cbd0cbe5cb12eedf1d48e58a847a46fc3b6bbd0  .vale/styles/Base/Wordy.yml
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  .vale/styles/Project/.gitkeep
@@ -58,7 +52,7 @@ b36aaa6e87a55945f77c3e094a9c57d5ea0beb3f76cb8fa975caa5aa7d96e5ee  .vale/styles/c
 eaef3ed83e7aa0db96ceeddeac845bde52cd9a50de79056df8eba713bd8fbc79  .vale/styles/config/vocabularies/Base/accept.txt
 4e91ad7d4c0b8910432b7a02f57f7940049b0e321d50c2d3137952c501a4339e  .yamlfmt.yml
 120f11398f904dab99b54819cd06b3cb1f7ad94c65a70e595f9a05a3e5e914f6  SECURITY.md
-ca9b9d1d0b548b98dee80951bc36918b6ee78bda4707efc63992f515d8dbf386  lychee.toml
+3a6199697771e9ee441015fb0c090479699e8fd5b5bf3ce1bfd98db1babbe796  lychee.toml
 {{ rendered('tombi.toml') }}
 {%- if license == 'Apache-2.0' %}
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  LICENSE
@@ -70,7 +64,7 @@ cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  LICENSE
 7ca6a8495308e6660559ac1abd60fe2f25607e8ccf76a3b62ca612eb2cdcf17e  adrs.toml
 {%- endif %}
 {%- if has_claude %}
-ceae468deee4f0cd6eb7dfee1b78c53fa4490c74e08179884ca9eb42a0bd3e4a  .claude/hooks/mise-env.sh
+76c92686d79fd8c8eb7525825e1e0f510721c40b4a82f311bb57c19484d64cd2  .claude/hooks/mise-env.sh
 b59aa132ab9e6790fe50755be3e19d91fd29eec35060b6c9804585c9b47dd177  .claude/settings.json
 3acb0977a955324506f9f2ca2c0dc03b18ca2fe727df950ec2784334765b1449  .config/mise/conf.d/skills-claude.toml
 {%- endif %}
@@ -80,23 +74,23 @@ b59aa132ab9e6790fe50755be3e19d91fd29eec35060b6c9804585c9b47dd177  .claude/settin
 {%- if meta %}
 {{ rendered('.config/mise/conf.d/meta.toml') }}
 {%- if has_claude %}
-32763bfd9eb686aa3d4c9297fc75a0d85384ce601a50bbc388739d6e162a987b  .config/mise/tasks/repos/claude-excludes.sh
+162d9c1224a957222ba65896f54138780a4937f25c215a20d00cb9e37f1c6798  .config/mise/tasks/repos/claude-excludes.sh
 {%- endif %}
 f135da28771f07793f175c0cd79bda3ed9130df4e6a36de1bbf53cdb849bc480  repos/.gitignore
 {%- endif %}
 {%- if has_python %}
-1cf2d891d51b04b8a41a208086a411edfdd85dd784e043a2883aa49c6d458627  .config/mise/conf.d/python.toml
+14a3f4b794d4acebc7781da8293e96de7e1ddbc68b8cfd1e4e09c131bb1de46f  .config/mise/conf.d/python.toml
 {{ rendered('.config/mise/conf.d/python-version.toml') }}
 {{ rendered('.config/ruff/kit.toml') }}
 {%- endif %}
 {%- if has_typescript %}
-e4c3ca12eaa6b47eda11c2e240684e0a8412ea1a899f34dcc14df33c4944ae28  .config/mise/conf.d/typescript.toml
-844f4878789f5f2b06e48b9eb3454e069f38edff5ad7d006eadcbd54948d8043  .config/oxlint/kit.jsonc
+510c29d56686fe6b425ad938d9443c17bcb97b8921bab817b746e43cd350dd07  .config/mise/conf.d/typescript.toml
+6e115f6df05365898f648ad13b81db7bc33d747f11f7ef4cd63107d18a614a88  .config/oxlint/kit.jsonc
 1e55e9e8ac38863d0473d16684f79ff693208f235b8d755b1874068ab883dc9a  .config/typescript/kit.json
 {%- endif %}
 {%- if has_css %}
 1c9cf50a8afb1f80e02081f7a0ac30a641b541775a55df631dac627976ffaf1f  .config/mise/conf.d/scss.toml
-995d9336c5fec981efe7303eeeec14f480276e429875404ed0dcb10353f46cba  .config/stylelint/kit.yml
+9d7b4960032533db41c72c6c0a9b7556f3fbe4ba7c1837101a4a8f4449c3b213  .config/stylelint/kit.yml
 {%- endif %}
 {%- if git_host == 'gitlab' %}
 {{ rendered('.config/gitlab/kit.yml') }}

@@ -8,16 +8,16 @@ assert_lefthook_installed: true
 # A job with a glob runs when the commit touches a matching file. Lint jobs
 # check all tracked files: a renamed heading breaks anchors elsewhere.
 
-# lefthook merges this file over .lefthook.yml, so a project cannot change a
-# glob here. A glob has every file type that a project may give its task.
+# lefthook merges this file over .lefthook.yml: a project cannot change a glob
+# here. So a glob has every file type that a task may get.
 
-# The jobs run at once, so --no-deps keeps them from running [deps] in
-# parallel. The commit-msg jobs run one at a time and install what is stale.
+# The jobs run at once: --no-deps keeps them from running [deps] in parallel.
+# The commit-msg jobs run in turn and install what is stale.
 pre-commit:
   parallel: true
   jobs:
-    # An unfinished update cannot be committed: rejected hunks and conflict
-    # markers in tracked or staged files fail this job.
+    # An unfinished update fails: rejected hunks and conflict markers in tracked
+    # or staged files.
     - name: rej
       run: mise run --no-deps lint:rej
     # Offline hash check: managed files must match .config/mise/managed.sha256.
@@ -164,8 +164,7 @@ pre-commit:
       run: mise run --no-deps lint:stylelint
       skip:
         - run: test ! -f .config/mise/conf.d/scss.toml
-    # The rules of .agnix.toml on every commit: they span files, and agnix
-    # takes a fraction of a second.
+    # On every commit, by .agnix.toml: the rules span files, and agnix is fast.
     - name: agnix
       run: mise run --no-deps lint:agnix
     # Secret scanning of staged edits before they enter git history.
@@ -199,9 +198,8 @@ commit-msg:
       run: >-
         sed '/^# -\{24\} >8 -\{24\}$/,$d' {1} | git stripspace --strip-comments
         | mise x -- typos -
-    # The commit rules of .vale.ini. Messages that git writes itself pass:
-    # merges, reverts, autosquash. Without the packages of `vale sync`, which
-    # needs the network once, the commit fails.
+    # The commit rules of .vale.ini. Messages of git itself pass: merges,
+    # reverts, autosquash. Without the packages of `vale sync`, it fails.
     - name: vale
       run: >-
         head -n 1 {1}
@@ -214,7 +212,7 @@ commit-msg:
 # The messages and the files of the pushed commits.
 pre-push:
   jobs:
-    # The messages of the refs on stdin; a deleted ref has a commit of zeros.
+    # The messages of the refs on stdin; a deleted ref is all zeros.
     # {files} keeps lefthook from skipping a push that changes no file.
     - name: commits
       use_stdin: true
@@ -222,9 +220,8 @@ pre-push:
       run: >-
         : {files};
         awk '$2 !~ /^0+$/ { print $2 }' | xargs -r mise run lint:commits
-    # Vale errors in Markdown and comments; `mise run lint:vale` shows the
-    # rest. Symlinks stay out: Vale would read their targets. Skipped until
-    # `vale sync` has run.
+    # Vale errors only; `mise run lint:vale` shows the rest. Symlinks stay out:
+    # Vale would read their targets. Skipped until `vale sync` has run.
     - name: vale
       file_types: [not symlink]
       run: mise x -- vale --no-global --minAlertLevel=error {push_files}

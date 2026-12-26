@@ -303,39 +303,71 @@ release_age_hours:
   # At most a week: Bun holds back the fresh packages of kit for as long.
   validator: "{% if not 0 <= release_age_hours <= 168 %}From 0 to 168{% endif %}"
 
-# The limits of Vale, hidden for the same reason.
-strict_prose:
-  type: bool
-  help: Shorter sentences, paragraphs and documents in the Markdown of the project
-  default: false
-  ask: false
+# The limits of Vale, hidden for the same reason. The defaults are the least
+# values that the files of kit pass.
 comment_width:
   type: int
   help: Most characters in a comment line
   default: 80
   ask: false
-  validator: "{% if not 40 <= comment_width <= 200 %}From 40 to 200{% endif %}"
+  validator: "{% if not 80 <= comment_width <= 200 %}From 80 to 200{% endif %}"
 comment_lines:
   type: int
   help: Most lines in a run of line comments
-  default: 4
+  default: 3
   ask: false
-  validator: "{% if not 1 <= comment_lines <= 100 %}From 1 to 100{% endif %}"
+  validator: "{% if not 3 <= comment_lines <= 100 %}From 3 to 100{% endif %}"
 comment_block_lines:
   type: int
   help: Most lines in a block comment or docstring
-  default: 15
+  default: 10
   ask: false
-  validator: "{% if not 3 <= comment_block_lines <= 200 %}From 3 to 200{% endif %}"
+  validator: "{% if not 10 <= comment_block_lines <= 200 %}From 10 to 200{% endif %}"
 comment_words:
   type: int
   help: Most words in a comment paragraph
-  default: 30
+  default: 25
   ask: false
-  validator: "{% if not 5 <= comment_words <= 500 %}From 5 to 500{% endif %}"
+  validator: "{% if not 25 <= comment_words <= 500 %}From 25 to 500{% endif %}"
 comment_sentence_words:
   type: int
   help: Most words in a comment sentence
-  default: 20
+  default: 15
   ask: false
-  validator: "{% if not 5 <= comment_sentence_words <= 100 %}From 5 to 100{% endif %}"
+  validator: "{% if not 15 <= comment_sentence_words <= 100 %}From 15 to 100{% endif %}"
+markdown_sentence_words:
+  type: int
+  help: Most words in a sentence of Markdown
+  default: 15
+  ask: false
+  validator: "{% if not 15 <= markdown_sentence_words <= 100 %}From 15 to 100{% endif %}"
+markdown_paragraph_words:
+  type: int
+  help: Most words in a paragraph of Markdown
+  default: 40
+  ask: false
+  validator: "{% if not 40 <= markdown_paragraph_words <= 500 %}From 40 to 500{% endif %}"
+markdown_item_words:
+  type: int
+  help: Most words in a list item
+  default: 25
+  ask: false
+  validator: "{% if not 25 <= markdown_item_words <= 200 %}From 25 to 200{% endif %}"
+markdown_cell_words:
+  type: int
+  help: Most words in a table cell
+  default: 12
+  ask: false
+  validator: "{% if not 12 <= markdown_cell_words <= 100 %}From 12 to 100{% endif %}"
+markdown_heading_width:
+  type: int
+  help: Most characters in a heading
+  default: 40
+  ask: false
+  validator: "{% if not 40 <= markdown_heading_width <= 200 %}From 40 to 200{% endif %}"
+markdown_document_words:
+  type: int
+  help: Most words in a Markdown file
+  default: 800
+  ask: false
+  validator: "{% if not 800 <= markdown_document_words <= 20000 %}From 800 to 20000{% endif %}"

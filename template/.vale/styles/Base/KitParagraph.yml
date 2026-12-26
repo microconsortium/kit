@@ -1,5 +1,6 @@
 ---
 # Managed by kit: change it there.
+# For the files with text of kit, such as AGENTS.md: a fixed limit.
 extends: occurrence
 message: "Paragraph of %d words: keep it to 100 or split it."
 level: error
@@ -16,7 +17,7 @@ tests:
       word word word word word word word word word word word word word word word
       word word word word word word word word word word word word word word word
       word word word word word word word word word word word word word word word
-    contains: Base.Paragraph
+    contains: Base.KitParagraph
   - name: a short paragraph is clean
     input: |
       word word word word word word word word word word word word word word word
@@ -26,11 +27,11 @@ tests:
       word word word word word word word word word word word word word word word
       word word word word word word word word word word word word word word word
       word word word word word word word word word word
-    absent: Base.Paragraph
+    absent: Base.KitParagraph
   - name: Cyrillic words count
     input: |
       я я я я я я я я я я я я я я я я я я я я я я я я я я я я я я
       я я я я я я я я я я я я я я я я я я я я я я я я я я я я я я
       я я я я я я я я я я я я я я я я я я я я я я я я я я я я я я
       я я я я я я я я я я я
-    contains: Base.Paragraph
+    contains: Base.KitParagraph

@@ -136,12 +136,13 @@ Only Copier changes `.copier-answers.yml`. The details:
 | `python_version` | `3.14` | asked with `python`: `3.12` to `3.15`, the Python of mise, whose lock pins the patch, and the first `requires-python` |
 | `line_length` | `120` | hidden: the characters in a line, `80` to `200`, for the editors, Ruff, oxfmt and the checks of Markdown, YAML, TOML and JSON |
 | `release_age_hours` | `24` | hidden: the hours, `0` to `168`, before mise, uv, Bun and Renovate take a new release: most malicious ones are gone by then |
-| `comment_width` and four more `comment_*` | `80`, `4`, `15`, `30`, `20` | hidden: the limits of code comments: characters a line, lines a run, lines a block, words a paragraph, words a sentence |
-| `strict_prose` | `false` | hidden: at most 15 words a sentence, 40 a paragraph and 800 a document in the Markdown of the project |
+| `comment_width` and four more `comment_*` | `80`, `3`, `10`, `25`, `15` | hidden: the limits of code comments: characters a line, lines a run, lines a block, words a paragraph, words a sentence |
+| `markdown_sentence_words` and five more `markdown_*` | `15`, `40`, `25`, `12`, `40`, `800` | hidden: the limits of Markdown: words a sentence, a paragraph, a list item and a table cell, characters a heading, words a file |
 
 Copier does not ask the hidden questions and takes their defaults. `--data`
 sets one, as in `--data line_length=100`. `--ask` brings them back:
-`--ask line_length` or `--ask 'comment_*'` for all five.
+`--ask line_length` or `--ask 'comment_*'` for all five. The default of a limit
+is also its least value.
 
 Everything else comes with a strict value already set. The configs that belong
 to you, such as `.ruff.toml` or `.oxlintrc.jsonc`, can override a rule; the rest changes only in kit.

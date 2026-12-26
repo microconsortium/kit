@@ -2,8 +2,8 @@
 # Early settings of mise.{% if has_claude %} mise renders the tags in the comments.{% endif %}
 {%- if meta %}
 
-# Clones in repos/{% if has_claude %} and worktrees in .claude/worktrees/{% endif %} load only their own
-# config, without the tools, [env] and hooks here.
+# Clones in repos/{% if has_claude %} and worktrees in .claude/worktrees/{% endif %} load only
+# their own config.
 {%- if has_claude %}
 {% raw -%}
 ceiling_paths = [
@@ -18,8 +18,8 @@ ceiling_paths = ["{{ config_root }}/repos"]{% endraw %}
 {%- endif %}
 {%- else %}
 
-# A worktree in .claude/worktrees/ loads only its own config: `mise install`
-# there runs no hooks here.
+# A worktree in .claude/worktrees/ loads only its own config and installs no
+# hooks here.
 {% raw -%}
 # {% if config_root | dirname is ending_with(pat="/.claude/worktrees") %}
 ceiling_paths = ["{{ config_root | dirname }}"]

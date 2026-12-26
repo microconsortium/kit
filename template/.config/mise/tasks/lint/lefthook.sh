@@ -3,7 +3,7 @@
 #MISE tags=["offline"]
 
 # Managed by kit: change it there. lefthook merges a job of .lefthook.yml into
-# the base job of its name. Such a job could switch a base check off.
+# the base job of its name. It could switch that check off.
 set -euo pipefail
 
 base=.config/lefthook/kit.yml
@@ -20,8 +20,8 @@ fail() {
 # A project without .lefthook.yml has opted out of the hooks.
 [[ -f ${config} ]] || exit 0
 
-# The configs go to a scratch folder without .lefthook-local.yml. Its changes
-# for one machine stay out of the check.
+# The configs go to a scratch folder, without .lefthook-local.yml: its changes
+# are for one machine.
 lefthook dump --format json > "${work}/here.json"
 jq -r '.extends[]?' "${work}/here.json" > "${work}/extends"
 for file in "${config}" "${base}"; do
@@ -34,8 +34,8 @@ while IFS= read -r file; do
   cp "${file}" "${work}/tree/${file}"
 done < "${work}/extends"
 
-# lefthook needs a repository. No git init: in a hook, GIT_DIR points it at the
-# project. The scratch folder is a work tree of the project instead.
+# lefthook needs a repository, but in a hook GIT_DIR points git init at the
+# project. So the scratch folder is its work tree.
 git_dir=$(git rev-parse --absolute-git-dir)
 export GIT_DIR=${git_dir} GIT_WORK_TREE=${work}/tree
 (cd "${work}/tree" && LEFTHOOK_CONFIG=${base} lefthook dump --format json) > "${work}/base.json"

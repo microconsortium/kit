@@ -20,8 +20,8 @@ if [ -z "${mise_bin}" ]; then
 fi
 
 if [ -n "${mise_bin}" ]; then
-  # Claude Code sources the file before each command, in zsh or bash. activate
-  # follows a cd inside the command; hook-env keeps the tools of the first folder.
+  # Claude Code sources it before each command, in zsh or bash. activate follows
+  # a cd in it; hook-env keeps the tools of the first folder.
   # shellcheck disable=SC2016
   printf 'eval "$(%s activate ${ZSH_VERSION:+zsh}${BASH_VERSION:+bash})"\n' "\"${mise_bin}\"" >> "${CLAUDE_ENV_FILE}" || true
 fi

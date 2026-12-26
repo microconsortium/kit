@@ -24,8 +24,8 @@ tables-out-of-order = "error"
 enabled = true
 strict = true
 
-# The schema of mise for .mise.toml, not strict: strict mode rejects `source`
-# of a `path:` skill. lint:mise still fails on a key that mise does not read.
+# The schema of mise for .mise.toml: strict mode rejects `source` of a `path:`
+# skill. lint:mise fails on a key that mise does not read.
 [[schemas]]
 path = "https://mise.jdx.dev/schema/mise.json"
 include = [".mise.toml"]
