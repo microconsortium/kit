@@ -97,26 +97,11 @@ _exclude:
   - "{% if _copier_operation == 'update' %}/.oxlintrc.jsonc{% endif %}"
   - "{% if _copier_operation == 'update' %}/.knip.jsonc{% endif %}"
   - "{% if _copier_operation == 'update' %}/.stylelintrc.yml{% endif %}"
-  # Retired in v0.2.0: the migration below removes what is left of them.
-  - "{% if _copier_operation == 'update' %}/.commitlintrc.mjs{% endif %}"
-  - "{% if _copier_operation == 'update' %}/.oxlintrc.json{% endif %}"
 # An update across a version runs its scripts from copier/migrations/ on the
 # Python of Copier. A breaking release raises the required stop: ADR 0010.
 _migrations:
   - when: "{{ _stage == 'before' }}"
-    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/required_stop.py v0.1.0"
-  - version: v0.2.0
-    when: "{{ _stage == 'after' }}"
-    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/retire_commitlint.py"
-  - version: v0.2.4
-    when: "{{ _stage == 'after' }}"
-    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/own_gitignore.py"
-  - version: v0.2.24
-    when: "{{ _stage == 'after' }}"
-    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/lefthook_of_mise.py"
-  - version: v0.2.27
-    when: "{{ _stage == 'before' }}"
-    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/python_of_answer.py"
+    command: "{{ _copier_python }} {{ _copier_conf.src_path }}/copier/migrations/required_stop.py v0.2.27"
 
 # A new project gets its own git repository: the hooks and the lint need one.
 # Not inside another repository. Tasks need --trust; lint:template skips them.
